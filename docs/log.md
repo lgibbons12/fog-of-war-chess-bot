@@ -451,3 +451,8 @@ Spec: `docs/step-3-particles.md`, approved by Liam on 2026-11-22, along with ADR
 
     The check deletes its replays, so the 7-ply game can't be inspected. Treated as a rare genuine early attack (**unverified**).
 - **Arena-style timing:** in those 20 referee games, the referee-charged time per move was median 0.026 s and max 0.283 s, with 0 moves over 1.5 s across 614 moves. The referee buffers observations and starts the clock before sending them (`referee.py` `_move`), so this covers both particle updates plus the decision. Bot stderr showed depletions but no `particles off` lines and no tracebacks.
+
+### Arena upload (2026-11-29)
+
+- Liam uploaded `dist/bot.zip` (`particle_ev100`, built 2026-11-27 from the bot code at `f2badfc`) to the arena after accepting ADRs 0017 and 0019.
+- To watch: bot stderr in game reports for `particles off` lines or tracebacks. The arena keeps only the last 16 KiB of stderr per bot.
