@@ -1,9 +1,9 @@
 # 0019. Ship `particle_ev100` as the arena agent; keep the uniform opponent model
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-27
 - **Step:** 3 (Part B)
-- **Decided by:** Claude Code, by the spec's gate rule ("if the gate passes, package the best particle agent"); pending team review
+- **Decided by:** Claude Code, by the spec's gate rule ("if the gate passes, package the best particle agent"); accepted by Liam 2026-11-29
 - **Source:** `docs/results/2026-11-22-step3-gate/`, `docs/results/2026-11-27-step3-ablations/`; `docs/log.md` § Step 3 Part B
 - **Supersedes:** the arena-agent choice of [0009](0009-material-before-exposure.md)/[0013](0013-keep-safety-v2-over-tracked-v2.md) (`safety_v2`)
 

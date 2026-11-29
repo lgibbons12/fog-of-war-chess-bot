@@ -1,9 +1,9 @@
 # 0017. Particle agent fallbacks: the time guard and errors switch particles off for the game; depletion substitutes exposure
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-22
 - **Step:** 3 (Part B)
-- **Decided by:** Claude Code (resolving a spec ambiguity)
+- **Decided by:** Claude Code (resolving a spec ambiguity), accepted by Liam 2026-11-29
 - **Source:** `docs/step-3-particles.md` § Choosing `n` (time guard) and § Agents; `bot/agents/particle_agent.py`
 
 ## Context

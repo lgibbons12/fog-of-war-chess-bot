@@ -389,7 +389,7 @@ At Liam's request, every open Part A choice was run as a full matrix. Results, c
 
 ## Step 3: Particle agents, Part B and experiments (2026-11-22 to 27)
 
-Spec: `docs/step-3-particles.md`, approved by Liam on 2026-11-22, along with ADRs 0014–0016. Status: done. The gate passes, and `particle_ev100` is the proposed arena agent (ADR 0019).
+Spec: `docs/step-3-particles.md`, approved by Liam on 2026-11-22, along with ADRs 0014–0016. Status: done. The gate passes, and `particle_ev100` is the arena agent (ADR 0019, accepted by Liam 2026-11-29).
 
 ### What we did
 
