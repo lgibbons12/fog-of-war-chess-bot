@@ -470,3 +470,10 @@ Plan: ADR 0020; dependency change: ADR 0021; held-out set: ADR 0022 (all Accepte
   - in 11–15, the attacker had zero particle weight;
   - in 5–10, a truly safe move with lower `p_loss` was passed over.
 - **Conclusion:** this supports the opponent-model hypothesis, so Part D goes ahead.
+
+### Roles revised (Liam, 2026-11-29)
+
+- **AJ owns Part D, the v2 feature model,** from Dec 2. AJ's idea is to start with one specific opening and broaden from there.
+- **Liam and Claude Code** do Parts A, C, E and F, plus the fitting script and a first-pass weight set for AJ to start from.
+- **The report skeleton** no longer belongs to AJ; its owner is to be confirmed.
+- This replaces ADR 0020 item 6.

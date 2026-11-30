@@ -63,6 +63,8 @@ The CLI is `python -m harness.opponent_score --model <name> --data data/arena --
 
 ## Part D: v2 feature model (`bot/opponent_model.py`, stdlib only)
 
+**Owner: AJ, from 2026-12-02.** Before then, Claude Code provides the data (A), the scorer (C), the fitting script, and a first-pass weight set, so that Part D starts from a working baseline. AJ's proposed approach is to start with one specific opening, fit and inspect the model there, then broaden. If the opening-specific fit helps, record that in an ADR.
+
 - **`FeatureModel(weights: dict[str, float])`:** the weight of a move is `exp(w · f(board, move))`.
   - **Initial feature set** (Claude Code's proposal; Part B results may change it):
     - captures;

@@ -1,6 +1,6 @@
 # 0020. After a 0–30 arena start: keep v1 live, fit the opponent model to arena replays, gate on held-out arena data
 
-- **Status:** Accepted (the held-out set in item 4 is superseded by [0022](0022-hold-out-recent-games.md))
+- **Status:** Accepted (the held-out set in item 4 is superseded by [0022](0022-hold-out-recent-games.md); the roles in item 6 were revised on 2026-11-29, see `docs/log.md` § Step 4)
 - **Date:** 2026-11-29
 - **Step:** 4
 - **Decided by:** Liam, in a planning session with Claude Code (Claude Code proposed each option)
