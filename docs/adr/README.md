@@ -52,3 +52,6 @@ File name: `NNNN-short-kebab-title.md`, numbered in order and never reused. Copy
 | [0017](0017-particle-agent-fallbacks.md) | Particle agent fallbacks: the time guard and errors switch particles off for the game; depletion substitutes exposure | Accepted | 3 | Claude Code, accepted by Liam |
 | [0018](0018-particle-count-64.md) | Particle agents use n = 64, the largest count that meets the per-move budget (supersedes 0016's n) | Accepted | 3 | Liam |
 | [0019](0019-ship-particle-ev100.md) | Ship `particle_ev100` as the arena agent; keep the uniform opponent model | Accepted | 3 | Claude Code, accepted by Liam |
+| [0020](0020-post-arena-plan.md) | After a 0–30 arena start: keep v1 live, fit the opponent model to arena replays, gate on held-out arena data | Accepted | 4 | Liam |
+| [0021](0021-allow-course-runtime-libraries.md) | Allow the course runtime's preinstalled libraries in `bot/` (relaxes invariant 6) | Accepted | 4 | Liam |
+| [0022](0022-hold-out-recent-games.md) | Score opponent models on the most recent games, not on held-out teams | Accepted | 4 | Liam |

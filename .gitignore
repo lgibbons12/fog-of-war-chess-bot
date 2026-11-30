@@ -17,3 +17,5 @@ experiments/
 *.pt
 !verification/
 !verification/*.pt
+
+.env

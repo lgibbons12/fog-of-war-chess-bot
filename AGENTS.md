@@ -15,8 +15,8 @@ Context for coding agents working in this repo. Read this file in full before ch
 1. Safety agent: greedy captures plus possibility-based king safety (`docs/step-1-safety.md`, done).
 2. Possibility tracker: per-enemy-piece, history-consistent reachable squares (`docs/step-2-possibility.md`, done).
 3. Particle tracker: weighted full boards, filtered with the referee's `observation()` (`docs/step-3-particles.md`, done; gate passed, see ADR 0019).
-4. Stockfish integration and throughput benchmarks.
-5. Decision experiments.
+4. Opponent model fit to arena replays (`docs/step-4-opponent-model.md`, approved; ADRs 0020–0022). v1 went 0–30 on the arena, so this replaces the planned Stockfish step.
+5. Stockfish integration and decision experiments (deferred).
 
 Design principle: **possibility (worst case) decides king safety; probability (particles) ranks moves among the safe ones.**
 
@@ -54,8 +54,9 @@ Design principle: **possibility (worst case) decides king safety; probability (p
    - The in-process harness must follow `referee.run_match`'s loop order exactly.
    - The equivalence test (harness vs subprocess referee, frame by frame) must always pass.
 6. **Submission compatibility.**
-   - Everything under `bot/`, plus `referee.py`, must run with only the standard library and `chess==1.11.2`.
-   - Don't add runtime dependencies without asking.
+   - Everything under `bot/`, plus `referee.py`, must run with only the standard library, `chess==1.11.2`, and the libraries the course runtime preinstalls: NumPy 2.3.5, PyTorch 2.10.0+cpu, JAX/jaxlib 0.11.2, ONNX Runtime 1.24.2, ONNX 1.20.1 (ADR 0021).
+   - Existing agents and the v2 feature model stay standard-library-only.
+   - Don't add any other runtime dependency without asking.
    - Dev-only tools such as pytest go in `requirements-dev.txt`.
 
 ## Repo layout
