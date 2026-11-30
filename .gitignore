@@ -4,6 +4,10 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 
+# Generated game output and build artifacts (bot harness, packaging)
+replays/
+dist/
+
 # Downloaded datasets, engines, and experiment outputs
 data/
 engines/
@@ -13,3 +17,5 @@ experiments/
 *.pt
 !verification/
 !verification/*.pt
+
+.env
