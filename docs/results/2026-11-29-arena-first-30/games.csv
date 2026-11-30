@@ -1,0 +1,31 @@
+game,created_utc,our_color,our_version,opponent,opponent_rating_at_fetch,result,plies,reason,max_move_s,depletions
+ld7rd68y,2026-11-30T03:20:44,b,1,smusebots,1400,1-0,34,King capturable,1.08,3
+pfpiojyr,2026-11-30T03:19:46,w,1,smusebots,1400,0-1,39,King capturable,2.94,2
+unio6yuu,2026-11-30T03:17:12,w,1,2jesters1king,1758,0-1,73,King capturable,0.89,4
+7d0ae521,2026-11-30T03:14:39,b,1,2jesters1king,1758,1-0,16,King capturable,0.41,1
+yrptvx42,2026-11-30T02:18:44,w,1,Troup,1480,0-1,51,King capturable,0.97,4
+i0cbypp9,2026-11-30T02:18:21,b,1,Troup,1480,1-0,46,King capturable,2.65,2
+boysp5ke,2026-11-30T02:14:51,w,1,multiagents in a bar,1554,0-1,125,King capturable,0.99,13
+poj6h3i6,2026-11-30T02:11:21,b,1,multiagents in a bar,1554,1-0,26,King capturable,1.41,2
+9js7gh7e,2026-11-30T01:36:05,w,1,TA Baseline A,1395,0-1,79,King capturable,0.79,4
+7dv8nuh1,2026-11-30T01:35:00,b,1,TA Baseline A,1395,1-0,42,King capturable,3.19,4
+wfz1cxwn,2026-11-30T00:51:16,w,1,Mu1tip13 @g3nt$,1538,0-1,25,King capturable,0.31,0
+i0gd9vd7,2026-11-30T00:50:52,b,1,Mu1tip13 @g3nt$,1538,1-0,28,King capturable,1.46,3
+9a1db5gv,2026-11-30T00:28:45,w,1,TA Baseline P,1275,0-1,91,King capturable,0.91,8
+xybg07g8,2026-11-30T00:28:27,b,1,TA Baseline P,1275,1-0,86,King capturable,2.39,7
+n4nr5w6n,2026-11-30T00:20:51,w,1,Trojan Horse,1712,0-1,61,King capturable,1.48,3
+q3u497cm,2026-11-30T00:20:45,b,1,Trojan Horse,1712,1-0,54,King capturable,4.65,8
+62pd2j4u,2026-11-30T00:04:44,b,1,In Pawn Sight,1886,1-0,38,King capturable,0.84,4
+ncti5fz4,2026-11-30T00:04:39,w,1,In Pawn Sight,1886,0-1,37,King capturable,1.07,3
+2xqxmy4i,2026-11-29T23:46:39,w,1,Shadow Strategy,1289,0-1,83,King capturable,4.65,2
+ht6u9the,2026-11-29T23:45:30,b,1,Shadow Strategy,1289,1-0,44,King capturable,1.38,6
+zu55cs9z,2026-11-29T22:59:44,w,1,Preface,1851,0-1,77,King capturable,0.86,6
+gavl0udz,2026-11-29T22:56:48,b,1,Preface,1851,1-0,28,King capturable,2.37,1
+hi1dzbi5,2026-11-29T22:51:25,b,1,Gravel Road,1856,1-0,82,King capturable,2.84,6
+3vcv98bx,2026-11-29T22:51:06,w,1,Gravel Road,1856,0-1,61,King capturable,0.83,3
+6c1ek84s,2026-11-29T22:26:13,b,1,ADARSH,1483,1-0,72,King capturable,2.26,4
+fuj6ymcu,2026-11-29T22:25:33,w,1,ADARSH,1483,0-1,69,King capturable,2.44,2
+6cse9gp9,2026-11-29T22:00:17,w,1,Preface,1851,0-1,57,King capturable,1.13,4
+ecglmhyq,2026-11-29T21:59:40,b,1,Preface,1851,1-0,80,King capturable,1.34,7
+vz1a3nyf,2026-11-29T21:43:27,b,1,TA Baseline S,1498,1-0,24,King capturable,0.46,0
+3dp3p2zn,2026-11-29T21:43:23,w,1,TA Baseline S,1498,0-1,29,King capturable,0.53,0

@@ -456,3 +456,17 @@ Spec: `docs/step-3-particles.md`, approved by Liam on 2026-11-22, along with ADR
 
 - Liam uploaded `dist/bot.zip` (`particle_ev100`, built 2026-11-27 from the bot code at `f2badfc`) to the arena after accepting ADRs 0017 and 0019.
 - To watch: bot stderr in game reports for `particles off` lines or tracebacks. The arena keeps only the last 16 KiB of stderr per bot.
+
+## Step 4: Opponent model from arena replays (started 2026-11-29)
+
+Plan: ADR 0020; dependency change: ADR 0021; held-out set: ADR 0022 (all Accepted). Spec: `docs/step-4-opponent-model.md`, approved by Liam on 2026-11-29.
+
+### Part B: diagnosis of v1's 0–30 (verified, 2026-11-29)
+
+- **Tool:** `harness/arena_diagnose.py`. It replays our side's observations from arena replays through a fresh `particle_ev100` agent, forcing the recorded moves, and scores its beliefs against the true board. Results are in `docs/results/2026-11-29-arena-first-30/` § Diagnosis.
+- **Calibration:** on the arena, a predicted `p_loss` in (0.01, 0.05] lost 18.8% of the time, against 3.7% locally. In (0.05, 0.2] it lost 16.3%, against 7.0% locally. `p_loss = 0` lost 0.38% (locally 0.33%).
+- **Causes of the 30 losses:**
+  - 10 had no truly safe move left;
+  - in 11–15, the attacker had zero particle weight;
+  - in 5–10, a truly safe move with lower `p_loss` was passed over.
+- **Conclusion:** this supports the opponent-model hypothesis, so Part D goes ahead.

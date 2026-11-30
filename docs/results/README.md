@@ -17,3 +17,4 @@ Replays and large binaries do not go here (`replays/` is gitignored). Keep each 
 | [2026-11-22-step3-timing](2026-11-22-step3-timing/README.md) | 3 | Particle agent per-move time vs n (20 games per n against safety_v2, single worker) |
 | [2026-11-22-step3-gate](2026-11-22-step3-gate/README.md) | 3 | Part B gate: particle agents (λ ∈ {30, 100, 300, 1000} and the tie-break variant) vs safety_v2, 1,200 games each |
 | [2026-11-27-step3-ablations](2026-11-27-step3-ablations/README.md) | 3 | `particle_ev100` ablations (capture model, n ∈ {32, 128, 256}), vs baseline and random, capture-vs-uniform head to head, particle metrics (calibration, truth coverage, log loss) |
+| [2026-11-29-arena-first-30](2026-11-29-arena-first-30/README.md) | 3 | First 30 rated arena games of `particle_ev100` (NeuMan v1): 0–30, stderr logs, per-move arena timing |
