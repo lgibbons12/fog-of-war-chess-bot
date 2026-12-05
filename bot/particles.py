@@ -36,6 +36,7 @@ from typing import Protocol
 
 import chess
 
+from bot.opponent_model import FeatureModel
 from bot.possibility import PossibilityTracker
 from referee import FowBoard, fow_moves, observation, outcome
 
@@ -85,7 +86,8 @@ class CaptureModel:
         return result
 
 
-MODELS = {"uniform": UniformModel, "capture": CaptureModel}
+# "features" is the Step 4 v2 model with the fitted V2_WEIGHTS (bot/opponent_model.py).
+MODELS = {"uniform": UniformModel, "capture": CaptureModel, "features": FeatureModel}
 
 
 def particle_key(board: FowBoard) -> tuple:

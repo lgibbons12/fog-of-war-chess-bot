@@ -41,4 +41,6 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     **{f"particle_ev{lam}_capture": partial(ParticleAgent, lam=lam, model="capture")
        for lam in (30, 100, 300, 1000)},
     "particle_ev300_n512": partial(ParticleAgent, lam=300, n=512),
+    # Step 4: v2 candidate, particle_ev100 with the opponent model fitted to arena replays.
+    "particle_ev100_features": partial(ParticleAgent, lam=100, model="features"),
 }

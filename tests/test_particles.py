@@ -12,6 +12,7 @@ import unittest
 import chess
 
 from bot.agents import REGISTRY
+from bot.opponent_model import FeatureModel
 from bot.particles import (NO_REPETITIONS, CaptureModel, Particle, ParticleTracker, UniformModel,
                            particle_key)
 from bot.possibility import EnemyPiece, PossibilityTracker
@@ -354,7 +355,7 @@ class ParticleConsistencyTests(unittest.TestCase):
 
     def test_experiment_options_keep_invariants(self):
         variants = [{"trigger": "ess"}, {"recovery": "reexpand"}, {"diversity": True},
-                    {"model": CaptureModel()},
+                    {"model": CaptureModel()}, {"model": FeatureModel()},
                     {"trigger": "ess", "recovery": "reexpand", "diversity": True, "model": CaptureModel()}]
         for options in variants:
             for seed in range(2):
