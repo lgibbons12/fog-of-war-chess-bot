@@ -10,6 +10,7 @@ from typing import Callable
 
 from bot.agent import Agent
 from bot.agents.baseline_agent import BaselineAgent
+from bot.agents.hunter_agent import HunterAgent
 from bot.agents.particle_agent import ParticleAgent
 from bot.agents.random_agent import RandomAgent
 from bot.agents.safety_agent import (BINARY_FIRST, COUNT_FIRST, MATERIAL_FIRST, MATERIAL_ONLY,
@@ -43,4 +44,6 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     "particle_ev300_n512": partial(ParticleAgent, lam=300, n=512),
     # Step 4: v2 candidate, particle_ev100 with the opponent model fitted to arena replays.
     "particle_ev100_features": partial(ParticleAgent, lam=100, model="features"),
+    # Step 4 Part E: test opponent that plays the fitted opponent model (not a candidate).
+    "hunter": HunterAgent,
 }
