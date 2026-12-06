@@ -1,0 +1,14 @@
+particle_ev100_features vs hunter: 200 pairs per seed, seeds [0, 1, 2]
+  seed 0: 0.477  [0.429, 0.526]  W/D/L 153/76/171
+  seed 1: 0.489  [0.440, 0.538]  W/D/L 155/81/164
+  seed 2: 0.482  [0.434, 0.531]  W/D/L 157/72/171
+W/D/L (A): 465/229/506  (1200 games)
+Pooled (A): 0.483  95% CI [0.455, 0.511]
+  A as white: 0.483  [0.444, 0.523]  n=600
+  A as black: 0.482  [0.443, 0.522]  n=600
+Reasons:
+    971  King capturable
+    229  Threefold repetition
+Mean plies: 63.9
+Think (A): mean 83.108 ms/move, max 608.451 ms
+Throughput: 2.62 games/s (458.3 s, 20 workers)

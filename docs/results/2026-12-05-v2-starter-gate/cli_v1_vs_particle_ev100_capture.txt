@@ -1,0 +1,15 @@
+particle_ev100 vs particle_ev100_capture: 200 pairs per seed, seeds [0, 1, 2]
+  seed 0: 0.500  [0.451, 0.549]  W/D/L 185/30/185
+  seed 1: 0.534  [0.485, 0.582]  W/D/L 191/45/164
+  seed 2: 0.517  [0.469, 0.566]  W/D/L 185/44/171
+W/D/L (A): 561/119/520  (1200 games)
+Pooled (A): 0.517  95% CI [0.489, 0.545]
+  A as white: 0.527  [0.487, 0.566]  n=600
+  A as black: 0.507  [0.468, 0.547]  n=600
+Reasons:
+   1081  King capturable
+    118  Threefold repetition
+      1  50-move rule
+Mean plies: 84.7
+Think (A): mean 75.773 ms/move, max 597.026 ms
+Throughput: 1.34 games/s (898.8 s, 20 workers)
