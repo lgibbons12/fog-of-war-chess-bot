@@ -2,6 +2,8 @@
 
 > **Status: Approved** by Liam on 2026-11-29 (drafted by Claude Code the same day). Open questions are resolved at the end. The plan behind it is ADR 0020 (Accepted); the dependency change is ADR 0021 (Accepted).
 
+> **Amended 2026-12-06** by `docs/step-4b-move-prior.md` (move-choice prior; Approved, ADR 0024). ADR 0023 (Accepted) records that v2 failed the Part F gate.
+
 **Goal.**
 - Replace the particle tracker's `uniform` opponent model with one fit to how arena opponents actually move.
 - Judge it on data that predicts the arena: the most recent arena replays, held out from fitting, plus harder local opponents.
