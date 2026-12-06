@@ -1,9 +1,9 @@
 # 0023. Don't upload the v2 feature opponent model: it fails the gate and doesn't improve arena beliefs
 
-- **Status:** Proposed
+- **Status:** Accepted (accepted by Liam 2026-12-06)
 - **Date:** 2026-12-05
 - **Step:** 4
-- **Decided by:** Claude Code, applying the Part F gate rule; pending Liam's review
+- **Decided by:** Claude Code, applying the Part F gate rule; accepted by Liam
 - **Source:** `docs/results/2026-12-05-opponent-fit/`, `docs/results/2026-12-05-v2-starter-gate/`, `docs/results/2026-12-05-arena-belief-check/`; `docs/log.md` § Step 4
 
 ## Context
