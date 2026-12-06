@@ -516,3 +516,16 @@ After ADR 0023, Liam set a new split for Dec 6–10 (details: `human-reading/03-
 - **Upload calendar:** best gated candidate on Dec 8, final upload by Dec 10.
 
 The replay data is shared as a zip outside git (`human-reading/02-arena-data.md` § Getting the data).
+
+## Step 4b: Move-choice prior (started 2026-12-06)
+
+Spec `docs/step-4b-move-prior.md` (Approved by Liam), ADR 0024 (Accepted). ADR 0023 accepted the same day.
+
+### Part A: `MovePrior` interface and `FeaturePrior` (Claude Code, 2026-12-06)
+
+- `bot/move_prior.py`: `FeaturePrior(side, weights=None)` with `observe(obs)` and `scores(rights, moves)`, plus `PRIORS = {"features": FeaturePrior}`. It's `hunter`'s guessed board and enemy-king memory, moved out of `HunterAgent`. Stdlib only, deterministic.
+- `HunterAgent` now uses `FeaturePrior`. **Its moves are unchanged** (verified): 20 games against `particle_ev100` (seeds 0–9, both colors) replay the move lists recorded before the refactor exactly (`tests/fixtures/hunter_moves.json`).
+  - **Deviation:** those games are capped at 200 plies to keep the test to about a minute. The spec didn't set a cap.
+- `tests/test_move_prior.py` covers spec tests 2 and 3, plus determinism and unknown features. Spec tests 1, 4 and 5 belong to Part B (AJ).
+- **Tests (verified):** Windows 68 passed, 2 skipped; Linux (WSL) 83 passed, 626 subtests.
+- **Next, Part B (AJ):** add `beta`/`prior` to `ParticleAgent` per the spec, and register `particle_ev100_prior{3,10,30}`.
