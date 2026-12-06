@@ -1,9 +1,9 @@
 """Step 4 Part B: what did v1's particle tracker believe on our arena moves?
 
-``python -m harness.arena_diagnose REPLAY_DIR --player ID --out OUTDIR [--seed S]``
+``python -m harness.arena_diagnose REPLAY_DIR --player ID --out OUTDIR [--seed S] [--agent NAME] [--workers N]``
 
-For each arena replay in REPLAY_DIR where team ID played, a fresh
-``particle_ev100`` agent is fed our side's observations and the recorded
+For each arena replay in REPLAY_DIR where team ID played, a fresh particle
+agent (``--agent``, default ``particle_ev100``) is fed our side's observations and the recorded
 clocks. At each of our plies it scores every legal move exactly as v1 does
 (``_select``), but the **recorded** move is what gets played (``record``), so
 its beliefs follow the real game. The arena ran unseeded, so these are
@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 import json
+from multiprocessing import Pool
 from pathlib import Path
 
 import chess
@@ -64,12 +65,12 @@ def attackers(board: FowBoard, move: chess.Move) -> list[tuple[int, str]]:
     return found
 
 
-def diagnose_game(replay: dict, player: str, seed: int) -> list[dict]:
+def diagnose_game(replay: dict, player: str, seed: int, agent_name: str = "particle_ev100") -> list[dict]:
     """Decision records for ``player``'s side of one replay (see module docstring)."""
     side = chess.WHITE if replay["whitePlayerId"] == player else chess.BLACK
     key = "white" if side == chess.WHITE else "black"
     tc = replay.get("timeControl") or {"baseSeconds": 180.0, "incrementSeconds": 2.0}
-    agent = REGISTRY["particle_ev100"](side, tc["baseSeconds"], tc["incrementSeconds"], seed)
+    agent = REGISTRY[agent_name](side, tc["baseSeconds"], tc["incrementSeconds"], seed)
     truth = FowBoard()
     frames = replay["frames"]
     records = []
@@ -111,6 +112,16 @@ def diagnose_game(replay: dict, player: str, seed: int) -> list[dict]:
     return records
 
 
+def _diagnose_path(job: tuple[str, str, int, str]) -> list[dict]:
+    path, player, seed, agent_name = job
+    return diagnose_game(json.loads(Path(path).read_text()), player, seed, agent_name)
+
+
+def _fmt(value: float | None) -> str:
+    """Three decimals, or a dash for None (e.g. no non-losing move existed)."""
+    return "—" if value is None else f"{value:.3f}"
+
+
 def summarize(records: list[dict]) -> str:
     """Markdown tables: calibration by bucket, and one row per losing move."""
     games = sorted({r["game"] for r in records})
@@ -140,8 +151,8 @@ def summarize(records: list[dict]) -> str:
             continue
         att = ", ".join(f"{a['piece']}{a['square']} ({a['particle_weight']:.2f})" for a in r.get("attackers", []))
         best = "—" if r["best_truly_safe_p_loss"] is None else f"{r['best_truly_safe_p_loss']:.3f}"
-        lines.append(f"| {r['game']} | {r['ply']} | {r['move']} | {r['p_loss']:.3f} | "
-                     f"{r['min_safe_p_loss']:.3f} | {r['non_losing']}/{r['legal']} | {r['truly_safe']} | {best} | {att} |")
+        lines.append(f"| {r['game']} | {r['ply']} | {r['move']} | {_fmt(r['p_loss'])} | "
+                     f"{_fmt(r['min_safe_p_loss'])} | {r['non_losing']}/{r['legal']} | {r['truly_safe']} | {best} | {att} |")
     lost = [r for r in records if r["lost"]]
     unseen = sum(all(a["particle_weight"] == 0 for a in r.get("attackers", [])) for r in lost)
     no_safe = sum(r["truly_safe"] == 0 for r in lost)
@@ -157,12 +168,21 @@ def main() -> None:
     parser.add_argument("--player", required=True, help="team ID from /api/leaderboard")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--agent", default="particle_ev100")
+    parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
-    records = []
+    paths = []
     for path in sorted(args.replays.glob("*.json")):
         replay = json.loads(path.read_text())
         if args.player in (replay.get("whitePlayerId"), replay.get("blackPlayerId")):
-            records += diagnose_game(replay, args.player, args.seed)
+            paths.append(str(path))
+    jobs = [(p, args.player, args.seed, args.agent) for p in paths]
+    if args.workers > 1:
+        with Pool(args.workers) as pool:
+            parts = pool.map(_diagnose_path, jobs)
+    else:
+        parts = [_diagnose_path(job) for job in jobs]
+    records = [r for part in parts for r in part]
     args.out.mkdir(parents=True, exist_ok=True)
     with open(args.out / "diagnosis.jsonl", "w") as f:
         for r in records:
