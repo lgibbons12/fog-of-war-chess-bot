@@ -505,3 +505,14 @@ Plan: ADR 0020; dependency change: ADR 0021; held-out set: ADR 0022 (all Accepte
 - **Deviations from the spec:**
   - The hunter also avoids known losses, not just "picks the highest-weighted move". Without that check it would hand over its king and be useless as an opponent.
   - The gate ran on the starter weights. The full-data weights that replaced them are nearly identical, and weren't regated.
+
+### Roles revised again (2026-12-06)
+
+After ADR 0023, Liam set a new split for Dec 6–10 (details: `human-reading/03-plan-and-roles.md`):
+
+- **AJ:** a move-choice prior that reuses the fitted feature model to rank our own safe moves (`particle_ev100_prior`). Needs a spec amendment first.
+- **JJ:** the transformer policy, trained on arena replays, as a second move prior (v3). Its speed on the arena CPU is the main risk.
+- **Liam with Claude Code:** belief coverage (particle count within budget, regeneration), packaging and uploads, and the report skeleton (owner now Liam).
+- **Upload calendar:** best gated candidate on Dec 8, final upload by Dec 10.
+
+The replay data is shared as a zip outside git (`human-reading/02-arena-data.md` § Getting the data).

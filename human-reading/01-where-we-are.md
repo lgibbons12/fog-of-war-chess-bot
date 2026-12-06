@@ -1,4 +1,19 @@
-# Where we are (2026-11-29)
+# Where we are (updated 2026-12-06)
+
+## Update, Dec 5: v2 is built, and it didn't help
+
+- **We downloaded 10,105 recent arena games** and fit the v2 opponent model to them (`bot/opponent_model.py`). It scores each move on 17 simple features: capture, check, castling, development, moving onto an attacked square, and so on.
+- **v2 predicts real arena moves much better than v1's assumption that opponents move at random.** On the newest 20% of games, which it never saw, its top choice was the move actually played 21% of the time, against 4% for random.
+- **It didn't make the bot play better.** v2 vs v1 was a tie, 0.504 over 1,200 games. Against harder opponents it did no better than v1 (`docs/results/2026-12-05-v2-starter-gate/`).
+- **It didn't improve the bot's guesses either.** Rerun over all 712 of our arena games, moves rated 1–5% risk lost about 9% of the time with v1 and with v2 (`docs/results/2026-12-05-arena-belief-check/`).
+- **What actually goes wrong in our arena losses:**
+  - in 41%, none of our 64 guessed boards had the attacking piece where it really was;
+  - in 32%, every move left was already losing.
+- **v1 loses to `hunter`** (0.467), a 2 ms/move bot that just plays what strong arena players tend to play. That's why the new plan targets how we choose our own moves.
+- **Decision: v2 isn't uploaded** (ADR 0023, accepted by Liam on Dec 6). The model stays in the repo, and AJ reuses it as a move prior.
+
+The rest of this note is the Nov 29 picture, kept for background.
+
 
 ## The short version
 

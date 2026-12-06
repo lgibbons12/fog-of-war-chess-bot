@@ -5,7 +5,8 @@
 | Source | What it is | Size | Where |
 |---|---|---|---|
 | **Arena public replays** (the main dataset) | Every completed arena game between any teams, with the **true board** at every ply | 311,304 games as of Nov 30, and growing | Download it; see below |
-| Our own arena games | NeuMan's games, plus our bot's stderr logs | 30 so far | Replays in `replays/arena-2026-11-29/` (local only, not in git); logs in `docs/results/2026-11-29-arena-first-30/` |
+| **Our download** (Dec 5) | 10,105 recent public replays, every one checked frame by frame | 245 MB unzipped | `data/arena/` (local only); **get the zip from Liam**, see below |
+| Our own arena games | All of NeuMan's games, plus our bot's stderr logs for the first 30 | 712 as of Dec 5 | `data/arena-neuman/` (in the same zip); logs in `docs/results/2026-11-29-arena-first-30/` |
 | Local harness games | Our bots against each other and against `baseline`/`random` About 24,500 saved replays from Steps 1–3 | `replays/` (local only); regenerate with `harness.cli --save-replays` |
 | JJ's self-play | Transformer self-play games | See `transformer_bot/TRAINING.md` | `data/` (local only) |
 
@@ -39,7 +40,23 @@ for frame in replay["frames"][1:]:
 
 **For training an opponent model,** each (board before the move, move played, mover's team) is one example. A model trained on true boards can only be *used* inside the particle tracker, because that's the one place the bot has full (guessed) boards. A model of "what would this player do given what they see" can use the `white`/`black` observation strings instead.
 
-## How to download
+## Getting the data (start here)
+
+**The replays are not in git** (`data/` is gitignored; 245 MB is too big). Liam shares a zip, `arena-replays.zip`, with the exact files Step 4 used: `data/arena/` (10,105 games plus `manifest.json`) and `data/arena-neuman/` (our 712 games).
+
+1. Download the zip from the link Liam sends.
+2. Unzip it **at the repo root**, so you get `data/arena/*.json` and `data/arena-neuman/*.json`. If it unzips into an extra folder, move the two folders into `data/`.
+3. Check it:
+
+   ```sh
+   .venv/bin/python -m harness.opponent_score --model features --workers 8
+   ```
+
+   It should print a held-out nll of about **2.851**, the same as `docs/results/2026-12-05-opponent-fit/` § Full-data refit. If it does, you have the same data, the same split, and the same weights as the rest of us.
+
+Don't commit the zip or the folders.
+
+## How to download (only if you need newer games)
 
 Official docs: <https://www.mit.edu/~6.7980/fow/api.html>. Every read endpoint is **public**; no login is needed.
 
