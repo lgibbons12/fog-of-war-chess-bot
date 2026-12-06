@@ -46,6 +46,9 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     "particle_ev100_features": partial(ParticleAgent, lam=100, model="features"),
     # Exploratory: a larger risk penalty with the fitted model (ADR 0020 follow-up).
     **{f"particle_ev{lam}_features": partial(ParticleAgent, lam=lam, model="features") for lam in (300, 1000)},
+    # Step 4b Part B: v1 plus beta * the fitted feature model's score of our own move.
+    **{f"particle_ev100_prior{beta}": partial(ParticleAgent, lam=100, prior="features", beta=beta)
+       for beta in (3, 10, 30)},
     # Step 4 Part E: test opponent that plays the fitted opponent model (not a candidate).
     "hunter": HunterAgent,
 }

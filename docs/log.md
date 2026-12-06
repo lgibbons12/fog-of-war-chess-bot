@@ -529,3 +529,11 @@ Spec `docs/step-4b-move-prior.md` (Approved by Liam), ADR 0024 (Accepted). ADR 0
 - `tests/test_move_prior.py` covers spec tests 2 and 3, plus determinism and unknown features. Spec tests 1, 4 and 5 belong to Part B (AJ).
 - **Tests (verified):** Windows 68 passed, 2 skipped; Linux (WSL) 83 passed, 626 subtests.
 - **Next, Part B (AJ):** add `beta`/`prior` to `ParticleAgent` per the spec, and register `particle_ev100_prior{3,10,30}`.
+
+### Part B: prior agent code (Claude Code for AJ, 2026-12-06)
+
+- `ParticleAgent` takes `prior` (a `PRIORS` name) and `beta`. Registered `particle_ev100_prior{3,10,30}` (λ = 100, `features`). The implementation choices are in ADR 0025 (Proposed).
+- `tests/test_prior_agent.py` covers spec tests 1 and 4. Test 1 checks that β = 0 matches v1 over 20 games against hunter (seeds 0–9, both colors, 200-ply cap). For test 5, `particle_ev100_prior10` joins the protocol transcript test, plus a worker-count determinism test.
+- **Tests (verified):** Linux cloud container, `pytest tests test_uniform_random.py`: 94 passed, 653 subtests.
+- **Next:** the β sweep, one thread per β. Then the top-K reply-check variant (ADR 0025 item 5), after a spec amendment.
+
