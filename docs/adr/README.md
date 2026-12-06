@@ -55,3 +55,4 @@ File name: `NNNN-short-kebab-title.md`, numbered in order and never reused. Copy
 | [0020](0020-post-arena-plan.md) | After a 0–30 arena start: keep v1 live, fit the opponent model to arena replays, gate on held-out arena data | Accepted | 4 | Liam |
 | [0021](0021-allow-course-runtime-libraries.md) | Allow the course runtime's preinstalled libraries in `bot/` (relaxes invariant 6) | Accepted | 4 | Liam |
 | [0022](0022-hold-out-recent-games.md) | Score opponent models on the most recent games, not on held-out teams | Accepted | 4 | Liam |
+| [0023](0023-v2-feature-model-not-shipped.md) | Don't upload the v2 feature opponent model: it fails the gate and doesn't improve arena beliefs | Proposed | 4 | Claude Code |

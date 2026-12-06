@@ -477,3 +477,31 @@ Plan: ADR 0020; dependency change: ADR 0021; held-out set: ADR 0022 (all Accepte
 - **Liam and Claude Code** do Parts A, C, E and F, plus the fitting script and a first-pass weight set for AJ to start from.
 - **The report skeleton** no longer belongs to AJ; its owner is to be confirmed.
 - This replaces ADR 0020 item 6.
+
+### Parts A, C, D, E and F (2026-12-05)
+
+- **Built:**
+  - `harness/arena_data.py`: load, verify and split by time.
+  - `harness/opponent_score.py`: the offline score.
+  - `harness/fit_opponent_model.py`: Newton fit with a line search; numpy is dev-only.
+  - `bot/opponent_model.py`: the stdlib `FeatureModel` with 17 features, and the `particle_ev100_features` agent.
+  - `bot/agents/hunter_agent.py`: the `hunter` test opponent.
+  - `harness/arena_fetch_team.py`: fetches one team's games.
+  - `harness/arena_diagnose.py` gained `--agent` and `--workers`.
+  - Nine tests in `tests/test_opponent_model.py`. The features model was added to the particle invariant tests and the protocol test.
+- **Data:** 10,105 arena replays in `data/arena/` (all verified), plus 712 NeuMan games in `data/arena-neuman/`. The download hit one burst of 503 errors from the server; it now retries.
+- **Offline (verified):** the full-data fit's held-out nll is 2.851 against 3.318 for uniform and 3.127 for capture. Top-1 is 21.0%. The weights barely moved between the 1,185-game and 7,871-game fits (`docs/results/2026-12-05-opponent-fit/`).
+- **Gate (verified, starter weights):**
+  - head to head against v1: 0.504 [0.475, 0.532];
+  - against the hunter, Δ vs v1: +0.016 [−0.005, +0.038];
+  - against the capture agent, Δ vs v1: −0.008 [−0.030, +0.014];
+  - λ = 300 and 1000 trade a small hunter gain for a capture-agent loss;
+  - v1 loses to the hunter, 0.467 (`docs/results/2026-12-05-v2-starter-gate/`).
+- **Arena belief check (verified, 712 games):** v2's calibration and attacker coverage match v1's. Coverage failures are 41% of losses, and no-safe-move losses 32% (`docs/results/2026-12-05-arena-belief-check/`).
+- **Decision:** don't upload v2 (ADR 0023, Proposed).
+- **Tests:**
+  - Windows: 63 passed, 2 skipped.
+  - Linux (WSL): 78 passed, 606 subtests.
+- **Deviations from the spec:**
+  - The hunter also avoids known losses, not just "picks the highest-weighted move". Without that check it would hand over its king and be useless as an opponent.
+  - The gate ran on the starter weights. The full-data weights that replaced them are nearly identical, and weren't regated.
