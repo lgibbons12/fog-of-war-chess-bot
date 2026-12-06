@@ -1,0 +1,19 @@
+{
+ "capture": 1.3158,
+ "capture_value": 0.5526,
+ "check": 0.411,
+ "king_approach": 0.0715,
+ "near_king": -0.2848,
+ "advance": -0.1265,
+ "promotion": 1.0614,
+ "castle": 2.9382,
+ "piece_n": -0.691,
+ "piece_b": -0.7914,
+ "piece_r": -0.5192,
+ "piece_q": -0.8405,
+ "piece_k": -0.6982,
+ "develop": 1.4035,
+ "escape": 0.992,
+ "to_attacked": -1.0047,
+ "to_defended": 0.2188
+}

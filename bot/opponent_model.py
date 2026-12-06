@@ -36,26 +36,26 @@ FEATURES = (
 )
 PIECE_FEATURE = {chess.KNIGHT: 8, chess.BISHOP: 9, chess.ROOK: 10, chess.QUEEN: 11, chess.KING: 12}
 
-# Starter weights fitted by harness.fit_opponent_model on 1,185 arena games (99,992 positions,
-# l2 = 1, seed 0) downloaded 2026-12-05; see docs/results/2026-12-05-opponent-fit/. Refit as data grows.
+# Weights fitted by harness.fit_opponent_model on 7,871 arena games (300,669 positions, l2 = 1,
+# seed 0; the 9,992 games downloaded 2026-12-05). See docs/results/2026-12-05-opponent-fit/ (full/).
 V2_WEIGHTS: dict[str, float] = {
-    "capture": 1.3279,
-    "capture_value": 0.5446,
-    "check": 0.5037,
-    "king_approach": 0.0767,
-    "near_king": -0.2518,
-    "advance": -0.1362,
-    "promotion": 1.2575,
-    "castle": 2.8711,
-    "piece_n": -0.7263,
-    "piece_b": -0.8039,
-    "piece_r": -0.4965,
-    "piece_q": -0.852,
-    "piece_k": -0.6745,
-    "develop": 1.4219,
-    "escape": 0.9915,
-    "to_attacked": -1.0377,
-    "to_defended": 0.2234,
+    "capture": 1.3158,
+    "capture_value": 0.5526,
+    "check": 0.411,
+    "king_approach": 0.0715,
+    "near_king": -0.2848,
+    "advance": -0.1265,
+    "promotion": 1.0614,
+    "castle": 2.9382,
+    "piece_n": -0.691,
+    "piece_b": -0.7914,
+    "piece_r": -0.5192,
+    "piece_q": -0.8405,
+    "piece_k": -0.6982,
+    "develop": 1.4035,
+    "escape": 0.992,
+    "to_attacked": -1.0047,
+    "to_defended": 0.2188,
 }
 
 
