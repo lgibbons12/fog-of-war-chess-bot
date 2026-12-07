@@ -108,6 +108,15 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
                                max_seconds=4.5, max_expansions=800, search_worlds=16,
                                topup=True, cautious=True, caution_heavy_risk=0.10,
                                caution_thin=8, rebuild_prior=True, diag=True),
+    # hybrid_rerank_refill with the deeper search (bot/deep_search.py, two cores; Dec 7 evening).
+    "hybrid_deep": partial(HybridMistyAgent, rerank=True, refill=True, deep=True),
+    "hybrid_deep_1core": partial(HybridMistyAgent, rerank=True, refill=True, deep=True, deep_parallel=False),
+    # hybrid_all with the deeper search (Dec 7 evening; same switches, Misty's PCFR+ replaced).
+    "hybrid_all_deep": partial(HybridMistyAgent, rerank=True, refill=True, heavy_guard=True, risk_pick=True,
+                               king_calm=True, random_ties=True, spend_clock=True,
+                               max_seconds=4.5, max_expansions=800, search_worlds=16,
+                               topup=True, cautious=True, caution_heavy_risk=0.10,
+                               caution_thin=8, rebuild_prior=True, deep=True),
     "misty_clock_arena": partial(MistyAgent, use_profile=False, clock_target=0.40,
                                  coverage_priority=True, depth_priority=True),
 }

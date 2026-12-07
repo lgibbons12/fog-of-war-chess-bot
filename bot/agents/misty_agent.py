@@ -135,10 +135,7 @@ class MistyAgent(Agent):
             sample = boards
             if len(boards) > self.search_worlds:
                 sample = self.search_rng.sample(boards, self.search_worlds)
-            result = search(sample, roots, self.side, self.search_rng, deadline=deadline,
-                            max_expansions=self.max_expansions,
-                            opponent_profile=self.profile.weights if self.profile else None,
-                            depth_priority=self.depth_priority)
+            result = self._run_search(sample, roots, deadline)
             move = self._final_move(result, roots)
             search_seconds = time.perf_counter() - search_started
 
@@ -184,6 +181,13 @@ class MistyAgent(Agent):
                       roots: list[chess.Move]) -> list[chess.Move]:
         """Return the non-empty, ordered subset of ``roots`` to search (default: all)."""
         return roots
+
+    def _run_search(self, boards, roots: list[chess.Move], deadline: float):
+        """Search the sampled boards (default: Misty's PCFR+ search, unchanged)."""
+        return search(boards, roots, self.side, self.search_rng, deadline=deadline,
+                      max_expansions=self.max_expansions,
+                      opponent_profile=self.profile.weights if self.profile else None,
+                      depth_priority=self.depth_priority)
 
     def _final_move(self, result, roots: list[chess.Move]) -> chess.Move:
         """Pick the move from a completed search (default: the search's choice)."""

@@ -1,0 +1,33 @@
+# All on the 4-core cloud container, Python 3.13, chess 1.11.2, Dec 7 2026.
+# Inputs: 129 Misty search calls recorded from 4 harness games (hybrid_rerank_refill vs particle_ev100_prior10,
+# seeds 100/200, 300/400, 101/201, 301/401) by scripts/capture.py.
+
+## Misty PCFR+ search, before (bench_misty.py cap.pkl 2): every 2nd position, no deadline, max_expansions=240
+positions=65 time=55.7s exp=15600 nodes=436242 ms/exp=3.57 us/node=127.7 meandepth=6.60
+
+## Misty profile (cProfile, every 4th position; profiler inflates times ~2x). Top self-time:
+# InfoSet.strategy 14.3 s, board_fen (position_key) 12.9 s, piece_at 11.1 s, equilibrium 11.1 s,
+# dict.get 10.5 s, generate_pseudo_legal_moves 6.4 s; position_key cum 40.0 s of 110.6 s,
+# equilibrium cum 40.8 s, fow_moves cum 16.1 s.
+
+## Deep search, 2.0 s deadline, every 4th position (bench_deep.py cap.pkl 4 2.0 [par])
+single:   maxel=2.01 positions=33 time=62.2s nodes=4868447 knodes/s=78.2 depth mean=3.82  [(2, 2), (3, 8), (4, 19), (5, 2), (6, 2)] pruned_roots=94
+two-core: maxel=2.01 positions=33 time=62.2s nodes=6658406 knodes/s=107.0 depth mean=4.06 [(2, 1), (3, 7), (4, 17), (5, 5), (6, 3)] pruned_roots=94
+# (two-core node count leaves out the helper's nodes in an iteration that hit the deadline)
+
+## Fixed depth 3, no deadline (bench_fixed.py cap.pkl 4 3)
+single depth=3 wall=20.0s
+two-core depth=3 wall=11.2s
+same moves: 33 / 33
+
+## Prune check, fixed depth 3, every 2nd position (bench_prune.py cap.pkl 2)
+positions=65 roots=1619 pruned=187 (12%) pruned_was_best=0 see_ms_per_position=1.6
+
+## Smoke games: harness.cli hybrid_deep hybrid_rerank_refill --pairs 1 --seed 0 --workers 2
+hybrid_deep 2-0 (69.5 plies mean); think mean 3.77 s/move, max 4.83 s; lowest clock 120 s.
+hybrid_deep per move: completed depth (W game) {3:2, 4:18, 5:6, 6:3}, (B game) {3:1, 4:22, 5:15, 6:1};
+  two cores used on 64 of 69 searches; ~100k positions/s; 6.5-7.6 boards.
+hybrid_rerank_refill (same games): ~7k positions/s; 239-240 expansions (cap); roots with any reply
+  looked at 0.87-0.93, with our 2nd move 0.55, with a 2nd reply 0.22-0.26; search 1.0-1.2 s.
+## Referee (subprocess protocol) check: hybrid_deep vs baseline.py, --max-plies 60: 1-0 King capturable, 42 plies;
+  no stray stdout, helper process gone after the game.

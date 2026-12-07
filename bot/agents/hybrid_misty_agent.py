@@ -30,6 +30,12 @@ design plan and the Proposed ADR). Three switches on top of ``MistyAgent``:
   with the fewest possible king attackers. ``caution_heavy_risk`` (if set) also drops
   Q/R captures of a cheaper piece guarded on more than that weight while cautious;
   ``caution_thin`` > 0 also makes the agent cautious while it has fewer boards than that.
+- ``deep`` (Dec 7 evening, experimental): replace Misty's PCFR+ search with
+  ``bot.deep_search`` (alpha-beta with quiescence on each sampled board, a reply
+  blend of the opponent's best few replies and the learned reply model, a cheap
+  static-exchange prune, iterative deepening to a deadline), on two processes when
+  ``deep_parallel`` (``bot.deep_worker``), with its own move budget
+  (``deep_budget``: more time in the middlegame and in tactical positions).
 - ``rerank``: after search, take Misty's top ``top_k`` roots by its own
   score whose one-ply mean is within ``margin`` of the best and whose score
   is within ``margin`` too; choose the one minimizing
@@ -82,8 +88,34 @@ from bot.rebuild_prior import RebuildPrior
 from bot.possibility import PossibilityTracker
 from bot.recovery_particles import RecoveryTracker
 from bot.rewind_particles import RewindTracker
+from bot import deep_search
+from bot.deep_worker import SearchHelper
+from bot.misty_search import SearchResult
 from bot.safety import VALUES, apply_move, attackers_of, king_safety
 from referee import position_key
+
+def deep_budget(remaining: float, increment: float, ply: int, phase: str, *, tactical: bool) -> float:
+    """Seconds for one move with the deep search (whole decision, belief update included).
+
+    Target by phase: 0.8 s for our first 4 moves, 1.5 s in the rest of the opening, 3 s in
+    the middlegame, 2 s in the endgame; x1.6 in tactical positions (cap 5 s). Paced by the
+    clock: never more than 0.9 x increment + (remaining - 20 s) / 30, so the bank shrinks
+    gently and settles near the 20 s reserve in very long games; below 15 s, 0.2 s or less.
+    """
+    reserve = 20.0
+    if remaining < 15.0:
+        return max(0.0, min(0.2, 0.03 * remaining))
+    if phase == "opening":
+        target = 0.8 if ply < 8 else 1.5
+    elif phase == "endgame":
+        target = 2.0
+    else:
+        target = 3.0
+    if tactical and ply >= 8:
+        target = min(5.0, target * 1.6)
+    paced = 0.9 * increment + max(0.0, remaining - reserve) / 30.0
+    return max(0.05, min(target, paced, remaining - 10.0))
+
 
 # Below this many seconds the particle tracker is switched off (same as ParticleAgent).
 TIME_GUARD_SECONDS = 20.0
@@ -105,7 +137,8 @@ class HybridMistyAgent(MistyAgent):
                  cautious: bool = False, caution_moves: int = 8, caution_lam: float = 300.0,
                  diag: bool = False,
                  caution_heavy_risk: float | None = None, caution_thin: int = 0,
-                 rebuild_prior: bool = False, **misty_kwargs):
+                 rebuild_prior: bool = False, deep: bool = False,
+                 deep_parallel: bool = True, **misty_kwargs):
         self.random_ties = random_ties
         self.tie_rng: random.Random | None = None
         super().__init__(side, base, increment, seed, strict, **misty_kwargs)
@@ -117,6 +150,16 @@ class HybridMistyAgent(MistyAgent):
         self.threat_level = threat_level
         self.spend_clock = spend_clock
         self.danger = False
+        self.deep = deep
+        self.tactical_now = False
+        self.helper = None
+        if deep and deep_parallel:
+            try:
+                self.helper = SearchHelper()
+            except Exception:
+                if strict:
+                    raise
+                self.helper = None
         self.prefilter = prefilter
         self.rerank = rerank
         self.refill = refill
@@ -352,7 +395,54 @@ class HybridMistyAgent(MistyAgent):
             kept = [m for m in roots if m in chosen]
             self.stats["prefilter_dropped"] = len(roots) - len(kept)
             roots = kept
+        if self.deep:
+            self.tactical_now = self._is_tactical(view, moves, roots)
         return roots
+
+    # ----- deep search (Dec 7 evening) ------------------------------------------------------
+
+    def _is_tactical(self, view: str, moves: list[chess.Move], roots: list[chess.Move]) -> bool:
+        """Visible capture available, king visibly attacked, the guard dropped moves, or we
+        lost material since our last move (a piece of ours disappeared)."""
+        own = str.isupper if self.side else str.islower
+        if king_safety(list(view), self.side).known_loss or self.stats.get("guard_dropped"):
+            return True
+        for move in roots:
+            target = view[move.to_square]
+            if target not in "-?" and not own(target):
+                return True
+        count = sum(1 for c in view if c not in "-?" and own(c))
+        lost = getattr(self, "_own_count", count) > count
+        self._own_count = count
+        return lost
+
+    def _run_search(self, boards, roots: list[chess.Move], deadline: float):
+        if not self.deep:
+            return super()._run_search(boards, roots, deadline)
+        helper = self.helper if (self.helper is not None and self.helper.alive) else None
+        try:
+            r = deep_search.search(boards, roots, self.side, deadline=deadline, helper=helper)
+        except Exception:
+            self._component_failed("deep")  # re-raises in strict mode; else Misty's search from now on
+            self.deep = False
+            self.close()
+            return super()._run_search(boards, roots, deadline)
+        self.stats.update(deep_depth=r.depth, deep_nodes=r.nodes, deep_pruned=r.pruned,
+                          deep_parallel=r.parallel, deep_timed_out=r.timed_out,
+                          deep_depth_seconds=[round(t, 3) for t in r.seconds_by_depth])
+        return SearchResult(r.move, 0, r.depth, r.boards, r.nodes, r.depth, r.depth, 0, r.timed_out,
+                            0, 0, 0, r.root_scores, r.root_means)
+
+    def close(self) -> None:
+        if self.helper is not None:
+            self.helper.close()
+            self.helper = None
+
+    def __del__(self) -> None:
+        try:
+            self.close()
+        except Exception:
+            pass
 
     # ----- arena-loss fixes -------------------------------------------------------------------
 
@@ -491,6 +581,13 @@ class HybridMistyAgent(MistyAgent):
         return move.uci()
 
     def _budget(self, remaining: float, threatened: bool, phase) -> float:
+        """With ``deep`` (and not ``spend_clock``): ``deep_budget``. Otherwise fix 5 / Misty's."""
+        if self.deep and not self.spend_clock:
+            return deep_budget(remaining, self.increment, self.ply, phase,
+                               tactical=self.tactical_now or threatened)
+        return self._budget_fix5(remaining, threatened, phase)
+
+    def _budget_fix5(self, remaining: float, threatened: bool, phase) -> float:
         """Fix 5: spend about 2.5-3 s a move, up to 4.5 s when the king is under threat; keep a 15 s reserve."""
         if not self.spend_clock:
             return super()._budget(remaining, threatened, phase)
