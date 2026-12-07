@@ -39,6 +39,11 @@ class SearchResult:
     root_replies: int  # distinct root moves with a reply visited in a complete pass
     root_continuations: int  # distinct root moves with our next move visited in a complete pass
     root_counter_replies: int  # distinct root moves with a second opponent reply visited
+    # Per-root selection score of the last complete pass, in ``roots`` order (higher is
+    # better; the move above maximizes it), and the one-ply mean leaf values. Empty when
+    # no bootstrap completed. Used by the experimental hybrid rerank (ADR draft, Dec 7).
+    root_scores: tuple[float, ...] = ()
+    root_means: tuple[float, ...] = ()
 
 
 class _Deadline(Exception):
@@ -382,6 +387,8 @@ def search(boards: Sequence[FowBoard], roots: Sequence[chess.Move], side: chess.
     expansions = depth = iterations = worlds = 0
     replies = continuations = counter_replies = 0
     timed_out = False
+    root_scores: tuple[float, ...] = ()
+    root_means: tuple[float, ...] = ()
     solver = _Search(side, rng, deadline, opponent_profile, depth_priority)
     trees: list[tuple[_Node, Counter[PositionKey]]] = []
     try:
@@ -405,6 +412,8 @@ def search(boards: Sequence[FowBoard], roots: Sequence[chess.Move], side: chess.
             means = [sum(row) / worlds for row in values]
             best = max(range(len(roots)), key=lambda i: means[i] - SAMPLED_LOSS_PENALTY * losses[i])
             selected = roots[best]
+            root_means = tuple(means)
+            root_scores = tuple(means[i] - SAMPLED_LOSS_PENALTY * losses[i] for i in range(len(roots)))
             info = trees[0][0].info
             keys = trees[0][0].keys
             assert info is not None
@@ -422,6 +431,7 @@ def search(boards: Sequence[FowBoard], roots: Sequence[chess.Move], side: chess.
                 strategy = info.strategy(keys)
                 selected = roots[max(range(len(roots)), key=lambda i: (
                     strategy[i] - SAMPLED_LOSS_PENALTY * losses[i], means[i]))]
+                root_scores = tuple(strategy[i] - SAMPLED_LOSS_PENALTY * losses[i] for i in range(len(roots)))
                 iterations += 1
                 depth = max(depth, solver.pass_depth)
                 replies |= solver.pass_replies
@@ -462,4 +472,5 @@ def search(boards: Sequence[FowBoard], roots: Sequence[chess.Move], side: chess.
         timed_out = True
     return SearchResult(selected, expansions, depth, worlds, solver.nodes, iterations,
                         solver.tree_depth, solver.profile_infosets, timed_out,
-                        replies.bit_count(), continuations.bit_count(), counter_replies.bit_count())
+                        replies.bit_count(), continuations.bit_count(), counter_replies.bit_count(),
+                        root_scores, root_means)

@@ -101,6 +101,7 @@ class MistyAgent(Agent):
             ranked.append((safety.known_loss, -material, len(safety.exposed), move.uci(), move))
         ranked.sort()
         roots = [item[-1] for item in ranked if not item[0]] or [ranked[0][-1]]
+        roots = self._filter_roots(view, moves, roots)
         king_attacked = king_safety(list(view), self.side).known_loss
         phase = game_phase(view, self.side, self.ply)
         clock_priority = "fixed" if self.fixed_seconds is not None else "legacy"
@@ -139,7 +140,7 @@ class MistyAgent(Agent):
                             max_expansions=self.max_expansions,
                             opponent_profile=self.profile.weights if self.profile else None,
                             depth_priority=self.depth_priority)
-            move = result.move
+            move = self._final_move(result, roots)
             search_seconds = time.perf_counter() - search_started
 
         self.last_decision = {
@@ -175,4 +176,20 @@ class MistyAgent(Agent):
             "scout_infosets": result.profile_infosets if result else 0,
             "decision_seconds": time.perf_counter() - started,
         }
+        self.last_decision.update(self._extra_record())
         return move
+
+    # Hooks for the experimental hybrid (bot/agents/hybrid_misty_agent.py). The
+    # defaults keep MistyAgent's behavior and RNG calls exactly unchanged.
+    def _filter_roots(self, view: str, moves: list[chess.Move],
+                      roots: list[chess.Move]) -> list[chess.Move]:
+        """Return the non-empty, ordered subset of ``roots`` to search (default: all)."""
+        return roots
+
+    def _final_move(self, result, roots: list[chess.Move]) -> chess.Move:
+        """Pick the move from a completed search (default: the search's choice)."""
+        return result.move
+
+    def _extra_record(self) -> dict:
+        """Extra decision-record fields (default: none)."""
+        return {}

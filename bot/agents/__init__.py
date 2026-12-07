@@ -11,6 +11,7 @@ from typing import Callable
 from bot.agent import Agent
 from bot.agents.baseline_agent import BaselineAgent
 from bot.agents.hunter_agent import HunterAgent
+from bot.agents.hybrid_misty_agent import HybridMistyAgent
 from bot.agents.misty_agent import MistyAgent
 from bot.agents.particle_agent import ParticleAgent
 from bot.agents.random_agent import RandomAgent
@@ -61,6 +62,11 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
                               coverage_priority=True, depth_priority=True),
     "misty_clock": partial(MistyAgent, use_profile=False, clock_target=0.20,
                            coverage_priority=True, depth_priority=True),
+    # Experimental hybrid (Dec 7 overnight test; Proposed ADR): Misty + our worst-case king filter,
+    # optionally with the beta=10 prior as a soft pre-filter or a post-search rerank with p_loss.
+    "hybrid_guard": HybridMistyAgent,
+    "hybrid_prefilter": partial(HybridMistyAgent, prefilter=True),
+    "hybrid_rerank": partial(HybridMistyAgent, rerank=True),
     "misty_clock_arena": partial(MistyAgent, use_profile=False, clock_target=0.40,
                                  coverage_priority=True, depth_priority=True),
 }
