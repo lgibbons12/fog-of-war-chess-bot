@@ -68,6 +68,20 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     "hybrid_prefilter": partial(HybridMistyAgent, prefilter=True),
     "hybrid_rerank": partial(HybridMistyAgent, rerank=True),
     "hybrid_rerank_refill": partial(HybridMistyAgent, rerank=True, refill=True),
+    # Arena-loss fixes on top of the rerank variant (Dec 7 afternoon test; experimental).
+    "fix_heavy": partial(HybridMistyAgent, rerank=True, heavy_guard=True),
+    "fix_risk": partial(HybridMistyAgent, rerank=True, risk_pick=True),
+    "fix_calm": partial(HybridMistyAgent, rerank=True, king_calm=True),
+    "fix_clock": partial(HybridMistyAgent, rerank=True, spend_clock=True,
+                         max_seconds=4.5, max_expansions=800, search_worlds=16),
+    "fix_ties": partial(HybridMistyAgent, rerank=True, random_ties=True),
+    "fix_all": partial(HybridMistyAgent, rerank=True, heavy_guard=True, risk_pick=True,
+                       king_calm=True, random_ties=True, spend_clock=True,
+                       max_seconds=4.5, max_expansions=800, search_worlds=16),
+    # fix_all plus the beta 10 board refill (Dec 7 evening test; experimental).
+    "fix_all_refill": partial(HybridMistyAgent, rerank=True, refill=True, heavy_guard=True, risk_pick=True,
+                              king_calm=True, random_ties=True, spend_clock=True,
+                              max_seconds=4.5, max_expansions=800, search_worlds=16),
     "misty_clock_arena": partial(MistyAgent, use_profile=False, clock_target=0.40,
                                  coverage_priority=True, depth_priority=True),
 }

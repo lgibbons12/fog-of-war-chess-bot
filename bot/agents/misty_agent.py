@@ -98,7 +98,7 @@ class MistyAgent(Agent):
             cells = apply_move(view, move, self.side)
             safety = king_safety(cells, self.side)
             material = material_score(view, cells, move, self.side)
-            ranked.append((safety.known_loss, -material, len(safety.exposed), move.uci(), move))
+            ranked.append((safety.known_loss, -material, len(safety.exposed), self._tie_key(move), move))
         ranked.sort()
         roots = [item[-1] for item in ranked if not item[0]] or [ranked[0][-1]]
         roots = self._filter_roots(view, moves, roots)
@@ -108,8 +108,7 @@ class MistyAgent(Agent):
         belief_fraction = 0.65 if self.coverage_priority else 0.35
         if self.clock is None:
             threatened = king_attacked or len(roots) < len(moves)
-            budget = move_budget(remaining, self.increment, self.ply, threatened=threatened,
-                                 cap=self.max_seconds, fixed=self.fixed_seconds)
+            budget = self._budget(remaining, threatened, phase)
         else:
             tactical = king_attacked or len(roots) <= 0.65 * len(moves) or ranked[0][1] <= -30
             previous = self.last_decision or {}
@@ -193,3 +192,12 @@ class MistyAgent(Agent):
     def _extra_record(self) -> dict:
         """Extra decision-record fields (default: none)."""
         return {}
+
+    def _tie_key(self, move: chess.Move):
+        """Last sort key before the move itself when ranking roots (default: UCI text)."""
+        return move.uci()
+
+    def _budget(self, remaining: float, threatened: bool, phase) -> float:
+        """Seconds for this move when no MistyClock is set (default: ``move_budget``)."""
+        return move_budget(remaining, self.increment, self.ply, threatened=threatened,
+                           cap=self.max_seconds, fixed=self.fixed_seconds)

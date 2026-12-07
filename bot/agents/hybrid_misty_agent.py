@@ -23,6 +23,27 @@ design plan and the Proposed ADR). Three switches on top of ``MistyAgent``:
   ``lam * p_loss - beta * prior`` (``p_loss`` from a 64-particle tracker;
   material units of 10 x piece value). Ties keep Misty's order.
 
+Arena-loss fixes (Dec 7 afternoon test; each is a separate switch, all off by default;
+"the boards" below are the particle tracker's weighted boards, which are current at
+decision time, unlike Misty's list, which is only updated after the filter runs):
+
+- ``heavy_guard`` (fix 2): drop queen or rook captures of a cheaper piece when the
+  target square is attacked by an enemy piece after the move in more than
+  ``heavy_risk`` of the boards' weight.
+- ``risk_pick`` (fix 3): when the guard finds no fully clean move, keep only the roots
+  whose king-loss probability over the boards is within ``risk_slack`` of the lowest.
+- ``king_calm`` (fix 4): unless the king is under threat (a visible attacker, or more
+  than ``threat_level`` of the boards' weight has our king attacked now), drop
+  non-castling king moves and moves of a piece that shields the king from a hidden
+  square or a visible enemy slider. Captures of a visible piece count as a reason.
+- ``spend_clock`` (fix 5): own move budget, about 2.5 to 3 s in the middlegame and up
+  to 4.5 s under threat, with a 15 s reserve and fast play below 20 s. Pair it with a
+  larger ``max_expansions`` and ``search_worlds`` (registry) so search can use the time.
+- ``random_ties`` (fix 6): break Misty's root-ranking ties with a seeded random key
+  instead of alphabetical move text.
+
+Each filter only removes roots when at least one root is left.
+
 Invariants: sees only observations and its clock; the extra trackers have
 their own ``random.Random`` seeded once from ``self.rng`` after MistyAgent's
 own draws, and draw nothing from ``self.rng`` afterwards; any exception in the
@@ -44,7 +65,7 @@ from bot.misty_belief import _World
 from bot.move_prior import FeaturePrior
 from bot.particles import MODELS, ParticleTracker
 from bot.possibility import PossibilityTracker
-from bot.safety import apply_move, attackers_of, king_safety
+from bot.safety import VALUES, apply_move, attackers_of, king_safety
 from referee import position_key
 
 # Below this many seconds the particle tracker is switched off (same as ParticleAgent).
@@ -58,8 +79,22 @@ class HybridMistyAgent(MistyAgent):
                  strict: bool = False, *, prefilter: bool = False, rerank: bool = False,
                  refill: bool = False, refill_below: int = 8, refill_max: int = 64,
                  keep: int = 12, top_k: int = 3, margin: float = 0.2, score_margin: float = 0.5, lam: float = 100.0,
-                 beta: float = 10.0, n: int = 64, **misty_kwargs):
+                 beta: float = 10.0, n: int = 64,
+                 heavy_guard: bool = False, heavy_risk: float = 0.25,
+                 risk_pick: bool = False, risk_slack: float = 0.02,
+                 king_calm: bool = False, threat_level: float = 0.05,
+                 spend_clock: bool = False, random_ties: bool = False, **misty_kwargs):
+        self.random_ties = random_ties
+        self.tie_rng: random.Random | None = None
         super().__init__(side, base, increment, seed, strict, **misty_kwargs)
+        self.heavy_guard = heavy_guard
+        self.heavy_risk = heavy_risk
+        self.risk_pick = risk_pick
+        self.risk_slack = risk_slack
+        self.king_calm = king_calm
+        self.threat_level = threat_level
+        self.spend_clock = spend_clock
+        self.danger = False
         self.prefilter = prefilter
         self.rerank = rerank
         self.refill = refill
@@ -77,10 +112,17 @@ class HybridMistyAgent(MistyAgent):
         extra_rng = random.Random(self.rng.getrandbits(64))
         self.particles: ParticleTracker | None = (
             ParticleTracker(side, n, MODELS["uniform"](), extra_rng, strict=strict, recovery="reexpand")
-            if (rerank or refill) else None)
-        self.stats = {"guard_applied": False, "guard_dropped": 0, "prefilter_dropped": 0,
-                      "rerank_changed": False, "rerank_candidates": 0, "refilled": 0}
+            if (rerank or refill or heavy_guard or risk_pick or king_calm) else None)
+        if random_ties:
+            self.tie_rng = random.Random(self.rng.getrandbits(64))
+        self._reset_stats()
         self.off: list[str] = []
+
+    def _reset_stats(self) -> None:
+        self.stats = {"guard_applied": False, "guard_dropped": 0, "prefilter_dropped": 0,
+                      "rerank_changed": False, "rerank_candidates": 0, "no_clean": False,
+                      "heavy_dropped": 0, "risk_dropped": 0, "risk_min": None, "calm_dropped": 0,
+                      "king_threat": None, "refilled": 0}
 
     # ----- component bookkeeping -------------------------------------------------------------
 
@@ -113,8 +155,8 @@ class HybridMistyAgent(MistyAgent):
                 self._component_failed("particles")
 
     def _select(self, remaining: float) -> chess.Move:
-        self.stats = {"guard_applied": False, "guard_dropped": 0, "prefilter_dropped": 0,
-                      "rerank_changed": False, "rerank_candidates": 0, "refilled": 0}
+        self._reset_stats()
+        self.danger = False
         if self.particles is not None and remaining < TIME_GUARD_SECONDS:
             print(f"hybrid: particles off at ply {self.ply}: time_guard", file=sys.stderr, flush=True)
             self.particles = None
@@ -187,6 +229,18 @@ class HybridMistyAgent(MistyAgent):
                 self.stats["guard_applied"] = len(clean) < len(roots)
                 self.stats["guard_dropped"] = len(roots) - len(clean)
                 roots = clean
+            else:
+                self.stats["no_clean"] = True
+                if self.risk_pick:
+                    roots = self._risk_filter(roots)
+        if self.heavy_guard:
+            roots = self._heavy_filter(view, roots)
+        if self.spend_clock and not self.king_calm:
+            threat = self._king_threat(view)
+            self.stats["king_threat"] = round(threat, 3)
+            self.danger = king_safety(list(view), self.side).known_loss or threat > self.threat_level
+        if self.king_calm:
+            roots = self._calm_filter(view, roots)
         if self.prefilter and len(roots) > self.keep:
             forced = [m for m in roots if self._tactical(view, m)]
             others = [m for m in roots if m not in set(forced)]
@@ -197,6 +251,159 @@ class HybridMistyAgent(MistyAgent):
             self.stats["prefilter_dropped"] = len(roots) - len(kept)
             roots = kept
         return roots
+
+    # ----- arena-loss fixes -------------------------------------------------------------------
+
+    def _boards(self) -> list:
+        """Current weighted particle boards (our side to move); empty if unavailable."""
+        if self.particles is None:
+            return []
+        try:
+            return self.particles.particles()
+        except Exception:
+            self._component_failed("particles")
+            return []
+
+    def _risk_filter(self, roots: list[chess.Move]) -> list[chess.Move]:
+        """Fix 3: keep roots whose king-loss probability is within risk_slack of the lowest."""
+        if self.particles is None or len(roots) < 2:
+            return roots
+        try:
+            risks = [self.particles.loss_probability(m) for m in roots]
+        except Exception:
+            self._component_failed("particles")
+            return roots
+        if any(r is None for r in risks):
+            return roots
+        low = min(risks)
+        kept = [m for m, r in zip(roots, risks) if r <= low + self.risk_slack]
+        self.stats["risk_min"] = round(low, 3)
+        self.stats["risk_dropped"] = len(roots) - len(kept)
+        return kept
+
+    def _heavy_filter(self, view: str, roots: list[chess.Move]) -> list[chess.Move]:
+        """Fix 2: drop Q/R captures of a cheaper piece onto squares the boards say are guarded."""
+        boards = self._boards()
+        if not boards or len(roots) < 2:
+            return roots
+        enemy = not self.side
+        own = str.isupper if self.side else str.islower
+        kept = []
+        for move in roots:
+            piece, target = view[move.from_square], view[move.to_square]
+            risky = False
+            if (piece.lower() in "qr" and own(piece) and target not in "-?" and not own(target)
+                    and VALUES[target.lower()] < VALUES[piece.lower()]):
+                guarded = 0.0
+                for particle in boards:
+                    board = particle.board
+                    board.push(move)
+                    try:
+                        if board.is_attacked_by(enemy, move.to_square):
+                            guarded += particle.weight
+                    finally:
+                        board.pop()
+                risky = guarded > self.heavy_risk
+            if not risky:
+                kept.append(move)
+        if not kept:
+            return roots
+        self.stats["heavy_dropped"] = len(roots) - len(kept)
+        return kept
+
+    def _king_threat(self, view: str) -> float:
+        """Weighted fraction of boards in which an enemy piece attacks our king now."""
+        boards = self._boards()
+        if not boards:
+            return 0.0
+        king = view.index("K" if self.side else "k")
+        enemy = not self.side
+        return sum(p.weight for p in boards if p.board.is_attacked_by(enemy, king))
+
+    def _shields(self, view: str) -> dict[int, tuple[int, ...]]:
+        """Own pieces that are the first piece on a ray from our king with a hidden square
+        or a visible enemy slider of the right kind directly behind them (empty squares
+        skipped). Maps the shield square to the squares of its ray between king and threat."""
+        own = str.isupper if self.side else str.islower
+        king = view.index("K" if self.side else "k")
+        kf, kr = chess.square_file(king), chess.square_rank(king)
+        shields: dict[int, tuple[int, ...]] = {}
+        for df, dr in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+            diagonal = df != 0 and dr != 0
+            line: list[int] = []
+            shield = None
+            f, r = kf + df, kr + dr
+            while 0 <= f < 8 and 0 <= r < 8:
+                sq = chess.square(f, r)
+                c = view[sq]
+                line.append(sq)
+                if c == "-":
+                    pass
+                elif shield is None:
+                    if not own(c):
+                        break
+                    shield = sq
+                else:
+                    if c == "?" or (not own(c) and c.lower() in ("qb" if diagonal else "qr")):
+                        shields[shield] = tuple(line)
+                    break
+                f, r = f + df, r + dr
+        return shields
+
+    def _calm_filter(self, view: str, roots: list[chess.Move]) -> list[chess.Move]:
+        """Fix 4: no king walks or unshielding moves unless the king is under threat."""
+        if len(roots) < 2:
+            return roots
+        known = king_safety(list(view), self.side).known_loss
+        threat = self._king_threat(view)
+        self.stats["king_threat"] = round(threat, 3)
+        if known or threat > self.threat_level:
+            self.danger = True
+            return roots
+        own = str.isupper if self.side else str.islower
+        shields = self._shields(view)
+        kept = []
+        for move in roots:
+            piece, target = view[move.from_square], view[move.to_square]
+            if target not in "-?" and not own(target):
+                kept.append(move)  # capturing a visible piece is a reason
+                continue
+            if piece.lower() == "k":
+                if abs(chess.square_file(move.from_square) - chess.square_file(move.to_square)) == 2:
+                    kept.append(move)  # castling
+                continue
+            line = shields.get(move.from_square)
+            if line is not None and move.to_square not in line:
+                continue
+            kept.append(move)
+        if not kept:
+            return roots
+        self.stats["calm_dropped"] = len(roots) - len(kept)
+        return kept
+
+    def _tie_key(self, move: chess.Move):
+        """Fix 6: seeded random tie-break (UCI text otherwise)."""
+        if self.random_ties and self.tie_rng is not None:
+            return self.tie_rng.random()
+        return move.uci()
+
+    def _budget(self, remaining: float, threatened: bool, phase) -> float:
+        """Fix 5: spend about 2.5-3 s a move, up to 4.5 s when the king is under threat; keep a 15 s reserve."""
+        if not self.spend_clock:
+            return super()._budget(remaining, threatened, phase)
+        reserve = 15.0
+        if remaining < 20.0:
+            return max(0.0, min(0.3, 0.05 * remaining))
+        target = 0.8 * self.increment + (remaining - reserve) / 40.0
+        if self.ply < 8:
+            cap = 1.0
+        elif self.danger:
+            cap = 4.5
+        elif phase == "middlegame":
+            cap = 3.0
+        else:
+            cap = 2.5
+        return max(0.0, min(cap, target, remaining - reserve))
 
     def _tactical(self, view: str, move: chess.Move) -> bool:
         """Captures (visible enemy or en passant), king moves, and moves of a possibly attacked piece."""
