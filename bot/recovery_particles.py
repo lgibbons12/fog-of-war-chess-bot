@@ -51,7 +51,7 @@ class RecoveryTracker(ParticleTracker):
                  history_depths: tuple[int, ...] = (0,), history_draws: int = 64,
                  move_p: float = 0.15, history_weights: bool = True, history_forced: bool = True,
                  learned: bool = False, topup: bool = False, topup_below: int = 32, topup_share: float = 0.2,
-                 topup_budget: float = 0.5,
+                 topup_budget: float = 0.5, reach_budget: bool = False,
                  aux_seed: int = 0, **kwargs):
         kwargs.setdefault("recovery", "reexpand")
         super().__init__(*args, **kwargs)
@@ -75,6 +75,8 @@ class RecoveryTracker(ParticleTracker):
         self.topup_below = topup_below
         self.topup_share = topup_share
         self.topup_budget = topup_budget
+        self.reach_budget = reach_budget   # joint move budget from bot.reach (needs ReachPossibilityTracker)
+        self.budget_fail = 0
         self.topups = 0
         self.clock: float | None = None   # our remaining seconds, set by the agent each move
         self.topup_added = 0
@@ -301,6 +303,7 @@ class RecoveryTracker(ParticleTracker):
                     weights[i][sq] *= m
         self._type_probs = (learned_p, enemy, poss.hyps) if learned_p is not None else None
         forced = _forced_squares(base, visible_enemy, obs, self.side) if self.history_forced else ()
+        budget = _budget_windows(poss) if self.reach_budget else None
         turn = chess.WHITE if ply % 2 == 0 else chess.BLACK
         back = 0 if enemy == chess.WHITE else 7
         found: dict[tuple, Particle] = {}
@@ -310,7 +313,7 @@ class RecoveryTracker(ParticleTracker):
             tries += 1
             if tries % 8 == 0 and time.perf_counter() > self._deadline:
                 break
-            board = self._draw_weighted(base, hyps, visible_enemy, enemy, weights, forced)
+            board = self._draw_weighted(base, hyps, visible_enemy, enemy, weights, forced, budget)
             if board is None:
                 continue
             rights = our_rights & (chess.BB_RANK_1 if self.side == chess.WHITE else chess.BB_RANK_8)
@@ -349,7 +352,7 @@ class RecoveryTracker(ParticleTracker):
         w = [0.95 * x / total + 0.05 / len(ordered) for x in w]
         return self.rng.choices(ordered, w)[0]
 
-    def _draw_weighted(self, base, hyps, visible_enemy, enemy, weights, forced=()) -> FowBoard | None:
+    def _draw_weighted(self, base, hyps, visible_enemy, enemy, weights, forced=(), budget=None) -> FowBoard | None:
         """One assignment of hypotheses to squares and types, or None.
 
         Squares that must hold an enemy piece (visible enemy pieces, then ``forced``
@@ -357,8 +360,29 @@ class RecoveryTracker(ParticleTracker):
         free hypothesis chosen with probability proportional to its weight there.
         The other hypotheses then pick a free square from their support by weight.
         Types are uniform over a hypothesis's types (fixed for visible pieces).
+
+        ``budget`` (from ``_budget_windows``): every choice must keep, in every
+        window, the moves used so far plus this piece's distance plus the other
+        unplaced pieces' minimum distances within the window's enemy turns. The true
+        board always passes (the distances are lower bounds), so nothing true is lost.
         """
         board = base.copy(stack=False)
+        if budget is not None:
+            spent_w = [0] * len(budget)
+            rest = [sum(mins) for _, _, mins in budget]
+
+            def fits(i: int, sq: int) -> bool:
+                for w, (turns, dists, mins) in enumerate(budget):
+                    if spent_w[w] + dists[i].get(sq, 99) + rest[w] - mins[i] > turns:
+                        return False
+                return True
+
+            def spend(i: int, sq: int) -> None:
+                for w, (turns, dists, mins) in enumerate(budget):
+                    spent_w[w] += dists[i].get(sq, 99)
+                    rest[w] -= mins[i]
+        else:
+            fits = None
         taken: set[int] = set()
         used: set[int] = set()
         kinds: dict[int, str] = {}
@@ -367,21 +391,31 @@ class RecoveryTracker(ParticleTracker):
             bit = chess.BB_SQUARES[sq]
             want = visible_enemy.get(sq, "?").upper()
             cands = [i for i, h in enumerate(hyps)
-                     if i not in used and h.squares & bit and (want == "?" or want in h.types)]
+                     if i not in used and h.squares & bit and (want == "?" or want in h.types)
+                     and (fits is None or fits(i, sq))]
             if not cands:
                 return None
             i = self.rng.choices(cands, [weights[i].get(sq, 1e-9) for i in cands])[0]
+            if fits is not None:
+                spend(i, sq)
             used.add(i)
             taken.add(sq)
             kinds[i] = want if want != "?" else self._pick_type(hyps[i].types, sq)
             board.set_piece_at(sq, chess.Piece(SYMBOL_TYPES[kinds[i]], enemy))
-        for i, h in enumerate(hyps):
+        order = list(range(len(hyps)))
+        if fits is not None:
+            self.rng.shuffle(order)   # no piece gets first claim on the shared budget
+        for i in order:
+            h = hyps[i]
             if i in used:
                 continue
-            squares = [sq for sq in chess.scan_forward(h.squares) if sq not in taken]
+            squares = [sq for sq in chess.scan_forward(h.squares) if sq not in taken
+                       and (fits is None or fits(i, sq))]
             if not squares:
                 return None
             square = self.rng.choices(squares, [weights[i].get(sq, 1e-9) for sq in squares])[0]
+            if fits is not None:
+                spend(i, square)
             taken.add(square)
             kinds[i] = self._pick_type(h.types, square)
             board.set_piece_at(square, chess.Piece(SYMBOL_TYPES[kinds[i]], enemy))
@@ -413,6 +447,26 @@ class RecoveryTracker(ParticleTracker):
                 merged[key] = p
         self._particles = list(merged.values())
         self._normalize()
+
+
+def _budget_windows(poss) -> list | None:
+    """Binding move-budget windows of a ``ReachPossibilityTracker`` (None for a plain tracker).
+
+    Each entry is (enemy turns, per-hypothesis {square: min moves}, per-hypothesis min).
+    Windows that can never bind (turns >= sum of every piece's largest distance) are dropped.
+    """
+    view = getattr(poss, "budget_view", None)
+    if view is None:
+        return None
+    out = []
+    for turns, dists in view():
+        mins = [min(d.values()) if d else 0 for d in dists]
+        if sum(mins) > turns:
+            continue   # inconsistent (should not happen); ignore the window rather than fail
+        if turns >= sum(max(d.values()) if d else 0 for d in dists):
+            continue
+        out.append((turns, dists, mins))
+    return out or None
 
 
 def _forced_squares(base: FowBoard, visible_enemy: dict[int, str], obs: str, side: chess.Color) -> list[int]:
