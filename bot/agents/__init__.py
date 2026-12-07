@@ -117,6 +117,17 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
                                max_seconds=4.5, max_expansions=800, search_worlds=16,
                                topup=True, cautious=True, caution_heavy_risk=0.10,
                                caution_thin=8, rebuild_prior=True, deep=True),
+    # Dec 7 night (experimental, ADR 0037): the same agents with the opening book (bot/opening_book.py).
+    "hybrid_all_book": partial(HybridMistyAgent, rerank=True, refill=True, heavy_guard=True, risk_pick=True,
+                               king_calm=True, random_ties=True, spend_clock=True,
+                               max_seconds=4.5, max_expansions=800, search_worlds=16,
+                               topup=True, cautious=True, caution_heavy_risk=0.10,
+                               caution_thin=8, rebuild_prior=True, book=True),
+    "hybrid_all_deep_book": partial(HybridMistyAgent, rerank=True, refill=True, heavy_guard=True, risk_pick=True,
+                                    king_calm=True, random_ties=True, spend_clock=True,
+                                    max_seconds=4.5, max_expansions=800, search_worlds=16,
+                                    topup=True, cautious=True, caution_heavy_risk=0.10,
+                                    caution_thin=8, rebuild_prior=True, deep=True, book=True),
     "misty_clock_arena": partial(MistyAgent, use_profile=False, clock_target=0.40,
                                  coverage_priority=True, depth_priority=True),
 }
