@@ -19,6 +19,9 @@ design plan and the Proposed ADR). Three switches on top of ``MistyAgent``:
   particle tracker has boards.
 - ``rewind`` (k > 0): use ``RewindTracker`` (replay from up to k older snapshots within
   ``rewind_budget`` seconds before a full rebuild).
+- ``history_rebuild``: use ``RecoveryTracker(history=True)``: after a failed step-back,
+  rebuild from the possibility supports with history weights and forced squares
+  (Dec 7 rebuild study) instead of uniformly.
 - ``cautious``: for ``caution_moves`` of our moves after a full rebuild, use
   ``caution_lam`` in the rerank and, when no move is fully clean, keep only the roots
   with the fewest possible king attackers. ``caution_heavy_risk`` (if set) also drops
@@ -73,6 +76,7 @@ from bot.move_prior import FeaturePrior
 from bot import diag as diag_module
 from bot.particles import MODELS, ParticleTracker
 from bot.possibility import PossibilityTracker
+from bot.recovery_particles import RecoveryTracker
 from bot.rewind_particles import RewindTracker
 from bot.safety import VALUES, apply_move, attackers_of, king_safety
 from referee import position_key
@@ -93,7 +97,7 @@ class HybridMistyAgent(MistyAgent):
                  risk_pick: bool = False, risk_slack: float = 0.02,
                  king_calm: bool = False, threat_level: float = 0.05,
                  spend_clock: bool = False, random_ties: bool = False,
-                 rewind: int = 0, rewind_budget: float = 1.0,
+                 rewind: int = 0, rewind_budget: float = 1.0, history_rebuild: bool = False,
                  cautious: bool = False, caution_moves: int = 8, caution_lam: float = 300.0,
                  diag: bool = False,
                  caution_heavy_risk: float | None = None, caution_thin: int = 0,
@@ -133,7 +137,9 @@ class HybridMistyAgent(MistyAgent):
         self.prior: FeaturePrior | None = FeaturePrior(side) if (prefilter or rerank) else None
         extra_rng = random.Random(self.rng.getrandbits(64))
         self.particles: ParticleTracker | None = (
-            (RewindTracker(side, n, MODELS["uniform"](), extra_rng, strict=strict, recovery="reexpand",
+            (RecoveryTracker(side, n, MODELS["uniform"](), extra_rng, strict=strict, history=True, move_p=0.02,
+                             budget=1.0) if history_rebuild else
+             RewindTracker(side, n, MODELS["uniform"](), extra_rng, strict=strict, recovery="reexpand",
                            k=rewind, budget=rewind_budget) if rewind else
              ParticleTracker(side, n, MODELS["uniform"](), extra_rng, strict=strict, recovery="reexpand"))
             if (rerank or refill or heavy_guard or risk_pick or king_calm) else None)
