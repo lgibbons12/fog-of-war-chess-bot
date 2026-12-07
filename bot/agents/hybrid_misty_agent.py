@@ -197,6 +197,8 @@ class HybridMistyAgent(MistyAgent):
                 self._component_failed("particles")
 
     def _select(self, remaining: float) -> chess.Move:
+        if isinstance(self.particles, RecoveryTracker):
+            self.particles.clock = remaining
         self._reset_stats()
         self.danger = False
         if self.cautious and self.particles is not None:

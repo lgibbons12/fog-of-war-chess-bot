@@ -76,6 +76,7 @@ class RecoveryTracker(ParticleTracker):
         self.topup_share = topup_share
         self.topup_budget = topup_budget
         self.topups = 0
+        self.clock: float | None = None   # our remaining seconds, set by the agent each move
         self.topup_added = 0
         self.topup_seconds: list[float] = []
         self.aux_rng = random.Random(aux_seed)
@@ -134,7 +135,7 @@ class RecoveryTracker(ParticleTracker):
         if not (self.ladder or self.history):
             return False
         started = time.perf_counter()
-        self._deadline = started + self.budget
+        self._deadline = started + self.time_budget(self.budget)
         try:
             if self.ladder and self._ladder():
                 return True
@@ -145,6 +146,19 @@ class RecoveryTracker(ParticleTracker):
             self._deadline = float("inf")
             self.recovery_seconds.append(time.perf_counter() - started)
 
+    def time_budget(self, base: float) -> float:
+        """Clock-aware budget for one top-up or recovery (seconds).
+
+        Unknown clock: ``base``. Under 30 s left: 0.05 s. Otherwise grows with the
+        spare clock, ``(clock - 30) / 40``, between 0.25 s and 3 s (about 3 s at
+        the start of a 180 s game, 1 s at 70 s left).
+        """
+        if self.clock is None:
+            return base
+        if self.clock < 30.0:
+            return 0.05
+        return max(0.25, min(3.0, (self.clock - 30.0) / 40.0))
+
     def _top_up(self, ply: int) -> None:
         """Add fresh history-weighted boards (up to ``n`` in all) when the set is thin.
 
@@ -153,7 +167,7 @@ class RecoveryTracker(ParticleTracker):
         Runs after resampling, so the set never exceeds ``n`` here.
         """
         started = time.perf_counter()
-        self._deadline = started + self.topup_budget
+        self._deadline = started + self.time_budget(self.topup_budget)
         try:
             poss, obs, rights, seen = self._poss[ply]
             keys = {particle_key(p.board) for p in self._particles}
@@ -294,7 +308,7 @@ class RecoveryTracker(ParticleTracker):
         limit = self.history_draws if limit is None else limit
         while len(found) < limit and tries < 20 * limit:
             tries += 1
-            if tries % 64 == 0 and time.perf_counter() > self._deadline:
+            if tries % 8 == 0 and time.perf_counter() > self._deadline:
                 break
             board = self._draw_weighted(base, hyps, visible_enemy, enemy, weights, forced)
             if board is None:
