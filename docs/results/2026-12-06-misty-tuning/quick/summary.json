@@ -1,0 +1,30 @@
+{
+  "fixed": {
+    "control": {
+      "illegal_selections": 0,
+      "max_seconds": 0.13077666598837823,
+      "median_seconds": 0.1307030204916373,
+      "median_when_searched": {
+        "search_depth": 4.0,
+        "search_expansions": 52.0,
+        "search_root_continuations": 2.0,
+        "search_root_replies": 23.5
+      },
+      "positions": 8,
+      "searched": 8
+    },
+    "depth_priority": {
+      "illegal_selections": 0,
+      "max_seconds": 0.13143729098374024,
+      "median_seconds": 0.13107164547545835,
+      "median_when_searched": {
+        "search_depth": 3.0,
+        "search_expansions": 81.5,
+        "search_root_continuations": 8.0,
+        "search_root_replies": 9.5
+      },
+      "positions": 8,
+      "searched": 8
+    }
+  }
+}

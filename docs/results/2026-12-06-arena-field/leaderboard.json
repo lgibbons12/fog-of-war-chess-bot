@@ -1,0 +1,760 @@
+[
+  {
+    "name": "Greek Gift",
+    "id": "f394d843d970454f868c38c7f6963cc9",
+    "rating": 2223.667578830815,
+    "activeVersion": 36,
+    "activeRecord": {
+      "games": 204,
+      "wins": 163,
+      "draws": 24,
+      "losses": 17
+    }
+  },
+  {
+    "name": "Farsight",
+    "id": "0729dbf4b76c841d7582c2dddea32faa",
+    "rating": 2066.22805488788,
+    "activeVersion": 53,
+    "activeRecord": {
+      "games": 318,
+      "wins": 246,
+      "draws": 10,
+      "losses": 62
+    }
+  },
+  {
+    "name": "Foggy Fischer",
+    "id": "40dc2eab4fbc41ae97db862957fda802",
+    "rating": 2060.616130399087,
+    "activeVersion": 20,
+    "activeRecord": {
+      "games": 8,
+      "wins": 7,
+      "draws": 0,
+      "losses": 1
+    }
+  },
+  {
+    "name": "Magnus RLsen",
+    "id": "0736099c585ec3d0a411dea86b2c0d6e",
+    "rating": 2056.541837853661,
+    "activeVersion": 14,
+    "activeRecord": {
+      "games": 2,
+      "wins": 1,
+      "draws": 0,
+      "losses": 1
+    }
+  },
+  {
+    "name": "Next",
+    "id": "dc80b193f365cb27bb6aed2e74605669",
+    "rating": 2044.123411749044,
+    "activeVersion": 20,
+    "activeRecord": {
+      "games": 7,
+      "wins": 6,
+      "draws": 0,
+      "losses": 1
+    }
+  },
+  {
+    "name": "Knight Vision",
+    "id": "knight-vision",
+    "rating": 2022.4262553168212,
+    "activeVersion": 37,
+    "activeRecord": {
+      "games": 2188,
+      "wins": 1655,
+      "draws": 49,
+      "losses": 484
+    }
+  },
+  {
+    "name": "duck",
+    "id": "8d775e234808489c815a4a9f6bbabfe4",
+    "rating": 2015.7839559268123,
+    "activeVersion": 26,
+    "activeRecord": {
+      "games": 270,
+      "wins": 188,
+      "draws": 23,
+      "losses": 59
+    }
+  },
+  {
+    "name": "2jesters1king",
+    "id": "cbafd942be9cde11f031dcd11ad43bc5",
+    "rating": 1944.7457070430662,
+    "activeVersion": 6,
+    "activeRecord": {
+      "games": 573,
+      "wins": 360,
+      "draws": 46,
+      "losses": 167
+    }
+  },
+  {
+    "name": "Ex Republics",
+    "id": "4c181de5ace742458d7a6f91d657e912",
+    "rating": 1919.221232106935,
+    "activeVersion": 44,
+    "activeRecord": {
+      "games": 18,
+      "wins": 13,
+      "draws": 1,
+      "losses": 4
+    }
+  },
+  {
+    "name": "Crimson Fog",
+    "id": "31f523b6aaac47adbfb957d0b0123408",
+    "rating": 1915.6104052258815,
+    "activeVersion": 8,
+    "activeRecord": {
+      "games": 285,
+      "wins": 178,
+      "draws": 8,
+      "losses": 99
+    }
+  },
+  {
+    "name": "Fogitos",
+    "id": "be376c75a2334ec0b6e93a46d7e2a78a",
+    "rating": 1914.9066172976973,
+    "activeVersion": 12,
+    "activeRecord": {
+      "games": 78,
+      "wins": 49,
+      "draws": 10,
+      "losses": 19
+    }
+  },
+  {
+    "name": "sillygeese",
+    "id": "a060b08a6bc04b158bf46f629e47ad88",
+    "rating": 1908.5341711705175,
+    "activeVersion": 32,
+    "activeRecord": {
+      "games": 48,
+      "wins": 36,
+      "draws": 4,
+      "losses": 8
+    }
+  },
+  {
+    "name": "Preface",
+    "id": "a005bf624e1d4c928751024f6be0f39d",
+    "rating": 1895.3713402722844,
+    "activeVersion": 13,
+    "activeRecord": {
+      "games": 46,
+      "wins": 32,
+      "draws": 4,
+      "losses": 10
+    }
+  },
+  {
+    "name": "Team 319",
+    "id": "6570c870403e49508fbe4a45f9de2d31",
+    "rating": 1887.2609670040843,
+    "activeVersion": 7,
+    "activeRecord": {
+      "games": 172,
+      "wins": 100,
+      "draws": 10,
+      "losses": 62
+    }
+  },
+  {
+    "name": "Strongly Invisible",
+    "id": "strongly-invisible",
+    "rating": 1880.855582217522,
+    "activeVersion": 42,
+    "activeRecord": {
+      "games": 3290,
+      "wins": 2025,
+      "draws": 280,
+      "losses": 985
+    }
+  },
+  {
+    "name": "Decent Chess Bot",
+    "id": "db107815c3b14827a79ec9e3d12f4726",
+    "rating": 1849.3321413297258,
+    "activeVersion": 7,
+    "activeRecord": {
+      "games": 10906,
+      "wins": 6875,
+      "draws": 605,
+      "losses": 3426
+    }
+  },
+  {
+    "name": "HYPOTHERMIA",
+    "id": "e2f593ca1fea4710b07a8120dd6b3477",
+    "rating": 1821.4258666012975,
+    "activeVersion": 21,
+    "activeRecord": {
+      "games": 3122,
+      "wins": 1759,
+      "draws": 315,
+      "losses": 1048
+    }
+  },
+  {
+    "name": "frog",
+    "id": "79502f6c89e5f89f6ef695a151cfa1fa",
+    "rating": 1814.4756088680897,
+    "activeVersion": 15,
+    "activeRecord": {
+      "games": 48,
+      "wins": 25,
+      "draws": 3,
+      "losses": 20
+    }
+  },
+  {
+    "name": "Gravel Road",
+    "id": "8267630788344cce9804fe6c56133829",
+    "rating": 1808.9313876429019,
+    "activeVersion": 18,
+    "activeRecord": {
+      "games": 2204,
+      "wins": 1212,
+      "draws": 146,
+      "losses": 846
+    }
+  },
+  {
+    "name": "In Pawn Sight",
+    "id": "46f21742c86746bb8fe897d62b81318d",
+    "rating": 1807.8082711863794,
+    "activeVersion": 14,
+    "activeRecord": {
+      "games": 4234,
+      "wins": 2345,
+      "draws": 355,
+      "losses": 1534
+    }
+  },
+  {
+    "name": "Surprise!",
+    "id": "e327f0b7b0e84e809295723528250360",
+    "rating": 1806.0905988390768,
+    "activeVersion": 16,
+    "activeRecord": {
+      "games": 38,
+      "wins": 21,
+      "draws": 3,
+      "losses": 14
+    }
+  },
+  {
+    "name": "Troup",
+    "id": "a2efcbf39ccaa8c7edbe6afd5aac46fc",
+    "rating": 1796.5088134150008,
+    "activeVersion": 8,
+    "activeRecord": {
+      "games": 266,
+      "wins": 148,
+      "draws": 27,
+      "losses": 91
+    }
+  },
+  {
+    "name": "Magnus Monte Carlsen",
+    "id": "e8915d7524054718ab675bc9ba14da0a",
+    "rating": 1774.0002629214157,
+    "activeVersion": 5,
+    "activeRecord": {
+      "games": 1128,
+      "wins": 610,
+      "draws": 39,
+      "losses": 479
+    }
+  },
+  {
+    "name": "Cranberry Lemon",
+    "id": "46fcfa5cd0604ff0a5e92b2bc238c45d",
+    "rating": 1756.0264327316813,
+    "activeVersion": 15,
+    "activeRecord": {
+      "games": 1056,
+      "wins": 549,
+      "draws": 87,
+      "losses": 420
+    }
+  },
+  {
+    "name": "IAmAVirus",
+    "id": "a2c35173659545c99752376a70418438",
+    "rating": 1745.9680119833622,
+    "activeVersion": 41,
+    "activeRecord": {
+      "games": 612,
+      "wins": 337,
+      "draws": 20,
+      "losses": 255
+    }
+  },
+  {
+    "name": "RATIRL",
+    "id": "fc6ff594942440bc935357fc46259914",
+    "rating": 1739.1935543398522,
+    "activeVersion": 8,
+    "activeRecord": {
+      "games": 6,
+      "wins": 1,
+      "draws": 1,
+      "losses": 4
+    }
+  },
+  {
+    "name": "minseok and friends",
+    "id": "c6196c2d9d944a55a054c0217b230642",
+    "rating": 1706.045239531108,
+    "activeVersion": 5,
+    "activeRecord": {
+      "games": 912,
+      "wins": 427,
+      "draws": 35,
+      "losses": 450
+    }
+  },
+  {
+    "name": "Instructors",
+    "id": "instructors",
+    "rating": 1703.5230998172678,
+    "activeVersion": 4,
+    "activeRecord": {
+      "games": 49668,
+      "wins": 26817,
+      "draws": 1918,
+      "losses": 20933
+    }
+  },
+  {
+    "name": "TUM",
+    "id": "bcabd873eb2df93768a3e2afa44c0c05",
+    "rating": 1698.1869665604738,
+    "activeVersion": 13,
+    "activeRecord": {
+      "games": 612,
+      "wins": 284,
+      "draws": 53,
+      "losses": 275
+    }
+  },
+  {
+    "name": "Mist Opportunities",
+    "id": "d0335ee36a454199b847210e1e94d5ee",
+    "rating": 1696.9288360801038,
+    "activeVersion": 2,
+    "activeRecord": {
+      "games": 17882,
+      "wins": 9259,
+      "draws": 1273,
+      "losses": 7350
+    }
+  },
+  {
+    "name": "Cross-Registered Players",
+    "id": "6255ab11685d4a14a16697b469c9fa42",
+    "rating": 1695.1405316157773,
+    "activeVersion": 2,
+    "activeRecord": {
+      "games": 3414,
+      "wins": 1603,
+      "draws": 291,
+      "losses": 1520
+    }
+  },
+  {
+    "name": "Trojan Horse",
+    "id": "6a94236ecb6a417e846ae6a977a668fe",
+    "rating": 1677.6124218075574,
+    "activeVersion": 21,
+    "activeRecord": {
+      "games": 92,
+      "wins": 35,
+      "draws": 12,
+      "losses": 45
+    }
+  },
+  {
+    "name": "Lost Signal",
+    "id": "b995966bef144efba4e3fd956dc1b64b",
+    "rating": 1671.9571358657263,
+    "activeVersion": 67,
+    "activeRecord": {
+      "games": 6,
+      "wins": 5,
+      "draws": 0,
+      "losses": 1
+    }
+  },
+  {
+    "name": "lastMinutefoggies",
+    "id": "532b36bf63033c2f1183c9cc99580783",
+    "rating": 1671.7041396790587,
+    "activeVersion": 6,
+    "activeRecord": {
+      "games": 2,
+      "wins": 1,
+      "draws": 0,
+      "losses": 1
+    }
+  },
+  {
+    "name": "Fogbreakers",
+    "id": "8b0249be172f48dfadbb0f7b697fc1b7",
+    "rating": 1661.1668089347702,
+    "activeVersion": 27,
+    "activeRecord": {
+      "games": 36,
+      "wins": 13,
+      "draws": 6,
+      "losses": 17
+    }
+  },
+  {
+    "name": "Resting Bishop Faces",
+    "id": "89eb01bf83fa4a14b9c2a487a9aa1b10",
+    "rating": 1652.6469630541544,
+    "activeVersion": 19,
+    "activeRecord": {
+      "games": 70,
+      "wins": 38,
+      "draws": 0,
+      "losses": 32
+    }
+  },
+  {
+    "name": "fog remover",
+    "id": "5e98df9f4a0d4fc6b85fbcd99a6c83a2",
+    "rating": 1647.010145313727,
+    "activeVersion": 8,
+    "activeRecord": {
+      "games": 416,
+      "wins": 203,
+      "draws": 11,
+      "losses": 202
+    }
+  },
+  {
+    "name": "IGM",
+    "id": "89c1176fe658467aba8ea529f9a3adc0",
+    "rating": 1636.3312173330476,
+    "activeVersion": 3,
+    "activeRecord": {
+      "games": 1607,
+      "wins": 821,
+      "draws": 18,
+      "losses": 768
+    }
+  },
+  {
+    "name": "multiagents in a bar",
+    "id": "93fbf4aa5f770c9fb93670acce6069d4",
+    "rating": 1569.2360049041058,
+    "activeVersion": 5,
+    "activeRecord": {
+      "games": 302,
+      "wins": 123,
+      "draws": 12,
+      "losses": 167
+    }
+  },
+  {
+    "name": "Tiger",
+    "id": "e0a90ba3dc6b981155187460ef43e4e3",
+    "rating": 1556.6352872453642,
+    "activeVersion": 12,
+    "activeRecord": {
+      "games": 682,
+      "wins": 279,
+      "draws": 36,
+      "losses": 367
+    }
+  },
+  {
+    "name": "Sausage",
+    "id": "b69919bc85f945a596f081662d74539a",
+    "rating": 1543.25708748351,
+    "activeVersion": 4,
+    "activeRecord": {
+      "games": 218,
+      "wins": 83,
+      "draws": 30,
+      "losses": 105
+    }
+  },
+  {
+    "name": "IDK",
+    "id": "ae50b9f416c242087829cb00a85ae68e",
+    "rating": 1538.1619682861162,
+    "activeVersion": 1,
+    "activeRecord": {
+      "games": 238,
+      "wins": 96,
+      "draws": 11,
+      "losses": 131
+    }
+  },
+  {
+    "name": "smusebots",
+    "id": "c1cfe8e1ef186f35f02fcb2e3730f6b1",
+    "rating": 1534.213872971032,
+    "activeVersion": 12,
+    "activeRecord": {
+      "games": 692,
+      "wins": 277,
+      "draws": 18,
+      "losses": 397
+    }
+  },
+  {
+    "name": "Women in STEM",
+    "id": "27c10c7be3a55b95616f6d947829a720",
+    "rating": 1530.6424592594894,
+    "activeVersion": 14,
+    "activeRecord": {
+      "games": 736,
+      "wins": 290,
+      "draws": 10,
+      "losses": 436
+    }
+  },
+  {
+    "name": "Unicorns",
+    "id": "3bea823a845e4dc1a21cce1e667867b6",
+    "rating": 1516.5595215982673,
+    "activeVersion": 4,
+    "activeRecord": {
+      "games": 4828,
+      "wins": 2078,
+      "draws": 227,
+      "losses": 2523
+    }
+  },
+  {
+    "name": "Mu1tip13 @g3nt$",
+    "id": "8b848465fc5a4658bae38ab8e418a784",
+    "rating": 1483.922033831417,
+    "activeVersion": 6,
+    "activeRecord": {
+      "games": 9212,
+      "wins": 3841,
+      "draws": 399,
+      "losses": 4972
+    }
+  },
+  {
+    "name": "baby there's no plane",
+    "id": "7dc3edba21131fbbf01ed960fc49e2aa",
+    "rating": 1476.082069084985,
+    "activeVersion": 13,
+    "activeRecord": {
+      "games": 0,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0
+    }
+  },
+  {
+    "name": "TA Baseline S",
+    "id": "ded6c6b3f1694f5f98451fbe47fe8bab",
+    "rating": 1462.7342576846575,
+    "activeVersion": 3,
+    "activeRecord": {
+      "games": 33152,
+      "wins": 14483,
+      "draws": 693,
+      "losses": 17976
+    }
+  },
+  {
+    "name": "ADARSH",
+    "id": "75814f23d30709679a32eceed90af935",
+    "rating": 1455.4949200735448,
+    "activeVersion": 16,
+    "activeRecord": {
+      "games": 710,
+      "wins": 233,
+      "draws": 52,
+      "losses": 425
+    }
+  },
+  {
+    "name": "Odin",
+    "id": "222e01e78d543a40ce20e69ee9dfff42",
+    "rating": 1445.4804761662774,
+    "activeVersion": 6,
+    "activeRecord": {
+      "games": 10,
+      "wins": 7,
+      "draws": 0,
+      "losses": 3
+    }
+  },
+  {
+    "name": "Prickly Bush",
+    "id": "182e74ea3b584ce4aa00f5e6bd00752f",
+    "rating": 1396.9539975069108,
+    "activeVersion": 12,
+    "activeRecord": {
+      "games": 40,
+      "wins": 19,
+      "draws": 1,
+      "losses": 20
+    }
+  },
+  {
+    "name": "Apricot Squad",
+    "id": "88969c2256f1425bb1e4cc0758a4a223",
+    "rating": 1392.4745298223677,
+    "activeVersion": 14,
+    "activeRecord": {
+      "games": 78,
+      "wins": 33,
+      "draws": 3,
+      "losses": 42
+    }
+  },
+  {
+    "name": "bigbacknobigbrain",
+    "id": "ee71698b5a9d47d8d4215cc02646710f",
+    "rating": 1368.1823166886843,
+    "activeVersion": 8,
+    "activeRecord": {
+      "games": 4,
+      "wins": 2,
+      "draws": 0,
+      "losses": 2
+    }
+  },
+  {
+    "name": "Beyond Visibility",
+    "id": "afc51e1cc33bf20d08d8de3142fd653c",
+    "rating": 1343.934249405204,
+    "activeVersion": 26,
+    "activeRecord": {
+      "games": 1978,
+      "wins": 702,
+      "draws": 73,
+      "losses": 1203
+    }
+  },
+  {
+    "name": "TA Baseline A",
+    "id": "aafa5b1bdd48458c910eb534ee9f5677",
+    "rating": 1318.7989695113886,
+    "activeVersion": 5,
+    "activeRecord": {
+      "games": 23216,
+      "wins": 9348,
+      "draws": 621,
+      "losses": 13247
+    }
+  },
+  {
+    "name": "Shadow Strategy",
+    "id": "a4612d39d51012b01728cd2eb8a566b0",
+    "rating": 1303.2065892132136,
+    "activeVersion": 29,
+    "activeRecord": {
+      "games": 580,
+      "wins": 191,
+      "draws": 6,
+      "losses": 383
+    }
+  },
+  {
+    "name": "TA Baseline P",
+    "id": "4380015e62e24736aab6607e59877d01",
+    "rating": 1209.6568262683581,
+    "activeVersion": 5,
+    "activeRecord": {
+      "games": 22814,
+      "wins": 8782,
+      "draws": 441,
+      "losses": 13591
+    }
+  },
+  {
+    "name": "441A",
+    "id": "654526692f0574c29efd59bb00925c18",
+    "rating": 1151.1743715751388,
+    "activeVersion": 2,
+    "activeRecord": {
+      "games": 788,
+      "wins": 222,
+      "draws": 4,
+      "losses": 562
+    }
+  },
+  {
+    "name": "NeuMan",
+    "id": "2495f56711c3fd61a6b981c4fea890b4",
+    "rating": 1023.4591422321092,
+    "activeVersion": 1,
+    "activeRecord": {
+      "games": 822,
+      "wins": 178,
+      "draws": 10,
+      "losses": 634
+    }
+  },
+  {
+    "name": "baseline.py",
+    "id": "baseline",
+    "rating": 1000.0,
+    "activeVersion": 1,
+    "activeRecord": {
+      "games": 39772,
+      "wins": 14636,
+      "draws": 6,
+      "losses": 25130
+    }
+  },
+  {
+    "name": "Czechmate",
+    "id": "c6c8b24b4f2149e68b226170e25f6daf",
+    "rating": 900.6668381358785,
+    "activeVersion": 3,
+    "activeRecord": {
+      "games": 9754,
+      "wins": 2810,
+      "draws": 7,
+      "losses": 6937
+    }
+  },
+  {
+    "name": "Bit Gambit",
+    "id": "29f0dc0e577d0edd35d7ff69294cb3cf",
+    "rating": 799.7325212270539,
+    "activeVersion": 10,
+    "activeRecord": {
+      "games": 2960,
+      "wins": 445,
+      "draws": 1,
+      "losses": 2514
+    }
+  },
+  {
+    "name": "Shot in the dark",
+    "id": "a26eab83ab3b480a8c73067269220db9",
+    "rating": null,
+    "activeVersion": null,
+    "activeRecord": null
+  },
+  {
+    "name": "Nightjar",
+    "id": "b890aedaf1f037747d001d9fddf036e5",
+    "rating": null,
+    "activeVersion": null,
+    "activeRecord": null
+  }
+]

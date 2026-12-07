@@ -21,3 +21,7 @@ Replays and large binaries do not go here (`replays/` is gitignored). Keep each 
 | [2026-12-05-opponent-fit](2026-12-05-opponent-fit/README.md) | 4 | Starter fit of the v2 feature opponent model on arena replays; held-out nll vs uniform and capture |
 | [2026-12-05-v2-starter-gate](2026-12-05-v2-starter-gate/README.md) | 4 | Part F gate of v2 (starter weights): head to head vs v1, v1/v2 vs hunter and capture agent, exploratory λ = 300/1000 |
 | [2026-12-05-arena-belief-check](2026-12-05-arena-belief-check/README.md) | 4 | v1 vs v2 particle beliefs rerun on all 712 NeuMan arena games: calibration and attacker coverage |
+| [2026-12-06-misty](2026-12-06-misty/README.md) | Misty experiment | Clock and scouting comparisons, public replay coverage, and referee package checks |
+| [2026-12-06-misty-tuning](2026-12-06-misty-tuning/README.md) | Misty experiment | Equal-clock belief and depth comparisons, paired matches, and separate candidate ZIP checks |
+| [2026-12-06-arena-field](2026-12-06-arena-field/README.md) | Misty evaluation | 822 official NeuMan games, paired local matches and 336 decisions from three arena matchups |
+| [2026-12-06-misty-defense](2026-12-06-misty-defense/README.md) | Misty evaluation | Two hidden-attacker filters on frozen choices and 12 additional arena games |

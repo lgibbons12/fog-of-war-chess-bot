@@ -1,5 +1,5 @@
 #!/bin/bash
-# Pre-upload check: unzip dist/bot.zip into a temp directory and, from there,
+# Pre-upload check: unzip the supplied ZIP (default dist/bot.zip) and, from there,
 # play one local referee.py game in each color against baseline.py.
 # POSIX only (the referee is). PYTHON must have chess installed; its directory
 # is put first on PATH so the zip's run.sh finds that python3.
@@ -13,7 +13,7 @@ REPO="$PWD"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-"$PYTHON" -m zipfile -e dist/bot.zip "$TMP/bot"
+"$PYTHON" -m zipfile -e "${1:-dist/bot.zip}" "$TMP/bot"
 cd "$TMP/bot"
 BOT="bash $TMP/bot/run.sh"
 BASELINE="$PYTHON $REPO/baseline.py --seed 1"
