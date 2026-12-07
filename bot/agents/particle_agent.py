@@ -22,6 +22,7 @@ import traceback
 
 import chess
 
+from bot import diag as diag_module
 from bot.agent import NoLegalMoves
 from bot.agents.safety_agent import MATERIAL_FIRST, SafetyAgent, material_score
 from bot.move_prior import PRIORS
@@ -67,7 +68,7 @@ class ParticleAgent(SafetyAgent):
     def __init__(self, side: chess.Color, base: float, increment: float, seed: int | None,
                  strict: bool = False, *, lam: float | None = None, n: int = DEFAULT_N,
                  model: str = "uniform", recovery: str = DEFAULT_RECOVERY,
-                 prior: str | None = None, beta: float = 0.0):
+                 prior: str | None = None, beta: float = 0.0, diag: bool = False):
         super().__init__(side, base, increment, seed, strict, key=MATERIAL_FIRST, tracked=True)
         if prior is not None and lam is None:
             raise ValueError("a move prior needs lam (the particle_ev key)")
@@ -83,6 +84,10 @@ class ParticleAgent(SafetyAgent):
         self.off_reason: str | None = None   # "time_guard" or "error" once particles are off
         self.particle_seconds = 0.0          # particle update time since the last decision
         self.last_scores: list[tuple[chess.Move, object, float]] = []
+        self.diag = diag                     # stderr diagnostics (bot/diag.py), read-only
+        self.probe = diag_module.ObservationProbe(side) if diag else None
+        if diag:
+            diag_module.emit("DIAGV", [f"v={diag_module.VERSION}", f"side={'w' if side else 'b'}"])
 
     def observe(self, obs: str) -> None:
         super().observe(obs)
@@ -95,9 +100,13 @@ class ParticleAgent(SafetyAgent):
             self.prior_seconds += time.perf_counter() - started
         if self.particles is None:
             return
+        if self.probe is not None:
+            self.probe.before(self.particles, obs, self.ply)
         try:
             self.particles.on_observation(obs, self.ply, self.last_move, self.possibility,
                                           self.tracker.rights)
+            if self.probe is not None:
+                self.probe.after(self.particles, obs, self.ply)
             self.particle_seconds += self.particles.last_update_seconds
         except Exception:
             self._switch_off("error")
@@ -209,7 +218,20 @@ class ParticleAgent(SafetyAgent):
                 "prior_off": self.prior_off,
                 "prior_seconds": self.prior_seconds,
             })
+        if self.diag:
+            self._print_diag(remaining, keyed, scored)
         self.update_seconds = []
         self.particle_seconds = 0.0
         self.prior_seconds = 0.0
         return move
+
+    def _print_diag(self, remaining: float, keyed: list, scored: list) -> None:
+        """Write the ``DIAG`` (and, for risky moves, ``RISK``) lines; see ``bot/diag.py``. Never raises."""
+        try:
+            fields, risk = diag_module.decision_fields(self.ply, remaining, self.last_decision,
+                                                self.particles, keyed, scored)
+            diag_module.emit("DIAG", fields)
+            if risk is not None:
+                diag_module.emit("RISK", risk)
+        except Exception:
+            pass

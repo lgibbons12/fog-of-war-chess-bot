@@ -51,6 +51,9 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     # Step 4b Part B: v1 plus beta * the fitted feature model's score of our own move.
     **{f"particle_ev100_prior{beta}": partial(ParticleAgent, lam=100, prior="features", beta=beta)
        for beta in (3, 10, 30)},
+    # particle_ev100_prior10 plus one DIAG stderr line per move (arena v5 diagnostics).
+    "particle_ev100_prior10_diag": partial(ParticleAgent, lam=100, prior="features", beta=10,
+                                           diag=True),
     # Step 4 Part E: test opponent that plays the fitted opponent model (not a candidate).
     "hunter": HunterAgent,
     "misty": MistyAgent,
