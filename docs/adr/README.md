@@ -60,3 +60,5 @@ File name: `NNNN-short-kebab-title.md`, numbered in order and never reused. Copy
 | [0025](0025-prior-agent-implementation.md) | Prior agent implementation details; top-K reply check as the next variant | Proposed | 4b | Claude Code (variant requested by AJ) |
 | [0025](0025-misty-core-experiment.md) | Run Misty as an independent arena candidate | Proposed | Misty experiment | Codex |
 | [0026](0026-misty-coverage-depth.md) | Tune Misty belief coverage and tactical depth separately | Proposed | Misty experiment | Codex |
+| [0030](0030-sequential-early-stopping.md) | Stop head-to-head matches early with an SPRT on pair scores (0.50 vs 0.60) | Proposed | tooling | Claude Code (asked for by AJ) |
+| [0031](0031-replay-quiz-prescreen.md) | Pre-screen variants with replay quizzes on real arena losses | Proposed | tooling | Claude Code (asked for by AJ) |
