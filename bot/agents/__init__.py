@@ -94,6 +94,14 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
                               max_seconds=4.5, max_expansions=800, search_worlds=16),
     # hybrid_rerank_refill plus stderr diagnostics (bot/diag.py); plays the same.
     "hybrid_rerank_refill_diag": partial(HybridMistyAgent, rerank=True, refill=True, diag=True),
+    # Experimental (Dec 7): full particle rebuilds drawn from arena-learned placement weights.
+    "hybrid_rerank_refill_rp": partial(HybridMistyAgent, rerank=True, refill=True, rebuild_prior=True),
+    # Dec 7 evening: everything combined on hybrid_rerank_refill (experimental).
+    "hybrid_all": partial(HybridMistyAgent, rerank=True, refill=True, heavy_guard=True, risk_pick=True,
+                          king_calm=True, random_ties=True, spend_clock=True,
+                          max_seconds=4.5, max_expansions=800, search_worlds=16,
+                          rewind=10, rewind_budget=1.0, cautious=True, caution_heavy_risk=0.10,
+                          caution_thin=8, rebuild_prior=True),
     "misty_clock_arena": partial(MistyAgent, use_profile=False, clock_target=0.40,
                                  coverage_priority=True, depth_priority=True),
 }

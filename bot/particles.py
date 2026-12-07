@@ -125,7 +125,7 @@ class ParticleTracker:
 
     def __init__(self, side: chess.Color, n: int, model: OpponentModel, rng: random.Random,
                  strict: bool = True, start: FowBoard | None = None, *, trigger: str = "above_n",
-                 recovery: str = "supports", diversity: bool = False):
+                 recovery: str = "supports", diversity: bool = False, rebuild_prior=None):
         if n < 1:
             raise ValueError("n must be positive")
         if trigger not in self.TRIGGERS or recovery not in self.RECOVERIES:
@@ -133,6 +133,8 @@ class ParticleTracker:
         self.side = side
         self.n = n
         self.model = model
+        # Optional bot.rebuild_prior.RebuildPrior: learned (square, type) weights for full rebuilds.
+        self.rebuild_prior = rebuild_prior
         self.rng = rng
         self.strict = strict
         self.trigger = trigger
@@ -488,10 +490,15 @@ class ParticleTracker:
         turn = chess.WHITE if ply % 2 == 0 else chess.BLACK
         back = 0 if enemy == chess.WHITE else 7
         found: dict[tuple, Particle] = {}
+        tables = (self.rebuild_prior.tables(hyps, visible_enemy, enemy, ply)
+                  if self.rebuild_prior is not None else None)
         for _ in range(20 * self.n):
             if len(found) >= self.n:
                 break
-            board = self._draw(base, hyps, visible_enemy, enemy)
+            if tables is not None:
+                board = self.rebuild_prior.draw(self.rng, base, tables, visible_enemy, enemy)
+            else:
+                board = self._draw(base, hyps, visible_enemy, enemy)
             if board is None:
                 continue
             rights = our_rights & (chess.BB_RANK_1 if self.side == chess.WHITE else chess.BB_RANK_8)

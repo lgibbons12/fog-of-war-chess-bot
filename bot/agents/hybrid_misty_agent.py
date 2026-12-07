@@ -78,6 +78,7 @@ from bot.misty_belief import _World
 from bot.move_prior import FeaturePrior
 from bot import diag as diag_module
 from bot.particles import MODELS, ParticleTracker
+from bot.rebuild_prior import RebuildPrior
 from bot.possibility import PossibilityTracker
 from bot.recovery_particles import RecoveryTracker
 from bot.rewind_particles import RewindTracker
@@ -104,7 +105,7 @@ class HybridMistyAgent(MistyAgent):
                  cautious: bool = False, caution_moves: int = 8, caution_lam: float = 300.0,
                  diag: bool = False,
                  caution_heavy_risk: float | None = None, caution_thin: int = 0,
-                 **misty_kwargs):
+                 rebuild_prior: bool = False, **misty_kwargs):
         self.random_ties = random_ties
         self.tie_rng: random.Random | None = None
         super().__init__(side, base, increment, seed, strict, **misty_kwargs)
@@ -139,12 +140,14 @@ class HybridMistyAgent(MistyAgent):
         self.possibility: PossibilityTracker | None = PossibilityTracker(side, strict=strict)
         self.prior: FeaturePrior | None = FeaturePrior(side) if (prefilter or rerank) else None
         extra_rng = random.Random(self.rng.getrandbits(64))
+        prior_table = RebuildPrior() if rebuild_prior else None
         self.particles: ParticleTracker | None = (
             (RecoveryTracker(side, n, MODELS["uniform"](), extra_rng, strict=strict, history=True, move_p=0.02,
                              budget=1.0, learned=topup, topup=topup) if (history_rebuild or topup) else
              RewindTracker(side, n, MODELS["uniform"](), extra_rng, strict=strict, recovery="reexpand",
-                           k=rewind, budget=rewind_budget) if rewind else
-             ParticleTracker(side, n, MODELS["uniform"](), extra_rng, strict=strict, recovery="reexpand"))
+                           k=rewind, budget=rewind_budget, rebuild_prior=prior_table) if rewind else
+             ParticleTracker(side, n, MODELS["uniform"](), extra_rng, strict=strict, recovery="reexpand",
+                             rebuild_prior=prior_table))
             if (rerank or refill or heavy_guard or risk_pick or king_calm) else None)
         if random_ties:
             self.tie_rng = random.Random(self.rng.getrandbits(64))
