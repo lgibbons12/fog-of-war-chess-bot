@@ -25,3 +25,6 @@ arena-logs/
 
 # Bot data files are submitted code, not downloaded datasets
 !bot/data/
+
+# Bundled Stockfish binaries (~100 MB each; scripts/fetch_stockfish.sh)
+bot/engine_bin/
