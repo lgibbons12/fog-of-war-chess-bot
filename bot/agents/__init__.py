@@ -117,6 +117,18 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
                                max_seconds=4.5, max_expansions=800, search_worlds=16,
                                topup=True, cautious=True, caution_heavy_risk=0.10,
                                caution_thin=8, rebuild_prior=True, deep=True),
+    # v7 / deep plus the hidden-danger penalty (bot/hidden_danger.py; Dec 7 evening, experimental).
+    "hybrid_all_hd": partial(HybridMistyAgent, rerank=True, refill=True, heavy_guard=True, risk_pick=True,
+                             king_calm=True, random_ties=True, spend_clock=True,
+                             max_seconds=4.5, max_expansions=800, search_worlds=16,
+                             topup=True, cautious=True, caution_heavy_risk=0.10,
+                             caution_thin=8, rebuild_prior=True, hidden_danger=0.7, king_look=600.0),
+    "hybrid_all_deep_hd": partial(HybridMistyAgent, rerank=True, refill=True, heavy_guard=True, risk_pick=True,
+                                  king_calm=True, random_ties=True, spend_clock=True,
+                                  max_seconds=4.5, max_expansions=800, search_worlds=16,
+                                  topup=True, cautious=True, caution_heavy_risk=0.10,
+                                  caution_thin=8, rebuild_prior=True, deep=True, hidden_danger=0.7,
+                                  king_look=600.0),
     "misty_clock_arena": partial(MistyAgent, use_profile=False, clock_target=0.40,
                                  coverage_priority=True, depth_priority=True),
 }

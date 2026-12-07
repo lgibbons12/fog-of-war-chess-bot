@@ -72,6 +72,8 @@ rest of the game and Misty plays on.
 from __future__ import annotations
 
 from collections import Counter
+import dataclasses
+import math
 import random
 import sys
 import time
@@ -89,6 +91,7 @@ from bot.possibility import PossibilityTracker
 from bot.recovery_particles import RecoveryTracker
 from bot.rewind_particles import RewindTracker
 from bot import deep_search
+from bot.hidden_danger import hidden_danger as hidden_danger_of, king_lookahead, square_probabilities
 from bot.deep_worker import SearchHelper
 from bot.misty_search import SearchResult
 from bot.safety import VALUES, apply_move, attackers_of, king_safety
@@ -138,7 +141,8 @@ class HybridMistyAgent(MistyAgent):
                  diag: bool = False,
                  caution_heavy_risk: float | None = None, caution_thin: int = 0,
                  rebuild_prior: bool = False, deep: bool = False,
-                 deep_parallel: bool = True, **misty_kwargs):
+                 deep_parallel: bool = True, hidden_danger: float = 0.0,
+                 king_look: float = 0.0, **misty_kwargs):
         self.random_ties = random_ties
         self.tie_rng: random.Random | None = None
         super().__init__(side, base, increment, seed, strict, **misty_kwargs)
@@ -162,6 +166,8 @@ class HybridMistyAgent(MistyAgent):
                 self.helper = None
         self.prefilter = prefilter
         self.rerank = rerank
+        self.hidden_danger = hidden_danger
+        self.king_look = king_look
         self.refill = refill
         self.refill_below = refill_below
         self.refill_max = refill_max
@@ -206,7 +212,7 @@ class HybridMistyAgent(MistyAgent):
         self.stats = {"guard_applied": False, "guard_dropped": 0, "prefilter_dropped": 0,
                       "rerank_changed": False, "rerank_candidates": 0, "no_clean": False,
                       "heavy_dropped": 0, "risk_dropped": 0, "risk_min": None, "calm_dropped": 0,
-                      "king_threat": None, "refilled": 0}
+                      "king_threat": None, "refilled": 0, "danger_played": None, "danger_changed": False}
 
     # ----- component bookkeeping -------------------------------------------------------------
 
@@ -619,11 +625,57 @@ class HybridMistyAgent(MistyAgent):
         known, possible = attackers_of(list(view), move.from_square, self.side, self.possibility)
         return bool(known or possible)
 
+    def _danger_adjust(self, result, roots: list[chess.Move]):
+        """Penalize each root for danger from *possible* hidden enemy pieces (bot.hidden_danger).
+
+        Penalty in centipawns: ``hidden_danger`` x 100 x expected material loss of our pieces,
+        plus ``king_look`` x P(a hidden piece can give a check we cannot answer next move).
+        Scores are on Misty's tanh(cp / 500) scale; the penalty is applied in centipawns and
+        mapped back. The search's move is replaced only by a root that is both less dangerous
+        and better after the penalty. Returns (scores, move); unchanged when both weights are
+        0, without scores, or on any failure.
+        """
+        scores = result.root_scores
+        if ((self.hidden_danger <= 0.0 and self.king_look <= 0.0) or not scores or len(roots) < 2
+                or self.possibility is None):
+            return scores, result.move
+        try:
+            view = self.tracker.current
+            danger = [0.0] * len(roots)
+            if self.hidden_danger > 0.0:
+                table = square_probabilities(self.possibility)
+                danger = [self.hidden_danger * 100.0 * hidden_danger_of(view, m, self.side, self.possibility, table)
+                          for m in roots]
+            if self.king_look > 0.0:
+                danger = [d + self.king_look * king_lookahead(view, m, self.side, self.possibility)[1]
+                          for d, m in zip(danger, roots)]
+        except Exception:
+            self._component_failed("hidden_danger")
+            return scores, result.move
+        adjusted = []
+        for score, d in zip(scores, danger):
+            clipped = max(-0.99, min(0.99, score))
+            cp = 250.0 * math.log((1.0 + clipped) / (1.0 - clipped))  # 500 * atanh
+            adjusted.append(math.tanh((cp - d) / 500.0))
+        best = max(range(len(roots)), key=lambda i: (adjusted[i], -i))
+        base = roots.index(result.move) if result.move in roots else best
+        if danger[best] < danger[base] - 1e-9 and adjusted[best] > adjusted[base]:
+            move = roots[best]
+        else:
+            move = result.move
+        self.stats["danger_played"] = round(danger[roots.index(move)], 1)
+        self.stats["danger_changed"] = move != result.move
+        return tuple(adjusted), move
+
     def _final_move(self, result, roots: list[chess.Move]) -> chess.Move:
-        """Rerank Misty's near-best roots by lam * p_loss - beta * prior (if enabled)."""
-        if not self.rerank or not result.root_scores or len(roots) < 2:
+        """Hidden-danger adjustment (if enabled), then rerank the near-best roots by
+        lam * p_loss - beta * prior (if enabled)."""
+        scores, danger_move = self._danger_adjust(result, roots)
+        if danger_move != result.move:
+            result = dataclasses.replace(result, move=danger_move)
+        if not self.rerank or not scores or len(roots) < 2:
             return result.move
-        scores, means = result.root_scores, result.root_means
+        means = result.root_means
         order = sorted(range(len(roots)), key=lambda i: (-scores[i], -means[i], i))
         best = order[0]
         candidates = [i for i in order[: self.top_k]
