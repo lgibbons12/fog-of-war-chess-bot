@@ -36,6 +36,9 @@ design plan and the Proposed ADR). Three switches on top of ``MistyAgent``:
   static-exchange prune, iterative deepening to a deadline), on two processes when
   ``deep_parallel`` (``bot.deep_worker``), with its own move budget
   (``deep_budget``: more time in the middlegame and in tactical positions).
+- ``book`` (Dec 7 night, experimental): play a short opening line (``bot.opening_book``)
+  while it stays safe; see ``_book_filter`` for the exit rules. Off by default; when on,
+  one extra ``random.Random`` is seeded from ``self.rng`` after every other draw.
 - ``rerank``: after search, take Misty's top ``top_k`` roots by its own
   score whose one-ply mean is within ``margin`` of the best and whose score
   is within ``margin`` too; choose the one minimizing
@@ -90,6 +93,7 @@ from bot.rebuild_prior import RebuildPrior
 from bot.possibility import PossibilityTracker
 from bot.recovery_particles import RecoveryTracker
 from bot.rewind_particles import RewindTracker
+from bot.opening_book import OpeningBook
 from bot import deep_search
 from bot.hidden_danger import hidden_danger as hidden_danger_of, king_lookahead, square_probabilities
 from bot.deep_worker import SearchHelper
@@ -142,7 +146,8 @@ class HybridMistyAgent(MistyAgent):
                  caution_heavy_risk: float | None = None, caution_thin: int = 0,
                  rebuild_prior: bool = False, deep: bool = False,
                  deep_parallel: bool = True, hidden_danger: float = 0.0,
-                 king_look: float = 0.0, **misty_kwargs):
+                 king_look: float = 0.0, book: bool = False, book_hang: float = 0.25,
+                 book_loss: float = 0.02, **misty_kwargs):
         self.random_ties = random_ties
         self.tie_rng: random.Random | None = None
         super().__init__(side, base, increment, seed, strict, **misty_kwargs)
@@ -200,6 +205,12 @@ class HybridMistyAgent(MistyAgent):
             if (rerank or refill or heavy_guard or risk_pick or king_calm) else None)
         if random_ties:
             self.tie_rng = random.Random(self.rng.getrandbits(64))
+        self.book: OpeningBook | None = None
+        self.book_hang = book_hang
+        self.book_loss = book_loss
+        self._book_own = 16
+        if book:
+            self.book = OpeningBook(side, random.Random(self.rng.getrandbits(64)))
         self._reset_stats()
         self.off: list[str] = []
         self.diag = diag                     # stderr diagnostics (bot/diag.py), read-only
@@ -390,6 +401,15 @@ class HybridMistyAgent(MistyAgent):
             threat = self._king_threat(view)
             self.stats["king_threat"] = round(threat, 3)
             self.danger = king_safety(list(view), self.side).known_loss or threat > self.threat_level
+        if self.book is not None and self.book.open:
+            # Before the calm filter on purpose: it drops every move of a piece that shields
+            # the king from a hidden square, which in the opening is d- and e-pawn pushes.
+            book_move = self._book_filter(view, moves, roots)
+            if book_move is not None:
+                self.stats["book"] = book_move.uci()
+                self.tactical_now = False
+                return [book_move]
+            self.stats["book_exit"] = self.book.exit_reason
         if self.king_calm:
             roots = self._calm_filter(view, roots)
         if self.prefilter and len(roots) > self.keep:
@@ -404,6 +424,89 @@ class HybridMistyAgent(MistyAgent):
         if self.deep:
             self.tactical_now = self._is_tactical(view, moves, roots)
         return roots
+
+    # ----- opening book (Dec 7 night) -------------------------------------------------------
+
+    def record(self, move: chess.Move) -> None:
+        super().record(move)
+        if self.book is not None:
+            self.book.played_move(move)
+
+    def _book_filter(self, view: str, moves: list[chess.Move],
+                     roots: list[chess.Move]) -> chess.Move | None:
+        """The book's next move if it is still safe to play; otherwise close the book (None).
+
+        Tries the unplayed line moves in order and returns the first safe one. Leaves the
+        book (for the rest of the game) when: the next line move is illegal; we lost a
+        piece; a visible enemy piece attacks one of our pieces; or no line move is safe. A
+        move is unsafe when it is not among the
+        filtered roots (guard: some other move leaves the king with no possible attacker
+        while this one doesn't, or the calm/heavy filters dropped it); the particles give
+        it a king-loss chance above ``book_loss``; or the moved piece lands on a square
+        where, on more than ``book_hang`` of the particle weight, an enemy piece attacks it
+        and it is either undefended or attacked by a cheaper piece. Never raises: any
+        error closes the book. Draws no randomness.
+        """
+        book = self.book
+        try:
+            candidates = book.candidates(moves)
+            if not candidates:
+                return None
+            own = str.isupper if self.side else str.islower
+            count = sum(1 for c in view if c not in "-?" and own(c))
+            if count < self._book_own:
+                book.close("lost_piece")
+                return None
+            for sq, c in enumerate(view):
+                if c not in "-?" and own(c) and attackers_of(list(view), sq, self.side)[0]:
+                    book.close("visible_threat")
+                    return None
+            reason = None
+            for move in candidates:
+                reason = self._book_unsafe(view, move, roots)
+                if reason is None:
+                    return move
+            book.close(reason)
+            return None
+        except Exception:
+            if self.strict:
+                raise
+            traceback.print_exc(file=sys.stderr)
+            book.close("error")
+            return None
+
+    def _book_unsafe(self, view: str, move: chess.Move, roots: list[chess.Move]) -> str | None:
+        """Why one book move is unsafe now (None if it is safe); see ``_book_filter``."""
+        if move not in roots:  # guard (a cleaner move exists) or heavy filter dropped it
+            return "filtered"
+        if self.possibility is not None:
+            if king_safety(apply_move(view, move, self.side), self.side, self.possibility).exposed:
+                return "king_exposed"
+        if self.particles is not None and self.particles.available:
+            if (self.particles.loss_probability(move) or 0.0) > self.book_loss:
+                return "p_loss"
+            if self._book_hang_weight(view, move) > self.book_hang:
+                return "hang"
+        return None
+
+    def _book_hang_weight(self, view: str, move: chess.Move) -> float:
+        """Particle weight where the moved piece can be taken badly (see ``_book_filter``)."""
+        enemy = not self.side
+        value = VALUES[view[move.from_square].lower()]
+        bad = 0.0
+        for particle in self._boards():
+            board = particle.board
+            board.push(move)
+            try:
+                to = move.to_square
+                attackers = board.attackers(enemy, to)
+                if attackers:
+                    cheapest = min(VALUES[board.piece_at(a).symbol().lower()] for a in attackers)
+                    if cheapest < value or not board.is_attacked_by(self.side, to):
+                        bad += particle.weight
+            finally:
+                board.pop()
+        return bad
 
     # ----- deep search (Dec 7 evening) ------------------------------------------------------
 
