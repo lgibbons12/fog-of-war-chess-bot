@@ -21,7 +21,9 @@ design plan and the Proposed ADR). Three switches on top of ``MistyAgent``:
   ``rewind_budget`` seconds before a full rebuild).
 - ``cautious``: for ``caution_moves`` of our moves after a full rebuild, use
   ``caution_lam`` in the rerank and, when no move is fully clean, keep only the roots
-  with the fewest possible king attackers.
+  with the fewest possible king attackers. ``caution_heavy_risk`` (if set) also drops
+  Q/R captures of a cheaper piece guarded on more than that weight while cautious;
+  ``caution_thin`` > 0 also makes the agent cautious while it has fewer boards than that.
 - ``rerank``: after search, take Misty's top ``top_k`` roots by its own
   score whose one-ply mean is within ``margin`` of the best and whose score
   is within ``margin`` too; choose the one minimizing
@@ -94,6 +96,7 @@ class HybridMistyAgent(MistyAgent):
                  rewind: int = 0, rewind_budget: float = 1.0,
                  cautious: bool = False, caution_moves: int = 8, caution_lam: float = 300.0,
                  diag: bool = False,
+                 caution_heavy_risk: float | None = None, caution_thin: int = 0,
                  **misty_kwargs):
         self.random_ties = random_ties
         self.tie_rng: random.Random | None = None
@@ -115,6 +118,8 @@ class HybridMistyAgent(MistyAgent):
         self.cautious = cautious
         self.caution_moves = caution_moves
         self.caution_lam = caution_lam
+        self.caution_heavy_risk = caution_heavy_risk
+        self.caution_thin = caution_thin
         self.caution_left = 0
         self.cautious_now = False
         self._last_rebuilds = 0
@@ -191,6 +196,12 @@ class HybridMistyAgent(MistyAgent):
             self.caution_left = self.caution_moves if rebuilds > self._last_rebuilds else max(0, self.caution_left - 1)
             self._last_rebuilds = rebuilds
             self.cautious_now = self.caution_left > 0
+            if not self.cautious_now and self.caution_thin:
+                # Also cautious while the boards are thin (fewer than caution_thin particles).
+                try:
+                    self.cautious_now = len(self.particles.particles()) < self.caution_thin
+                except Exception:
+                    self._component_failed("particles")
         else:
             self.cautious_now = False
         self.stats["cautious"] = self.cautious_now
@@ -308,7 +319,9 @@ class HybridMistyAgent(MistyAgent):
                     roots = [m for m in roots if exposure[m] == fewest]
                 if self.risk_pick:
                     roots = self._risk_filter(roots)
-        if self.heavy_guard:
+        if self.cautious_now and self.caution_heavy_risk is not None:
+            roots = self._heavy_filter(view, roots, self.caution_heavy_risk)
+        elif self.heavy_guard:
             roots = self._heavy_filter(view, roots)
         if self.spend_clock and not self.king_calm:
             threat = self._king_threat(view)
@@ -356,7 +369,8 @@ class HybridMistyAgent(MistyAgent):
         self.stats["risk_dropped"] = len(roots) - len(kept)
         return kept
 
-    def _heavy_filter(self, view: str, roots: list[chess.Move]) -> list[chess.Move]:
+    def _heavy_filter(self, view: str, roots: list[chess.Move],
+                      risk: float | None = None) -> list[chess.Move]:
         """Fix 2: drop Q/R captures of a cheaper piece onto squares the boards say are guarded."""
         boards = self._boards()
         if not boards or len(roots) < 2:
@@ -378,7 +392,7 @@ class HybridMistyAgent(MistyAgent):
                             guarded += particle.weight
                     finally:
                         board.pop()
-                risky = guarded > self.heavy_risk
+                risky = guarded > (self.heavy_risk if risk is None else risk)
             if not risky:
                 kept.append(move)
         if not kept:
