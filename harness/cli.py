@@ -42,6 +42,9 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--precision", type=float, default=0.05,
                         help="CI rule: stop as 'about even' when the half-width is at most this")
     parser.add_argument("--progress-every", type=int, default=10, help="print a progress line every N pairs")
+    parser.add_argument("--lenient", action="store_true",
+                        help="arena-like error handling: an agent's component failures switch that component "
+                             "off and other agent exceptions score a loss (default: strict, abort on any error)")
     args = parser.parse_args(argv)
     rule = None if args.stop == "none" else StopRule(
         args.stop, args.min_pairs, args.s0, args.s1, args.alpha, args.beta, args.z, args.precision)
@@ -56,7 +59,7 @@ def main(argv: list[str] | None = None) -> None:
         replay_dir = os.path.join(args.save_replays, f"seed{seed}") if args.save_replays else None
         started = time.perf_counter()
         batch = run_match_pairs(args.agent_a, args.agent_b, args.pairs, seed,
-                                args.workers, args.max_plies, replay_dir,
+                                args.workers, args.max_plies, replay_dir, strict=not args.lenient,
                                 stop=rule, on_pair=progress)
         wall += time.perf_counter() - started
         write_jsonl(batch, os.path.join(args.summary, f"{args.agent_a}_vs_{args.agent_b}_seed{seed}.jsonl"))

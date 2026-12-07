@@ -68,11 +68,12 @@ def main() -> None:
     agent_a, agent_b = os.environ["FOW_A"], os.environ["FOW_B"]
     seed, lo, hi = int(os.environ["FOW_SEED"]), int(os.environ["FOW_LO"]), int(os.environ["FOW_HI"])
     workers, max_plies = int(os.environ["FOW_WORKERS"]), int(os.environ["FOW_MAX_PLIES"])
+    strict = os.environ.get("FOW_STRICT", "1") != "0"
     tasks = []
     for pair in range(lo, hi):
         seed_a, seed_b = pair_seeds(seed, pair)
         for a_color in ("white", "black"):
-            tasks.append((agent_a, agent_b, pair, a_color, seed_a, seed_b, max_plies, None, True))
+            tasks.append((agent_a, agent_b, pair, a_color, seed_a, seed_b, max_plies, None, strict))
     lines = []
     play_started = time.time()
     def consume(results) -> None:
