@@ -17,6 +17,11 @@ design plan and the Proposed ADR). Three switches on top of ``MistyAgent``:
   (including empty), top it up with up to ``refill_max`` distinct particle
   boards, so Misty never drops to its observation-only fallback while the
   particle tracker has boards.
+- ``rewind`` (k > 0): use ``RewindTracker`` (replay from up to k older snapshots within
+  ``rewind_budget`` seconds before a full rebuild).
+- ``cautious``: for ``caution_moves`` of our moves after a full rebuild, use
+  ``caution_lam`` in the rerank and, when no move is fully clean, keep only the roots
+  with the fewest possible king attackers.
 - ``rerank``: after search, take Misty's top ``top_k`` roots by its own
   score whose one-ply mean is within ``margin`` of the best and whose score
   is within ``margin`` too; choose the one minimizing
@@ -65,6 +70,7 @@ from bot.misty_belief import _World
 from bot.move_prior import FeaturePrior
 from bot.particles import MODELS, ParticleTracker
 from bot.possibility import PossibilityTracker
+from bot.rewind_particles import RewindTracker
 from bot.safety import VALUES, apply_move, attackers_of, king_safety
 from referee import position_key
 
@@ -83,7 +89,10 @@ class HybridMistyAgent(MistyAgent):
                  heavy_guard: bool = False, heavy_risk: float = 0.25,
                  risk_pick: bool = False, risk_slack: float = 0.02,
                  king_calm: bool = False, threat_level: float = 0.05,
-                 spend_clock: bool = False, random_ties: bool = False, **misty_kwargs):
+                 spend_clock: bool = False, random_ties: bool = False,
+                 rewind: int = 0, rewind_budget: float = 1.0,
+                 cautious: bool = False, caution_moves: int = 8, caution_lam: float = 300.0,
+                 **misty_kwargs):
         self.random_ties = random_ties
         self.tie_rng: random.Random | None = None
         super().__init__(side, base, increment, seed, strict, **misty_kwargs)
@@ -101,6 +110,12 @@ class HybridMistyAgent(MistyAgent):
         self.refill_below = refill_below
         self.refill_max = refill_max
         self.refills = 0
+        self.cautious = cautious
+        self.caution_moves = caution_moves
+        self.caution_lam = caution_lam
+        self.caution_left = 0
+        self.cautious_now = False
+        self._last_rebuilds = 0
         self.keep = keep
         self.top_k = top_k
         self.margin = margin
@@ -111,7 +126,9 @@ class HybridMistyAgent(MistyAgent):
         self.prior: FeaturePrior | None = FeaturePrior(side) if (prefilter or rerank) else None
         extra_rng = random.Random(self.rng.getrandbits(64))
         self.particles: ParticleTracker | None = (
-            ParticleTracker(side, n, MODELS["uniform"](), extra_rng, strict=strict, recovery="reexpand")
+            (RewindTracker(side, n, MODELS["uniform"](), extra_rng, strict=strict, recovery="reexpand",
+                           k=rewind, budget=rewind_budget) if rewind else
+             ParticleTracker(side, n, MODELS["uniform"](), extra_rng, strict=strict, recovery="reexpand"))
             if (rerank or refill or heavy_guard or risk_pick or king_calm) else None)
         if random_ties:
             self.tie_rng = random.Random(self.rng.getrandbits(64))
@@ -157,6 +174,15 @@ class HybridMistyAgent(MistyAgent):
     def _select(self, remaining: float) -> chess.Move:
         self._reset_stats()
         self.danger = False
+        if self.cautious and self.particles is not None:
+            # Extra caution for ``caution_moves`` of our moves after a full rebuild of the boards.
+            rebuilds = self.particles.regenerations
+            self.caution_left = self.caution_moves if rebuilds > self._last_rebuilds else max(0, self.caution_left - 1)
+            self._last_rebuilds = rebuilds
+            self.cautious_now = self.caution_left > 0
+        else:
+            self.cautious_now = False
+        self.stats["cautious"] = self.cautious_now
         if self.particles is not None and remaining < TIME_GUARD_SECONDS:
             print(f"hybrid: particles off at ply {self.ply}: time_guard", file=sys.stderr, flush=True)
             self.particles = None
@@ -217,11 +243,12 @@ class HybridMistyAgent(MistyAgent):
     def _filter_roots(self, view: str, moves: list[chess.Move],
                       roots: list[chess.Move]) -> list[chess.Move]:
         """Guard, then (optionally) the prior pre-filter. Never returns an empty list."""
+        exposure: dict[chess.Move, int] = {}
         if self.possibility is not None:
             try:
-                clean = [m for m in roots
-                         if not king_safety(apply_move(view, m, self.side), self.side,
-                                            self.possibility).exposed]
+                exposure = {m: len(king_safety(apply_move(view, m, self.side), self.side,
+                                               self.possibility).exposed) for m in roots}
+                clean = [m for m in roots if exposure[m] == 0]
             except Exception:
                 self._component_failed("possibility")
                 clean = []
@@ -231,6 +258,9 @@ class HybridMistyAgent(MistyAgent):
                 roots = clean
             else:
                 self.stats["no_clean"] = True
+                if self.cautious_now and exposure:
+                    fewest = min(exposure.values())
+                    roots = [m for m in roots if exposure[m] == fewest]
                 if self.risk_pick:
                     roots = self._risk_filter(roots)
         if self.heavy_guard:
@@ -445,7 +475,8 @@ class HybridMistyAgent(MistyAgent):
                     p_loss = self.particles.loss_probability(move) or 0.0
                 except Exception:
                     self._component_failed("particles")
-            keyed.append((self.lam * p_loss - self.beta * prior[move], rank, move))
+            lam = self.caution_lam if self.cautious_now else self.lam
+            keyed.append((lam * p_loss - self.beta * prior[move], rank, move))
         move = min(keyed)[2]
         self.stats["rerank_changed"] = move != result.move
         return move

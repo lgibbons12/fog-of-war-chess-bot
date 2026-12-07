@@ -68,6 +68,9 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     "hybrid_prefilter": partial(HybridMistyAgent, prefilter=True),
     "hybrid_rerank": partial(HybridMistyAgent, rerank=True),
     "hybrid_rerank_refill": partial(HybridMistyAgent, rerank=True, refill=True),
+    # On top of hybrid_rerank_refill (Dec 7 evening test; experimental).
+    "hrr_rewind": partial(HybridMistyAgent, rerank=True, refill=True, rewind=10, rewind_budget=1.0),
+    "hrr_cautious": partial(HybridMistyAgent, rerank=True, refill=True, cautious=True),
     # Arena-loss fixes on top of the rerank variant (Dec 7 afternoon test; experimental).
     "fix_heavy": partial(HybridMistyAgent, rerank=True, heavy_guard=True),
     "fix_risk": partial(HybridMistyAgent, rerank=True, risk_pick=True),
