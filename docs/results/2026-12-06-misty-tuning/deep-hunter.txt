@@ -1,0 +1,13 @@
+misty_deep vs hunter: 8 pairs per seed, seeds [2, 3]
+  seed 2: 0.406  [0.208, 0.641]  W/D/L 6/1/9
+  seed 3: 0.469  [0.255, 0.694]  W/D/L 7/1/8
+W/D/L (A): 13/2/17  (32 games)
+Pooled (A): 0.438  95% CI [0.282, 0.607]
+  A as white: 0.375  [0.185, 0.614]  n=16
+  A as black: 0.500  [0.280, 0.720]  n=16
+Reasons:
+     30  King capturable
+      2  Threefold repetition
+Mean plies: 50.0
+Think (A): mean 127.857 ms/move, max 211.411 ms
+Throughput: 1.09 games/s (29.5 s, 4 workers)

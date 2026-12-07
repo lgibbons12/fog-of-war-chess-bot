@@ -229,6 +229,16 @@ OOM message alone is not enough.
 Validation games do not count toward Elo. Timeouts and OOM in rated games are
 losses.
 
+## Misty experiment
+
+`bash scripts/package.sh misty` builds `dist/bot.zip` with the Misty-derived agent and a pooled profile fitted offline to public arena replays. `misty_core` uses the same clock management and search with scouting disabled. `misty_fixed` runs the core with a 0.20-second move budget for comparison.
+
+For a local game with a known opponent, run `python3 -u -m bot.protocol --agent misty --opponent-team TEAM_ID --opponent-version VERSION`. Unseen versions use the pooled profile. Add `--scout-profile PATH` to select another fitted profile. Arena games use the bundled pooled profile because the protocol supplies only color and time control.
+
+See the [Misty experiment results](docs/results/2026-12-06-misty/README.md) for the replay collection, local matches and referee checks.
+
+The fixed-clock tuning pass provides three package variants. `misty_coverage` prioritizes retaining hidden positions. `misty_deep` spends search time on longer tactical lines. `misty_combined` uses both. Pass a ZIP path as the second argument to `scripts/package.sh` and as the first argument to `scripts/check_package.sh` to keep each build separate. [Tuning results and commands](docs/results/2026-12-06-misty-tuning/README.md)
+
 ## Neural starter
 
 For the experimental observation-history transformer, replay trainer, and

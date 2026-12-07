@@ -1,0 +1,4 @@
+1-0: King capturable; 24 plies; /var/folders/hf/9k3d2dbd4cn75knbn_tm2wm40000gn/T/tmp.AQhLS29Xbm/white.json
+  bot as white: 1-0 King capturable
+0-1: King capturable; 25 plies; /var/folders/hf/9k3d2dbd4cn75knbn_tm2wm40000gn/T/tmp.AQhLS29Xbm/black.json
+  bot as black: 0-1 King capturable

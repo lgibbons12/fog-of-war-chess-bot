@@ -1,0 +1,20 @@
+[
+  {
+    "failed_side": null,
+    "final_clock_ms": 2715.0249999999996,
+    "maximum_charged_think_ms": 37.26499999999988,
+    "minimum_pre_move_clock_ms": 1452.798,
+    "moves": 55,
+    "normal_termination": true,
+    "path": "replays/misty-clock/short-clock.json",
+    "plies": 109,
+    "reason": "King capturable",
+    "result": "0-1",
+    "side": "white",
+    "time_control": {
+      "baseSeconds": 1.5,
+      "incrementSeconds": 0.025
+    },
+    "verified_legal": true
+  }
+]

@@ -57,3 +57,5 @@ File name: `NNNN-short-kebab-title.md`, numbered in order and never reused. Copy
 | [0022](0022-hold-out-recent-games.md) | Score opponent models on the most recent games, not on held-out teams | Accepted | 4 | Liam |
 | [0023](0023-v2-feature-model-not-shipped.md) | Don't upload the v2 feature opponent model: it fails the gate and doesn't improve arena beliefs | Accepted | 4 | Claude Code, accepted by Liam |
 | [0024](0024-move-choice-prior.md) | Add an arena-fitted move-choice prior to our own move ranking (Step 4b) | Accepted | 4b | Claude Code, accepted by Liam |
+| [0025](0025-misty-core-experiment.md) | Run Misty as an independent arena candidate | Proposed | Misty experiment | Codex |
+| [0026](0026-misty-coverage-depth.md) | Tune Misty belief coverage and tactical depth separately | Proposed | Misty experiment | Codex |

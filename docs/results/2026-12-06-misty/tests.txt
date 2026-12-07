@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.1, pytest-8.0.0, pluggy-1.4.0
+rootdir: /Users/jjdetweiler/Desktop/6.7980/fog-of-war-chess-bot
+plugins: anyio-4.11.0
+collected 97 items
+
+tests/test_determinism.py ..                                             [  2%]
+tests/test_equivalence.py .                                              [  3%]
+tests/test_leakage.py ...                                                [  6%]
+tests/test_misty_agent.py ...                                            [  9%]
+tests/test_misty_belief.py ...                                           [ 12%]
+tests/test_misty_search.py ......                                        [ 18%]
+tests/test_move_prior.py .....                                           [ 23%]
+tests/test_opponent_model.py .........                                   [ 32%]
+tests/test_particle_agent.py ........                                    [ 41%]
+tests/test_particles.py .............                                    [ 54%]
+tests/test_possibility.py ..........                                     [ 64%]
+tests/test_protocol.py ...                                               [ 68%]
+tests/test_safety.py ..............                                      [ 82%]
+tests/test_scout_opponents.py ..                                         [ 84%]
+tests/test_soundness.py .                                                [ 85%]
+tests/test_tracker.py .                                                  [ 86%]
+test_uniform_random.py .............                                     [100%]
+
+======================== 97 passed in 167.70s (0:02:47) ========================
