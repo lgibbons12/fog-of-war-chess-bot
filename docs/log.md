@@ -556,3 +556,9 @@ Spec `docs/step-4b-move-prior.md` (Approved by Liam), ADR 0024 (Accepted). ADR 0
 Verified the official active-version record across 822 games, ran two local 24-game matches and tested Misty on 336 NeuMan decisions against three named opponents. The largest observed king-safety deficit occurred against In Pawn Sight. [Data and reproduction commands](results/2026-12-06-arena-field/README.md)
 
 The follow-up tested two observation-only filters on the same choices and on 12 additional games. The conservative filter preserved all four prior saves and corrected four of nine target mistakes. [Results and scored moves](results/2026-12-06-misty-defense/README.md)
+
+## Hybrid Misty and board refill (2026-12-07)
+
+Branch `hybrid-refill-dec7`: β 10 Part B merged with PR 3 (Misty), then `HybridMistyAgent` (`bot/agents/hybrid_misty_agent.py`), which adds β 10's particle tracker to Misty: a worst-case king guard, a top-3 rerank by the move prior, and a refill of Misty's board list from particles when it runs low. Also the arena-loss fix switches (`fix_*`), a rewind tracker (`hrr_rewind`, `hrr_cautious`, untested), and stderr diagnostics (`bot/diag.py`, `scripts/parse_diag.py`) for `hybrid_rerank_refill_diag` (arena v6) and `particle_ev100_prior10_diag` (arena v5).
+
+**Verified** `hybrid_rerank_refill` scored 0.787 [0.726, 0.839] over 200 games against `particle_ev100_prior10`, and `fix_all_refill` 0.740 over 50 games against Misty. Without the refill, the best hybrid (`hybrid_rerank`) scored 0.560 against Misty over 400 games. See [hybrid design](results/2026-12-07-hybrid-design/README.md), [misty fixes](results/2026-12-07-misty-fixes/README.md) and [arena loss analysis](results/2026-12-07-arena-loss-analysis/README.md). No ADR yet.

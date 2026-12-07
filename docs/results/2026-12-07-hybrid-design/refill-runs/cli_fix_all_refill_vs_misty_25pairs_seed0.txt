@@ -1,0 +1,12 @@
+fix_all_refill vs misty: 25 pairs per seed, seeds [0]
+  seed 0: 0.740  [0.604, 0.841]  W/D/L 32/10/8
+W/D/L (A): 32/10/8  (50 games)
+Score (A): 0.740  95% CI [0.604, 0.841]
+  A as white: 0.780  [0.587, 0.898]  n=25
+  A as black: 0.700  [0.504, 0.843]  n=25
+Reasons:
+     40  King capturable
+     10  Threefold repetition
+Mean plies: 80.0
+Think (A): mean 2581.895 ms/move, max 4561.815 ms
+Throughput: 0.03 games/s (1992.4 s, 4 workers)

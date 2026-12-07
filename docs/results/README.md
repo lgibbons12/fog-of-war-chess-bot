@@ -25,3 +25,6 @@ Replays and large binaries do not go here (`replays/` is gitignored). Keep each 
 | [2026-12-06-misty-tuning](2026-12-06-misty-tuning/README.md) | Misty experiment | Equal-clock belief and depth comparisons, paired matches, and separate candidate ZIP checks |
 | [2026-12-06-arena-field](2026-12-06-arena-field/README.md) | Misty evaluation | 822 official NeuMan games, paired local matches and 336 decisions from three arena matchups |
 | [2026-12-06-misty-defense](2026-12-06-misty-defense/README.md) | Misty evaluation | Two hidden-attacker filters on frozen choices and 12 additional arena games |
+| [2026-12-07-arena-loss-analysis](2026-12-07-arena-loss-analysis/README.md) | Misty evaluation | Every NeuMan v3 (Misty) arena loss: 34 of 39 decided after the board list emptied |
+| [2026-12-07-hybrid-design](2026-12-07-hybrid-design/README.md) | Hybrid | Misty + particle tracker: guard, pre-filter, top-3 rerank, board refill (`hybrid_rerank_refill`, arena v6) |
+| [2026-12-07-misty-fixes](2026-12-07-misty-fixes/README.md) | Hybrid | Arena-loss fixes as switches (`fix_*`), without and with the refill |
