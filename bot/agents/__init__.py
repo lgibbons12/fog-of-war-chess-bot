@@ -85,6 +85,8 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     "fix_all_refill": partial(HybridMistyAgent, rerank=True, refill=True, heavy_guard=True, risk_pick=True,
                               king_calm=True, random_ties=True, spend_clock=True,
                               max_seconds=4.5, max_expansions=800, search_worlds=16),
+    # hybrid_rerank_refill plus stderr diagnostics (bot/diag.py); plays the same.
+    "hybrid_rerank_refill_diag": partial(HybridMistyAgent, rerank=True, refill=True, diag=True),
     "misty_clock_arena": partial(MistyAgent, use_profile=False, clock_target=0.40,
                                  coverage_priority=True, depth_priority=True),
 }

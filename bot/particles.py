@@ -155,6 +155,8 @@ class ParticleTracker:
         self.resamples = 0
         self.dropped = 0
         self.last_update_seconds = 0.0
+        self.last_raw = 1                   # diagnostics: boards right after the last advance
+        self.last_recovery_boards = -1      # diagnostics: boards the last recovery produced
 
     # ----- public queries -------------------------------------------------
 
@@ -217,6 +219,7 @@ class ParticleTracker:
         else:
             self._filter(obs)
         self._history.append((obs, ply, our_last_move))
+        self.last_raw = len(self._particles)
         if not self._particles:
             if had_particles:
                 self.depletions += 1
@@ -261,6 +264,7 @@ class ParticleTracker:
                 self._particles = self._systematic(self._particles, cap)
             prev_obs = obs
         self.reexpansions += 1
+        self.last_recovery_boards = len(self._particles)
         return True
 
     def _apply_our_move(self, move: chess.Move | None) -> None:
@@ -507,6 +511,7 @@ class ParticleTracker:
             if key not in found:
                 found[key] = Particle(board, 1.0)
         self._particles = list(found.values())
+        self.last_recovery_boards = len(self._particles)
         self._normalize()
         if self._particles:
             self.regenerations += 1

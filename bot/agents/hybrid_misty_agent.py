@@ -68,6 +68,7 @@ import chess
 from bot.agents.misty_agent import MistyAgent
 from bot.misty_belief import _World
 from bot.move_prior import FeaturePrior
+from bot import diag as diag_module
 from bot.particles import MODELS, ParticleTracker
 from bot.possibility import PossibilityTracker
 from bot.rewind_particles import RewindTracker
@@ -92,6 +93,7 @@ class HybridMistyAgent(MistyAgent):
                  spend_clock: bool = False, random_ties: bool = False,
                  rewind: int = 0, rewind_budget: float = 1.0,
                  cautious: bool = False, caution_moves: int = 8, caution_lam: float = 300.0,
+                 diag: bool = False,
                  **misty_kwargs):
         self.random_ties = random_ties
         self.tie_rng: random.Random | None = None
@@ -134,6 +136,11 @@ class HybridMistyAgent(MistyAgent):
             self.tie_rng = random.Random(self.rng.getrandbits(64))
         self._reset_stats()
         self.off: list[str] = []
+        self.diag = diag                     # stderr diagnostics (bot/diag.py), read-only
+        self.probe = diag_module.ObservationProbe(side) if diag else None
+        if diag:
+            diag_module.emit("DIAGV", [f"v={diag_module.VERSION}", "agent=hybrid",
+                                       f"side={'w' if side else 'b'}"])
 
     def _reset_stats(self) -> None:
         self.stats = {"guard_applied": False, "guard_dropped": 0, "prefilter_dropped": 0,
@@ -165,9 +172,13 @@ class HybridMistyAgent(MistyAgent):
             except Exception:
                 self._component_failed("prior")
         if self.particles is not None:
+            if self.probe is not None:
+                self.probe.before(self.particles, obs, self.ply)
             try:
                 self.particles.on_observation(obs, self.ply, self.last_move, self.possibility,
                                               self.tracker.rights)
+                if self.probe is not None:
+                    self.probe.after(self.particles, obs, self.ply)
             except Exception:
                 self._component_failed("particles")
 
@@ -187,7 +198,41 @@ class HybridMistyAgent(MistyAgent):
             print(f"hybrid: particles off at ply {self.ply}: time_guard", file=sys.stderr, flush=True)
             self.particles = None
             self.off.append("particles")
-        return super()._select(remaining)
+        move = super()._select(remaining)
+        if self.diag:
+            self._print_diag(remaining, move)
+        return move
+
+    def _print_diag(self, remaining: float, move: chess.Move) -> None:
+        """One ``HDIAG`` line per decision (see bot/diag.py and scripts/parse_diag.py). Never raises.
+
+        Read-only apart from wall time (~1 ms for p_loss of the played move, after it is chosen).
+        """
+        try:
+            d = self.last_decision or {}
+            tracker = self.particles
+            n, top, ent = diag_module.particle_health(tracker)
+            p_loss = -1.0
+            if tracker is not None and tracker.available:
+                p_loss = tracker.loss_probability(move) or 0.0
+            fields = [
+                f"p={self.ply}", f"m={move.uci()}", f"L={d.get('legal_moves', -1)}",
+                f"R={d.get('search_roots', -1)}", f"w={d.get('belief_worlds', -1)}",
+                f"bd={int(bool(d.get('belief_depleted')))}", f"rf={d.get('refilled', 0)}",
+                f"rft={self.refills}", f"gd={d.get('guard_dropped', 0)}",
+                f"rc={int(bool(d.get('rerank_changed')))}",
+                f"n={n}", f"t={top:.3f}", f"H={ent:.2f}",
+                f"d={getattr(tracker, 'depletions', -1)}", f"x={getattr(tracker, 'reexpansions', -1)}",
+                f"g={getattr(tracker, 'regenerations', -1)}", f"pl={p_loss:.3f}",
+                f"sd={d.get('search_depth', 0)}", f"se={d.get('search_expansions', 0)}",
+                f"bud={1000 * d.get('budget_seconds', 0):.0f}",
+                f"dt={1000 * d.get('decision_seconds', 0):.0f}", f"c={remaining:.1f}",
+            ]
+            if self.off:
+                fields.append("off=" + ",".join(self.off))
+            diag_module.emit("HDIAG", fields)
+        except Exception:
+            pass
 
     # ----- hooks ------------------------------------------------------------------------------
 
