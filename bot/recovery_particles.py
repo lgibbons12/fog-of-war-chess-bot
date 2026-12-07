@@ -50,6 +50,8 @@ class RecoveryTracker(ParticleTracker):
                  ladder_base: int = 128, ladder_max: int = 1024, enough: int = 8,
                  history_depths: tuple[int, ...] = (0,), history_draws: int = 64,
                  move_p: float = 0.15, history_weights: bool = True, history_forced: bool = True,
+                 learned: bool = False, topup: bool = False, topup_below: int = 32, topup_share: float = 0.2,
+                 topup_budget: float = 0.5,
                  aux_seed: int = 0, **kwargs):
         kwargs.setdefault("recovery", "reexpand")
         super().__init__(*args, **kwargs)
@@ -65,6 +67,17 @@ class RecoveryTracker(ParticleTracker):
         self.move_p = move_p
         self.history_weights = history_weights
         self.history_forced = history_forced
+        self.learned = None
+        if learned:
+            from bot.rebuild_prior import RebuildPrior
+            self.learned = RebuildPrior()
+        self.topup = topup
+        self.topup_below = topup_below
+        self.topup_share = topup_share
+        self.topup_budget = topup_budget
+        self.topups = 0
+        self.topup_added = 0
+        self.topup_seconds: list[float] = []
         self.aux_rng = random.Random(aux_seed)
         keep = max(LADDER + tuple(history_depths)) + 1
         self._keep = keep
@@ -92,13 +105,15 @@ class RecoveryTracker(ParticleTracker):
         for sq, ch in enumerate(obs):
             if ch != "?":
                 self._seen[sq] = ply
-        if (self.history or self.ladder_fill) and possibility is not None:
+        if (self.history or self.ladder_fill or self.topup) and possibility is not None:
             # The possibility tracker has already processed obs (ParticleTracker contract).
             _track_entries(possibility, ply)
             self._poss[ply] = (copy.deepcopy(possibility), obs, our_rights, list(self._seen))
             for old in [p for p in self._poss if p < ply - self._keep]:
                 del self._poss[old]
         super().on_observation(obs, ply, our_last_move, possibility, our_rights)
+        if self.topup and 0 < len(self._particles) < self.topup_below and ply in self._poss:
+            self._top_up(ply)
 
     def _resample(self, obs: str) -> None:
         if self.ladder and self._particles:
@@ -129,6 +144,34 @@ class RecoveryTracker(ParticleTracker):
         finally:
             self._deadline = float("inf")
             self.recovery_seconds.append(time.perf_counter() - started)
+
+    def _top_up(self, ply: int) -> None:
+        """Add fresh history-weighted boards (up to ``n`` in all) when the set is thin.
+
+        Survivors keep ``1 - topup_share`` of the mass, the new boards share
+        ``topup_share`` evenly. Every new board matches the current observation.
+        Runs after resampling, so the set never exceeds ``n`` here.
+        """
+        started = time.perf_counter()
+        self._deadline = started + self.topup_budget
+        try:
+            poss, obs, rights, seen = self._poss[ply]
+            keys = {particle_key(p.board) for p in self._particles}
+            fresh = [p for p in self._weighted_draw(poss, obs, ply, rights, seen, self.n - len(self._particles))
+                     if particle_key(p.board) not in keys]
+        finally:
+            self._deadline = float("inf")
+        if fresh:
+            for p in self._particles:
+                p.weight *= 1.0 - self.topup_share
+            for p in fresh:
+                p.weight = self.topup_share / len(fresh)
+            self._particles += fresh
+            self.topups += 1
+            self.topup_added += len(fresh)
+        spent = time.perf_counter() - started
+        self.topup_seconds.append(spent)
+        self.last_update_seconds += spent
 
     def _replay(self, particles: list[Particle], prev_obs: str, steps, cap: int) -> list[Particle]:
         """Replay ``steps`` (log entries) from ``particles``; returns survivors ([] on death or timeout)."""
@@ -232,6 +275,17 @@ class RecoveryTracker(ParticleTracker):
             weights = [_square_weights(h, self.move_p) for h in poss.hyps]
         else:
             weights = [{sq: 1.0 for sq in chess.scan_forward(h.squares)} for h in poss.hyps]
+        learned_p = None
+        if self.learned is not None:
+            learned_p = self.learned.p[self.learned.bucket(ply)]
+            from bot.rebuild_prior import TYPES, _origins
+            for i, h in enumerate(poss.hyps):
+                origins = _origins(h.types)
+                for sq in list(weights[i]):
+                    rel = sq if enemy == chess.WHITE else chess.square_mirror(sq)
+                    m = sum(learned_p[o][TYPES.index(t)][rel] for o in origins for t in h.types)
+                    weights[i][sq] *= m
+        self._type_probs = (learned_p, enemy, poss.hyps) if learned_p is not None else None
         forced = _forced_squares(base, visible_enemy, obs, self.side) if self.history_forced else ()
         turn = chess.WHITE if ply % 2 == 0 else chess.BLACK
         back = 0 if enemy == chess.WHITE else 7
@@ -266,6 +320,21 @@ class RecoveryTracker(ParticleTracker):
             p.weight = 1.0 / len(boards)
         return boards
 
+    def _pick_type(self, types, square: int) -> str:
+        """Uniform over ``types``, or (with ``learned``) weighted by the table at ``square`` (5% floor)."""
+        ordered = sorted(types)
+        tp = getattr(self, "_type_probs", None)
+        if tp is None or len(ordered) == 1:
+            return self.rng.choice(ordered)
+        from bot.rebuild_prior import TYPES, _origins
+        probs, enemy, _ = tp
+        rel = square if enemy == chess.WHITE else chess.square_mirror(square)
+        origins = _origins(frozenset(types))
+        w = [sum(probs[o][TYPES.index(t)][rel] for o in origins) for t in ordered]
+        total = sum(w) or 1.0
+        w = [0.95 * x / total + 0.05 / len(ordered) for x in w]
+        return self.rng.choices(ordered, w)[0]
+
     def _draw_weighted(self, base, hyps, visible_enemy, enemy, weights, forced=()) -> FowBoard | None:
         """One assignment of hypotheses to squares and types, or None.
 
@@ -290,7 +359,7 @@ class RecoveryTracker(ParticleTracker):
             i = self.rng.choices(cands, [weights[i].get(sq, 1e-9) for i in cands])[0]
             used.add(i)
             taken.add(sq)
-            kinds[i] = want if want != "?" else self.rng.choice(sorted(hyps[i].types))
+            kinds[i] = want if want != "?" else self._pick_type(hyps[i].types, sq)
             board.set_piece_at(sq, chess.Piece(SYMBOL_TYPES[kinds[i]], enemy))
         for i, h in enumerate(hyps):
             if i in used:
@@ -300,7 +369,7 @@ class RecoveryTracker(ParticleTracker):
                 return None
             square = self.rng.choices(squares, [weights[i].get(sq, 1e-9) for sq in squares])[0]
             taken.add(square)
-            kinds[i] = self.rng.choice(sorted(h.types))
+            kinds[i] = self._pick_type(h.types, square)
             board.set_piece_at(square, chess.Piece(SYMBOL_TYPES[kinds[i]], enemy))
         if sum(k == "K" for k in kinds.values()) != 1:
             return None

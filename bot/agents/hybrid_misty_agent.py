@@ -22,6 +22,9 @@ design plan and the Proposed ADR). Three switches on top of ``MistyAgent``:
 - ``history_rebuild``: use ``RecoveryTracker(history=True)``: after a failed step-back,
   rebuild from the possibility supports with history weights and forced squares
   (Dec 7 rebuild study) instead of uniformly.
+- ``topup``: as ``history_rebuild`` plus the learned placement table, and top the
+  particle set back up to ``n`` (fresh boards share 20% of the mass) whenever it
+  drops below 32 boards, not only when it empties.
 - ``cautious``: for ``caution_moves`` of our moves after a full rebuild, use
   ``caution_lam`` in the rerank and, when no move is fully clean, keep only the roots
   with the fewest possible king attackers. ``caution_heavy_risk`` (if set) also drops
@@ -97,7 +100,7 @@ class HybridMistyAgent(MistyAgent):
                  risk_pick: bool = False, risk_slack: float = 0.02,
                  king_calm: bool = False, threat_level: float = 0.05,
                  spend_clock: bool = False, random_ties: bool = False,
-                 rewind: int = 0, rewind_budget: float = 1.0, history_rebuild: bool = False,
+                 rewind: int = 0, rewind_budget: float = 1.0, history_rebuild: bool = False, topup: bool = False,
                  cautious: bool = False, caution_moves: int = 8, caution_lam: float = 300.0,
                  diag: bool = False,
                  caution_heavy_risk: float | None = None, caution_thin: int = 0,
@@ -138,7 +141,7 @@ class HybridMistyAgent(MistyAgent):
         extra_rng = random.Random(self.rng.getrandbits(64))
         self.particles: ParticleTracker | None = (
             (RecoveryTracker(side, n, MODELS["uniform"](), extra_rng, strict=strict, history=True, move_p=0.02,
-                             budget=1.0) if history_rebuild else
+                             budget=1.0, learned=topup, topup=topup) if (history_rebuild or topup) else
              RewindTracker(side, n, MODELS["uniform"](), extra_rng, strict=strict, recovery="reexpand",
                            k=rewind, budget=rewind_budget) if rewind else
              ParticleTracker(side, n, MODELS["uniform"](), extra_rng, strict=strict, recovery="reexpand"))
