@@ -227,13 +227,18 @@ class HybridMistyAgent(MistyAgent):
 
     # ----- component bookkeeping -------------------------------------------------------------
 
-    def _component_failed(self, name: str) -> None:
-        """Switch one extra component off for the rest of the game (re-raise in strict mode)."""
+    def _component_failed(self, name: str, off: object = None) -> None:
+        """Switch one extra component off for the rest of the game (re-raise in strict mode).
+
+        ``off`` is the value that means "disabled" for that attribute. Object components use
+        None; numeric weights must pass 0.0, because code that compares them with numbers
+        (``self.hidden_danger <= 0.0``) would raise on None every move from then on.
+        """
         if self.strict:
             raise
         traceback.print_exc(file=sys.stderr)
         print(f"hybrid: {name} off at ply {self.ply}", file=sys.stderr, flush=True)
-        setattr(self, name, None)
+        setattr(self, name, off)
         self.off.append(name)
 
     def observe(self, obs: str) -> None:
@@ -753,7 +758,9 @@ class HybridMistyAgent(MistyAgent):
                 danger = [d + self.king_look * king_lookahead(view, m, self.side, self.possibility)[1]
                           for d, m in zip(danger, roots)]
         except Exception:
-            self._component_failed("hidden_danger")
+            # Both weights are numbers: switch them off with 0.0, never None (see _component_failed).
+            self._component_failed("hidden_danger", 0.0)
+            self.king_look = 0.0
             return scores, result.move
         adjusted = []
         for score, d in zip(scores, danger):
