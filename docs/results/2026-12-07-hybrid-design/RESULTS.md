@@ -48,7 +48,7 @@ Seed 2 and seed 1 of the last five matches were not run. AJ was asked whether to
 - **Next build:** the board refill. The blind phase is where nearly all of these losses happen.
 - **Don't ship any of these three to the arena yet.** None beats Misty against hunter or β 10.
 
-## ADR draft (number to be assigned; 0025–0027 already collide between branches)
+## ADR draft (now ADR 0036)
 
 **Title:** Hybrid Misty with a worst-case king filter: filter alone not adopted; top-3 rerank kept for further work.
 **Status:** Proposed. **Decided by:** Claude Code (AJ asked for the test).

@@ -57,9 +57,17 @@ File name: `NNNN-short-kebab-title.md`, numbered in order and never reused. Copy
 | [0022](0022-hold-out-recent-games.md) | Score opponent models on the most recent games, not on held-out teams | Accepted | 4 | Liam |
 | [0023](0023-v2-feature-model-not-shipped.md) | Don't upload the v2 feature opponent model: it fails the gate and doesn't improve arena beliefs | Accepted | 4 | Claude Code, accepted by Liam |
 | [0024](0024-move-choice-prior.md) | Add an arena-fitted move-choice prior to our own move ranking (Step 4b) | Accepted | 4b | Claude Code, accepted by Liam |
-| [0025](0025-prior-agent-implementation.md) | Prior agent implementation details; top-K reply check as the next variant | Proposed | 4b | Claude Code (variant requested by AJ) |
 | [0025](0025-misty-core-experiment.md) | Run Misty as an independent arena candidate | Proposed | Misty experiment | Codex |
 | [0026](0026-misty-coverage-depth.md) | Tune Misty belief coverage and tactical depth separately | Proposed | Misty experiment | Codex |
+| [0027](0027-misty-phase-clock.md) | Phase-aware Misty clock (opt-in `misty_clock`) | Accepted (opt-in candidate) | Misty experiment | Codex |
+| [0028](0028-prior-agent-implementation.md) | Prior agent implementation details; top-K reply check as the next variant (was a second 0025) | Proposed | 4b | Claude Code (variant requested by AJ) |
+| [0029](0029-history-constrained-rebuild.md) | Rebuild collapsed particles from history-weighted supports, not by rewinding further | Proposed | Hybrid | Claude Code |
 | [0030](0030-sequential-early-stopping.md) | Stop head-to-head matches early with an SPRT on pair scores (0.50 vs 0.60) | Proposed | tooling | Claude Code (asked for by AJ) |
 | [0031](0031-replay-quiz-prescreen.md) | Pre-screen variants with replay quizzes on real arena losses | Proposed | tooling | Claude Code (asked for by AJ) |
 | [0032](0032-deeper-hybrid-search.md) | Replace Misty's PCFR+ search in the hybrid with a two-core alpha-beta search over guessed boards | Proposed | Hybrid | Claude Code (approach approved by AJ) |
+| [0033](0033-b10-n128-not-adopted.md) | Don't raise the β = 10 agent to 128 particles on its own | Accepted (shelved by AJ) | 4b | Claude Code (experiment requested by AJ) |
+| [0034](0034-learned-rebuild-placement.md) | Draw full particle rebuilds from arena-learned placement weights (on in `hybrid_all`) | Proposed | Hybrid | Claude Code (idea requested by AJ) |
+| [0035](0035-danger-scout-particles.md) | Danger scout particles (was a second 0026) | Rejected (shelved by AJ) | 4 | Claude Code (idea by AJ) |
+| [0036](0036-hybrid-line-and-v7.md) | Hybrid Misty line: filter alone not adopted; refill baseline; ship `hybrid_all` as arena v7 | Proposed | Hybrid | AJ (uploads), Claude Code (write-up) |
+
+Numbering note (Dec 7): PR 3 (Misty) uses 0025 to 0027, so our second 0025 became 0028, the unnumbered history-rebuild draft 0029, and the side-branch drafts for 128 particles, the learned rebuild and danger scouts 0033 to 0035.

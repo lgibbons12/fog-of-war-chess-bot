@@ -532,10 +532,10 @@ Spec `docs/step-4b-move-prior.md` (Approved by Liam), ADR 0024 (Accepted). ADR 0
 
 ### Part B: prior agent code (Claude Code for AJ, 2026-12-06)
 
-- `ParticleAgent` takes `prior` (a `PRIORS` name) and `beta`. Registered `particle_ev100_prior{3,10,30}` (λ = 100, `features`). The implementation choices are in ADR 0025 (Proposed).
+- `ParticleAgent` takes `prior` (a `PRIORS` name) and `beta`. Registered `particle_ev100_prior{3,10,30}` (λ = 100, `features`). The implementation choices are in ADR 0028 (Proposed).
 - `tests/test_prior_agent.py` covers spec tests 1 and 4. Test 1 checks that β = 0 matches v1 over 20 games against hunter (seeds 0–9, both colors, 200-ply cap). For test 5, `particle_ev100_prior10` joins the protocol transcript test, plus a worker-count determinism test.
 - **Tests (verified):** Linux cloud container, `pytest tests test_uniform_random.py`: 94 passed, 653 subtests.
-- **Next:** the β sweep, one thread per β. Then the top-K reply-check variant (ADR 0025 item 5), after a spec amendment.
+- **Next:** the β sweep, one thread per β. Then the top-K reply-check variant (ADR 0028 item 5), after a spec amendment.
 
 ## Misty core experiment (2026-12-06)
 

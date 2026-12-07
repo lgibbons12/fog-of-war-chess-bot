@@ -89,7 +89,7 @@ This targets the 58% of Misty's losses that come from ignoring a hidden check (v
 | 4c | **Soft pre-filter by the move prior** (alternative to 4b, tested head to head against it): always keep captures, king escapes and moves out of attack, then keep only the top 10–15 other moves by the prior, so Misty searches deeper in the same time. A hard prior cut is not recommended, because the prior can't see material and would hide winning moves from the search. | 3 h + test | unknown | Typical positions have 30–40 legal moves, so search depth could roughly double (guess). |
 | 6 | Hidden-hanging penalty for the β 10 fallback | half a day | small | Only used when the search has no boards. |
 
-**Not now:** a trained gate; `moe_bot` (needs Stockfish); 128 particles (no gain, twice the time, ADR 0027); scouts on their own (better guesses but not better moves at λ = 100). Scouts could come back later as a source for refilling Misty's list, because they cover the hidden attackers Misty misses.
+**Not now:** a trained gate; `moe_bot` (needs Stockfish); 128 particles (no gain, twice the time, ADR 0033); scouts on their own (better guesses but not better moves at λ = 100). Scouts could come back later as a source for refilling Misty's list, because they cover the hidden attackers Misty misses.
 
 ## Test plan
 
@@ -126,6 +126,6 @@ Each gate gets an ADR (Proposed) and a results folder, per AGENTS.md.
 
 ## Note on the 128-particle and scout tests (for later)
 
-- 128 particles: even head to head with 64 (0.503), paired Δ vs hunter −0.012, about twice the think time. Not adopted (ADR 0027 draft, `/mnt/project-files/step4b-b10-n128/`).
+- 128 particles: even head to head with 64 (0.503), paired Δ vs hunter −0.012, about twice the think time. Not adopted (ADR 0033, `/mnt/project-files/step4b-b10-n128/`).
 - Scouts: cut "attacker missing from every guess" from 227 to 111 on our 712 arena games, but the bot's own bad picks barely moved unless λ rose to 300 (583 → 473). The game test was stopped early (`/mnt/project-files/step4b-b10-n128-scouts/`, `/mnt/project-files/scouts/`).
 - Revisit idea: use scouts as extra boards when refilling Misty's list.
