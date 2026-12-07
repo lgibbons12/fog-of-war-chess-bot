@@ -13,6 +13,10 @@ design plan and the Proposed ADR). Three switches on top of ``MistyAgent``:
   king moves, and moves of a piece that a visible or possible enemy piece
   attacks; fill the rest with the ``keep`` best other roots by the β=10
   feature prior. Order follows Misty's original root order.
+- ``refill``: when Misty's board list has fewer than ``refill_below`` worlds
+  (including empty), top it up with up to ``refill_max`` distinct particle
+  boards, so Misty never drops to its observation-only fallback while the
+  particle tracker has boards.
 - ``rerank``: after search, take Misty's top ``top_k`` roots by its own
   score whose one-ply mean is within ``margin`` of the best and whose score
   is within ``margin`` too; choose the one minimizing
@@ -27,6 +31,7 @@ rest of the game and Misty plays on.
 """
 from __future__ import annotations
 
+from collections import Counter
 import random
 import sys
 import time
@@ -35,10 +40,12 @@ import traceback
 import chess
 
 from bot.agents.misty_agent import MistyAgent
+from bot.misty_belief import _World
 from bot.move_prior import FeaturePrior
 from bot.particles import MODELS, ParticleTracker
 from bot.possibility import PossibilityTracker
 from bot.safety import apply_move, attackers_of, king_safety
+from referee import position_key
 
 # Below this many seconds the particle tracker is switched off (same as ParticleAgent).
 TIME_GUARD_SECONDS = 20.0
@@ -49,11 +56,16 @@ class HybridMistyAgent(MistyAgent):
 
     def __init__(self, side: chess.Color, base: float, increment: float, seed: int | None,
                  strict: bool = False, *, prefilter: bool = False, rerank: bool = False,
+                 refill: bool = False, refill_below: int = 8, refill_max: int = 64,
                  keep: int = 12, top_k: int = 3, margin: float = 0.2, score_margin: float = 0.5, lam: float = 100.0,
                  beta: float = 10.0, n: int = 64, **misty_kwargs):
         super().__init__(side, base, increment, seed, strict, **misty_kwargs)
         self.prefilter = prefilter
         self.rerank = rerank
+        self.refill = refill
+        self.refill_below = refill_below
+        self.refill_max = refill_max
+        self.refills = 0
         self.keep = keep
         self.top_k = top_k
         self.margin = margin
@@ -65,9 +77,9 @@ class HybridMistyAgent(MistyAgent):
         extra_rng = random.Random(self.rng.getrandbits(64))
         self.particles: ParticleTracker | None = (
             ParticleTracker(side, n, MODELS["uniform"](), extra_rng, strict=strict, recovery="reexpand")
-            if rerank else None)
+            if (rerank or refill) else None)
         self.stats = {"guard_applied": False, "guard_dropped": 0, "prefilter_dropped": 0,
-                      "rerank_changed": False, "rerank_candidates": 0}
+                      "rerank_changed": False, "rerank_candidates": 0, "refilled": 0}
         self.off: list[str] = []
 
     # ----- component bookkeeping -------------------------------------------------------------
@@ -102,7 +114,7 @@ class HybridMistyAgent(MistyAgent):
 
     def _select(self, remaining: float) -> chess.Move:
         self.stats = {"guard_applied": False, "guard_dropped": 0, "prefilter_dropped": 0,
-                      "rerank_changed": False, "rerank_candidates": 0}
+                      "rerank_changed": False, "rerank_candidates": 0, "refilled": 0}
         if self.particles is not None and remaining < TIME_GUARD_SECONDS:
             print(f"hybrid: particles off at ply {self.ply}: time_guard", file=sys.stderr, flush=True)
             self.particles = None
@@ -110,6 +122,45 @@ class HybridMistyAgent(MistyAgent):
         return super()._select(remaining)
 
     # ----- hooks ------------------------------------------------------------------------------
+
+    def _update_belief(self, deadline: float) -> bool:
+        """Misty's update, then (with ``refill``) top up a thin or empty board list from particles.
+
+        Particle boards agree with the current observation (ParticleTracker invariant), so
+        after Misty has processed every queued view they are valid worlds for its search
+        and for its exact tracking from here on. Repetition counts restart at 1 (a refilled
+        world may misjudge a threefold draw). Highest-weight particles first, deduplicated
+        by ``position_key``; no extra randomness.
+        """
+        timed_out = super()._update_belief(deadline)
+        if not self.refill or self.particles is None or self.pending_views:
+            return timed_out
+        worlds = self.belief._worlds
+        if len(worlds) >= self.refill_below:
+            return timed_out
+        try:
+            seen = {position_key(w.board) for w in worlds}
+            added = 0
+            ranked = sorted(self.particles.particles(), key=lambda p: -p.weight)
+            for particle in ranked:
+                if len(worlds) >= self.refill_max:
+                    break
+                board = particle.board
+                if board.turn != self.side:
+                    continue
+                key = position_key(board)
+                if key in seen:
+                    continue
+                seen.add(key)
+                worlds.append(_World(board.copy(stack=False), Counter({key: 1})))
+                added += 1
+            self.belief._reserve = []
+            if added:
+                self.refills += 1
+            self.stats["refilled"] = added
+        except Exception:
+            self._component_failed("particles")
+        return timed_out
 
     def _prior_scores(self, moves: list[chess.Move]) -> dict[chess.Move, float]:
         """Prior score per move; zeros when the prior is off."""
@@ -195,4 +246,5 @@ class HybridMistyAgent(MistyAgent):
     def _extra_record(self) -> dict:
         record = dict(self.stats)
         record["hybrid_off"] = list(self.off)
+        record["refills_total"] = self.refills
         return record

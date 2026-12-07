@@ -67,6 +67,7 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     "hybrid_guard": HybridMistyAgent,
     "hybrid_prefilter": partial(HybridMistyAgent, prefilter=True),
     "hybrid_rerank": partial(HybridMistyAgent, rerank=True),
+    "hybrid_rerank_refill": partial(HybridMistyAgent, rerank=True, refill=True),
     "misty_clock_arena": partial(MistyAgent, use_profile=False, clock_target=0.40,
                                  coverage_priority=True, depth_priority=True),
 }
