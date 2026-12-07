@@ -19,3 +19,9 @@ experiments/
 !verification/*.pt
 
 .env
+# Arena team token and downloaded private logs (never commit)
+.arena_token
+arena-logs/
+
+# Bot data files are submitted code, not downloaded datasets
+!bot/data/

@@ -1,0 +1,1 @@
+games 100 score 0.500 pair-CI [0.404, 0.596] W/D/L 49/2/49 continue

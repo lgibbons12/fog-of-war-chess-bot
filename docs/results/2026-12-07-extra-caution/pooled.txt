@@ -1,0 +1,2 @@
+games 50 score 0.600 wilson95 [0.462,0.724] max_think 2.45s
+DONE

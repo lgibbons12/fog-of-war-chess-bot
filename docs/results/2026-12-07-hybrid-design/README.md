@@ -25,3 +25,9 @@ Misty (PR 3) with β 10's particle tracker bolted on. The code is on branch `hyb
 - `hrr_rewind` and `hrr_cautious` (rewind tracker, caution after a rebuild) are on the branch but have no recorded results here.
 
 Related: [misty-fixes](../2026-12-07-misty-fixes/README.md), [arena-loss-analysis](../2026-12-07-arena-loss-analysis/README.md). No ADR yet; RESULTS.md carries a draft (numbers 0025–0027 collide between branches and need sorting out).
+
+## Evening additions (Dec 7)
+
+- [COMBINED.md](COMBINED.md): `hybrid_all` / `hybrid_all_diag`, every component on top of `hybrid_rerank_refill`. Code only, **not tested in games yet**.
+- New variants on the branch: `hrr_extra_safe` ([extra-caution](../2026-12-07-extra-caution/README.md)), `hybrid_rerank_refill_rp` ([rebuild-prior](../2026-12-07-rebuild-prior/README.md)), `hrr_history` and `hrr_topup` ([rebuild-study](../2026-12-07-rebuild-study/README.md)), plus the [replay quiz and SPRT early stopping](../2026-12-07-replay-quiz/README.md) in `harness/`.
+- [../../TEST-LOG.md](../../TEST-LOG.md): running log of every test on Dec 7.

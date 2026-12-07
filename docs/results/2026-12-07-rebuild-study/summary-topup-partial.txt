@@ -1,0 +1,6 @@
+150 games common to all runs
+
+variant        collapse stepbk ladder histRB unifRB | after-recovery moves  true%  best%  typ% | typ% +3 mv | all moves typ% | upd ms max s  >1s >1.5s
+base                426    127      0      0    297 |                  291   1.0%    55%   35% |        38% |          58.6% |     38  1.71   18     2 |  27.2%  10.4%      0
+history_p02         361    141      0    217      3 |                  210  11.0%    73%   54% |        55% |          64.0% |     46  2.07   31    10 |  25.6%   9.8%      0
+topup_learned       200    102      0     98      0 |                   92  15.2%    78%   58% |        55% |          63.0% |    177  3.91   31    14 |   3.2%   2.2%   2678

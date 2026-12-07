@@ -28,3 +28,7 @@ Replays and large binaries do not go here (`replays/` is gitignored). Keep each 
 | [2026-12-07-arena-loss-analysis](2026-12-07-arena-loss-analysis/README.md) | Misty evaluation | Every NeuMan v3 (Misty) arena loss: 34 of 39 decided after the board list emptied |
 | [2026-12-07-hybrid-design](2026-12-07-hybrid-design/README.md) | Hybrid | Misty + particle tracker: guard, pre-filter, top-3 rerank, board refill (`hybrid_rerank_refill`, arena v6) |
 | [2026-12-07-misty-fixes](2026-12-07-misty-fixes/README.md) | Hybrid | Arena-loss fixes as switches (`fix_*`), without and with the refill |
+| [2026-12-07-extra-caution](2026-12-07-extra-caution/README.md) | Hybrid | `hrr_extra_safe` (caution after a rebuild, heavy guard 10%, thin trigger) vs `hybrid_rerank_refill` |
+| [2026-12-07-rebuild-prior](2026-12-07-rebuild-prior/README.md) | Hybrid | Learned piece-placement table for particle rebuilds (`hybrid_rerank_refill_rp`, `bot/data/rebuild_prior.json`) |
+| [2026-12-07-rebuild-study](2026-12-07-rebuild-study/README.md) | Hybrid | History-weighted rebuild and proactive top-up of thin particle sets (`hrr_history`, `hrr_topup`) on arena replays |
+| [2026-12-07-replay-quiz](2026-12-07-replay-quiz/README.md) | Tooling | Replay quiz on real arena losses and SPRT early stopping (ADRs 0030, 0031) |

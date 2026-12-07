@@ -54,3 +54,13 @@ Seed 2 and seed 1 of the last five matches were not run. AJ was asked whether to
 **Status:** Proposed. **Decided by:** Claude Code (AJ asked for the test).
 **Decision:** don't adopt the filter on its own. Keep the rerank as a component. Make "lowest p_loss when nothing is clean" the next filter change. Build the board refill next.
 **Evidence:** the tables above; raw outputs in `/mnt/project-files/hybrid-design/runs/`.
+
+## Dec 7 afternoon/evening: the board refill (verified; seed 0; 0 errors in every run)
+| Match | Games | Score [95% CI] |
+|---|---:|---|
+| `hybrid_rerank_refill` vs Misty | 92 (stopped early) | 0.766 [0.67, 0.84] |
+| `hybrid_rerank_refill` vs β 10 | 50 | 0.810 [0.681, 0.895] |
+| `fix_all_refill` vs Misty | 50 | 0.740 [0.604, 0.841] |
+| `fix_all_refill` vs `hybrid_rerank_refill` | 50 | 0.570 [0.433, 0.697] |
+| `hrr_rewind` vs `hybrid_rerank_refill` | 50 | 0.560 [0.423, 0.688] |
+Replay studies: `belief-replay/`, `rebuild-replay/`, `rewind-replay/` (see TEST-LOG.md). The refill removed blind play (0% of moves vs ~40%). Rewind and the combined fixes both lean better than the baseline but need ~200 games (or the SPRT early stop) to confirm.
