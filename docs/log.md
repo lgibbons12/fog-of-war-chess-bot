@@ -537,3 +537,22 @@ Spec `docs/step-4b-move-prior.md` (Approved by Liam), ADR 0024 (Accepted). ADR 0
 - **Tests (verified):** Linux cloud container, `pytest tests test_uniform_random.py`: 94 passed, 653 subtests.
 - **Next:** the β sweep, one thread per β. Then the top-K reply-check variant (ADR 0025 item 5), after a spec amendment.
 
+## Misty core experiment (2026-12-06)
+
+[ADR 0025](adr/0025-misty-core-experiment.md) records the independent Misty candidate. `bot/misty_belief.py` and `bot/misty_search.py` adapt its belief and search core to the referee. `bot/agents/misty_agent.py` controls wall time and tracks decision depth. `harness/scout_opponents.py` fits the reply statistics bundled in `bot/misty_scout.json` for hypothetical opponent decisions.
+
+**Verified** the adaptive candidate evaluated deeper lines and more expansions than the fixed 0.20-second variant on searched moves. The fixed variant scored highest in the local games against `particle_ev100`. The pooled capture profile improved held-out reply prediction. Its in-game variant scored lower in the local comparison. Belief coverage fell sharply over the opening in the separate recorded-game check. See [results and reproduction commands](results/2026-12-06-misty/README.md).
+
+**Verified** the packaged agent completed both local referee validations against the starter baseline and a 1+0.025 short-clock check. The next experiment can compare stronger belief coverage with additional search under the same clock budget. The live arena has no results for this candidate.
+
+## Misty coverage and depth tuning (2026-12-06)
+
+[ADR 0026](adr/0026-misty-coverage-depth.md) records separate coverage-first and depth-first variants plus a combined candidate. `bot/misty_belief.py` filters distinct reachable positions and keeps a reserve. `bot/misty_search.py` expands deeper tactical continuations. `harness/misty_compare.py` measures both changes on the same public replay views and paired search inputs.
+
+**Verified** higher true-position coverage and greater completed depth at equal turn budgets. The combined candidate led the matches against `particle_ev100` and `hunter`. Its fresh head-to-head against fixed Misty was inconclusive. The three candidate ZIPs all passed the local referee package checks. See [results and reproduction commands](results/2026-12-06-misty-tuning/README.md).
+
+## Misty arena field evaluation (2026-12-06)
+
+Verified the official active-version record across 822 games, ran two local 24-game matches and tested Misty on 336 NeuMan decisions against three named opponents. The largest observed king-safety deficit occurred against In Pawn Sight. [Data and reproduction commands](results/2026-12-06-arena-field/README.md)
+
+The follow-up tested two observation-only filters on the same choices and on 12 additional games. The conservative filter preserved all four prior saves and corrected four of nine target mistakes. [Results and scored moves](results/2026-12-06-misty-defense/README.md)

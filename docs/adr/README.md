@@ -58,3 +58,5 @@ File name: `NNNN-short-kebab-title.md`, numbered in order and never reused. Copy
 | [0023](0023-v2-feature-model-not-shipped.md) | Don't upload the v2 feature opponent model: it fails the gate and doesn't improve arena beliefs | Accepted | 4 | Claude Code, accepted by Liam |
 | [0024](0024-move-choice-prior.md) | Add an arena-fitted move-choice prior to our own move ranking (Step 4b) | Accepted | 4b | Claude Code, accepted by Liam |
 | [0025](0025-prior-agent-implementation.md) | Prior agent implementation details; top-K reply check as the next variant | Proposed | 4b | Claude Code (variant requested by AJ) |
+| [0025](0025-misty-core-experiment.md) | Run Misty as an independent arena candidate | Proposed | Misty experiment | Codex |
+| [0026](0026-misty-coverage-depth.md) | Tune Misty belief coverage and tactical depth separately | Proposed | Misty experiment | Codex |

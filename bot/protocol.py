@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import os
+from pathlib import Path
 import sys
 import traceback
 
@@ -44,14 +45,25 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--agent", required=True, choices=sorted(REGISTRY))
     parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--scout-profile", type=Path, help="Misty replay profile JSON")
+    parser.add_argument("--opponent-team", help="known opponent team ID for Misty")
+    parser.add_argument("--opponent-version", help="known opponent upload version for Misty")
     args = parser.parse_args(argv)
+    scout_options = {}
+    if args.scout_profile or args.opponent_team or args.opponent_version:
+        if args.agent != "misty":
+            parser.error("scouting options require --agent misty")
+        if bool(args.opponent_team) != bool(args.opponent_version):
+            parser.error("provide both --opponent-team and --opponent-version")
+        scout_options = {"scout_path": args.scout_profile, "opponent_team": args.opponent_team,
+                         "opponent_version": args.opponent_version}
     if sys.stdin.readline().strip().lower() != "fow":
         return
     header = sys.stdin.readline().split()
     if len(header) != 3 or header[0].lower() not in ("w", "b"):
         raise ValueError("Expected color, base time, and increment")
     agent = REGISTRY[args.agent](header[0].lower() == "w", float(header[1]),
-                                 float(header[2]), args.seed)
+                                 float(header[2]), args.seed, **scout_options)
     print("ready", flush=True)
     for raw in sys.stdin:
         line = raw.strip()

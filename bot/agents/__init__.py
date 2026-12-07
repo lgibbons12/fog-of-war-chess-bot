@@ -11,6 +11,7 @@ from typing import Callable
 from bot.agent import Agent
 from bot.agents.baseline_agent import BaselineAgent
 from bot.agents.hunter_agent import HunterAgent
+from bot.agents.misty_agent import MistyAgent
 from bot.agents.particle_agent import ParticleAgent
 from bot.agents.random_agent import RandomAgent
 from bot.agents.safety_agent import (BINARY_FIRST, COUNT_FIRST, MATERIAL_FIRST, MATERIAL_ONLY,
@@ -51,4 +52,15 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
        for beta in (3, 10, 30)},
     # Step 4 Part E: test opponent that plays the fitted opponent model (not a candidate).
     "hunter": HunterAgent,
+    "misty": MistyAgent,
+    "misty_core": partial(MistyAgent, use_profile=False),
+    "misty_fixed": partial(MistyAgent, use_profile=False, fixed_seconds=0.20),
+    "misty_coverage": partial(MistyAgent, use_profile=False, fixed_seconds=0.20, coverage_priority=True),
+    "misty_deep": partial(MistyAgent, use_profile=False, fixed_seconds=0.20, depth_priority=True),
+    "misty_combined": partial(MistyAgent, use_profile=False, fixed_seconds=0.20,
+                              coverage_priority=True, depth_priority=True),
+    "misty_clock": partial(MistyAgent, use_profile=False, clock_target=0.20,
+                           coverage_priority=True, depth_priority=True),
+    "misty_clock_arena": partial(MistyAgent, use_profile=False, clock_target=0.40,
+                                 coverage_priority=True, depth_priority=True),
 }

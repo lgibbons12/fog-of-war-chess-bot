@@ -1,0 +1,12 @@
+misty_clock vs particle_ev100: 4 pairs per seed, seeds [7]
+  seed 7: 0.812  [0.467, 0.955]  W/D/L 6/1/1
+W/D/L (A): 6/1/1  (8 games)
+Score (A): 0.812  95% CI [0.467, 0.955]
+  A as white: 0.625  [0.219, 0.908]  n=4
+  A as black: 1.000  [0.510, 1.000]  n=4
+Reasons:
+      7  King capturable
+      1  Threefold repetition
+Mean plies: 55.5
+Think (A): mean 177.390 ms/move, max 318.220 ms
+Throughput: 0.54 games/s (14.9 s, 4 workers)

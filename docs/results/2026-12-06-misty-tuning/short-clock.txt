@@ -1,0 +1,2 @@
+1-0: King capturable; 14 plies; replays/misty-tuning/short-clock.json
+Minimum recorded clocks [0.390366, 0.79482]
