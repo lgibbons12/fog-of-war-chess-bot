@@ -53,6 +53,7 @@ PIECE_VALUES = {chess.PAWN: 1, chess.KNIGHT: 3, chess.BISHOP: 3, chess.ROOK: 5, 
 ENGINE_WAIT = 3.0
 LOW_CLOCK = 15.0
 REPAIR_POOL = 512
+REPAIR_TARGET = 400
 
 
 START_COUNTS = {chess.QUEEN: 1, chess.ROOK: 2, chess.BISHOP: 2, chess.KNIGHT: 2}
@@ -217,6 +218,32 @@ class MistySfAgent(Agent):
             fens.add(belief_fen(board))
         if not fens:
             raise RuntimeError("repair produced no boards")
+        # Jitter: the old sample was wrong somewhere hidden, so add variants with hidden enemy
+        # pieces moved to other hidden empty squares (kings and pawns too, one rank at most for pawns).
+        base = sorted(fens)
+        per = max(0, -(-REPAIR_TARGET // len(base)) - 1)
+        for fen in base:
+            for _ in range(per):
+                board = chess.Board(fen)
+                movable = [sq for sq in chess.SQUARES if view[sq] == "?" and board.color_at(sq) == enemy]
+                free = [sq for sq in hidden if board.piece_at(sq) is None]
+                for sq in movable:
+                    if not free or self.sample_rng.random() > 0.35:
+                        continue
+                    piece = board.piece_at(sq)
+                    spots = [t for t in free if not (piece.piece_type == chess.PAWN and (
+                        chess.square_rank(t) in (0, 7) or chess.square_file(t) != chess.square_file(sq)))]
+                    if not spots:
+                        continue
+                    to = self.sample_rng.choice(spots)
+                    board.remove_piece_at(sq)
+                    board.set_piece_at(to, piece)
+                    free.remove(to)
+                    free.append(sq)
+                board.castling_rights = board.clean_castling_rights()
+                board.ep_square = None
+                if board.king(enemy) is not None:
+                    fens.add(belief_fen(board))
         self.enum._pstate = fow_rust.PEnumState(sorted(fens))
         if getattr(self.enum, "_bottomk", False) and self.enum.max_size is not None:
             self.enum._pstate.set_bottomk_cap(self.enum.max_size)

@@ -174,6 +174,10 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     # first (king_first), and a heavier worst-case weight for queen and rook moves.
     "misty_sf_v2": partial(MistySfAgent, sf_boards=96, sf_nodes=500, spend=0.7, king_first=True,
                            heavy_w_mean=0.5),
+    # v3: v2 plus the jittered belief repair (misty_sf_agent.REPAIR_TARGET) and deeper evals
+    # when few boards remain (max_nodes 4000).
+    "misty_sf_v3": partial(MistySfAgent, sf_boards=96, sf_nodes=500, spend=0.7, king_first=True,
+                           heavy_w_mean=0.5, max_nodes=4000),
     "misty_clock_arena": partial(MistyAgent, use_profile=False, clock_target=0.40,
                                  coverage_priority=True, depth_priority=True),
 }
