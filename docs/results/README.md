@@ -35,3 +35,4 @@ Replays and large binaries do not go here (`replays/` is gitignored). Keep each 
 | [2026-12-07-deeper-search](2026-12-07-deeper-search/README.md) | Hybrid | Alpha-beta search over guessed boards on two cores (`hybrid_deep`, `hybrid_all_deep`): ~13x positions/s, depth 4+ (ADR 0032) |
 | [2026-12-07-consolidation](2026-12-07-consolidation/README.md) | Summary | Plain-language overview of the bot line through arena v7 (`hybrid_all`), for the report (ADR 0036) |
 | [2026-12-07-v7-first-losses](2026-12-07-v7-first-losses/README.md) | Arena analysis | v7's first two losses (HYPOTHERMIA): decided a move before the king fell, attackers absent from every belief; the quiz and local opponents miss both |
+| [2026-12-08-local-testing](2026-12-08-local-testing/README.md) | Local testing | Oracle attacker (true-board, forced king captures) and the quiz's "loses next turn" score: v6 ≈ v7 ≈ 0.33 vs the oracle, `hybrid_all_deep` 0.51, paired +0.175 [+0.067, +0.279] (ADR 0037) |
