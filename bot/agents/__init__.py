@@ -112,7 +112,7 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     # Dec 7 Stockfish experiment (experimental): v7 (hybrid_all) with the final pick made by
     # Stockfish on sampled particle boards, 0.7 * mean + 0.3 * worst (bot/agents/stockfish_agent.py).
     "sf_top8": partial(StockfishAgent, sf_top_k=8, misty_share=0.5),
-    "sf_all": partial(StockfishAgent, sf_top_k=None, misty_share=0.3, sf_nodes=1000),
+    "sf_all": partial(StockfishAgent, sf_top_k=None, misty_share=0.3, sf_nodes=300),
     "misty_clock_arena": partial(MistyAgent, use_profile=False, clock_target=0.40,
                                  coverage_priority=True, depth_priority=True),
 }

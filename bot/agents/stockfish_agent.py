@@ -78,7 +78,7 @@ class StockfishAgent(HybridMistyAgent):
     """v7 plus a final Stockfish pick over sampled belief boards (see module docstring)."""
 
     def __init__(self, side: chess.Color, base: float, increment: float, seed: int | None,
-                 strict: bool = False, *, sf_boards: int = 16, sf_nodes: int = 3000,
+                 strict: bool = False, *, sf_boards: int = 16, sf_nodes: int = 500,
                  sf_top_k: int | None = 8, w_mean: float = 0.7, misty_share: float = 0.5,
                  **kwargs):
         settings = dict(V7_SETTINGS)
