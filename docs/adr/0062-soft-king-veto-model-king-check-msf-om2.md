@@ -48,7 +48,8 @@ Replay test (verified, `replay/`): one belief replay per game side, every varian
 - Most K items are already lost: every variant leaves the king capturable in 13-15 of 16 (the position had no safe move or the belief was wrong), so K mostly measures nothing.
 - The true board was among the 96 scored boards in 10/27 T positions for every variant and in 16/30 H positions for model variants vs 11/30 uniform.
 - Package check (verified): `scripts/package.sh msf_om2` + `scripts/check_package.sh` on the zip, won as White (28 plies) and Black (39 plies) vs baseline. Zip 82,148,488 bytes.
-- Sanity match vs `msf_cd_bc`: see `sanity/` (8 games, local referee via harness, 2 workers on a 4-core VM). Checks crashes and clock, not strength.
+- Sanity match vs `msf_cd_bc` (verified, `sanity/`): **8-0** for `msf_om2` (4 as White, 4 as Black; seed 21, harness local referee, 2 workers on a 4-core cloud VM, `--lenient`), score 1.000 [0.676, 1.000]. All 8 ended "King capturable"; no errors. Clock: `msf_om2` mean 2.4 s/move, max 5.7 s, at most 171 s thinking in a 111-ply game (v12: max 4.8 s, 116 s). Meant as a crash/clock check; 8-0 is unlikely by chance at equal strength (p ~ 0.004), but 8 games is small.
+- Zip sha256 `b95b6db2bf5812ec412b22f4781391732d6cb97e6d8e84f1191dcc6c9610e47a` (commit 135b8a0 tree; `zip.sha256`).
 - **unverified:** strength. n = 27 turning positions; differences of 3-4 positions are within noise. False-block rate in normal play not measured beyond the sanity games. The 60-game match follows the upload.
 
 ## Consequences
