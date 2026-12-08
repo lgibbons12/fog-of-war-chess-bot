@@ -65,7 +65,9 @@ the true board. Only **6 of the 15** final positions had any safe move, so 6 is 
 | `sf_all` (stockfish-belief-dec7) | 3 | **17** | 11 | 11 | 1.5 s |
 | `hybrid_all_deep_book` (v8-hdfix) | **4** | 16 | **6** | 10 | 2.1 s |
 | `hybrid_all_sf` (sf-leaf-dec7) | 2 | 14 | 13 | **12** | 2.2 s |
-| `obscuro` (obscuro-dec7) | see `quiz/obscuro_seed0.txt` if present (still running when written) | | | | |
+| `obscuro` (obscuro-dec7 fb3edcf) | did not finish: killed twice (see below) | | | | |
+
+**Obscuro quiz failed on memory (verified):** run in Docker (`fow-run`, 2 CPUs) the quiz process reached 8.2 GiB RSS (`docker stats`) and was killed with no output after about an hour; a rerun on 7 losses with `--memory=6g` was killed with exit 137. The quiz replays whole games without a clock limit on belief size, so this may overstate arena use, but the arena allows 4 GiB: check `obscuro`'s peak memory on long, uncertain games before uploading it (unverified that the arena build hits it).
 
 The v7 control repeats its own move only 10 of 15 times on the final ply, because its search depends on timing and the
 laptop is busy. Differences of 1 or 2 are noise. Per-loss rows: `quiz/*.jsonl`.
