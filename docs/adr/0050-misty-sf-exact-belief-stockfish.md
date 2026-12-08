@@ -151,3 +151,41 @@ this ADR.
   `build.sh` for `misty_sf*` / `msf_*` agents.
 - Open: confirm the ablation with the full round-robin (more games per agent) and the oracle test;
   build the combined winner without heavy/repair; keep testing won endings.
+
+## Addendum (Dec 8, 01:20 ET): second-round variants and standings
+
+After the first ablation dropped `msf_heavy`, `msf_repair` and mate-only, the cloud session built
+(commits 1bd61d5 … 7e477e8; it also merged `obscuro-dec7` up to ad46c7c):
+
+| Agent | What it is |
+|---|---|
+| `msf_kcd` | king-first + clock (96 boards × 500 nodes, 90% of budget, worst 1/32) + deep (`max_nodes` 4000) + mate fix; king/hang safety over 512 boards in conversion; wide king veto |
+| `msf_kcd_clock2` | `msf_kcd` with a bigger clock: 160 boards × 700 nodes, budget (remaining − 10) / 25 + 1.6 s, cap 6.5 s |
+| `msf_kcd_wide` | `msf_kcd` with twice the boards at half the nodes (192 × 250) |
+| `msf_kcd2` | `msf_kcd` + fog-of-war endings: underpromotions score 0.3; reaching K+R vs bare K scores 0.6 (KR vs K is not a forced win in fog of war; KQ and KRR vs K are) |
+| `msf_cd` | clock + deep + mate fix + wide veto, **no king-first** |
+| `msf_cd_tm` | `msf_cd` + time management: base (remaining − 20) / expected moves left + increment; ×0.3 when forced, up to ×2 when critical, up to 3× (12 s ceiling) while the top two moves are close; up to 256 boards |
+| `msf_cd_deepnodes`, `_2t` | deep instead of wide at `msf_cd_tm`'s time: 32 boards × 4000 nodes (`max_nodes` 8000), 1 or 2 Stockfish threads |
+| `hybrid_v1`, `hybrid_v1_m10` | Obscuro proposes, msf verifies (`bot/agents/hybrid_agent.py`); `_m10` uses a 0.10 margin |
+
+**Standings, active pool, 01:20 ET** (round-robin session; raw games and tables on branch
+`adr-dec8` in `docs/results/2026-12-08-roundrobin/`, ADR 0053):
+
+| Bot | W-D-L | Games | Score |
+|---|---|---|---|
+| `msf_cd` | 23-1-12 | 36 | **65%** |
+| `msf_clock` | 26-0-19 | 45 | 58% |
+| `msf_kcd_wide` | 20-1-15 | 36 | 57% |
+| `msf_king` | 26-1-21 | 48 | 55% |
+| `msf_deep` | 21-0-19 | 40 | 52% |
+| `msf_kcd` | 21-1-24 | 46 | 47% |
+| `misty_sf` | 20-2-27 | 49 | 43% |
+| `msf_kcd2` | 18-0-24 | 42 | 43% |
+| `msf_kcd_clock2` | 13-0-26 | 39 | 33% |
+
+Reading (unverified, small samples, roughly ±16 points at 36–49 games): clock + deep without the
+king rule (`msf_cd`) leads; king-first helped alone in the first ablation but every king+clock+deep
+build is below `msf_cd`, so **the proposed choice above changes to `msf_cd`** (no king-first),
+pending more games and `msf_cd_tm` / `msf_cd_deepnodes`. `obscuro` was dropped from the active pool
+at 22% (0.314 over its 102 games against `misty_sf` / `msf_*` in the raw file; one time forfeit;
+out of memory at 10.4 million boards in the Azure oracle suite, so its belief needs a cap).
