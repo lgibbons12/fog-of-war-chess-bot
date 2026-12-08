@@ -92,8 +92,9 @@ class MistySfAgent(Agent):
                  rep_penalty: float = 0.02, worst_frac: float | None = None, convert: bool = False,
                  repair_target: int = 0, wide_veto: bool = False, moves_to_go: float = 35.0,
                  fog_endings: bool = False, tm: bool = False, tm_reserve: float = 20.0,
-                 tm_ceiling: float = 12.0, tm_close: float = 0.03):
+                 tm_ceiling: float = 12.0, tm_close: float = 0.03, sf_threads: int = 1):
         super().__init__(side, base, increment, seed, strict)
+        self.sf_threads = sf_threads
         if str(_VENDOR) not in sys.path:
             sys.path.insert(0, str(_VENDOR))
         from fow_chess.observation import Observation
@@ -120,6 +121,8 @@ class MistySfAgent(Agent):
         self.fog_endings = fog_endings
         self.tm, self.tm_reserve, self.tm_ceiling, self.tm_close = tm, tm_reserve, tm_ceiling, tm_close
         self._hard = 0.0
+        self.last_keys: dict = {}
+        self.last_rawmean: dict = {}
         self._raw = 0.0
         self._prev_view: str | None = None
         self._observe_seconds = 0.0
@@ -134,6 +137,15 @@ class MistySfAgent(Agent):
 
     # -- engine ---------------------------------------------------------------
     def _start_engine(self) -> None:
+        if self.sf_threads > 1:
+            # Own engine with more threads (the shared one is single-threaded).
+            from bot.stockfish_engine import Stockfish, find_binary
+            path = find_binary()
+            try:
+                self._engine_ready = Stockfish(path, threads=self.sf_threads, hash_mb=64) if path else None
+            except Exception:
+                self._engine_ready = None
+            return
         engine = shared_engine()
         if engine is not None:
             try:
@@ -638,6 +650,7 @@ class MistySfAgent(Agent):
                 safe = [m for m in pool if king_risk[m] == low]
                 best = max(safe, key=lambda m: (round(keys[m], 3), rawmean.get(m, 0.0)))
         best_key = keys.get(best)
+        self.last_keys, self.last_rawmean = keys, rawmean
         self.stats.update({"boards": len(rows), "nodes": nodes, "evals": len(cache),
                       "best": round(best_key or 0.0, 3)})
         return best

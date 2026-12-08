@@ -39,7 +39,7 @@ chmod +x engines/stockfish-linux
 python3 -m compileall -q bot referee.py || true
 """
 
-SF_AGENTS = ("sf_", "misty_sf", "msf_")
+SF_AGENTS = ("sf_", "misty_sf", "msf_", "hybrid_v")
 BUILD_SH_SF = """#!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -74,7 +74,7 @@ with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
         info = zipfile.ZipInfo("build.sh")
         info.external_attr = 0o100755 << 16
         archive.writestr(info, BUILD_SH)
-    if agent.startswith(("misty_sf", "msf_")):
+    if agent.startswith(("misty_sf", "msf_", "hybrid_v")):
         info = zipfile.ZipInfo("build.sh")
         info.external_attr = 0o100755 << 16
         archive.writestr(info, BUILD_SH_SF)

@@ -13,6 +13,7 @@ from bot.agents.baseline_agent import BaselineAgent
 from bot.agents.hunter_agent import HunterAgent
 from bot.agents.hybrid_misty_agent import HybridMistyAgent
 from bot.agents.misty_agent import MistyAgent
+from bot.agents.hybrid_agent import HybridAgent
 from bot.agents.misty_sf_agent import MistySfAgent
 from bot.agents.obscuro_agent import ObscuroAgent
 from bot.agents.particle_agent import ParticleAgent
@@ -211,6 +212,18 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     # extra time buys boards (up to 256) and nodes (x1 to x2.5).
     "msf_cd_tm": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=256, sf_nodes=500,
                          worst_frac=1 / 32, max_nodes=4000, wide_veto=True, tm=True),
+    # Deep vs wide at msf_cd_tm's time: 32 boards x 4000 nodes (x1 to x2.5 with time), 1 or 2
+    # Stockfish threads (2 threads: 1.5x faster at 4000 nodes on 2 pinned cores, slower at 500).
+    "msf_cd_deepnodes": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=32, sf_nodes=4000,
+                                worst_frac=1 / 32, max_nodes=8000, wide_veto=True, tm=True),
+    "msf_cd_deepnodes_2t": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=32,
+                                   sf_nodes=4000, worst_frac=1 / 32, max_nodes=8000, wide_veto=True,
+                                   tm=True, sf_threads=2),
+    # Dec 8 hybrid (design doc "Obscuro proposes, msf verifies"; bot/agents/hybrid_agent.py):
+    # shared Misty belief (200k bottom-K cap + repair), Obscuro's top 3 + msf_cd's best rescored
+    # deeper, msf's own move only if better by the margin, 512-board king veto, msf conversion.
+    "hybrid_v1": HybridAgent,
+    "hybrid_v1_m10": partial(HybridAgent, margin=0.10),
     # boards vs nodes at kcd's time: twice the boards (192) at half the nodes (250).
     "msf_kcd_wide": partial(MistySfAgent, tiebreak=True, convert=True, king_first=True, sf_boards=192,
                             sf_nodes=250, spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True),
