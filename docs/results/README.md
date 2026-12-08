@@ -39,3 +39,4 @@ Replays and large binaries do not go here (`replays/` is gitignored). Keep each 
 | [2026-12-07-stockfish-leaf](2026-12-07-stockfish-leaf/README.md) | Hybrid | Stockfish `go depth 1` leaf values in the GT-CFR search (`hybrid_all_sf`) vs v7, interim |
 | [2026-12-07-v7-first-losses](2026-12-07-v7-first-losses/README.md) | Arena analysis | v7's first two losses (HYPOTHERMIA): decided a move before the king fell, attackers absent from every belief; the quiz and local opponents miss both |
 | [2026-12-08-local-testing](2026-12-08-local-testing/README.md) | Local testing | Oracle attacker (true-board, forced king captures) and the quiz's "loses next turn" score: v6 ≈ v7 ≈ 0.33 vs the oracle, `hybrid_all_deep` 0.51, paired +0.175 [+0.067, +0.279] (ADR 0042) |
+| [2026-12-08-obscuro-vs-v7](2026-12-08-obscuro-vs-v7/README.md) | Obscuro | Upstream Misty (`obscuro`) vs v7 `hybrid_all`: 16.5/17 in the first games (partial), timing outliers (ADR 0042) |

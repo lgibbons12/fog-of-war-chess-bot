@@ -71,6 +71,7 @@ File name: `NNNN-short-kebab-title.md`, numbered in order and never reused. Copy
 | [0036](0036-hybrid-line-and-v7.md) | Hybrid Misty line: filter alone not adopted; refill baseline; ship `hybrid_all` as arena v7 | Proposed | Hybrid | AJ (uploads), Claude Code (write-up) |
 | [0042](0042-hidden-danger-fixes-and-v8-pick.md) | Fix two hidden-danger bugs (random moves after an error, double-counted piece types); `hybrid_all_deep_book` leads the v8 candidates | Proposed | Hybrid | Claude Code (asked for by AJ) |
 | [0037](0037-oracle-attacker-and-deep-candidate.md) | Add an oracle attacker and a "loses next turn" quiz score; propose `hybrid_all_deep` as the next arena candidate | Proposed | Hybrid (local testing) | Claude Code |
+| [0042](0042-upstream-misty-obscuro-agent.md) | Run upstream Misty (Obscuro reimplementation) as `obscuro`, Rust core + bundled Stockfish 19 | Proposed | Obscuro | Claude Code (asked for by AJ) |
 
 Numbering note (Dec 7): PR 3 (Misty) uses 0025 to 0027, so our second 0025 became 0028, the unnumbered history-rebuild draft 0029, and the side-branch drafts for 128 particles, the learned rebuild and danger scouts 0033 to 0035.
 | [0040](0040-stockfish-belief-scoring.md) | Score v7's candidate moves with Stockfish on sampled particle boards (sf_all) | Proposed | Track B | Claude Code (asked for by AJ) |

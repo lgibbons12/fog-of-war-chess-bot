@@ -13,6 +13,7 @@ from bot.agents.baseline_agent import BaselineAgent
 from bot.agents.hunter_agent import HunterAgent
 from bot.agents.hybrid_misty_agent import HybridMistyAgent
 from bot.agents.misty_agent import MistyAgent
+from bot.agents.obscuro_agent import ObscuroAgent
 from bot.agents.particle_agent import ParticleAgent
 from bot.agents.random_agent import RandomAgent
 from bot.agents.stockfish_agent import StockfishAgent
@@ -58,6 +59,9 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     # Step 4 Part E: test opponent that plays the fitted opponent model (not a candidate).
     "hunter": HunterAgent,
     "misty": MistyAgent,
+    # Upstream Misty (Obscuro reimplementation): Rust exact beliefs, KLUSS + GT-CFR, Stockfish leaves.
+    "obscuro": ObscuroAgent,
+    "obscuro_v1_2": partial(ObscuroAgent, profile="v1.2"),
     "misty_core": partial(MistyAgent, use_profile=False),
     "misty_fixed": partial(MistyAgent, use_profile=False, fixed_seconds=0.20),
     "misty_coverage": partial(MistyAgent, use_profile=False, fixed_seconds=0.20, coverage_priority=True),
@@ -130,7 +134,7 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
                                   topup=True, cautious=True, caution_heavy_risk=0.10,
                                   caution_thin=8, rebuild_prior=True, deep=True, hidden_danger=0.7,
                                   king_look=600.0),
-    # Dec 7 night (experimental, ADR 0037): the same agents with the opening book (bot/opening_book.py).
+    # Dec 7 night (experimental, ADR 0042): the same agents with the opening book (bot/opening_book.py).
     "hybrid_all_book": partial(HybridMistyAgent, rerank=True, refill=True, heavy_guard=True, risk_pick=True,
                                king_calm=True, random_ties=True, spend_clock=True,
                                max_seconds=4.5, max_expansions=800, search_worlds=16,
