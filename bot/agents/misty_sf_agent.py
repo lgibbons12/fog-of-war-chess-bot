@@ -90,7 +90,8 @@ class MistySfAgent(Agent):
                  king_first: bool = False, king_slack: float = 0.02, king_override: float = 0.25,
                  heavy_w_mean: float | None = None, tiebreak: bool = False,
                  rep_penalty: float = 0.02, worst_frac: float | None = None, convert: bool = False,
-                 repair_target: int = 0, wide_veto: bool = False, moves_to_go: float = 35.0):
+                 repair_target: int = 0, wide_veto: bool = False, moves_to_go: float = 35.0,
+                 fog_endings: bool = False):
         super().__init__(side, base, increment, seed, strict)
         if str(_VENDOR) not in sys.path:
             sys.path.insert(0, str(_VENDOR))
@@ -115,6 +116,7 @@ class MistySfAgent(Agent):
         self.repair_target = repair_target
         self.wide_veto = wide_veto
         self.moves_to_go = moves_to_go
+        self.fog_endings = fog_endings
         self._raw = 0.0
         self._prev_view: str | None = None
         self._observe_seconds = 0.0
@@ -474,6 +476,17 @@ class MistySfAgent(Agent):
         if after.king(after.turn) is None:
             self._raw = 20000.0
             return 1.0
+        if self.fog_endings:
+            # Fog-of-war endings (2026 result): K+Q vs K and K+R+R vs K are forced wins, K+R vs K
+            # is not. Never underpromote; don't steer into K+R vs a bare king.
+            if move.promotion is not None and move.promotion != chess.QUEEN:
+                self._raw = -100.0
+                return 0.3
+            ours = after.occupied_co[self.side]
+            if (chess.popcount(after.occupied_co[not self.side]) == 1 and chess.popcount(ours) == 2
+                    and after.pieces(chess.ROOK, self.side)):
+                self._raw = 300.0
+                return 0.6
         if self.engine is None or not stockfish_ok(after):
             self._raw = 100.0 * material(after, self.side)
             return win_probability(self._raw)

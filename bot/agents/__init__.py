@@ -209,6 +209,11 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     # boards vs nodes at kcd's time: twice the boards (192) at half the nodes (250).
     "msf_kcd_wide": partial(MistySfAgent, tiebreak=True, convert=True, king_first=True, sf_boards=192,
                             sf_nodes=250, spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True),
+    # msf_kcd + fog-of-war endings (2026 paper: KR vs K is not a forced win in FoW, KQ / KRR vs K are):
+    # underpromotions score 0.3, reaching K+R vs bare K scores 0.6 instead of Stockfish's mate.
+    "msf_kcd2": partial(MistySfAgent, tiebreak=True, convert=True, king_first=True, sf_boards=96,
+                        sf_nodes=500, spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,
+                        fog_endings=True),
     # (g) everything above together.
     "msf_all": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
                        spend=0.9, worst_frac=1 / 32, king_first=True, heavy_w_mean=0.5,
