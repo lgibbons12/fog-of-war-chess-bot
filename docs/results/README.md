@@ -32,3 +32,4 @@ Replays and large binaries do not go here (`replays/` is gitignored). Keep each 
 | [2026-12-07-rebuild-prior](2026-12-07-rebuild-prior/README.md) | Hybrid | Learned piece-placement table for particle rebuilds (`hybrid_rerank_refill_rp`, `bot/data/rebuild_prior.json`) |
 | [2026-12-07-rebuild-study](2026-12-07-rebuild-study/README.md) | Hybrid | History-weighted rebuild and proactive top-up of thin particle sets (`hrr_history`, `hrr_topup`) on arena replays |
 | [2026-12-07-replay-quiz](2026-12-07-replay-quiz/README.md) | Tooling | Replay quiz on real arena losses and SPRT early stopping (ADRs 0030, 0031) |
+| [2026-12-07-stockfish-leaf](2026-12-07-stockfish-leaf/README.md) | Hybrid | Stockfish `go depth 1` leaf values in the GT-CFR search (`hybrid_all_sf`) vs v7, interim |
