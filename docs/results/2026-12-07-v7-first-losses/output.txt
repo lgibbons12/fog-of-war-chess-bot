@@ -1,0 +1,27 @@
+== 1kxlrcov (we are Black)
+ply 1 g8h6: survives1=True survives2=True (20 of 20 moves survive2); hidden: a1R b1N c1B d1Q e1K f1B g1N h1R
+ply 3 h6g8: survives1=True survives2=True (20 of 20 moves survive2); hidden: a1R b1N c1B d1Q e1K f1B g1N h1R
+ply 5 g8h6: survives1=True survives2=True (20 of 20 moves survive2); hidden: a1R b1N c1B d1Q e1K g1N h1R c4B
+ply 7 b8c6: survives1=True survives2=True (18 of 20 moves survive2); hidden: a1R b1N c1B e1K g1N h1R f3Q c4B
+ply 9 g7h6: survives1=True survives2=False (6 of 20 moves survive2); hidden: a1R b1N e1K g1N h1R f3Q c4B
+ply 11 e8f7: survives1=False survives2=False (0 of 18 moves survive2); hidden: a1R b1N e1K g1N h1R f3Q
+== 11k8pihf (we are White)
+ply 0 b1a3: survives1=True survives2=True (20 of 20 moves survive2); hidden: a8r b8n c8b d8q e8k f8b g8n h8r
+ply 2 b2b3: survives1=True survives2=True (20 of 20 moves survive2); hidden: a8r b8n c8b d8q e8k f8b g8n h8r
+ply 4 h2h4: survives1=True survives2=True (20 of 20 moves survive2); hidden: c6n a8r c8b d8q e8k f8b g8n h8r
+ply 6 g2g3: survives1=True survives2=True (21 of 21 moves survive2); hidden: c6n f6n a8r c8b d8q e8k f8b h8r
+ply 8 c1b2: survives1=True survives2=True (22 of 22 moves survive2); hidden: c6n f6n a8r c8b d8q e8k f8b h8r
+ply 10 b2f6: survives1=True survives2=True (29 of 29 moves survive2); hidden: c6n g7b a8r c8b d8q e8k h8r
+ply 12 a1b1: survives1=True survives2=True (24 of 24 moves survive2); hidden: c6n f6b a8r c8b d8q e8k h8r
+ply 14 f2f3: survives1=True survives2=False (22 of 23 moves survive2); hidden: c6n d6q f6b a8r c8b e8k h8r
+ply 16 g3g4: survives1=True survives2=False (12 of 22 moves survive2); hidden: f5b c6n d6q f6b a8r e8k h8r
+ply 18 f3g4: survives1=True survives2=False (12 of 22 moves survive2); hidden: c6n d6q f6b a8r e8k h8r
+ply 20 f1g2: survives1=False survives2=False (0 of 22 moves survive2); hidden: g3q c6n f6b a8r e8k h8r
+1kxlrcov seed 0 ply 9: particles with {'f3': 'Q', 'c4': 'B'}: 0/24 (weight 0.000); Misty worlds: 0/256; v7 picks g7h6 (arena: g7h6)
+1kxlrcov seed 1 ply 9: particles with {'f3': 'Q', 'c4': 'B'}: 0/22 (weight 0.000); Misty worlds: 0/256; v7 picks g7h6 (arena: g7h6)
+11k8pihf seed 0 ply 14: particles with {'d6': 'q'}: 2/64 (weight 0.031); Misty worlds: 0/54; v7 picks f2f3 (arena: f2f3)
+11k8pihf seed 0 ply 16: particles with {'d6': 'q'}: 1/64 (weight 0.016); Misty worlds: 0/256; v7 picks f3f4 (arena: g3g4)
+11k8pihf seed 0 ply 18: particles with {'d6': 'q'}: 1/43 (weight 0.003); Misty worlds: 2/256; v7 picks f3g4 (arena: f3g4)
+11k8pihf seed 1 ply 14: particles with {'d6': 'q'}: 2/64 (weight 0.031); Misty worlds: 0/8; v7 picks h1h2 (arena: f2f3)
+11k8pihf seed 1 ply 16: particles with {'d6': 'q'}: 4/64 (weight 0.062); Misty worlds: 0/161; v7 picks f1h3 (arena: g3g4)
+11k8pihf seed 1 ply 18: particles with {'d6': 'q'}: 0/40 (weight 0.000); Misty worlds: 3/256; v7 picks f3g4 (arena: f3g4)

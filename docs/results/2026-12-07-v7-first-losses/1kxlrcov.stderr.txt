@@ -1,0 +1,11 @@
+DIAGV v=2 agent=hybrid side=b
+HDIAG p=1 m=g8h6 L=20 R=18 w=20 bd=0 rf=0 rft=0 gd=0 rc=1 n=25 t=0.040 H=4.64 d=0 x=0 g=0 pl=0.000 sd=5 se=91 bud=1000 dt=1018 c=180.0
+HDIAG p=3 m=h6g8 L=20 R=16 w=256 bd=0 rf=0 rft=0 gd=4 rc=0 n=64 t=0.016 H=6.00 d=0 x=0 g=0 pl=0.000 sd=3 se=79 bud=1000 dt=1028 c=180.0
+HDIAG p=5 m=g8h6 L=20 R=18 w=256 bd=0 rf=0 rft=0 gd=2 rc=1 n=64 t=0.016 H=6.00 d=0 x=0 g=0 pl=0.000 sd=3 se=58 bud=1000 dt=1036 c=180.1
+HDIAG p=7 m=b8c6 L=20 R=16 w=256 bd=0 rf=0 rft=0 gd=4 rc=0 n=64 t=0.016 H=6.00 d=0 x=0 g=0 pl=0.000 sd=4 se=58 bud=1000 dt=1035 c=180.5
+CAP p=9 sq=h6 pc=n pp=0.622 pre=24 raw=16
+HDIAG p=9 m=g7h6 L=20 R=18 w=21 bd=0 rf=0 rft=0 gd=2 rc=0 n=20 t=0.184 H=3.65 d=0 x=0 g=0 pl=0.000 sd=4 se=244 bud=2500 dt=2508 c=180.8
+particle tracker depleted at ply 11
+CAP p=11 sq=f7 pc=p pp=0.000 pre=21 raw=0
+COL p=11 by=them pre=21 nv=1 lost=f7 path=x surv=1 post=13
+HDIAG p=11 m=e8f7 L=18 R=1 w=13 bd=0 rf=13 rft=1 gd=0 rc=0 n=13 t=0.800 H=1.44 d=1 x=1 g=0 pl=0.000 sd=0 se=0 bud=2500 dt=24 c=178.8
