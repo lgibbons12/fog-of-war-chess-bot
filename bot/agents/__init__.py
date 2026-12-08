@@ -206,6 +206,11 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     # clock + deep without king-first: does king-first still help once the clock is spent?
     "msf_cd": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500, spend=0.9,
                       worst_frac=1 / 32, max_nodes=4000, wide_veto=True),
+    # msf_cd + real time management: base (remaining - 20) / expected moves left + increment,
+    # x0.3 forced, up to x2 critical, up to 3x (ceiling 12 s) while the top two moves are close;
+    # extra time buys boards (up to 256) and nodes (x1 to x2.5).
+    "msf_cd_tm": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=256, sf_nodes=500,
+                         worst_frac=1 / 32, max_nodes=4000, wide_veto=True, tm=True),
     # boards vs nodes at kcd's time: twice the boards (192) at half the nodes (250).
     "msf_kcd_wide": partial(MistySfAgent, tiebreak=True, convert=True, king_first=True, sf_boards=192,
                             sf_nodes=250, spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True),

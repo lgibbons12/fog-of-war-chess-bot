@@ -91,7 +91,8 @@ class MistySfAgent(Agent):
                  heavy_w_mean: float | None = None, tiebreak: bool = False,
                  rep_penalty: float = 0.02, worst_frac: float | None = None, convert: bool = False,
                  repair_target: int = 0, wide_veto: bool = False, moves_to_go: float = 35.0,
-                 fog_endings: bool = False):
+                 fog_endings: bool = False, tm: bool = False, tm_reserve: float = 20.0,
+                 tm_ceiling: float = 12.0, tm_close: float = 0.03):
         super().__init__(side, base, increment, seed, strict)
         if str(_VENDOR) not in sys.path:
             sys.path.insert(0, str(_VENDOR))
@@ -117,6 +118,8 @@ class MistySfAgent(Agent):
         self.wide_veto = wide_veto
         self.moves_to_go = moves_to_go
         self.fog_endings = fog_endings
+        self.tm, self.tm_reserve, self.tm_ceiling, self.tm_close = tm, tm_reserve, tm_ceiling, tm_close
+        self._hard = 0.0
         self._raw = 0.0
         self._prev_view: str | None = None
         self._observe_seconds = 0.0
@@ -291,6 +294,36 @@ class MistySfAgent(Agent):
             return max(0.05, remaining / 60.0)
         return max(0.2, min(self.max_move_s, (remaining - 10.0) / self.moves_to_go + 0.8 * self.increment))
 
+    def _tm_budget(self, remaining: float, moves: list[chess.Move]) -> tuple[float, float]:
+        """(soft, hard) seconds for this move. Base = (remaining - reserve) / expected moves left
+        + increment; x0.3 on forced moves (<= 2 legal), up to x2 when critical (many boards,
+        our king possibly attacked now); the hard limit (used to keep scoring while the top two
+        moves are close) is 3x base, under the ceiling and a third of the spare clock."""
+        n = self.ply // 2
+        left = max(15.0, 45.0 - 0.4 * n)
+        spare = remaining - self.tm_reserve
+        if spare < 10.0:
+            base = max(0.05, (remaining - 5.0) / 40.0)
+            return base, base
+        base = spare / left + self.increment
+        if len(moves) <= 2:
+            return 0.3 * base, 0.3 * base
+        crit = 1.0
+        try:
+            if self.enum.size > 2000:
+                crit += 0.5
+            sample = self._boards(32)
+            hit = sum(1 for b in sample if b.king(self.side) is not None
+                      and b.is_attacked_by(not self.side, b.king(self.side)))
+            if hit:
+                crit += 1.0
+        except Exception:
+            pass
+        soft = min(base * min(crit, 2.0), self.tm_ceiling, spare / 3.0)
+        hard = min(base * 3.0, self.tm_ceiling, spare / 3.0)
+        self.stats["tm"] = (round(base, 2), round(crit, 1))
+        return soft, max(soft, hard)
+
     # -- move choice ----------------------------------------------------------
     def _select(self, remaining: float) -> chess.Move:
         started = time.perf_counter()
@@ -311,6 +344,10 @@ class MistySfAgent(Agent):
                 break
         budget = self._budget(remaining)
         deadline = started + budget * self.spend
+        self._hard = deadline
+        if self.tm and not self.failed:
+            soft, hard = self._tm_budget(remaining, moves)
+            budget, deadline, self._hard = soft, started + soft, started + hard
         if move is None and not self.failed:
             try:
                 move, how = self._belief_move(view, moves, remaining, deadline)
@@ -514,23 +551,41 @@ class MistySfAgent(Agent):
         nodes = self.sf_nodes
         if len(boards) < 16:
             nodes = min(self.max_nodes, int(self.sf_nodes * 16 / len(boards)))
+        if self.tm:
+            nodes = int(nodes * max(1.0, min(2.5, (deadline - time.perf_counter()) / 3.0)))
         if time.perf_counter() > deadline - 0.05 or deadline - time.perf_counter() < 0.3:
             nodes = max(50, nodes // 4)
         cache: dict = {}
         rows: list[list[float | None]] = []
         raws: list[list[float]] = []
         spent = 0.0
-        for board in boards:
-            now = time.perf_counter()
-            if rows and (now >= deadline or now + spent / len(rows) > deadline):
-                break
-            row, raw = [], []
-            for m in moves:
-                row.append(self._value(board, m, nodes, cache))
-                raw.append(self._raw)
-            rows.append(row)
-            raws.append(raw)
-            spent += time.perf_counter() - now
+        pending = list(boards)
+
+        def score_until(until: float) -> None:
+            nonlocal spent
+            while pending:
+                now = time.perf_counter()
+                if rows and (now >= until or now + spent / len(rows) > until):
+                    break
+                board = pending.pop(0)
+                row, raw = [], []
+                for m in moves:
+                    row.append(self._value(board, m, nodes, cache))
+                    raw.append(self._raw)
+                rows.append(row)
+                raws.append(raw)
+                spent += time.perf_counter() - now
+
+        score_until(deadline)
+        if self.tm and pending and self._hard > time.perf_counter() + 0.2:
+            # Close call between the top two moves (by plain 0.7/0.3 score): keep scoring boards.
+            def quick(j: int) -> float:
+                col = [row[j] for row in rows if row[j] is not None]
+                return self.w_mean * sum(col) / len(col) + (1 - self.w_mean) * min(col) if col else -1.0
+            top = sorted((quick(j) for j in range(len(moves))), reverse=True)
+            if len(top) > 1 and top[0] - top[1] < self.tm_close:
+                score_until(self._hard)
+                self.stats["extended"] = True
         heavy = {m for m in moves if boards[0].piece_type_at(m.from_square) in (chess.QUEEN, chess.ROOK)}
         keys, losses, rawmean = {}, {}, {}
         for j, m in enumerate(moves):
@@ -583,8 +638,8 @@ class MistySfAgent(Agent):
                 safe = [m for m in pool if king_risk[m] == low]
                 best = max(safe, key=lambda m: (round(keys[m], 3), rawmean.get(m, 0.0)))
         best_key = keys.get(best)
-        self.stats = {"boards": len(rows), "nodes": nodes, "evals": len(cache),
-                      "best": round(best_key or 0.0, 3)}
+        self.stats.update({"boards": len(rows), "nodes": nodes, "evals": len(cache),
+                      "best": round(best_key or 0.0, 3)})
         return best
 
     # -- opening book ---------------------------------------------------------
