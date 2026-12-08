@@ -1,0 +1,570 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Experimental (Dec 8): Misty's exact Rust belief + Stockfish scoring on sampled boards (``misty_sf``).
+
+The combination of three parts that each tested well on their own, minus the parts that
+second-guess Stockfish:
+
+- **Belief:** upstream Misty's ``PEnumerator`` (vendored ``fow_chess`` + ``fow_rust``), the
+  exact set P of boards consistent with every observation so far, held in Rust. No
+  particles, no cap by default; boards are drawn uniformly from P (as Misty does).
+- **Move choice (sf_all, ADR 0040):** every legal move is scored on up to ``sf_boards``
+  boards from P. Value of move m on board b, from our side, in [0, 1]: 1 if m takes the
+  enemy king; 0 if afterwards the enemy can take ours; otherwise the logistic win
+  probability of Stockfish's score after ``sf_nodes`` nodes. Score = ``w_mean`` x mean +
+  (1 - ``w_mean``) x worst board. Boards are scored whole, one at a time, until the move's
+  time budget is spent. When P is small the node count per eval goes up.
+- **Known board:** when |P| = 1 the position is known exactly, so Stockfish runs a normal
+  timed search and its best move is played (converts won endings; Misty issue #9).
+- **Opening book** (``bot/opening_book.py``, from v8): the line's next move is played without
+  scoring while it is safe on the sampled boards (king never capturable afterwards; the
+  moved piece not hanging on more than ``book_hang`` of them). Saves clock early.
+
+Left out on purpose: Misty's CFR search, v8's deep search, the hidden-danger penalty and
+v7's hand-tuned filters (Stockfish's scores already price those risks).
+
+Fallbacks: a visible enemy king that can be taken is always taken. If the belief fails
+(P empty: an observation we translated wrongly), the agent plays an observation-only
+move for the rest of the game. If Stockfish is missing or dies, material on the sampled
+boards is used instead.
+
+Invariants: sees only observation strings and its clock (Stockfish sees only boards from
+our own belief); all randomness from ``self.rng``; every move returned is in
+``self.tracker.legal_moves()``.
+"""
+from __future__ import annotations
+
+import os
+import sys
+import threading
+import time
+import traceback
+from pathlib import Path
+
+import chess
+
+from bot.agent import Agent, NoLegalMoves
+from bot.agents.obscuro_agent import ObscuroAgent, _VENDOR
+from bot.opening_book import OpeningBook
+from bot.stockfish_engine import EngineError, win_probability
+from bot.agents.stockfish_agent import IGNORED_STATUS, material, shared_engine
+
+PIECE_VALUES = {chess.PAWN: 1, chess.KNIGHT: 3, chess.BISHOP: 3, chess.ROOK: 5, chess.QUEEN: 9,
+                chess.KING: 100}
+ENGINE_WAIT = 3.0
+LOW_CLOCK = 15.0
+REPAIR_POOL = 512
+REPAIR_TARGET = 400
+AHEAD_CP = 500.0
+REP_HEAVY = 0.3
+CONVERT_BOARDS = 16
+CONVERT_ENEMY = 3
+CONVERT_LEAD = 4
+CONVERT_NODES = 5000
+
+
+START_COUNTS = {chess.QUEEN: 1, chess.ROOK: 2, chess.BISHOP: 2, chess.KNIGHT: 2}
+
+
+def stockfish_ok(board: chess.Board) -> bool:
+    """False for boards Stockfish 19 refuses ("Too many pieces"): more pieces than could
+    exist given each side's pawns (promotions need a missing pawn), or a bad status."""
+    if board.status() & ~IGNORED_STATUS:
+        return False
+    for color in chess.COLORS:
+        pawns = len(board.pieces(chess.PAWN, color))
+        extra = sum(max(0, len(board.pieces(t, color)) - n) for t, n in START_COUNTS.items())
+        if pawns + extra > 8 or chess.popcount(board.occupied_co[color]) > 16:
+            return False
+    return True
+
+
+class MistySfAgent(Agent):
+    """Exact belief (Misty, Rust) + Stockfish scoring + book + known-board search."""
+
+    def __init__(self, side: chess.Color, base: float, increment: float, seed: int | None,
+                 strict: bool = False, *, sf_boards: int = 32, sf_nodes: int = 400,
+                 max_nodes: int = 2000, w_mean: float = 0.7, book: bool = True,
+                 book_hang: float = 0.25, known_search: bool = True, max_move_s: float = 5.0,
+                 p_max_size: int | None = 200_000, diag: bool = True, spend: float = 1.0,
+                 king_first: bool = False, king_slack: float = 0.02, king_override: float = 0.25,
+                 heavy_w_mean: float | None = None, tiebreak: bool = False,
+                 rep_penalty: float = 0.02, worst_frac: float | None = None, convert: bool = False,
+                 repair_target: int = 0):
+        super().__init__(side, base, increment, seed, strict)
+        if str(_VENDOR) not in sys.path:
+            sys.path.insert(0, str(_VENDOR))
+        from fow_chess.observation import Observation
+        from fow_chess.p_enum.enumerator import PEnumerator
+        import random
+        self._Observation = Observation
+        self.enum = PEnumerator(side, max_size=p_max_size, rng=random.Random(self.rng.getrandbits(64)),
+                                use_rust_state=True)
+        self.sample_rng = random.Random(self.rng.getrandbits(64))
+        self.book = OpeningBook(side, random.Random(self.rng.getrandbits(64))) if book else None
+        self.sf_boards, self.sf_nodes, self.max_nodes = sf_boards, sf_nodes, max_nodes
+        self.w_mean, self.book_hang = w_mean, book_hang
+        self.known_search, self.max_move_s, self.diag = known_search, max_move_s, diag
+        self.failed = False
+        self.repairs = 0
+        self.spend, self.king_first, self.king_slack = spend, king_first, king_slack
+        self.king_override, self.heavy_w_mean = king_override, heavy_w_mean
+        self.tiebreak, self.rep_penalty, self.worst_frac = tiebreak, rep_penalty, worst_frac
+        self.history: dict[str, int] = {}
+        self.convert = convert
+        self.repair_target = repair_target
+        self._raw = 0.0
+        self._prev_view: str | None = None
+        self._observe_seconds = 0.0
+        self._own_start = 16
+        self.stats: dict = {}
+        self.counts = {"book": 0, "known": 0, "scored": 0, "fallback": 0, "king": 0}
+        self.engine = None
+        self._engine_ready = None
+        self._engine_thread: threading.Thread | None = threading.Thread(target=self._start_engine,
+                                                                        daemon=True)
+        self._engine_thread.start()
+
+    # -- engine ---------------------------------------------------------------
+    def _start_engine(self) -> None:
+        engine = shared_engine()
+        if engine is not None:
+            try:
+                engine._send("ucinewgame")
+                engine._send("isready")
+                engine._wait_for("readyok")
+            except EngineError:
+                engine = None
+        self._engine_ready = engine
+
+    def _engine_lost(self, error: Exception) -> None:
+        import bot.agents.stockfish_agent as sfa
+        print(f"misty_sf: engine error {error} at ply {self.ply}", file=sys.stderr, flush=True)
+        if self.engine is not None:
+            self.engine.close()
+        sfa._ENGINE = None
+        self.engine = shared_engine()
+
+    # -- belief ---------------------------------------------------------------
+    _observation = ObscuroAgent._observation
+
+    def observe(self, obs: str) -> None:
+        super().observe(obs)
+        if self.ply > 0 and not self.failed:
+            after_own = ((self.ply - 1) % 2 == 0) == self.side
+            t0 = time.perf_counter()
+            try:
+                ob = self._observation(obs, after_own)
+                if after_own:
+                    own = "".join(f"{sq}{c}" for sq, c in enumerate(obs)
+                                  if c not in "?-" and c.isupper() == self.side)
+                    self.history[own] = self.history.get(own, 0) + 1
+                prev = self.enum.sample_root_fens(n=REPAIR_POOL, rng=self.sample_rng)
+                try:
+                    if after_own:
+                        self.enum.update_own_move(self.last_move, ob)
+                    else:
+                        self.enum.update_opp_move(ob)
+                except RuntimeError:
+                    # P emptied: the true board was dropped by the |P| cap earlier (or a
+                    # translation slip). Rebuild P from repaired copies of the old sample.
+                    self._repair(prev, obs, after_own)
+            except Exception:
+                self._fail("observe")
+            self._observe_seconds += time.perf_counter() - t0
+        self._prev_view = obs
+
+    def _repair(self, prev: list[str], view: str, after_own: bool) -> None:
+        """Reseed P with old-sample boards forced to agree with ``view``.
+
+        Each old board: our move is applied (after our ply), then every visible square is
+        set exactly as observed. Enemy pieces displaced from now-visible squares move to a
+        random hidden empty square (material is kept); a missing enemy king is put on one.
+        Approximate (no longer exact), but the game goes on with a sensible belief.
+        """
+        import fow_rust
+        from fow_chess.p_enum.fen import belief_fen
+        enemy = not self.side
+        hidden = [sq for sq, c in enumerate(view) if c == "?"]
+        fens: set[str] = set()
+        for fen in prev:
+            board = chess.Board(fen)
+            if after_own:
+                move = self.last_move
+                if board.is_pseudo_legal(move):
+                    board.push(move)
+                else:
+                    board.turn = enemy
+            else:
+                board.turn = self.side
+            displaced = []
+            for sq, c in enumerate(view):
+                if c == "?":
+                    continue
+                old = board.piece_at(sq)
+                if old is not None and old.color == enemy and (c == "-" or chess.Piece.from_symbol(c) != old):
+                    displaced.append(old)
+                new = None if c == "-" else chess.Piece.from_symbol(c)
+                if new is not None and new.color == enemy and new != old:
+                    # The seen piece came from a hidden square: take one such piece from there.
+                    for src in board.pieces(new.piece_type, enemy):
+                        if view[src] == "?":
+                            board.remove_piece_at(src)
+                            break
+                board.set_piece_at(sq, new)
+            for sq in chess.SQUARES:  # our own pieces are exactly the visible ones
+                piece = board.piece_at(sq)
+                if piece is not None and piece.color == self.side and view[sq] == "?":
+                    board.remove_piece_at(sq)
+            free = [sq for sq in hidden if board.piece_at(sq) is None]
+            self.sample_rng.shuffle(free)
+            if board.king(enemy) is None and not any(p.piece_type == chess.KING for p in displaced):
+                displaced.append(chess.Piece(chess.KING, enemy))
+            ok = True
+            for piece in sorted(displaced, key=lambda p: p.piece_type != chess.KING):
+                spots = [sq for sq in free if not (piece.piece_type == chess.PAWN
+                                                   and chess.square_rank(sq) in (0, 7))]
+                if not spots:
+                    ok = ok and piece.piece_type != chess.KING
+                    continue
+                board.set_piece_at(spots[0], piece)
+                free.remove(spots[0])
+            if not ok or board.king(enemy) is None or board.king(self.side) is None:
+                continue
+            board.castling_rights = board.clean_castling_rights()
+            board.ep_square = None
+            fens.add(belief_fen(board))
+        if not fens:
+            raise RuntimeError("repair produced no boards")
+        # Jitter: the old sample was wrong somewhere hidden, so add variants with hidden enemy
+        # pieces moved to other hidden empty squares (kings and pawns too, one rank at most for pawns).
+        base = sorted(fens)
+        per = max(0, -(-self.repair_target // len(base)) - 1) if self.repair_target else 0
+        for fen in base:
+            for _ in range(per):
+                board = chess.Board(fen)
+                movable = [sq for sq in chess.SQUARES if view[sq] == "?" and board.color_at(sq) == enemy]
+                free = [sq for sq in hidden if board.piece_at(sq) is None]
+                for sq in movable:
+                    if not free or self.sample_rng.random() > 0.35:
+                        continue
+                    piece = board.piece_at(sq)
+                    spots = [t for t in free if not (piece.piece_type == chess.PAWN and (
+                        chess.square_rank(t) in (0, 7) or chess.square_file(t) != chess.square_file(sq)))]
+                    if not spots:
+                        continue
+                    to = self.sample_rng.choice(spots)
+                    board.remove_piece_at(sq)
+                    board.set_piece_at(to, piece)
+                    free.remove(to)
+                    free.append(sq)
+                board.castling_rights = board.clean_castling_rights()
+                board.ep_square = None
+                if board.king(enemy) is not None:
+                    fens.add(belief_fen(board))
+        self.enum._pstate = fow_rust.PEnumState(sorted(fens))
+        if getattr(self.enum, "_bottomk", False) and self.enum.max_size is not None:
+            self.enum._pstate.set_bottomk_cap(self.enum.max_size)
+        self.repairs += 1
+        print(f"misty_sf: belief repaired at ply {self.ply} ({len(fens)} boards)", file=sys.stderr, flush=True)
+
+    def _fail(self, where: str) -> None:
+        print(f"misty_sf: belief failed in {where}; observation-only moves from now on",
+              file=sys.stderr, flush=True)
+        traceback.print_exc(file=sys.stderr)
+        if self.strict:
+            raise
+        self.failed = True
+
+    def _boards(self, n: int) -> list[chess.Board]:
+        fens = self.enum.sample_root_fens(n=n, rng=self.sample_rng)
+        boards = [chess.Board(f) for f in fens]
+        return [b for b in boards if b.turn == self.side]
+
+    # -- time -----------------------------------------------------------------
+    def _budget(self, remaining: float) -> float:
+        if remaining < LOW_CLOCK:
+            return max(0.05, remaining / 60.0)
+        return max(0.2, min(self.max_move_s, (remaining - 10.0) / 35.0 + 0.8 * self.increment))
+
+    # -- move choice ----------------------------------------------------------
+    def _select(self, remaining: float) -> chess.Move:
+        started = time.perf_counter()
+        moves = self.tracker.legal_moves()
+        if not moves:
+            raise NoLegalMoves()
+        if self._engine_thread is not None:
+            self._engine_thread.join(timeout=ENGINE_WAIT)
+            if not self._engine_thread.is_alive():
+                self.engine = self._engine_ready
+                self._engine_thread = None
+        view = self.tracker.current
+        self.stats = {}
+        move, how = None, ""
+        for m in moves:  # a visible enemy king we can take ends the game
+            if view[m.to_square] == ("k" if self.side else "K"):
+                move, how = m, "king"
+                break
+        budget = self._budget(remaining)
+        deadline = started + budget * self.spend
+        if move is None and not self.failed:
+            try:
+                move, how = self._belief_move(view, moves, remaining, deadline)
+            except Exception:
+                if self.strict:
+                    raise
+                traceback.print_exc(file=sys.stderr)
+                move = None
+        if move not in moves:
+            move, how = ObscuroAgent._fallback(self, moves), "fallback"
+        if self.book is not None:
+            self.book.played_move(move)
+        self.counts[how] = self.counts.get(how, 0) + 1
+        if self.diag:
+            print(f"MSF ply={self.ply} t={time.perf_counter() - started:.2f} bud={budget:.2f} "
+                  f"rem={remaining:.1f} obs={self._observe_seconds:.2f} P={self.enum.size} "
+                  f"how={how} move={move.uci()} {self.stats}", file=sys.stderr, flush=True)
+        self._observe_seconds = 0.0
+        return move
+
+    def _belief_move(self, view: str, moves: list[chess.Move], remaining: float,
+                     deadline: float) -> tuple[chess.Move | None, str]:
+        size = self.enum.size
+        if self.book is not None and self.book.open:
+            boards = self._boards(32)
+            book_move = self._book_move(view, moves, boards)
+            if book_move is not None:
+                return book_move, "book"
+        if self.convert and self.engine is not None and remaining > LOW_CLOCK:
+            move = self._convert_move(moves, deadline)
+            if move is not None:
+                return move, "convert"
+        if size == 1 and self.known_search and self.engine is not None and remaining > LOW_CLOCK:
+            board = self._boards(1)
+            if board and stockfish_ok(board[0]):
+                ms = int(max(50.0, min(3.0, deadline - time.perf_counter()) * 1000))
+                try:
+                    uci = self.engine.best_move(board[0].fen(), ms)
+                except EngineError as error:
+                    self._engine_lost(error)
+                    uci = None
+                if uci is not None:
+                    move = chess.Move.from_uci(uci)
+                    if move in moves:
+                        return move, "known"
+        return self._scored_move(moves, deadline, size), "scored"
+
+    # -- converting won endings (v4) -------------------------------------------
+    def _repeats(self, board: chess.Board, move: chess.Move) -> int:
+        """How often our own placement after ``move`` has already occurred after our moves."""
+        if not board.is_pseudo_legal(move):
+            return 0
+        after = board.copy(stack=False)
+        after.push(move)
+        return self.history.get(self._placement(after), 0)
+
+    @staticmethod
+    def _resets(board: chess.Board, move: chess.Move) -> bool:
+        """True for pawn moves and captures (they reset the 50-move counter)."""
+        return board.piece_type_at(move.from_square) == chess.PAWN or board.piece_at(move.to_square) is not None
+
+    def _convert_move(self, moves: list[chess.Move], deadline: float) -> chess.Move | None:
+        """Few boards and a clear material lead on every one: Stockfish's full-search moves on
+        each board are the candidates, scored on every board with deep node counts; rank by
+        (worst-board win chance, mean raw score incl. mate distance), never repeating twice."""
+        boards = self._boards(CONVERT_BOARDS)
+        def won(b: chess.Board) -> bool:
+            enemy = chess.popcount(b.occupied_co[not self.side]) - 1
+            return stockfish_ok(b) and material(b, self.side) >= CONVERT_LEAD and enemy <= CONVERT_ENEMY
+        if not boards or not all(won(b) for b in boards):
+            return None
+        per = max(0.03, min(1.0, (deadline - time.perf_counter()) * 0.4 / len(boards)))
+        cands: list[chess.Move] = []
+        try:
+            for board in boards:
+                uci = self.engine.best_move(board.fen(), int(per * 1000))
+                move = chess.Move.from_uci(uci) if uci else None
+                if move in moves and move not in cands:
+                    cands.append(move)
+        except EngineError as error:
+            self._engine_lost(error)
+            return None
+        if not cands:
+            return None
+        # Always also consider every pawn move and capture when the 50-move counter is high.
+        halfmove = max(b.halfmove_clock for b in boards)
+        if halfmove >= 60:
+            cands += [m for m in moves if m not in cands and self._resets(boards[0], m)]
+        best, best_key = None, None
+        cache: dict = {}
+        for m in cands:
+            values, raws = [], []
+            for board in boards:
+                v = self._value(board, m, CONVERT_NODES if time.perf_counter() < deadline else 2000, cache)
+                if v is not None:
+                    values.append(v)
+                    raws.append(self._raw)
+            if not values:
+                continue
+            count = self._repeats(boards[0], m)
+            if count >= 2:
+                continue  # a third repetition would draw a won game
+            key = (round(min(values), 3) - REP_HEAVY * count, sum(raws) / len(raws))
+            if best_key is None or key > best_key:
+                best, best_key = m, key
+        self.stats = {"boards": len(boards), "cands": len(cands), "halfmove": halfmove,
+                      "key": None if best_key is None else (best_key[0], round(best_key[1]))}
+        return best
+
+    # -- Stockfish scoring (sf_all) -------------------------------------------
+    def _value(self, board: chess.Board, move: chess.Move, nodes: int, cache: dict) -> float | None:
+        """Win probability for us after ``move`` on ``board``; also sets ``self._raw`` to an
+        unclamped score (centipawns, mates as +-(10000 - plies), king capture +-20000) used to
+        break ties between moves whose win probabilities saturate at 1 (or 0)."""
+        self._raw = 0.0
+        if not board.is_pseudo_legal(move):
+            return None  # this board disagrees with our view of our own moves; skip it
+        captured = board.piece_at(move.to_square)
+        if captured is not None and captured.piece_type == chess.KING:
+            self._raw = 20000.0
+            return 1.0
+        after = board.copy(stack=False)
+        after.push(move)
+        king = after.king(self.side)
+        if king is None or after.is_attacked_by(after.turn, king):
+            self._raw = -20000.0
+            return 0.0
+        if after.king(after.turn) is None:
+            self._raw = 20000.0
+            return 1.0
+        if self.engine is None or not stockfish_ok(after):
+            self._raw = 100.0 * material(after, self.side)
+            return win_probability(self._raw)
+        fen = after.fen()
+        if fen not in cache:
+            try:
+                cache[fen] = -self.engine.evaluate(fen, nodes)
+            except EngineError as error:
+                self._engine_lost(error)
+                self._raw = 100.0 * material(after, self.side)
+                return win_probability(self._raw)
+        self._raw = cache[fen]
+        return win_probability(self._raw)
+
+    def _placement(self, board: chess.Board) -> str:
+        """Our own pieces on ``board`` (the repetition key: we always see all of them)."""
+        return "".join(f"{sq}{board.piece_at(sq).symbol()}" for sq in chess.SquareSet(board.occupied_co[self.side]))
+
+    def _scored_move(self, moves: list[chess.Move], deadline: float, size: int) -> chess.Move | None:
+        if len(moves) == 1:
+            return moves[0]
+        boards = self._boards(self.sf_boards)
+        if not boards:
+            return None
+        nodes = self.sf_nodes
+        if len(boards) < 16:
+            nodes = min(self.max_nodes, int(self.sf_nodes * 16 / len(boards)))
+        if time.perf_counter() > deadline - 0.05 or deadline - time.perf_counter() < 0.3:
+            nodes = max(50, nodes // 4)
+        cache: dict = {}
+        rows: list[list[float | None]] = []
+        raws: list[list[float]] = []
+        spent = 0.0
+        for board in boards:
+            now = time.perf_counter()
+            if rows and (now >= deadline or now + spent / len(rows) > deadline):
+                break
+            row, raw = [], []
+            for m in moves:
+                row.append(self._value(board, m, nodes, cache))
+                raw.append(self._raw)
+            rows.append(row)
+            raws.append(raw)
+            spent += time.perf_counter() - now
+        heavy = {m for m in moves if boards[0].piece_type_at(m.from_square) in (chess.QUEEN, chess.ROOK)}
+        keys, losses, rawmean = {}, {}, {}
+        for j, m in enumerate(moves):
+            column = [row[j] for row in rows if row[j] is not None]
+            if not column:
+                continue
+            w = self.heavy_w_mean if (m in heavy and self.heavy_w_mean is not None) else self.w_mean
+            if self.worst_frac is None:
+                worst = min(column)
+            else:
+                k = max(1, round(len(column) * self.worst_frac))
+                worst = sum(sorted(column)[:k]) / k
+            keys[m] = w * sum(column) / len(column) + (1 - w) * worst
+            if self.tiebreak:
+                rawcol = [raw[j] for row, raw in zip(rows, raws) if row[j] is not None]
+                rawmean[m] = sum(rawcol) / len(rawcol)
+                after = boards[0].copy(stack=False)
+                if after.is_pseudo_legal(m):
+                    after.push(m)
+                    keys[m] -= self.rep_penalty * self.history.get(self._placement(after), 0)
+            losses[m] = sum(1 for v in column if v == 0.0) / len(column)
+        pool = list(keys)
+        if self.king_first and pool:
+            # King safety first: keep the moves whose chance of leaving our king capturable
+            # is within king_slack of the lowest, unless an excluded move scores far better.
+            low = min(losses.values())
+            safe = [m for m in pool if losses[m] <= low + self.king_slack]
+            top = max(pool, key=lambda m: keys[m])
+            if top not in safe and keys[top] < max(keys[m] for m in safe) + self.king_override:
+                pool = safe
+        if self.convert and keys and rawmean and max(rawmean.values()) >= AHEAD_CP:
+            # Ahead: a repeated position is a lost win (threefold draw), and so is the 50-move rule.
+            halfmove = max(b.halfmove_clock for b in boards)
+            for m in keys:
+                count = self._repeats(boards[0], m)
+                keys[m] -= REP_HEAVY * count + (1.0 if count >= 2 else 0.0)
+                if halfmove >= 40 and self._resets(boards[0], m):
+                    keys[m] += 0.02 if halfmove < 80 else 0.3
+        if self.tiebreak:
+            # Saturated win probabilities (won endings): rank near-ties by the raw score.
+            best = max(pool, key=lambda m: (round(keys[m], 3), rawmean.get(m, 0.0))) if pool else None
+        else:
+            best = max(pool, key=lambda m: keys[m]) if pool else None
+        best_key = keys.get(best)
+        self.stats = {"boards": len(rows), "nodes": nodes, "evals": len(cache),
+                      "best": round(best_key or 0.0, 3)}
+        return best
+
+    # -- opening book ---------------------------------------------------------
+    def _book_move(self, view: str, moves: list[chess.Move], boards: list[chess.Board]) -> chess.Move | None:
+        from bot.safety import attackers_of
+        book = self.book
+        cands = book.candidates(moves)
+        if not cands or not boards:
+            return None
+        own = str.isupper if self.side else str.islower
+        count = sum(1 for c in view if c not in "-?" and own(c))
+        if count < self._own_start:
+            book.close("lost_piece")
+            return None
+        for sq, c in enumerate(view):
+            if c not in "-?" and own(c) and attackers_of(list(view), sq, self.side)[0]:
+                book.close("visible_threat")
+                return None
+        for move in cands:
+            if self._book_safe(move, boards):
+                return move
+        book.close("unsafe")
+        return None
+
+    def _book_safe(self, move: chess.Move, boards: list[chess.Board]) -> bool:
+        hanging = 0
+        for board in boards:
+            if not board.is_pseudo_legal(move):
+                return False
+            piece = board.piece_at(move.from_square)
+            after = board.copy(stack=False)
+            after.push(move)
+            king = after.king(self.side)
+            if king is None or after.is_attacked_by(not self.side, king):
+                return False
+            attackers = after.attackers(not self.side, move.to_square)
+            if attackers:
+                defended = bool(after.attackers(self.side, move.to_square))
+                cheapest = min(PIECE_VALUES[after.piece_at(s).piece_type] for s in attackers)
+                if not defended or cheapest < PIECE_VALUES[piece.piece_type]:
+                    hanging += 1
+        return hanging <= self.book_hang * len(boards)

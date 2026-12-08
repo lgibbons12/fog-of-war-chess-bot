@@ -285,6 +285,7 @@ class ObscuroAgent(Agent):
         # A visible enemy king we can take ends the game: never miss it.
         for move in moves:
             if view[move.to_square] == ("k" if self.side else "K"):
+                self._observe_seconds = 0.0
                 return move
         move = None
         self._ensure_ready()

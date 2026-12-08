@@ -32,11 +32,19 @@ cd "$(dirname "$0")"
 exec python3 -u -m bot.protocol --agent {agent}
 """
 
-uses_engine = "sf" in agent.split("_")
+uses_engine = "sf" in agent.split("_") or agent.startswith(("sf_", "misty_sf", "msf_"))
 BUILD_SH = """#!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
 chmod +x engines/stockfish-linux
+python3 -m compileall -q bot referee.py || true
+"""
+
+SF_AGENTS = ("sf_", "misty_sf", "msf_")
+BUILD_SH_SF = """#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+chmod +x bot/engine_bin/stockfish-linux-x86-64-universal || true
 python3 -m compileall -q bot referee.py || true
 """
 
@@ -67,6 +75,10 @@ with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
         info = zipfile.ZipInfo("build.sh")
         info.external_attr = 0o100755 << 16
         archive.writestr(info, BUILD_SH)
+    if agent.startswith(("misty_sf", "msf_")):
+        info = zipfile.ZipInfo("build.sh")
+        info.external_attr = 0o100755 << 16
+        archive.writestr(info, BUILD_SH_SF)
     for path in sorted(Path("bot").rglob("*")):
         if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc":
             if "engine_bin" in path.parts:

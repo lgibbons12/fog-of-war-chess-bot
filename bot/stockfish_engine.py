@@ -141,6 +141,14 @@ class Stockfish:
             raise EngineError(f"no score for {fen}")
         return score
 
+    def best_move(self, fen: str, movetime_ms: int) -> str | None:
+        """Timed full search of ``fen``; the best move in UCI, or None when there is none."""
+        self._send(f"position fen {fen}")
+        self._send(f"go movetime {int(movetime_ms)}")
+        line = self._wait_for("bestmove")
+        parts = line.split()
+        return parts[1] if len(parts) > 1 and parts[1] != "(none)" else None
+
     def close(self) -> None:
         """Stop the engine (idempotent)."""
         if self.proc.poll() is None:
