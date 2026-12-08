@@ -207,6 +207,10 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     # clock + deep without king-first: does king-first still help once the clock is spent?
     "msf_cd": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500, spend=0.9,
                       worst_frac=1 / 32, max_nodes=4000, wide_veto=True),
+    # msf_cd + book king check on up to 2000 belief boards (the 32-board sample missed a hidden
+    # Qa5 and lost at ply 7 on the arena, game 9ltddqm7).
+    "msf_cd_book": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500, spend=0.9,
+                           worst_frac=1 / 32, max_nodes=4000, wide_veto=True, book_king_boards=2000),
     # msf_cd + real time management: base (remaining - 20) / expected moves left + increment,
     # x0.3 forced, up to x2 critical, up to 3x (ceiling 12 s) while the top two moves are close;
     # extra time buys boards (up to 256) and nodes (x1 to x2.5).

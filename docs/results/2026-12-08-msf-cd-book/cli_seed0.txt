@@ -1,0 +1,11 @@
+msf_cd_book vs msf_cd: 8 pairs per seed, seeds [0]
+  seed 0: 0.375  [0.185, 0.614]  W/D/L 6/0/10
+W/D/L (A): 6/0/10  (16 games)
+Score (A): 0.375  95% CI [0.185, 0.614]
+  A as white: 0.250  [0.071, 0.591]  n=8
+  A as black: 0.500  [0.215, 0.785]  n=8
+Reasons:
+     16  King capturable
+Mean plies: 73.5
+Think (A): mean 2064.337 ms/move, max 4878.459 ms
+Throughput: 0.02 games/s (836.1 s, 4 workers)

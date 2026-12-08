@@ -92,8 +92,12 @@ class MistySfAgent(Agent):
                  rep_penalty: float = 0.02, worst_frac: float | None = None, convert: bool = False,
                  repair_target: int = 0, wide_veto: bool = False, moves_to_go: float = 35.0,
                  fog_endings: bool = False, tm: bool = False, tm_reserve: float = 20.0,
-                 tm_ceiling: float = 12.0, tm_close: float = 0.03, sf_threads: int = 1):
+                 tm_ceiling: float = 12.0, tm_close: float = 0.03, sf_threads: int = 1,
+                 book_king_boards: int = 0):
         super().__init__(side, base, increment, seed, strict)
+        # > 0: a book move must also leave our king safe on up to this many belief boards
+        # (all of them when the belief is smaller), not just the 32 sampled ones.
+        self.book_king_boards = book_king_boards
         self.sf_threads = sf_threads
         if str(_VENDOR) not in sys.path:
             sys.path.insert(0, str(_VENDOR))
@@ -671,11 +675,24 @@ class MistySfAgent(Agent):
             if c not in "-?" and own(c) and attackers_of(list(view), sq, self.side)[0]:
                 book.close("visible_threat")
                 return None
+        king_boards = self._boards(self.book_king_boards) if self.book_king_boards > 0 else []
         for move in cands:
-            if self._book_safe(move, boards):
+            if self._book_safe(move, boards) and self._king_safe_on(move, king_boards):
                 return move
         book.close("unsafe")
         return None
+
+    def _king_safe_on(self, move: chess.Move, boards: list[chess.Board]) -> bool:
+        """True when ``move`` leaves our king uncapturable on every board where it is legal."""
+        for board in boards:
+            if not board.is_pseudo_legal(move):
+                continue
+            after = board.copy(stack=False)
+            after.push(move)
+            king = after.king(self.side)
+            if king is None or after.is_attacked_by(not self.side, king):
+                return False
+        return True
 
     def _book_safe(self, move: chess.Move, boards: list[chess.Board]) -> bool:
         hanging = 0
