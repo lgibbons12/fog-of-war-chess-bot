@@ -106,3 +106,36 @@ Adds `bot/opp_model.py` (features, `SquareMemory`, linear scorer; standard libra
 Misty Rust library (source on branch `obscuro-dec7`), which must reproduce the shipped belief exactly and pass
 the zip check. Open: pool size, the king-check setting, stage 2, whether a net beats the linear scorer enough
 to pay its time.
+
+## Decisions made on Dec 8 (in order, with who decided)
+
+1. Learn where hidden enemy pieces are from arena replays, to climb against 1700+ teams (AJ).
+2. Design discussed in full before any training (AJ); design doc linked above.
+3. Two separate models: stage 1 picks which boards Stockfish scores; stage 2 reweights them after
+   Stockfish (AJ). Only stage 1 is being built now (AJ).
+4. No random sampling before the model: stage 1 scores ALL of Misty's list in Rust, so the true board
+   cannot be dropped by a sample (AJ). A time box is only a fallback.
+5. Linear model first, judged against today's uniform sampling; the neural net comes later and is
+   trained on the frozen linear model's top-K pools (AJ).
+6. Data: every 1700+ game-side, both sides of a game where both qualify, plus our own games; all public
+   games downloaded; Azure approved for data, replays, training and evaluation (AJ). Arena uploads still
+   need AJ's go.
+7. Goal: an upload candidate tonight for overnight arena results (AJ).
+8. `msf_om1` = 64 model-picked boards + 32 uniform boards; king checks stay uniform (Claude Code, as the
+   cautious first version for tonight).
+9. Spread concern (AJ, 3 PM ET): top-ranked boards may collapse onto near-copies. Measured: on big lists the
+   top 64 cover 7 enemy king squares vs 16 for random boards. Variants to compare after the full retrain
+   (AJ): top 64 + 32 uniform (current), top 64 + 32 drawn by model weight, 32 top + 32 weighted + 32
+   uniform; judged by true-board survival and spread, then the quiz.
+10. Order of work (AJ): finish and test the full Azure retrain BEFORE any change to the king check or the
+    board mix. A different model for the safety check is an open question, parked until then.
+
+## Status (Dec 8, 2:15 PM ET)
+
+- **Done:** features and linear trainer; first model on 422 game-sides (gate passed); Rust full-list
+  scorer (parity and timing verified); `msf_om1` built, zipped, package check passed; quiz 52 vs 51
+  (noise); 8-game local match 3-5 (White won 7 of 8; tells little); full test suite 149 passed, 1 failure
+  that predates this change (`test_leakage` flags the vendored `fow_chess` import used since `misty_sf`).
+- **Running:** full Azure replay pass and retrain (9,266 game-sides) from AJ's laptop.
+- **Next:** swap in the retrained weights; re-measure survival by list size and spread; compare the
+  three board-mix variants; quiz; 60-game Azure match vs `msf_cd_bc`; upload only with AJ's go.
