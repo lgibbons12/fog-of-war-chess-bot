@@ -115,6 +115,12 @@ class Stockfish:
         Mate scores become +-(MATE_CP - plies). A position with no legal move returns
         ``score mate 0`` (checkmated, -MATE_CP) or ``score cp 0`` (stalemate) from Stockfish.
         """
+        try:
+            return self._evaluate(fen, nodes)
+        except EngineError as error:
+            raise EngineError(f"{error} (fen {fen})") from error
+
+    def _evaluate(self, fen: str, nodes: int) -> float:
         self._send(f"position fen {fen}")
         self._send(f"go nodes {nodes}")
         score: float | None = None

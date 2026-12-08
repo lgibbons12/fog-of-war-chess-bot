@@ -48,6 +48,16 @@ V7_SETTINGS = dict(rerank=True, refill=True, heavy_guard=True, risk_pick=True,
                    caution_thin=8, rebuild_prior=True)
 
 SF_MIN_CLOCK = 20.0
+MAX_RESTARTS = 5
+# Status flags that python-chess's fen() already repairs (castling rights, en passant square).
+IGNORED_STATUS = chess.STATUS_BAD_CASTLING_RIGHTS | chess.STATUS_INVALID_EP_SQUARE
+PIECE_VALUES = {chess.PAWN: 1, chess.KNIGHT: 3, chess.BISHOP: 3, chess.ROOK: 5, chess.QUEEN: 9}
+
+
+def material(board: chess.Board, side: chess.Color) -> int:
+    """Material balance for ``side`` in pawns (P1 N3 B3 R5 Q9)."""
+    return sum(value * (len(board.pieces(piece, side)) - len(board.pieces(piece, not side)))
+               for piece, value in PIECE_VALUES.items())
 
 _ENGINE: Stockfish | None = None
 _ENGINE_FAILED = False
@@ -94,6 +104,8 @@ class StockfishAgent(HybridMistyAgent):
         self._sf_total = 0.0
         self._sf_remaining = 0.0
         self.sf_stats: dict = {}
+        self.sf_restarts = 0
+        self.sf_fallbacks = 0
         self.engine = shared_engine()
         if self.engine is not None:
             try:
@@ -102,6 +114,23 @@ class StockfishAgent(HybridMistyAgent):
                 self.engine._wait_for("readyok")
             except EngineError:
                 self._engine_failed()
+
+    def _restart_engine(self) -> None:
+        global _ENGINE
+        if self.engine is not None:
+            self.engine.close()
+        self.engine = None
+        _ENGINE = None
+        self.sf_restarts += 1
+        if self.sf_restarts <= MAX_RESTARTS:
+            self.engine = shared_engine()
+            if self.engine is not None:
+                try:
+                    self.engine._send("ucinewgame")
+                except EngineError:
+                    self.engine = None
+        if self.engine is None:
+            print(f"stockfish: engine off at ply {self.ply}", file=sys.stderr, flush=True)
 
     def _engine_failed(self) -> None:
         global _ENGINE
@@ -170,6 +199,10 @@ class StockfishAgent(HybridMistyAgent):
             return 0.0
         if after.king(after.turn) is None:
             return 1.0
+        if after.status() & ~IGNORED_STATUS:
+            # Not a position Stockfish is built for (e.g. three checkers): material instead.
+            self.sf_fallbacks += 1
+            return win_probability(100.0 * material(after, self.side))
         fen = after.fen()
         if fen not in cache:
             assert self.engine is not None
@@ -200,9 +233,12 @@ class StockfishAgent(HybridMistyAgent):
                 spent += time.perf_counter() - now
                 values.append(row)
                 weights.append(weight)
-        except EngineError:
-            self._engine_failed()
-            return move
+        except EngineError as error:
+            # An engine crash is outside the bot's own logic, so it never raises, even in strict
+            # mode: log the position, restart the engine (up to MAX_RESTARTS a game) and use the
+            # boards finished so far.
+            print(f"stockfish: {error} at ply {self.ply}", file=sys.stderr, flush=True)
+            self._restart_engine()
         if not values:
             return move
         total = sum(weights)
@@ -215,7 +251,8 @@ class StockfishAgent(HybridMistyAgent):
         chosen = best[2]
         self.sf_stats = {"sf_used": True, "sf_boards": len(values), "sf_candidates": len(candidates),
                          "sf_evals": len(cache), "sf_seconds": round(time.perf_counter() - started, 4),
-                         "sf_changed": chosen != move, "sf_best": round(best[0], 4)}
+                         "sf_changed": chosen != move, "sf_best": round(best[0], 4),
+                         "sf_restarts": self.sf_restarts, "sf_fallbacks": self.sf_fallbacks}
         return chosen
 
     def _extra_record(self) -> dict:

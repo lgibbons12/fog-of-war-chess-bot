@@ -71,6 +71,22 @@ class TestValue(unittest.TestCase):
         self.assertAlmostEqual(value, win_probability(900))
 
 
+    def test_impossible_position_uses_material(self):
+        agent = make_agent()
+        agent.engine = FakeEngine()
+        # After Nf6-g... : a knight move that gives check while a rook and a bishop already
+        # check the black king makes three checkers, which Stockfish is not built for.
+        board = FowBoard("4k3/8/8/1B6/8/8/3N4/4R1K1 w - - 0 1")
+        move = chess.Move.from_uci("d2f3")  # quiet move: just ensure the normal path still works
+        agent._value(board, move, {})
+        three = FowBoard("4k3/8/3N4/1B6/8/8/8/4R1K1 w - - 0 1")  # two checkers already
+        before = agent.engine.calls
+        value = agent._value(three, chess.Move.from_uci("g1g2"), {})
+        self.assertEqual(agent.engine.calls, before)  # three checkers after the king move: no engine call
+        self.assertAlmostEqual(value, win_probability(100.0 * 11))
+        self.assertEqual(agent.sf_fallbacks, 1)
+
+
 class TestPick(unittest.TestCase):
     def test_mean_and_worst_combination(self):
         """Move A is great on one board and loses the king on the other; B is solid on both."""
