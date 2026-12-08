@@ -178,6 +178,15 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     # when few boards remain (max_nodes 4000).
     "misty_sf_v3": partial(MistySfAgent, sf_boards=96, sf_nodes=500, spend=0.7, king_first=True,
                            heavy_w_mean=0.5, max_nodes=4000),
+    # v4 line (Dec 8): misty_sf + tie-break by raw Stockfish score / mate distance when win
+    # chances saturate, and a penalty for repeating our own placement (arena threefold draw).
+    "misty_sf_v4": partial(MistySfAgent, tiebreak=True),
+    # ... with the unused clock spent (96 boards, 500 nodes) and the worst case taken as the mean
+    # of the worst 1/32 of boards, so more boards don't make the score more pessimistic.
+    "misty_sf_v4_wide": partial(MistySfAgent, tiebreak=True, sf_boards=96, sf_nodes=500, spend=0.9,
+                                worst_frac=1 / 32),
+    # ... with v2's king-safety-first rule alone (ablation).
+    "misty_sf_v4_king": partial(MistySfAgent, tiebreak=True, king_first=True),
     "misty_clock_arena": partial(MistyAgent, use_profile=False, clock_target=0.40,
                                  coverage_priority=True, depth_priority=True),
 }

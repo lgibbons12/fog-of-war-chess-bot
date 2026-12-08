@@ -81,7 +81,8 @@ class MistySfAgent(Agent):
                  book_hang: float = 0.25, known_search: bool = True, max_move_s: float = 5.0,
                  p_max_size: int | None = 200_000, diag: bool = True, spend: float = 1.0,
                  king_first: bool = False, king_slack: float = 0.02, king_override: float = 0.25,
-                 heavy_w_mean: float | None = None):
+                 heavy_w_mean: float | None = None, tiebreak: bool = False,
+                 rep_penalty: float = 0.02, worst_frac: float | None = None):
         super().__init__(side, base, increment, seed, strict)
         if str(_VENDOR) not in sys.path:
             sys.path.insert(0, str(_VENDOR))
@@ -100,6 +101,9 @@ class MistySfAgent(Agent):
         self.repairs = 0
         self.spend, self.king_first, self.king_slack = spend, king_first, king_slack
         self.king_override, self.heavy_w_mean = king_override, heavy_w_mean
+        self.tiebreak, self.rep_penalty, self.worst_frac = tiebreak, rep_penalty, worst_frac
+        self.history: dict[str, int] = {}
+        self._raw = 0.0
         self._prev_view: str | None = None
         self._observe_seconds = 0.0
         self._own_start = 16
@@ -141,6 +145,10 @@ class MistySfAgent(Agent):
             t0 = time.perf_counter()
             try:
                 ob = self._observation(obs, after_own)
+                if after_own:
+                    own = "".join(f"{sq}{c}" for sq, c in enumerate(obs)
+                                  if c not in "?-" and c.isupper() == self.side)
+                    self.history[own] = self.history.get(own, 0) + 1
                 prev = self.enum.sample_root_fens(n=REPAIR_POOL, rng=self.sample_rng)
                 try:
                     if after_own:
@@ -334,28 +342,42 @@ class MistySfAgent(Agent):
 
     # -- Stockfish scoring (sf_all) -------------------------------------------
     def _value(self, board: chess.Board, move: chess.Move, nodes: int, cache: dict) -> float | None:
+        """Win probability for us after ``move`` on ``board``; also sets ``self._raw`` to an
+        unclamped score (centipawns, mates as +-(10000 - plies), king capture +-20000) used to
+        break ties between moves whose win probabilities saturate at 1 (or 0)."""
+        self._raw = 0.0
         if not board.is_pseudo_legal(move):
             return None  # this board disagrees with our view of our own moves; skip it
         captured = board.piece_at(move.to_square)
         if captured is not None and captured.piece_type == chess.KING:
+            self._raw = 20000.0
             return 1.0
         after = board.copy(stack=False)
         after.push(move)
         king = after.king(self.side)
         if king is None or after.is_attacked_by(after.turn, king):
+            self._raw = -20000.0
             return 0.0
         if after.king(after.turn) is None:
+            self._raw = 20000.0
             return 1.0
         if self.engine is None or not stockfish_ok(after):
-            return win_probability(100.0 * material(after, self.side))
+            self._raw = 100.0 * material(after, self.side)
+            return win_probability(self._raw)
         fen = after.fen()
         if fen not in cache:
             try:
-                cache[fen] = win_probability(-self.engine.evaluate(fen, nodes))
+                cache[fen] = -self.engine.evaluate(fen, nodes)
             except EngineError as error:
                 self._engine_lost(error)
-                return win_probability(100.0 * material(after, self.side))
-        return cache[fen]
+                self._raw = 100.0 * material(after, self.side)
+                return win_probability(self._raw)
+        self._raw = cache[fen]
+        return win_probability(self._raw)
+
+    def _placement(self, board: chess.Board) -> str:
+        """Our own pieces on ``board`` (the repetition key: we always see all of them)."""
+        return "".join(f"{sq}{board.piece_at(sq).symbol()}" for sq in chess.SquareSet(board.occupied_co[self.side]))
 
     def _scored_move(self, moves: list[chess.Move], deadline: float, size: int) -> chess.Move | None:
         if len(moves) == 1:
@@ -370,21 +392,39 @@ class MistySfAgent(Agent):
             nodes = max(50, nodes // 4)
         cache: dict = {}
         rows: list[list[float | None]] = []
+        raws: list[list[float]] = []
         spent = 0.0
         for board in boards:
             now = time.perf_counter()
             if rows and (now >= deadline or now + spent / len(rows) > deadline):
                 break
-            rows.append([self._value(board, m, nodes, cache) for m in moves])
+            row, raw = [], []
+            for m in moves:
+                row.append(self._value(board, m, nodes, cache))
+                raw.append(self._raw)
+            rows.append(row)
+            raws.append(raw)
             spent += time.perf_counter() - now
         heavy = {m for m in moves if boards[0].piece_type_at(m.from_square) in (chess.QUEEN, chess.ROOK)}
-        keys, losses = {}, {}
+        keys, losses, rawmean = {}, {}, {}
         for j, m in enumerate(moves):
             column = [row[j] for row in rows if row[j] is not None]
             if not column:
                 continue
             w = self.heavy_w_mean if (m in heavy and self.heavy_w_mean is not None) else self.w_mean
-            keys[m] = w * sum(column) / len(column) + (1 - w) * min(column)
+            if self.worst_frac is None:
+                worst = min(column)
+            else:
+                k = max(1, round(len(column) * self.worst_frac))
+                worst = sum(sorted(column)[:k]) / k
+            keys[m] = w * sum(column) / len(column) + (1 - w) * worst
+            if self.tiebreak:
+                rawcol = [raw[j] for row, raw in zip(rows, raws) if row[j] is not None]
+                rawmean[m] = sum(rawcol) / len(rawcol)
+                after = boards[0].copy(stack=False)
+                if after.is_pseudo_legal(m):
+                    after.push(m)
+                    keys[m] -= self.rep_penalty * self.history.get(self._placement(after), 0)
             losses[m] = sum(1 for v in column if v == 0.0) / len(column)
         pool = list(keys)
         if self.king_first and pool:
@@ -395,7 +435,11 @@ class MistySfAgent(Agent):
             top = max(pool, key=lambda m: keys[m])
             if top not in safe and keys[top] < max(keys[m] for m in safe) + self.king_override:
                 pool = safe
-        best = max(pool, key=lambda m: keys[m]) if pool else None
+        if self.tiebreak:
+            # Saturated win probabilities (won endings): rank near-ties by the raw score.
+            best = max(pool, key=lambda m: (round(keys[m], 3), rawmean.get(m, 0.0))) if pool else None
+        else:
+            best = max(pool, key=lambda m: keys[m]) if pool else None
         best_key = keys.get(best)
         self.stats = {"boards": len(rows), "nodes": nodes, "evals": len(cache),
                       "best": round(best_key or 0.0, 3)}
