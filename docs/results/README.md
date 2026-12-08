@@ -36,3 +36,4 @@ Replays and large binaries do not go here (`replays/` is gitignored). Keep each 
 | [2026-12-07-consolidation](2026-12-07-consolidation/README.md) | Summary | Plain-language overview of the bot line through arena v7 (`hybrid_all`), for the report (ADR 0036) |
 | [2026-12-07-v8-vs-v7](2026-12-07-v8-vs-v7/README.md) | Hybrid | v8 candidates (`deep_book`, `deep_hd_book`, `deep_hd_half_book`) vs v7 with SPRT, after the hidden-danger fixes (ADR 0037) |
 | [2026-12-07-stockfish-belief](2026-12-07-stockfish-belief/README.md) | Stockfish | sf_all / sf_top8: Stockfish scores v7's candidates on sampled particle boards (ADR 0040) |
+| [2026-12-07-stockfish-leaf](2026-12-07-stockfish-leaf/README.md) | Hybrid | Stockfish `go depth 1` leaf values in the GT-CFR search (`hybrid_all_sf`) vs v7, interim |

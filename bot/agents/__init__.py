@@ -162,6 +162,18 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     # Stockfish on sampled particle boards, 0.7 * mean + 0.3 * worst (bot/agents/stockfish_agent.py).
     "sf_top8": partial(StockfishAgent, sf_top_k=8, misty_share=0.5),
     "sf_all": partial(StockfishAgent, sf_top_k=None, misty_share=0.3, sf_nodes=300),
+    # Dec 7 experiment (ADR 0041): hybrid_all with Stockfish leaf values in the search
+    # (bot/stockfish_leaf.py). _d2: engine leaves only within 2 plies of the root, material deeper.
+    # _e2: two engine processes share each batch.
+    **{name: partial(HybridMistyAgent, rerank=True, refill=True, heavy_guard=True, risk_pick=True,
+                     king_calm=True, random_ties=True, spend_clock=True,
+                     max_seconds=4.5, max_expansions=800, search_worlds=16,
+                     rewind=10, rewind_budget=1.0, cautious=True, caution_heavy_risk=0.10,
+                     caution_thin=8, rebuild_prior=True, leaf_engine="depth 1", **extra)
+       for name, extra in (("hybrid_all_sf", {}),
+                           ("hybrid_all_sf_d2", {"leaf_max_depth": 2}),
+                           ("hybrid_all_sf_e2", {"leaf_engines": 2}),
+                           ("hybrid_all_sf_diag", {"diag": True}))},
     "misty_clock_arena": partial(MistyAgent, use_profile=False, clock_target=0.40,
                                  coverage_priority=True, depth_priority=True),
 }

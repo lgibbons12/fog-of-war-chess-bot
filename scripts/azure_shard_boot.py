@@ -82,6 +82,9 @@ def main() -> None:
     pip = [sys.executable, "-m", "pip", "install", "-q", "--disable-pip-version-check", "--root-user-action=ignore"]
     subprocess.run(pip + (["-r", requirements] if os.path.exists(requirements) else ["chess==1.11.2"]), check=True)
     fetch_stockfish()
+    fetch = os.path.join(WORK, "scripts", "fetch_stockfish.py")
+    if os.path.exists(fetch):  # Stockfish agents need the (gitignored) engine binary
+        subprocess.run([sys.executable, fetch], check=True)
     os.chdir(WORK)
     sys.path.insert(0, WORK)
     # PYTHONPATH named WORK before it existed, so Python cached "nothing here" for it.

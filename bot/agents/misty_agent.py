@@ -4,6 +4,7 @@ from __future__ import annotations
 from collections import deque
 from pathlib import Path
 import random
+import sys
 import time
 
 import chess
@@ -14,6 +15,7 @@ from bot.misty_clock import MistyClock, game_phase
 from bot.misty_scout import load_profile
 from bot.misty_search import search
 from bot.safety import apply_move, king_safety, material_score
+from bot import stockfish_leaf
 
 
 def move_budget(remaining: float, increment: float, ply: int, *,
@@ -38,8 +40,16 @@ class MistyAgent(Agent):
                  max_expansions: int = 240, coverage_priority: bool = False,
                  depth_priority: bool = False, clock_target: float | None = None,
                  scout_path: Path | None = None,
-                 opponent_team: str | None = None, opponent_version: str | None = None):
+                 opponent_team: str | None = None, opponent_version: str | None = None,
+                 leaf_engine: str | None = None, leaf_engines: int = 1,
+                 leaf_max_depth: int = 1_000_000):
         super().__init__(side, base, increment, seed, strict)
+        # Optional Stockfish leaf values (bot/stockfish_leaf.py, Dec 7 experiment): ``leaf_engine``
+        # is the UCI search limit, e.g. "depth 1". No binary or a failed start leaves material
+        # leaves; the evaluator draws no randomness, so RNG calls are unchanged either way.
+        self.leaf = stockfish_leaf.shared(leaf_engine, leaf_engines) if leaf_engine else None
+        self.leaf_max_depth = leaf_max_depth
+        self.leaf_evals_total = 0
         self.belief = MistyBelief(side, random.Random(self.rng.getrandbits(64)),
                                  coverage=coverage_priority)
         self.search_rng = random.Random(self.rng.getrandbits(64))
@@ -130,12 +140,20 @@ class MistyAgent(Agent):
         result = None
         move = roots[0]
         search_seconds = 0.0
+        leaf_seconds = 0.0
         if len(roots) > 1 and boards and time.perf_counter() < deadline:
             search_started = time.perf_counter()
+            leaf_before = self.leaf.seconds if self.leaf is not None else 0.0
             sample = boards
             if len(boards) > self.search_worlds:
                 sample = self.search_rng.sample(boards, self.search_worlds)
             result = self._run_search(sample, roots, deadline)
+            if getattr(result, "leaf_failed", False) and self.leaf is not None:
+                print(f"misty: stockfish leaf off at ply {self.ply}", file=sys.stderr, flush=True)
+                stockfish_leaf.drop_shared(self.leaf)
+                self.leaf = None
+            leaf_seconds = (self.leaf.seconds - leaf_before) if self.leaf is not None else 0.0
+            self.leaf_evals_total += getattr(result, "leaf_evals", 0)
             move = self._final_move(result, roots)
             search_seconds = time.perf_counter() - search_started
         move = self._override_move(move, result, roots, boards)
@@ -169,6 +187,9 @@ class MistyAgent(Agent):
             "search_timed_out": result.timed_out if result else False,
             "search_expansion_cap": result.expansions >= self.max_expansions if result else False,
             "search_seconds": search_seconds,
+            "leaf_evals": result.leaf_evals if result else 0,
+            "leaf_engine": self.leaf is not None,
+            "leaf_seconds": leaf_seconds,
             "scout_profile": self.profile.source if self.profile else None,
             "scout_infosets": result.profile_infosets if result else 0,
             "decision_seconds": time.perf_counter() - started,
@@ -188,7 +209,9 @@ class MistyAgent(Agent):
         return search(boards, roots, self.side, self.search_rng, deadline=deadline,
                       max_expansions=self.max_expansions,
                       opponent_profile=self.profile.weights if self.profile else None,
-                      depth_priority=self.depth_priority)
+                      depth_priority=self.depth_priority,
+                      leaf_eval=self.leaf.values if self.leaf is not None else None,
+                      leaf_max_depth=self.leaf_max_depth)
 
     def _final_move(self, result, roots: list[chess.Move]) -> chess.Move:
         """Pick the move from a completed search (default: the search's choice)."""

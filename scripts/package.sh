@@ -32,6 +32,7 @@ cd "$(dirname "$0")"
 exec python3 -u -m bot.protocol --agent {agent}
 """
 
+uses_engine = "sf" in agent.split("_")
 output.parent.mkdir(parents=True, exist_ok=True)
 with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
     info = zipfile.ZipInfo("run.sh")
@@ -44,8 +45,9 @@ with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
     for path in sorted(Path("bot").rglob("*")):
         if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc":
             if "engine_bin" in path.parts:
-                # Stockfish agents only, and only the Linux binary plus its license (executable bit set).
-                if not agent.startswith("sf_") or path.suffix == ".exe":
+                # Stockfish agents only ("sf" in the agent name), and only the Linux binary plus its
+                # license, with the executable bit set.
+                if not uses_engine or path.suffix == ".exe":
                     continue
                 info = zipfile.ZipInfo.from_file(path, path.as_posix())
                 info.external_attr = (0o100755 if path.suffix == "" else 0o100644) << 16
@@ -54,7 +56,7 @@ with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
                     archive.writestr(info, handle.read())
                 continue
             archive.write(path, path.as_posix())
-    if agent.startswith("sf_") and not (Path("bot/engine_bin") / "stockfish-linux-x86-64-universal").is_file():
+    if uses_engine and not (Path("bot/engine_bin") / "stockfish-linux-x86-64-universal").is_file():
         raise SystemExit("bot/engine_bin/stockfish-linux-x86-64-universal missing: run scripts/fetch_stockfish.sh")
     names = archive.namelist()
 print(f"{output}: agent {agent}, {len(names)} files")
