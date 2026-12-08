@@ -90,11 +90,12 @@ def main():
                         true = chess.Board(b.fen())
                         tc = hidden_codes(true, view, enemy)
                         drawn = [hidden_codes(x, view, enemy) for x in ag._boards(k + 1)]
-                        cands = [x for x in drawn if not np.array_equal(x, tc)][:k]
+                        others = [x for x in drawn if not np.array_equal(x, tc)]
+                        cands = others[:k]
                         if cands:
                             rows.append(dict(id=g['id'], side=it['side'], ply=i, elo=it['elo_opp'],
                                              opp=it.get('opp', ''), src=it['src'], tier=it.get('tier', ''),
-                                             size=size, hit=len(cands) < len(drawn), view=view,
+                                             size=size, hit=len(others) < len(drawn), view=view,
                                              last=''.join(last), seen=seen.copy(),
                                              boards=np.stack([tc] + cands),
                                              wide=(np.stack([hidden_codes(x, view, enemy) for x in ag._boards(WIDE)])
