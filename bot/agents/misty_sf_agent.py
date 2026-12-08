@@ -78,7 +78,9 @@ class MistySfAgent(Agent):
                  strict: bool = False, *, sf_boards: int = 32, sf_nodes: int = 400,
                  max_nodes: int = 2000, w_mean: float = 0.7, book: bool = True,
                  book_hang: float = 0.25, known_search: bool = True, max_move_s: float = 5.0,
-                 p_max_size: int | None = 200_000, diag: bool = True):
+                 p_max_size: int | None = 200_000, diag: bool = True, spend: float = 1.0,
+                 king_first: bool = False, king_slack: float = 0.02, king_override: float = 0.25,
+                 heavy_w_mean: float | None = None):
         super().__init__(side, base, increment, seed, strict)
         if str(_VENDOR) not in sys.path:
             sys.path.insert(0, str(_VENDOR))
@@ -95,6 +97,8 @@ class MistySfAgent(Agent):
         self.known_search, self.max_move_s, self.diag = known_search, max_move_s, diag
         self.failed = False
         self.repairs = 0
+        self.spend, self.king_first, self.king_slack = spend, king_first, king_slack
+        self.king_override, self.heavy_w_mean = king_override, heavy_w_mean
         self._prev_view: str | None = None
         self._observe_seconds = 0.0
         self._own_start = 16
@@ -257,7 +261,7 @@ class MistySfAgent(Agent):
                 move, how = m, "king"
                 break
         budget = self._budget(remaining)
-        deadline = started + budget
+        deadline = started + budget * self.spend
         if move is None and not self.failed:
             try:
                 move, how = self._belief_move(view, moves, remaining, deadline)
@@ -346,14 +350,26 @@ class MistySfAgent(Agent):
                 break
             rows.append([self._value(board, m, nodes, cache) for m in moves])
             spent += time.perf_counter() - now
-        best, best_key = None, None
+        heavy = {m for m in moves if boards[0].piece_type_at(m.from_square) in (chess.QUEEN, chess.ROOK)}
+        keys, losses = {}, {}
         for j, m in enumerate(moves):
             column = [row[j] for row in rows if row[j] is not None]
             if not column:
                 continue
-            key = self.w_mean * sum(column) / len(column) + (1 - self.w_mean) * min(column)
-            if best_key is None or key > best_key:
-                best, best_key = m, key
+            w = self.heavy_w_mean if (m in heavy and self.heavy_w_mean is not None) else self.w_mean
+            keys[m] = w * sum(column) / len(column) + (1 - w) * min(column)
+            losses[m] = sum(1 for v in column if v == 0.0) / len(column)
+        pool = list(keys)
+        if self.king_first and pool:
+            # King safety first: keep the moves whose chance of leaving our king capturable
+            # is within king_slack of the lowest, unless an excluded move scores far better.
+            low = min(losses.values())
+            safe = [m for m in pool if losses[m] <= low + self.king_slack]
+            top = max(pool, key=lambda m: keys[m])
+            if top not in safe and keys[top] < max(keys[m] for m in safe) + self.king_override:
+                pool = safe
+        best = max(pool, key=lambda m: keys[m]) if pool else None
+        best_key = keys.get(best)
         self.stats = {"boards": len(rows), "nodes": nodes, "evals": len(cache),
                       "best": round(best_key or 0.0, 3)}
         return best

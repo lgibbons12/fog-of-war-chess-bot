@@ -170,6 +170,10 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     # Dec 8 (experimental): Misty's exact Rust belief + sf_all scoring + v8 book + known-board search.
     "misty_sf": MistySfAgent,
     "misty_sf_nobook": partial(MistySfAgent, book=False),
+    # v2: spend the unused clock (up to 96 boards, 500 nodes, 70% of the budget), king safety
+    # first (king_first), and a heavier worst-case weight for queen and rook moves.
+    "misty_sf_v2": partial(MistySfAgent, sf_boards=96, sf_nodes=500, spend=0.7, king_first=True,
+                           heavy_w_mean=0.5),
     "misty_clock_arena": partial(MistyAgent, use_profile=False, clock_target=0.40,
                                  coverage_priority=True, depth_priority=True),
 }
