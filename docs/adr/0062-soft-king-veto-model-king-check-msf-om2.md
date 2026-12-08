@@ -1,6 +1,6 @@
 # 0062. Make the king-safety veto soft, check king safety on the model's top boards too, and propose `msf_om2` as the next arena upload
 
-- **Status:** Proposed (upload needs AJ's go)
+- **Status:** Accepted (uploaded by AJ as arena v13, Dec 8 ~21:40 UTC)
 - **Date:** 2026-12-08
 - **Step:** Misty line / opponent model (ADRs 0058, 0061)
 - **Decided by:** AJ (priorities: king check with the model, root cause before the final blunder, upload fast so the rating can climb), Claude Code (diagnosis, implementation, tests)
@@ -54,5 +54,5 @@ Replay test (verified, `replay/`): one belief replay per game side, every varian
 
 ## Consequences
 
-- Upload `msf_om2` as v13 only with AJ's go; record it in `docs/uploads.md`.
+- Uploaded as v13 (record in `docs/uploads.md`).
 - Follow-ups: 60-game match vs `msf_cd_bc`; tune a (2, 4, 8) and K; the 111-item quiz; board-mix experiment (ADR 0061 plan); swap in the larger refits when they finish.
