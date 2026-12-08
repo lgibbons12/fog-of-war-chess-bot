@@ -50,10 +50,10 @@ with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
     archive.write("GPL-2.0.txt", "GPL-2.0.txt")
     if agent.startswith("obscuro"):
         # Bundled Stockfish 19 (GPLv3: binary, license, authors and source) and a
-        # build.sh that marks it executable and precompiles the bot (ADR 0037).
+        # build.sh that marks it executable and precompiles the bot (ADR 0042).
         engine = Path("engines/stockfish-linux")
         if not engine.is_file():
-            raise SystemExit("engines/stockfish-linux missing: see docs/adr/0037")
+            raise SystemExit("engines/stockfish-linux missing: see docs/adr/0042")
         info = zipfile.ZipInfo("engines/stockfish-linux")
         info.external_attr = 0o100755 << 16
         info.compress_type = zipfile.ZIP_DEFLATED

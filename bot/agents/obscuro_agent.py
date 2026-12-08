@@ -77,6 +77,7 @@ INIT_WAIT = 5.0
 SLOW_PICK = 5.0
 # Below this clock (seconds) search and guards shrink to stay solvent.
 PANIC_SECONDS = 25.0
+LOW_SECONDS = 80.0
 # Known-position override: when the belief holds at most 8 boards and we lead by at
 # least this much material (P=1, N=B=3, R=5, Q=9), play Stockfish's full-search
 # move. Misty's depth-1 leaves are flat in won endings and shuffle into
@@ -273,15 +274,29 @@ class ObscuroAgent(Agent):
             traceback.print_exc(file=sys.stderr)
         return None
 
-    def _panic(self) -> None:
-        """Shrink search time and guard samples once the clock runs low."""
+    def _adapt_to_clock(self, remaining: float) -> None:
+        """Shrink search time and guard samples as the clock runs low (never grows back).
+
+        Tiers by remaining seconds: above LOW_SECONDS the ARENA_ENV settings;
+        below it a 1.5 s search cap and 48 guard worlds; below PANIC_SECONDS a
+        0.6 s cap and 24 worlds. Misty overshoots its cap (Stockfish round
+        trips, guards), so these leave room for that.
+        """
         import dataclasses
+        if remaining < PANIC_SECONDS:
+            cap, worlds = 0.6, "24"
+        elif remaining < LOW_SECONDS:
+            cap, worlds = 1.5, "48"
+        else:
+            return
         tm = getattr(self.strategy, "_time_manager", None)
-        if tm is not None and tm.hard_cap_s > 0.6:
-            self.strategy._time_manager = dataclasses.replace(tm, hard_cap_s=0.6, min_think_s=0.2,
+        if tm is not None and tm.hard_cap_s > cap:
+            self.strategy._time_manager = dataclasses.replace(tm, hard_cap_s=cap,
+                                                              min_think_s=min(tm.min_think_s, 0.2),
                                                               reserve_s=3.0)
-        os.environ["FOW_HV_PRUNE_WORLDS"] = "24"
-        os.environ["FOW_COMMIT_RISK_WORLDS"] = "24"
+        if int(os.environ.get("FOW_HV_PRUNE_WORLDS", "1000")) > int(worlds):
+            os.environ["FOW_HV_PRUNE_WORLDS"] = worlds
+            os.environ["FOW_COMMIT_RISK_WORLDS"] = worlds
 
     def _misty_move(self, moves: list[chess.Move], view: str,
                     remaining: float) -> tuple[chess.Move | None, int]:
@@ -327,8 +342,8 @@ class ObscuroAgent(Agent):
                 return move
         move = None
         self._ensure_ready()
-        if remaining < PANIC_SECONDS and not self.failed:
-            self._panic()
+        if not self.failed:
+            self._adapt_to_clock(remaining)
         size = -1
         if not self.failed:
             try:
