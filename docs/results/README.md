@@ -40,3 +40,4 @@ Replays and large binaries do not go here (`replays/` is gitignored). Keep each 
 | [2026-12-08-obscuro-vs-v7](2026-12-08-obscuro-vs-v7/README.md) | Obscuro | Upstream Misty (`obscuro`) vs v7 `hybrid_all`: 16.5/17 in the first games (partial), timing outliers (ADR 0042) |
 - [2026-12-08-msf-cd-book](2026-12-08-msf-cd-book/README.md): book king check replays + quick match vs msf_cd (ADR 0055)
 - [2026-12-08-overnight-variants](2026-12-08-overnight-variants/README.md): v11 loss review, strong-team quiz, msf_cd variants, Azure wave 1 (ADRs 0056, 0057)
+- [2026-12-08-opp-model-stage1](2026-12-08-opp-model-stage1/README.md): learned opponent-position model stage 1 (linear, Rust full-list scan), quiz and match vs msf_cd_bc (ADR 0058)

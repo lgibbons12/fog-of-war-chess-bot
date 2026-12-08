@@ -1,0 +1,8 @@
+test positions with 4,000-board samples: 1756 games 84
+       list size     n  top1000  random  top64  random
+     97-1000       381     1.00   1.000   0.76  0.2623
+   1000-10000      322     0.85   0.393   0.41  0.0252
+  10000-100000     286     0.47   0.038   0.18  0.0024
+ 100000-400000     138     0.28   0.006   0.10  0.0004
+ 400000-2000000    176     0.23   0.001   0.11  0.0001
+diversity (|P|>4000, n=724): top64 mean squares differing 7.3, distinct enemy king squares 7.0; random64 9.1, 15.8
