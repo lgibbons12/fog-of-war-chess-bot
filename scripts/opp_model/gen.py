@@ -53,14 +53,23 @@ def main():
     items = [json.loads(line) for line in open(lst)][shard::nsh]
     rows, chunk, t0 = [], 0, time.time()
     done = {f for f in os.listdir(outdir) if f.startswith(f's{shard}_')}
+    # Crash recovery (gen_boot.py restarts a dead worker): .cur names the game in progress, and
+    # games listed in .bad are skipped, so a game that kills the process (OOM, Rust abort) is skipped.
+    bad_path, cur_path = (os.path.join(outdir, f's{shard}.{x}') for x in ('bad', 'cur'))
+    bad = {int(x) for x in open(bad_path).read().split()} if os.path.exists(bad_path) else set()
     for n, it in enumerate(items):
         if f's{shard}_{n // CHUNK}.pkl' in done:
             continue
+        with open(cur_path, 'w') as f:
+            f.write(str(n))
         g = json.load(open(it['path']))
         side = chess.WHITE if it['side'] == 'w' else chess.BLACK
         enemy = not side
         side_par = 0 if side == chess.WHITE else 1
         moves = [f['move'] for f in g['frames'][1:]]
+        if n in bad:
+            print('SKIP', n, g['id'], it['side'], file=sys.stderr, flush=True)
+            moves = []
         b = FowBoard()
         ag = REGISTRY['msf_cd_bc'](side, 180.0, 2.0, 0)   # 1M belief cap
         ag.diag = False
@@ -93,8 +102,10 @@ def main():
                                                    if is_test(g['id']) and i % 4 == side_par else None)))
                     ag.record(m)
                 b.push(m)
-        except Exception as e:  # keep going; note the game
-            print('ERR', g['id'], repr(e), file=sys.stderr)
+        except (KeyboardInterrupt, SystemExit):
+            raise
+        except BaseException as e:  # keep going; note the game (BaseException: pyo3 PanicException)
+            print('ERR', g['id'], repr(e), file=sys.stderr, flush=True)
         if (n + 1) % CHUNK == 0 or n + 1 == len(items):
             with open(os.path.join(outdir, f's{shard}_{n // CHUNK}.pkl'), 'wb') as f:
                 pickle.dump(rows, f)

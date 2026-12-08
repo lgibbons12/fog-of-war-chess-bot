@@ -41,3 +41,6 @@ Replays and large binaries do not go here (`replays/` is gitignored). Keep each 
 - [2026-12-08-msf-cd-book](2026-12-08-msf-cd-book/README.md): book king check replays + quick match vs msf_cd (ADR 0055)
 - [2026-12-08-overnight-variants](2026-12-08-overnight-variants/README.md): v11 loss review, strong-team quiz, msf_cd variants, Azure wave 1 (ADRs 0056, 0057)
 - [2026-12-08-opp-model-stage1](2026-12-08-opp-model-stage1/README.md): learned opponent-position model stage 1 (linear, Rust full-list scan), quiz and match vs msf_cd_bc (ADR 0058)
+- [2026-12-08-opp-model-data](2026-12-08-opp-model-data/README.md): Azure replay-data passes for the opponent model, crash recovery (ADR 0059)
+- [2026-12-08-opp-model-trial1182](2026-12-08-opp-model-trial1182/README.md): trial refit on 1,182 games vs the 422-side model, survival by list size, preliminary board mixes (ADR 0061)
+- [2026-12-08-opp-model-boardselect](2026-12-08-opp-model-boardselect/README.md): quiz items: rebuilt 111-item strong-team quiz, items from our v11/v12 arena losses (ADR 0061)

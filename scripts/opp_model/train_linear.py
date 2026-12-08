@@ -1,4 +1,4 @@
-"""Stage 1 linear model (ADR 0058): fit on raw replay data from gen.py, judge it against uniform sampling.
+﻿"""Stage 1 linear model (ADR 0058): fit on raw replay data from gen.py, judge it against uniform sampling.
 
 Usage: train_linear.py OUT_DIR DATA_DIR [DATA_DIR ...]   (dev only: NumPy + SciPy)
 
@@ -17,6 +17,7 @@ Writes OUT_DIR/opp_model.json (weights for bot/opp_model.py), OUT_DIR/eval.json,
 from __future__ import annotations
 
 import glob
+import gzip
 import hashlib
 import json
 import os
@@ -33,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from bot import opp_model as om  # noqa: E402
 
 HOLDOUT_TEAMS = ("Foggy Fischer", "Farsight", "Ex Republics")
-LAMBDAS = (0.3, 1.0, 3.0, 10.0, 30.0)
+LAMBDAS = (0.1, 0.3, 1.0, 3.0, 10.0, 30.0)   # 0.1 added Dec 8: with 1,182 games the fit chose 0.3, the grid edge
 
 
 def game_hash(gid: str) -> int:
@@ -66,13 +67,49 @@ def sparse_rows(boards: np.ndarray, r: dict):
     return np.array(idx, np.int32), np.array(val, np.float32), np.array(ptr, np.int32)
 
 
+def load_chunk(path: str) -> list[dict]:
+    """Rows of one gen.py chunk (.pkl, or .pkl.gz as shipped on the opp-model-data-dec8 branch)."""
+    if path.endswith('.gz'):
+        with gzip.open(path, 'rb') as fh:
+            return pickle.load(fh)
+    with open(path, 'rb') as fh:
+        return pickle.load(fh)
+
+
 def featurize_file(path: str) -> list[dict]:
+    """Lineup features of every position. The 4,000-board ``wide`` samples are NOT featurized here
+    (they were 95% of the memory); ``wide_summaries`` streams them at evaluation time."""
     out = []
-    for r in pickle.load(open(path, 'rb')):
+    for i, r in enumerate(load_chunk(path)):
         f = sparse_rows(r['boards'], r)
-        wide = sparse_rows(r['wide'], r) if r.get('wide') is not None else None
         out.append(dict(id=r['id'], side=r['side'], ply=r['ply'], elo=r['elo'], opp=r.get('opp', ''),
-                        src=r['src'], size=r['size'], hit=r['hit'], f=f, wide=wide))
+                        src=r['src'], size=r['size'], hit=r['hit'], f=f, has_wide=r.get('wide') is not None,
+                        file=path, pos=i))
+    return out
+
+
+def wide_summaries(job) -> dict:
+    """For one chunk file and a list of weight vectors: per test/team position with a wide sample,
+    (share of sampled boards above the true board counting ties half, model probability q of the
+    true board over P) for each weight vector. Same estimator as before the streaming change."""
+    path, weights = job
+    out = {}
+    for i, r in enumerate(load_chunk(path)):
+        if r.get('wide') is None or split_of(r) not in ('test', 'team'):
+            continue
+        ti, tv, tp = sparse_rows(r['boards'][:1], r)
+        wi, wv, wp = sparse_rows(r['wide'], r)
+        eb = np.repeat(np.arange(len(wp) - 1), np.diff(wp))
+        res = []
+        for w in weights:
+            st = float((w[ti] * tv).sum())
+            s = np.bincount(eb, weights=w[wi] * wv, minlength=len(wp) - 1)
+            n, size = len(s), r['size']
+            frac = (np.sum(s > st) + 0.5 * np.sum(s == st)) / n
+            mx = max(s.max(), st)
+            q = np.exp(st - mx) / (size * np.mean(np.exp(s - mx)))
+            res.append((float(frac), float(min(q, 1.0))))
+        out[(path, i)] = res
     return out
 
 
@@ -128,46 +165,53 @@ class Data:
                     rank_pct=float(np.mean((above + 0.5 * ties) / (self.nboards - 1))))
 
 
-def wide_eval(rows: list[dict], w: np.ndarray, label: str) -> dict:
-    """Recall against the whole list, estimated from each position's 4,000-board uniform sample."""
-    rows = [r for r in rows if r['wide'] is not None]
+def wide_eval(rows: list[dict], summ: dict, k: int, label: str) -> dict:
+    """Recall against the whole list, estimated from each position's 4,000-board uniform sample
+    (``summ`` from ``wide_summaries``; ``k`` = which weight vector)."""
+    rows = [r for r in rows if r['has_wide'] and (r['file'], r['pos']) in summ]
     if not rows:
         return dict(label=label, n=0)
-    true_rows = [dict(r, f=r['f']) for r in rows]
-    dt = Data(true_rows)
-    st = dt.logits(w)[dt.first]
-    dw = Data(rows, key='wide')
-    sw = dw.logits(w)
-    res = {k: [] for k in ('top1000', 'top96', 'draw96', 'u1000', 'u96', 'udraw96', 'size')}
-    for p, r in enumerate(rows):
-        s = sw[dw.bp == p]
-        n, size = len(s), r['size']
-        frac = (np.sum(s > st[p]) + 0.5 * np.sum(s == st[p])) / n
+    res = {k_: [] for k_ in ('top1000', 'top96', 'draw96', 'u1000', 'u96', 'udraw96', 'size')}
+    for r in rows:
+        frac, q = summ[(r['file'], r['pos'])][k]
+        size = r['size']
         rank = frac * size
-        mx = max(s.max(), st[p])
-        q = np.exp(st[p] - mx) / (size * np.mean(np.exp(s - mx)))
         res['top1000'].append(rank < 1000)
         res['top96'].append(rank < 96)
-        res['draw96'].append(1 - (1 - min(q, 1.0)) ** 96)
+        res['draw96'].append(1 - (1 - q) ** 96)
         res['u1000'].append(min(1.0, 1000 / size))
         res['u96'].append(min(1.0, 96 / size))
         res['udraw96'].append(1 - (1 - 1 / size) ** 96)
         res['size'].append(size)
     out = dict(label=label, n=len(rows), median_size=float(np.median(res['size'])))
-    for k in ('top1000', 'top96', 'draw96', 'u1000', 'u96', 'udraw96'):
-        out[k] = float(np.mean(res[k]))
+    for k_ in ('top1000', 'top96', 'draw96', 'u1000', 'u96', 'udraw96'):
+        out[k_] = float(np.mean(res[k_]))
     big = np.array(res['size']) > 1000
     out['n_big'] = int(big.sum())
-    for k in ('top1000', 'draw96', 'u1000', 'udraw96'):
-        out[k + '_big'] = float(np.mean(np.array(res[k])[big])) if big.any() else None
+    for k_ in ('top1000', 'draw96', 'u1000', 'udraw96'):
+        out[k_ + '_big'] = float(np.mean(np.array(res[k_])[big])) if big.any() else None
     return out
+
+
+_FIT = {}
+
+
+def _fit_init(dtr, dva):
+    _FIT['tr'], _FIT['va'] = dtr, dva
+
+
+def _fit_lambda(lam):
+    res = minimize(_FIT['tr'].loss_grad, np.zeros(om.N_FEATURES), args=(lam,), jac=True, method='L-BFGS-B',
+                   options=dict(maxiter=500))
+    return lam, _FIT['va'].lineup(res.x), res.x, res.nit
 
 
 def main() -> None:
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
-    files = sorted(f for d in sys.argv[2:] for f in glob.glob(os.path.join(d, '*.pkl')))
-    with ProcessPoolExecutor(int(os.environ.get('WORKERS', '4'))) as ex:
+    files = sorted(f for d in sys.argv[2:] for pat in ('*.pkl', '*.pkl.gz') for f in glob.glob(os.path.join(d, pat)))
+    workers = int(os.environ.get('WORKERS', '4'))
+    with ProcessPoolExecutor(workers) as ex:
         rows = [r for chunk in ex.map(featurize_file, files) for r in chunk]
     parts = {k: [r for r in rows if split_of(r) == k] for k in ('train', 'val', 'test', 'team')}
     lines = [f"{len(rows)} positions from {len({r['id'] for r in rows})} games; "
@@ -175,13 +219,14 @@ def main() -> None:
              ]
     dtr, dva = Data(parts['train']), Data(parts['val'])
     best = None
-    for lam in LAMBDAS:
-        res = minimize(dtr.loss_grad, np.zeros(om.N_FEATURES), args=(lam,), jac=True, method='L-BFGS-B',
-                       options=dict(maxiter=500))
-        m = dva.lineup(res.x)
-        lines.append(f"lambda {lam:5.1f}: val gain {m['gain_nats']:.4f} nats, rank {m['rank_pct']:.3f} ({res.nit} it)")
+    # The regularization grid is fitted in parallel (independent fits; LAMBDA_WORKERS, default WORKERS).
+    with ProcessPoolExecutor(min(len(LAMBDAS), int(os.environ.get('LAMBDA_WORKERS', workers))),
+                             initializer=_fit_init, initargs=(dtr, dva)) as ex:
+        fits = list(ex.map(_fit_lambda, LAMBDAS))
+    for lam, m, x, nit in fits:
+        lines.append(f"lambda {lam:5.1f}: val gain {m['gain_nats']:.4f} nats, rank {m['rank_pct']:.3f} ({nit} it)")
         if best is None or m['gain_nats'] > best[1]['gain_nats']:
-            best = (lam, m, res.x)
+            best = (lam, m, x)
     lam, _, w = best
     # refit on train + val with the chosen strength
     dall = Data(parts['train'] + parts['val'])
@@ -191,10 +236,6 @@ def main() -> None:
         if parts[k]:
             ev[k + '_lineup'] = Data(parts[k]).lineup(w)
             ev[k + '_lineup_uniform'] = Data(parts[k]).lineup(np.zeros_like(w))
-    ev['wide'] = [wide_eval(parts['test'], w, 'test games'),
-                  wide_eval([r for r in parts['test'] if (r['elo'] or 0) >= 1800], w, 'test, hidden side 1800+'),
-                  wide_eval([r for r in parts['test'] if r['src'] == 'ours'], w, 'test, our games'),
-                  wide_eval(parts['team'], w, 'held-out teams')]
     # Ablation: no threat inputs (everything else reduces to one 64 x 13 table per move, the cheapest
     # possible Rust scan). Same lambda; threat weights held at 0.
     keep = np.ones(om.N_FEATURES, bool)
@@ -205,8 +246,26 @@ def main() -> None:
         return f, g * keep
     w_table = minimize(masked, np.zeros(om.N_FEATURES), args=(lam,), jac=True, method='L-BFGS-B',
                        options=dict(maxiter=500)).x * keep
-    ev['wide_table_only'] = [wide_eval(parts['test'], w_table, 'test games (no threat inputs)'),
-                             wide_eval(parts['team'], w_table, 'held-out teams (no threat)')]
+    # Optional: the same test-set metrics for earlier weight files (env COMPARE=path[,path...]), so a
+    # retrain is judged against the previous model on identical positions.
+    compare = [p for p in os.environ.get('COMPARE', '').split(',') if p]
+    weights = [w, w_table] + [np.array(json.loads(Path(p).read_text())['w'], np.float64) for p in compare]
+    wide_files = sorted({r['file'] for r in parts['test'] + parts['team'] if r['has_wide']})
+    summ = {}
+    with ProcessPoolExecutor(workers) as ex:
+        for part in ex.map(wide_summaries, [(f, weights) for f in wide_files]):
+            summ.update(part)
+    test = parts['test']
+    ev['wide'] = [wide_eval(test, summ, 0, 'test games'),
+                  wide_eval([r for r in test if (r['elo'] or 0) >= 1800], summ, 0, 'test, hidden side 1800+'),
+                  wide_eval([r for r in test if r['src'] == 'ours'], summ, 0, 'test, our games'),
+                  wide_eval(parts['team'], summ, 0, 'held-out teams')]
+    ev['wide_table_only'] = [wide_eval(test, summ, 1, 'test games (no threat inputs)'),
+                             wide_eval(parts['team'], summ, 1, 'held-out teams (no threat)')]
+    for j, p in enumerate(compare):
+        tag = Path(p).parent.name
+        ev.setdefault('compare', {})[p] = [wide_eval(test, summ, 2 + j, f'test games [{tag}]'),
+                                           wide_eval(parts['team'], summ, 2 + j, f'held-out teams [{tag}]')]
     lines.append(f"chosen lambda {lam}")
     for k in ('test', 'team'):
         if k + '_lineup' in ev:
@@ -216,7 +275,7 @@ def main() -> None:
     lines.append("whole-list recall (estimated from 4,000-board samples):")
     lines.append(f"{'set':26s} {'n':>5s} {'med|P|':>8s} {'top1000':>8s} {'unif':>6s} {'top96':>6s} {'unif':>6s} "
                  f"{'draw96':>7s} {'unif':>6s}")
-    for m in ev['wide'] + ev['wide_table_only']:
+    for m in ev['wide'] + ev['wide_table_only'] + [m for v in ev.get('compare', {}).values() for m in v]:
         if m['n']:
             lines.append(f"{m['label']:26s} {m['n']:5d} {m['median_size']:8.0f} {m['top1000']:8.3f} {m['u1000']:6.3f} "
                          f"{m['top96']:6.3f} {m['u96']:6.3f} {m['draw96']:7.3f} {m['udraw96']:6.3f}")
@@ -230,6 +289,12 @@ def main() -> None:
     (out / 'opp_model.json').write_text(json.dumps(dict(version=om.VERSION, lam=lam, holdout=HOLDOUT_TEAMS,
                                                         n_train=len(parts['train']) + len(parts['val']),
                                                         w=[round(float(x), 5) for x in w])))
+    # The table-only fit (threat weights trained at 0): what the 'no threat inputs' rows measure, and
+    # the consistent thing to deploy, rather than zeroing the threat part of the full fit.
+    (out / 'opp_model_table.json').write_text(json.dumps(dict(version=om.VERSION, lam=lam, holdout=HOLDOUT_TEAMS,
+                                                              n_train=len(parts['train']) + len(parts['val']),
+                                                              table_only=True,
+                                                              w=[round(float(x), 5) for x in w_table])))
 
 
 if __name__ == '__main__':

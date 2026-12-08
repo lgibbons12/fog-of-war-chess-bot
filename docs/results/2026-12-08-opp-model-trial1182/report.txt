@@ -1,0 +1,23 @@
+54949 positions from 1182 games; train 35755, val 6453, test 8028, team 4713
+lambda   0.3: val gain 1.2831 nats, rank 0.143 (450 it)
+lambda   1.0: val gain 1.2827 nats, rank 0.143 (301 it)
+lambda   3.0: val gain 1.2759 nats, rank 0.144 (186 it)
+lambda  10.0: val gain 1.2654 nats, rank 0.146 (115 it)
+lambda  30.0: val gain 1.2468 nats, rank 0.149 (72 it)
+chosen lambda 0.3
+test lineup of 32: top1 0.418 (uniform 0.051), rank 0.146 (0.5), gain 1.248 nats, n 8028
+team lineup of 32: top1 0.396 (uniform 0.057), rank 0.148 (0.5), gain 1.207 nats, n 4713
+whole-list recall (estimated from 4,000-board samples):
+set                            n   med|P|  top1000   unif  top96   unif  draw96   unif
+test games                  3985     1123    0.796  0.580  0.616  0.353   0.483  0.318
+  of which |P| > 1,000      2035             0.600  0.177                 0.190  0.017
+test, hidden side 1800+     2281     1065    0.787  0.578  0.605  0.364   0.478  0.331
+  of which |P| > 1,000      1150             0.578  0.163                 0.174  0.015
+test, our games               48     1675    0.833  0.547  0.646  0.312   0.548  0.280
+  of which |P| > 1,000        25             0.680  0.131                 0.217  0.012
+held-out teams               341     2671    0.754  0.501  0.531  0.294   0.396  0.257
+  of which |P| > 1,000       198             0.576  0.141                 0.130  0.013
+test games (no threat inputs)  3985     1123    0.793  0.580  0.610  0.353   0.478  0.318
+  of which |P| > 1,000      2035             0.594  0.177                 0.184  0.017
+held-out teams (no threat)   341     2671    0.745  0.501  0.543  0.294   0.392  0.257
+  of which |P| > 1,000       198             0.561  0.141                 0.126  0.013

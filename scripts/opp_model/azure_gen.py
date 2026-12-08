@@ -125,9 +125,18 @@ def main() -> None:
         free = dict(slots)
         pool = ThreadPoolExecutor(8)
         done = 0
+        last_refresh = time.time()
         while pending or running:
             if time.time() > started + args.timeout_min * 60:
                 raise TimeoutError("timeout")
+            if pending and not any(v > 0 for v in free.values()) and time.time() > last_refresh + 180:
+                # quota freed by other jobs (or earlier runs) since the start: pick it up
+                last_refresh = time.time()
+                fresh = {r: n for r, n in am.region_slots(regions, args.cpus).items() if n > 0}
+                if fresh:
+                    am.log(f"free slots now {fresh}")
+                    for r, n in fresh.items():
+                        free[r] = free.get(r, 0) + n
             while pending and any(v > 0 for v in free.values()):
                 s = pending.pop(0)
                 region = max(free, key=free.get)
