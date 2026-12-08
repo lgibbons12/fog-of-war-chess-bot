@@ -70,5 +70,6 @@ File name: `NNNN-short-kebab-title.md`, numbered in order and never reused. Copy
 | [0035](0035-danger-scout-particles.md) | Danger scout particles (was a second 0026) | Rejected (shelved by AJ) | 4 | Claude Code (idea by AJ) |
 | [0036](0036-hybrid-line-and-v7.md) | Hybrid Misty line: filter alone not adopted; refill baseline; ship `hybrid_all` as arena v7 | Proposed | Hybrid | AJ (uploads), Claude Code (write-up) |
 | [0037](0037-hidden-danger-fixes-and-v8-pick.md) | Fix two hidden-danger bugs (random moves after an error, double-counted piece types); `hybrid_all_deep_book` leads the v8 candidates | Proposed | Hybrid | Claude Code (asked for by AJ) |
+| [0043](0043-v7-arena-review-fixes.md) | v7 arena review: hidden-check override, king-capturable below lost, remember last-seen pieces, spend the clock, no repetition when winning | Proposed | Arena review | Claude Code (asked for by AJ) |
 
 Numbering note (Dec 7): PR 3 (Misty) uses 0025 to 0027, so our second 0025 became 0028, the unnumbered history-rebuild draft 0029, and the side-branch drafts for 128 particles, the learned rebuild and danger scouts 0033 to 0035.

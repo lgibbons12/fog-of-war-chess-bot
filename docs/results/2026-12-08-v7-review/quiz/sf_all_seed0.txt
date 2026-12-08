@@ -1,0 +1,7 @@
+Replay quiz: sf_all (seed 0, last 10 of our moves, 15 losses, 0 errors)
+  Losing moves avoided:   3/15  (same move as the arena: 6/15)
+  Bad earlier moves fixed: 17/33  (earlier moves that hung 3+ points)
+  Earlier moves changed:  88/131, made worse: 11
+  Losses with an escape:  11/15
+  Think in quiz plies:    mean 1.46 s, max 4.44 s
+  Wall time: 809 s (2 workers)
