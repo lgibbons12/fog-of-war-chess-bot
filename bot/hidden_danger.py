@@ -48,22 +48,25 @@ def _attacking_kinds(source: int, target: int, enemy: chess.Color) -> frozenset[
     return frozenset(kinds)
 
 
-def square_probabilities(tracker, boost: float = 1.0) -> list[dict[str, float]]:
-    """Per square, per type: summed ``boost / |support|`` over hypotheses that may be there."""
-    table: list[dict[str, float]] = [dict() for _ in range(64)]
+def square_probabilities(tracker, boost: float = 1.0) -> list[list[tuple[frozenset[str], float]]]:
+    """Per square: one ``(types, boost / |support|)`` entry per hypothesis that may be there.
+
+    Kept per hypothesis (not summed per type) so that a piece that may be several attacking
+    types (bishop or queen, say) counts once, not once per type.
+    """
+    table: list[list[tuple[frozenset[str], float]]] = [[] for _ in range(64)]
     for hyp in tracker.pieces():
         size = bin(hyp.squares).count("1")
         if size == 0:
             continue
         share = min(1.0, boost / size)
+        types = frozenset(hyp.types)
         bits = hyp.squares
         while bits:
             low = bits & -bits
             square = low.bit_length() - 1
             bits ^= low
-            entry = table[square]
-            for kind in hyp.types:
-                entry[kind] = entry.get(kind, 0.0) + share
+            table[square].append((types, share))
     return table
 
 
@@ -81,6 +84,8 @@ def hidden_danger(view: str, move: chess.Move, side: chess.Color, tracker,
     """Expected material (pawns) we could lose to possible hidden attackers after ``move``.
 
     ``table`` is ``square_probabilities(tracker, boost)``; pass it to reuse it across moves.
+    A hypothesis contributes its share once per source square, whatever number of its
+    types attack the piece from there.
     """
     if table is None:
         table = square_probabilities(tracker, boost)
@@ -99,11 +104,13 @@ def hidden_danger(view: str, move: chess.Move, side: chess.Color, tracker,
         cheapest = 9
         for source in possible:
             kinds = _attacking_kinds(source, square, enemy)
-            entry = table[source]
-            p = min(1.0, sum(entry.get(kind, 0.0) for kind in kinds))
+            # Each hypothesis that may be an attacking type here counts once (its share).
+            matching = [(types, share) for types, share in table[source] if types & kinds]
+            p = min(1.0, sum(share for _, share in matching))
             if p > 0.0:
                 safe *= 1.0 - p
-                cheapest = min([cheapest] + [KIND_VALUE[k] for k in kinds if entry.get(k, 0.0) > 0.0 and k != "K"])
+                cheapest = min([cheapest] + [KIND_VALUE[k] for types, _ in matching
+                                             for k in types & kinds if k != "K"])
         hit = 1.0 - safe
         if hit <= 0.0:
             continue
