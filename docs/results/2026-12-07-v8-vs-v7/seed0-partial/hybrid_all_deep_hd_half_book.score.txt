@@ -1,0 +1,1 @@
+replays\v8-vs-v7\hybrid_all_deep_hd_half_book\seed0: pairs 12, games 24, W/D/L 14/4/6, score 0.667 [0.467, 0.820]

@@ -241,6 +241,7 @@ def container_spec(shard: Shard, args, boot: str, src_url: str, res_url: str) ->
         {"name": "FOW_LO", "value": str(shard.lo)}, {"name": "FOW_HI", "value": str(shard.hi)},
         {"name": "FOW_WORKERS", "value": str(args.workers)},
         {"name": "FOW_MAX_PLIES", "value": str(args.max_plies)},
+        {"name": "FOW_STRICT", "value": "0" if args.lenient else "1"},
         {"name": "PYTHONPATH", "value": "/work"}, {"name": "PYTHONUNBUFFERED", "value": "1"},
     ]
     command = ["python", "-c",
@@ -354,6 +355,9 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--memory", type=float, default=0, help="GB per container (default 2 per vCPU)")
     parser.add_argument("--workers", type=int, default=0, help="games at once per container (default --cpus)")
     parser.add_argument("--max-plies", type=int, default=1000)
+    parser.add_argument("--lenient", action="store_true",
+                        help="like harness.cli --lenient: component failures switch the component off, "
+                             "other agent errors score a loss (default: strict, an error fails the shard)")
     parser.add_argument("--regions", default="", help="comma list (default: allowed by policy)")
     parser.add_argument("--image", default="python:3.14.8-slim")
     parser.add_argument("--out", default="", help="results folder (default replays/azure/<time>)")

@@ -1,0 +1,1 @@
+replays\v8-vs-v7\hybrid_all_deep_hd_book\seed0: pairs 12, games 24, W/D/L 11/7/6, score 0.604 [0.408, 0.772]

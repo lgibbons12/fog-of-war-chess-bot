@@ -49,9 +49,9 @@ STOCKFISH_SHA256 = "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12
 
 
 def fetch_stockfish() -> None:
-    """For Stockfish agents (registry names starting ``sf_``), put the official Stockfish 19
+    """For Stockfish agents (registry names with an ``sf`` part, e.g. sf_all, v8_sf_book), put the official Stockfish 19
     Linux binary in bot/engine_bin/ (gitignored, so not in the source tarball) and check its hash."""
-    if not any(os.environ[k].startswith("sf_") for k in ("FOW_A", "FOW_B")):
+    if not any("sf" in os.environ[k].split("_") for k in ("FOW_A", "FOW_B")):
         return
     import hashlib
     dest_dir = os.path.join(WORK, "bot", "engine_bin")
@@ -97,11 +97,12 @@ def main() -> None:
     agent_a, agent_b = os.environ["FOW_A"], os.environ["FOW_B"]
     seed, lo, hi = int(os.environ["FOW_SEED"]), int(os.environ["FOW_LO"]), int(os.environ["FOW_HI"])
     workers, max_plies = int(os.environ["FOW_WORKERS"]), int(os.environ["FOW_MAX_PLIES"])
+    strict = os.environ.get("FOW_STRICT", "1") != "0"
     tasks = []
     for pair in range(lo, hi):
         seed_a, seed_b = pair_seeds(seed, pair)
         for a_color in ("white", "black"):
-            tasks.append((agent_a, agent_b, pair, a_color, seed_a, seed_b, max_plies, None, True))
+            tasks.append((agent_a, agent_b, pair, a_color, seed_a, seed_b, max_plies, None, strict))
     lines = []
     play_started = time.time()
     def consume(results) -> None:

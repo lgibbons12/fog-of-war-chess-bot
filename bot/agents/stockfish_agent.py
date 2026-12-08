@@ -1,5 +1,8 @@
 """Experimental (Dec 7): v7 (``hybrid_all``) with candidate moves scored by Stockfish on sampled boards.
 
+``live=True`` uses the arena v7 settings (top-up recovery, ``V7_LIVE_SETTINGS``); the default keeps
+the rewind-tracker settings that ``sf_all``/``sf_top8`` were first measured with.
+
 StrangeFish2-style move choice on top of the live bot. Everything v7 does before
 its final pick stays: the king guard and the other root filters, Misty's belief and
 search, the particle tracker. Then:
@@ -47,6 +50,12 @@ V7_SETTINGS = dict(rerank=True, refill=True, heavy_guard=True, risk_pick=True,
                    max_seconds=4.5, max_expansions=800, search_worlds=16,
                    rewind=10, rewind_budget=1.0, cautious=True, caution_heavy_risk=0.10,
                    caution_thin=8, rebuild_prior=True)
+# hybrid_all as live on the arena (v7 since 8f4fa91): top-up recovery instead of the rewind tracker.
+V7_LIVE_SETTINGS = dict(rerank=True, refill=True, heavy_guard=True, risk_pick=True,
+                        king_calm=True, random_ties=True, spend_clock=True,
+                        max_seconds=4.5, max_expansions=800, search_worlds=16,
+                        topup=True, cautious=True, caution_heavy_risk=0.10,
+                        caution_thin=8, rebuild_prior=True)
 
 SF_MIN_CLOCK = 20.0
 MAX_RESTARTS = 5
@@ -92,8 +101,8 @@ class StockfishAgent(HybridMistyAgent):
     def __init__(self, side: chess.Color, base: float, increment: float, seed: int | None,
                  strict: bool = False, *, sf_boards: int = 16, sf_nodes: int = 500,
                  sf_top_k: int | None = 8, w_mean: float = 0.7, misty_share: float = 0.5,
-                 **kwargs):
-        settings = dict(V7_SETTINGS)
+                 live: bool = False, **kwargs):
+        settings = dict(V7_LIVE_SETTINGS if live else V7_SETTINGS)
         settings.update(kwargs)
         super().__init__(side, base, increment, seed, strict, **settings)
         self.sf_rng = random.Random(self.rng.getrandbits(64))
