@@ -49,9 +49,10 @@ provides one:
 ## Evidence
 
 - **Verified:** unit tests in `tests/test_stockfish_leaf.py` cover sign and side, stalemate and mate as losses, unsafe-board fallback, batch order and duplicates, a hanging queen seen beyond material, and the search hook (counting, depth limit, failure fallback).
-- **Verified (interim, 15 of 60 games):** `hybrid_all_sf` vs `hybrid_all` scored 0.767 (W11 D1 L3), with a 95% Wilson CI of [0.514, 0.911]. Run on seed 0 in 2-core Docker boxes. Provisional until the run finishes.
+- **Verified (60 games, seed 0, local 2-core Docker):** `hybrid_all_sf` vs `hybrid_all` scored 0.633 (W36 D4 L20), with a 95% Wilson CI of [0.507, 0.744] and a pair-level 0.633 ± 0.119. The interim 15-game figure (0.767) overstated it. These games predate the piece-count fix, and 3 of them lost the engine partway through.
 - **Verified:** about 3 expansions a move instead of about 12 at the same budget. One `go depth 1` costs about 0.6–1 ms idle.
-- **Verified, open:** one game lost the engine at ply 9, cause not logged at the time. The longest single move was 18.9 s.
+- **Verified:** Stockfish 19 exits on piece counts no promotion can reach ("Too many pieces"). `engine_safe` now rejects them, and a dead engine restarts up to 3 times a game.
+- **Verified, unexplained:** 10 of 60 games had a move over 10 s (max 28.2 s), on a heavily loaded laptop. No game came near flagging.
 
 ## Consequences
 

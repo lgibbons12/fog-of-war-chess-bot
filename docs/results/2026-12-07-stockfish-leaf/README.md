@@ -1,6 +1,7 @@
 # Stockfish leaf values inside the GT-CFR search (`hybrid_all_sf`) vs v7
 
-Interim results, written when 15 of the 60 planned games had finished (Dec 8, ~03:45 UTC).
+All 60 games of the local run (seed 0, 30 pairs), finished Dec 8 ~05:00 UTC. These games ran the code at
+commit `b37307a`, before the piece-count fix (`e1b05d4`).
 ADR: [0041](../../adr/0041-stockfish-leaf-values.md).
 
 ## What changed
@@ -28,18 +29,25 @@ docker run -d --rm --cpus=2 --memory=4g -v "<repo>:/repo:ro" -v "<repo>/replays/
 `python -m harness.cli hybrid_all_sf hybrid_all --pairs 30 --seed 0`. Shards: pairs 0–9, 10–19 and 20–29.
 Machine: AJ's Windows laptop (10 cores) with Docker Desktop, shared with other threads' jobs.
 
-Azure (`scripts/azure_match.py`) was not usable. A leftover resource group from an earlier run holds all
-30 container cores. Clearing it is waiting on AJ.
+Azure (`scripts/azure_match.py`) couldn't be used during this run. A leftover resource group held all 30
+container cores; it was deleted at AJ's request on Dec 8.
 
-## Results so far (verified: games played; raw rows in `raw/r2_*.jsonl`)
+## Results (verified: games played; raw rows in `raw/r2_*.jsonl`)
 
 | Games | W | D | L | Score for `hybrid_all_sf` | 95% Wilson CI |
 |---|---|---|---|---|---|
-| 15 | 11 | 1 | 3 | 0.767 | [0.514, 0.911] |
+| 60 (all) | 36 | 4 | 20 | 0.633 | [0.507, 0.744] |
+| 30 as White | 17 | 2 | 11 | 0.600 | [0.423, 0.754] |
+| 30 as Black | 19 | 2 | 9 | 0.667 | [0.488, 0.808] |
 
-- **Verified:** the interval's low end is above 0.5 after 15 games. This is an interim look, not a fixed-sample result, so treat it as provisional until all 60 games are in.
-- **Verified:** total think time per game was at most 168.6 s, inside a 180 s + 2 s clock for those game lengths. The harness never forfeits on time, though.
-- **Verified, needs a look:** the longest single move was 18.9 s, against the 4.5 s cap. One game also printed `misty: stockfish leaf off at ply 9`, which means the engine raised and that game fell back to material leaves. The failure text was not logged then. It is logged now (`misty_search: leaf evaluator failed: ...`).
+The pair-level score is 0.633 ± 0.119 (95%, normal approximation over 30 pairs), or [0.514, 0.752].
+Results: 56 games ended by king capture and 4 by threefold repetition.
+
+- **Verified:** `hybrid_all_sf` beats v7, but by less than the 15-game interim (0.767) suggested. The low end of both intervals is only just above 0.5.
+- **Verified:** no game came within 15 s of flagging. The most think time in one game was 242 s, in a long game whose 180 s + 2 s budget was higher.
+- **Verified, unexplained:** 10 of the 60 games had a move over 10 s, and the longest was 28.2 s, against the 4.5 s cap. The laptop was heavily overloaded by other threads' jobs throughout. v7's move times weren't recorded, so I can't tell whether this is load or the engine. **Unverified:** a pipelined batch can't be cut short at the deadline, and engine calls slow down under load.
+- **Verified:** each of the three shards had one game print `misty: stockfish leaf off`. In each, the engine exited and that game finished on material leaves. The cause is confirmed: Stockfish 19 exits with "Unsupported position. Too many pieces" on piece counts no promotion can reach, and sampled worlds can contain them. Commit `e1b05d4` keeps those boards away from the engine and restarts a dead engine up to 3 times a game. These 60 games predate that fix.
+- **Open:** confirm on Azure (clean 2-vCPU containers) with the fix, and play the candidates' round-robin.
 
 ## Search statistics from one local pair (`raw/first_pair_search_stats.txt`)
 
