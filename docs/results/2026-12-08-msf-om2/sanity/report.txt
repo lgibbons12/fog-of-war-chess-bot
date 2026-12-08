@@ -1,0 +1,12 @@
+misty_sf: belief repaired at ply 36 (1 boards)
+misty_sf: belief repaired at ply 38 (2 boards)
+  seed 21: 1.000  [0.676, 1.000]  W/D/L 8/0/0
+W/D/L (A): 8/0/0  (8 games)
+Score (A): 1.000  95% CI [0.676, 1.000]
+  A as white: 1.000  [0.510, 1.000]  n=4
+  A as black: 1.000  [0.510, 1.000]  n=4
+Reasons:
+      8  King capturable
+Mean plies: 77.8
+Think (A): mean 2403.556 ms/move, max 5719.633 ms
+Throughput: 0.01 games/s (781.2 s, 2 workers)

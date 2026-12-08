@@ -98,7 +98,8 @@ class MistySfAgent(Agent):
                  fog_boards: int = 24, hedge: int = 0, hedge_below: int = 64,
                  prior_beta: float = 0.0, prior_pool: int = 4, veto_boards: int = 0,
                  tilt: float = 0.0, om: bool = False, om_top: int = 64, om_pool: int = 1000,
-                 om_budget: float = 0.5, om_model: int = 0, om_temp: float = 1.0):
+                 om_budget: float = 0.5, om_model: int = 0, om_temp: float = 1.0,
+                 om_king: int = 0, veto_soft: float = 0.0):
         super().__init__(side, base, increment, seed, strict)
         # om (ADR 0058, stage 1): a linear opponent-position model, trained on arena replays, scores
         # EVERY board in P in Rust (time-boxed at om_budget s); the om_top best of its top om_pool are
@@ -109,6 +110,15 @@ class MistySfAgent(Agent):
         # exact sample without replacement from the rest of P with probability proportional to
         # exp(score / om_temp) (Gumbel-top-k in the Rust scan); the remaining sf_boards are uniform.
         self.om_model, self.om_temp = om_model, om_temp
+        # om_king > 0 (ADR 0062): the king-safety checks (wide_veto and the book king check) also run
+        # on the om_king boards the opponent model rates most likely, on top of their uniform boards,
+        # so the boards where a hidden piece is near our king are covered more often.
+        self.om_king = om_king
+        # veto_soft > 0 (ADR 0062): wide_veto stops being a hard filter. Each move's key is scaled by
+        # (1 - veto_soft x share of the wide boards where it leaves our king capturable) and the best
+        # scaled key wins. The hard filter chose Rb2 (2nr57fh8) and Bf5 (cnbwa9qa) into VISIBLE pawns
+        # because they had a few fewer king-risk boards than every sound move.
+        self.veto_soft = veto_soft
         self._om_w = None
         self._om_mem = None
         if om:
@@ -739,10 +749,17 @@ class MistySfAgent(Agent):
             if self.tilt > 0.0 or (self.prior_beta > 0.0 and self._place is not None):
                 wide = self._prior_boards(SAFETY_BOARDS)
             else:
-                wide = self._boards(SAFETY_BOARDS)
+                wide = self._om_king_boards(self._boards(SAFETY_BOARDS))
             king_risk = {m: self._risk(wide, m)[0] for m in pool}
             low = min(king_risk.values())
-            if king_risk[best] > low:
+            if self.veto_soft > 0.0:
+                nw = max(1, len(wide))
+                scaled = {m: keys[m] * max(0.0, 1.0 - self.veto_soft * king_risk[m] / nw) for m in pool}
+                pick = max(pool, key=lambda m: (round(scaled[m], 3), rawmean.get(m, 0.0)))
+                if pick != best:
+                    self.stats["soft_veto"] = (best.uci(), pick.uci(), king_risk[best], king_risk[pick], nw)
+                best = pick
+            elif king_risk[best] > low:
                 safe = [m for m in pool if king_risk[m] == low]
                 best = max(safe, key=lambda m: (round(keys[m], 3), rawmean.get(m, 0.0)))
             if self.veto_boards > SAFETY_BOARDS and size > SAFETY_BOARDS:
@@ -894,6 +911,27 @@ class MistySfAgent(Agent):
         boards = [chess.Board(f) for f in fens]
         return [b for b in boards if b.turn == self.side]
 
+    def _om_king_boards(self, uniform: list[chess.Board]) -> list[chess.Board]:
+        """``uniform`` plus the ``om_king`` boards the opponent model ranks highest (no duplicates).
+        Unchanged when the model is off, P is small or the scan fails."""
+        size = self.enum.size
+        if self.om_king <= 0 or self._om_w is None or size <= len(uniform):
+            return uniform
+        try:
+            from bot.opp_model import move_table
+            t0 = time.perf_counter()
+            table = move_table(self._om_w, self.tracker.current, self._om_mem, self.side, self.ply)
+            idx, _, _ = self.enum._pstate.score_top_k(table, min(self.om_king, size), self.om_budget)
+            fens = list(self.enum._pstate.get_by_index(list(idx)))
+        except Exception as error:
+            print(f"misty_sf: om king scan failed ({error!r})", file=sys.stderr, flush=True)
+            return uniform
+        seen = {b.fen() for b in uniform}
+        extra = [chess.Board(f) for f in fens if f not in seen]
+        extra = [b for b in extra if b.turn == self.side]
+        self.stats["om_king"] = (len(extra), round(time.perf_counter() - t0, 3))
+        return uniform + extra
+
     def _hedge_boards(self, boards: list[chess.Board]) -> list[chess.Board]:
         """For each board, up to ``hedge`` copies where one hidden enemy piece (not the king)
         made a different quiet move to another hidden empty square: the boards the belief would
@@ -975,7 +1013,7 @@ class MistySfAgent(Agent):
             if c not in "-?" and own(c) and attackers_of(list(view), sq, self.side)[0]:
                 book.close("visible_threat")
                 return None
-        king_boards = self._boards(self.book_king_boards) if self.book_king_boards > 0 else []
+        king_boards = self._om_king_boards(self._boards(self.book_king_boards)) if self.book_king_boards > 0 else []
         for move in cands:
             if self._book_safe(move, boards) and self._king_safe_on(move, king_boards):
                 return move
