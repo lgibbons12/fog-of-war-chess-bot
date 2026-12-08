@@ -138,6 +138,7 @@ class MistyAgent(Agent):
             result = self._run_search(sample, roots, deadline)
             move = self._final_move(result, roots)
             search_seconds = time.perf_counter() - search_started
+        move = self._override_move(move, result, roots, boards)
 
         self.last_decision = {
             "move": move,
@@ -192,6 +193,10 @@ class MistyAgent(Agent):
     def _final_move(self, result, roots: list[chess.Move]) -> chess.Move:
         """Pick the move from a completed search (default: the search's choice)."""
         return result.move
+
+    def _override_move(self, move: chess.Move, result, roots: list[chess.Move], boards) -> chess.Move:
+        """Last chance to replace the chosen move (default: keep it). ``result`` may be None."""
+        return move
 
     def _extra_record(self) -> dict:
         """Extra decision-record fields (default: none)."""

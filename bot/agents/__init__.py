@@ -15,6 +15,7 @@ from bot.agents.hybrid_misty_agent import HybridMistyAgent
 from bot.agents.misty_agent import MistyAgent
 from bot.agents.particle_agent import ParticleAgent
 from bot.agents.random_agent import RandomAgent
+from bot.agents.stockfish_agent import StockfishAgent
 from bot.agents.safety_agent import (BINARY_FIRST, COUNT_FIRST, MATERIAL_FIRST, MATERIAL_ONLY,
                                      SafetyAgent)
 
@@ -157,6 +158,10 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
         max_seconds=4.5, max_expansions=800, search_worlds=16,
         topup=True, cautious=True, caution_heavy_risk=0.10,
         caution_thin=8, rebuild_prior=True, deep=True, hidden_danger=0.35, king_look=300.0, book=True),
+    # Dec 7 Stockfish experiment (experimental): v7 (hybrid_all) with the final pick made by
+    # Stockfish on sampled particle boards, 0.7 * mean + 0.3 * worst (bot/agents/stockfish_agent.py).
+    "sf_top8": partial(StockfishAgent, sf_top_k=8, misty_share=0.5),
+    "sf_all": partial(StockfishAgent, sf_top_k=None, misty_share=0.3, sf_nodes=300),
     "misty_clock_arena": partial(MistyAgent, use_profile=False, clock_target=0.40,
                                  coverage_priority=True, depth_priority=True),
 }

@@ -43,6 +43,34 @@ def upload(suffix: str, data: bytes) -> None:
             time.sleep(2 ** attempt)
 
 
+STOCKFISH_URL = ("https://github.com/official-stockfish/Stockfish/releases/download/sf_19/"
+                 "stockfish-linux-x86-64-universal.tar.gz")
+STOCKFISH_SHA256 = "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"  # the binary
+
+
+def fetch_stockfish() -> None:
+    """For Stockfish agents (registry names starting ``sf_``), put the official Stockfish 19
+    Linux binary in bot/engine_bin/ (gitignored, so not in the source tarball) and check its hash."""
+    if not any(os.environ[k].startswith("sf_") for k in ("FOW_A", "FOW_B")):
+        return
+    import hashlib
+    dest_dir = os.path.join(WORK, "bot", "engine_bin")
+    dest = os.path.join(dest_dir, "stockfish-linux-x86-64-universal")
+    if os.path.exists(dest):
+        return
+    with urllib.request.urlopen(STOCKFISH_URL, timeout=300) as response:
+        data = response.read()
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tar:
+        binary = tar.extractfile("stockfish/stockfish-linux-x86-64-universal").read()
+    if hashlib.sha256(binary).hexdigest() != STOCKFISH_SHA256:
+        raise RuntimeError("stockfish binary hash mismatch")
+    os.makedirs(dest_dir, exist_ok=True)
+    with open(dest, "wb") as handle:
+        handle.write(binary)
+    os.chmod(dest, 0o755)
+    print("stockfish fetched", flush=True)
+
+
 def main() -> None:
     started = time.time()
     with urllib.request.urlopen(os.environ["FOW_SRC_URL"], timeout=120) as response:
@@ -53,6 +81,7 @@ def main() -> None:
     requirements = os.path.join(WORK, "requirements.txt")
     pip = [sys.executable, "-m", "pip", "install", "-q", "--disable-pip-version-check", "--root-user-action=ignore"]
     subprocess.run(pip + (["-r", requirements] if os.path.exists(requirements) else ["chess==1.11.2"]), check=True)
+    fetch_stockfish()
     os.chdir(WORK)
     sys.path.insert(0, WORK)
     # PYTHONPATH named WORK before it existed, so Python cached "nothing here" for it.
