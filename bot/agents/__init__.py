@@ -207,6 +207,17 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     # clock + deep without king-first: does king-first still help once the clock is spent?
     "msf_cd": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500, spend=0.9,
                       worst_frac=1 / 32, max_nodes=4000, wide_veto=True),
+    # Dec 8 overnight variants of msf_cd (ADR 0056), one change each:
+    # deepen: time left after all sampled boards are scored re-scores the top 6 moves at 2x nodes.
+    "msf_cd_deepen": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
+                             spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True, deepen=True),
+    # fog: -0.1 x share of boards where the enemy then has a check we would not see.
+    "msf_cd_fog": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
+                          spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True, fog_check=0.1),
+    # cap1m: belief cap 1,000,000 boards instead of 200,000 (true board dropped less often).
+    "msf_cd_cap1m": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
+                            spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,
+                            p_max_size=1_000_000),
     # msf_cd + book king check on up to 2000 belief boards (the 32-board sample missed a hidden
     # Qa5 and lost at ply 7 on the arena, game 9ltddqm7).
     "msf_cd_book": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500, spend=0.9,

@@ -93,8 +93,16 @@ class MistySfAgent(Agent):
                  repair_target: int = 0, wide_veto: bool = False, moves_to_go: float = 35.0,
                  fog_endings: bool = False, tm: bool = False, tm_reserve: float = 20.0,
                  tm_ceiling: float = 12.0, tm_close: float = 0.03, sf_threads: int = 1,
-                 book_king_boards: int = 0):
+                 book_king_boards: int = 0, deepen: bool = False, deepen_top: int = 6,
+                 deepen_max_nodes: int = 32000, fog_check: float = 0.0, fog_top: int = 8,
+                 fog_boards: int = 24):
         super().__init__(side, base, increment, seed, strict)
+        # Dec 8 overnight variants (ADR 0056): deepen = spend time left after every sampled
+        # board is scored re-scoring the top ``deepen_top`` moves at doubled node counts;
+        # fog_check = penalty weight for moves after which the enemy has a check our next
+        # observation would not show (checker square not attacked by any of our pieces).
+        self.deepen, self.deepen_top, self.deepen_max_nodes = deepen, deepen_top, deepen_max_nodes
+        self.fog_check, self.fog_top, self.fog_boards = fog_check, fog_top, fog_boards
         # > 0: a book move must also leave our king safe on up to this many belief boards
         # (all of them when the belief is smaller), not just the 32 sampled ones.
         self.book_king_boards = book_king_boards
@@ -602,6 +610,8 @@ class MistySfAgent(Agent):
             if len(top) > 1 and top[0] - top[1] < self.tm_close:
                 score_until(self._hard)
                 self.stats["extended"] = True
+        if self.deepen and not pending and rows:
+            self._deepen(moves, boards[:len(rows)], rows, raws, nodes, deadline)
         heavy = {m for m in moves if boards[0].piece_type_at(m.from_square) in (chess.QUEEN, chess.ROOK)}
         keys, losses, rawmean = {}, {}, {}
         for j, m in enumerate(moves):
@@ -623,6 +633,8 @@ class MistySfAgent(Agent):
                     after.push(m)
                     keys[m] -= self.rep_penalty * self.history.get(self._placement(after), 0)
             losses[m] = sum(1 for v in column if v == 0.0) / len(column)
+        if self.fog_check > 0.0 and keys:
+            self._fog_penalty(keys, boards[:len(rows)])
         pool = list(keys)
         if self.king_first and pool:
             # King safety first: keep the moves whose chance of leaving our king capturable
@@ -658,6 +670,75 @@ class MistySfAgent(Agent):
         self.stats.update({"boards": len(rows), "nodes": nodes, "evals": len(cache),
                       "best": round(best_key or 0.0, 3)})
         return best
+
+    def _deepen(self, moves: list[chess.Move], boards: list[chess.Board], rows: list, raws: list,
+                nodes: int, deadline: float) -> None:
+        """Every sampled board is scored and time is left: re-score the current top
+        ``deepen_top`` moves (by the plain w_mean score) on the same boards at doubled node
+        counts, board by board, until the deadline. All top moves are re-scored together on a
+        board, so on any one board they are always compared at the same depth. Mutates
+        ``rows`` / ``raws`` in place."""
+        passes = 0
+        while time.perf_counter() < deadline - 0.1 and nodes < self.deepen_max_nodes:
+            def quick(j: int) -> float:
+                col = [row[j] for row in rows if row[j] is not None]
+                return self.w_mean * sum(col) / len(col) + (1 - self.w_mean) * min(col) if col else -1.0
+            top = sorted(range(len(moves)), key=quick, reverse=True)[:self.deepen_top]
+            nodes *= 2
+            cache: dict = {}
+            done = 0
+            for i, board in enumerate(boards):
+                if time.perf_counter() >= deadline:
+                    break
+                for j in top:
+                    v = self._value(board, moves[j], nodes, cache)
+                    rows[i][j] = v
+                    raws[i][j] = self._raw
+                done += 1
+            passes += 1
+            if done < len(boards):
+                break
+        self.stats["deepen"] = (passes, nodes)
+
+    def _fog_penalty(self, keys: dict, boards: list[chess.Board]) -> None:
+        """Subtract ``fog_check`` x (fraction of boards on which, after our move, some enemy
+        move attacks our king from a square none of our pieces attacks) from the top
+        ``fog_top`` moves' keys. Such a check would not show in our next observation, which is
+        how most arena games are lost. Moves outside the top are left alone."""
+        sample = boards[:self.fog_boards]
+        if not sample:
+            return
+        enemy = not self.side
+        top = sorted(keys, key=lambda m: keys[m], reverse=True)[:self.fog_top]
+        hits = {}
+        for m in top:
+            n = hidden = 0
+            for b in sample:
+                if not b.is_pseudo_legal(m):
+                    continue
+                after = b.copy(stack=False)
+                after.push(m)
+                king = after.king(self.side)
+                if king is None or after.king(enemy) is None:
+                    continue
+                n += 1
+                for reply in after.generate_pseudo_legal_moves():
+                    if after.piece_type_at(reply.from_square) == chess.KING:
+                        continue
+                    nxt = after.copy(stack=False)
+                    nxt.push(reply)
+                    k = nxt.king(self.side)
+                    if k is None:
+                        continue
+                    checkers = nxt.attackers(enemy, k)
+                    if checkers and not any(nxt.is_attacked_by(self.side, q) for q in checkers):
+                        hidden += 1
+                        break
+            if n:
+                hits[m] = hidden / n
+                keys[m] -= self.fog_check * hits[m]
+        if hits:
+            self.stats["fog"] = round(max(hits.values()), 2)
 
     # -- opening book ---------------------------------------------------------
     def _book_move(self, view: str, moves: list[chess.Move], boards: list[chess.Board]) -> chess.Move | None:
