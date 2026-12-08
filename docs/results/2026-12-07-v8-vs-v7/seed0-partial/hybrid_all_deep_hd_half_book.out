@@ -1,0 +1,7 @@
+hybrid_all_deep_hd_half_book vs hybrid_all_diag: 50 pairs per seed, seeds [0]
+    2 pairs, score 0.750, LLR +0.32
+    4 pairs, score 0.812, LLR +1.83
+    6 pairs, score 0.708, LLR +1.11
+    8 pairs, score 0.688, LLR +1.64
+    10 pairs, score 0.650, LLR +1.71
+    12 pairs, score 0.667, LLR +2.31

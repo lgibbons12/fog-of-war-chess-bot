@@ -1,0 +1,18 @@
+hybrid_all_deep_book vs hybrid_all_diag: 50 pairs per seed, seeds [0]
+    2 pairs, score 0.750, LLR +0.00
+    4 pairs, score 0.875, LLR +6.24
+    6 pairs, score 0.833, LLR +4.08
+    8 pairs, score 0.812, LLR +4.28
+    10 pairs, score 0.850, LLR +6.75
+  seed 0: 0.850  [0.640, 0.948]  W/D/L 16/2/2
+  seed 0: stopped after 10 of 50 pairs: SPRT accepts H1: A scores about 0.60 or more (LLR 6.75 >= 2.94)
+W/D/L (A): 16/2/2  (20 games)
+Score (A): 0.850  95% CI [0.640, 0.948]
+  A as white: 0.900  [0.596, 0.982]  n=10
+  A as black: 0.800  [0.490, 0.943]  n=10
+Reasons:
+     18  King capturable
+      2  Threefold repetition
+Mean plies: 92.5
+Think (A): mean 2620.853 ms/move, max 5060.945 ms
+Throughput: 0.00 games/s (4595.9 s, 2 workers)

@@ -34,3 +34,4 @@ Replays and large binaries do not go here (`replays/` is gitignored). Keep each 
 | [2026-12-07-replay-quiz](2026-12-07-replay-quiz/README.md) | Tooling | Replay quiz on real arena losses and SPRT early stopping (ADRs 0030, 0031) |
 | [2026-12-07-deeper-search](2026-12-07-deeper-search/README.md) | Hybrid | Alpha-beta search over guessed boards on two cores (`hybrid_deep`, `hybrid_all_deep`): ~13x positions/s, depth 4+ (ADR 0032) |
 | [2026-12-07-consolidation](2026-12-07-consolidation/README.md) | Summary | Plain-language overview of the bot line through arena v7 (`hybrid_all`), for the report (ADR 0036) |
+| [2026-12-07-v8-vs-v7](2026-12-07-v8-vs-v7/README.md) | Hybrid | v8 candidates (`deep_book`, `deep_hd_book`, `deep_hd_half_book`) vs v7 with SPRT, after the hidden-danger fixes (ADR 0037) |
