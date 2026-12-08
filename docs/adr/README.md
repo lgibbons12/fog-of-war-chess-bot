@@ -73,3 +73,4 @@ File name: `NNNN-short-kebab-title.md`, numbered in order and never reused. Copy
 
 Numbering note (Dec 7): PR 3 (Misty) uses 0025 to 0027, so our second 0025 became 0028, the unnumbered history-rebuild draft 0029, and the side-branch drafts for 128 particles, the learned rebuild and danger scouts 0033 to 0035.
 | [0040](0040-stockfish-belief-scoring.md) | Score v7's candidate moves with Stockfish on sampled particle boards (sf_all) | Proposed | Track B | Claude Code (asked for by AJ) |
+| [0050](0050-misty-sf-exact-belief-stockfish.md) | `misty_sf`: Misty's exact Rust belief + Stockfish scoring on sampled boards + book + known-board search; `msf_*` ablation (keep mate fix, king-first, clock, deep; drop heavy, repair) | Proposed | Obscuro / Track B | Claude Code (asked for by AJ) |
