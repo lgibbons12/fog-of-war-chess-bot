@@ -75,3 +75,4 @@ Numbering note (Dec 7): PR 3 (Misty) uses 0025 to 0027, so our second 0025 becam
 | [0040](0040-stockfish-belief-scoring.md) | Score v7's candidate moves with Stockfish on sampled particle boards (sf_all) | Proposed | Track B | Claude Code (asked for by AJ) |
 | [0050](0050-misty-sf-exact-belief-stockfish.md) | `misty_sf`: Misty's exact Rust belief + Stockfish scoring on sampled boards + book + known-board search; `msf_*` ablation (keep mate fix, king-first, clock, deep; drop heavy, repair) | Proposed | Obscuro / Track B | Claude Code (asked for by AJ) |
 | [0055](0055-msf-cd-book-king-check.md) | `msf_cd_book`: opening-book moves must keep the king safe on up to 2000 belief boards, not 32 | Proposed | Misty line | Claude Code (asked for by AJ) |
+| [0059](0059-opp-model-data-pass-crash-recovery.md) | Opponent-model data pass: crash-skipping gen.py workers, 8 GB per worker, quota refresh; pass 1 lost half its data | Proposed | Step 4 (ADR 0058) | Claude Code |

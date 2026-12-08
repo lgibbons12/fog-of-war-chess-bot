@@ -39,3 +39,4 @@ Replays and large binaries do not go here (`replays/` is gitignored). Keep each 
 | [2026-12-08-misty-sf](2026-12-08-misty-sf/README.md) | Obscuro / Track B | `misty_sf` and the `msf_*` ablation: interim round-robin (176 games), sources for the mate-fix and arena numbers (ADR 0050) |
 | [2026-12-08-obscuro-vs-v7](2026-12-08-obscuro-vs-v7/README.md) | Obscuro | Upstream Misty (`obscuro`) vs v7 `hybrid_all`: 16.5/17 in the first games (partial), timing outliers (ADR 0042) |
 - [2026-12-08-msf-cd-book](2026-12-08-msf-cd-book/README.md): book king check replays + quick match vs msf_cd (ADR 0055)
+| [2026-12-08-opp-model-data](2026-12-08-opp-model-data/README.md) | 4 (ADR 0058) | Stage-1 opponent-model training data on Azure: pass 1 failure, fixed pass 2, status |

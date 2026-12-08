@@ -12,6 +12,7 @@ import tarfile
 import time
 import traceback
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 WORK = "/work"
 
@@ -46,9 +47,28 @@ def main():
     shard, nsh = int(os.environ["FOW_SHARD"]), int(os.environ["FOW_NSHARDS"])
     w, k = int(os.environ["FOW_WORKERS"]), os.environ.get("FOW_K", "31")
     env = dict(os.environ, RAYON_NUM_THREADS="1", PYTHONPATH=WORK)
-    procs = [subprocess.Popen([sys.executable, "scripts/opp_model/gen.py", "list.jsonl", "out",
-                               str(shard * w + j), str(nsh * w), k], cwd=WORK, env=env) for j in range(w)]
-    codes = [p.wait() for p in procs]
+    def supervise(j):
+        """Run one gen.py sub-shard; if it dies (OOM kill, Rust abort), add the game it was on
+        to s<sub>.bad and restart it (finished chunks are kept, that game is skipped)."""
+        sub = shard * w + j
+        out = os.path.join(WORK, "out")
+        for restart in range(40):
+            code = subprocess.Popen([sys.executable, "scripts/opp_model/gen.py", "list.jsonl", "out",
+                                     str(sub), str(nsh * w), k], cwd=WORK, env=env).wait()
+            if code == 0:
+                return code
+            cur = os.path.join(out, f"s{sub}.cur")
+            n = open(cur).read().strip() if os.path.exists(cur) else "?"
+            print(f"worker s{sub} exit {code} on game {n}; restart {restart + 1}", flush=True)
+            if n == "?":
+                return code
+            with open(os.path.join(out, f"s{sub}.bad"), "a") as f:
+                f.write(n + "\n")
+        return code
+
+    os.makedirs(os.path.join(WORK, "out"), exist_ok=True)
+    with ThreadPoolExecutor(w) as pool:
+        codes = list(pool.map(supervise, range(w)))
     print(f"workers exit {codes} after {time.time() - t0:.0f} s", flush=True)
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w:gz") as tar:
