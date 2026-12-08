@@ -194,6 +194,9 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     "msf_repair": partial(MistySfAgent, tiebreak=True, convert=True, repair_target=400),
     # (f) deeper evals when few boards remain (max_nodes 4000 instead of 2000).
     "msf_deep": partial(MistySfAgent, tiebreak=True, convert=True, max_nodes=4000),
+    # (h) the round-robin's best singles together: king safety, clock, deeper evals (+ mate fix).
+    "msf_kcd": partial(MistySfAgent, tiebreak=True, convert=True, king_first=True, sf_boards=96,
+                       sf_nodes=500, spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True),
     # (g) everything above together.
     "msf_all": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
                        spend=0.9, worst_frac=1 / 32, king_first=True, heavy_w_mean=0.5,

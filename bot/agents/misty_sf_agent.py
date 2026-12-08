@@ -58,6 +58,7 @@ AHEAD_CP = 500.0
 REP_HEAVY = 0.3
 CONVERT_BOARDS = 16
 CONVERT_ENEMY = 3
+SAFETY_BOARDS = 512
 CONVERT_LEAD = 4
 CONVERT_NODES = 5000
 
@@ -89,7 +90,7 @@ class MistySfAgent(Agent):
                  king_first: bool = False, king_slack: float = 0.02, king_override: float = 0.25,
                  heavy_w_mean: float | None = None, tiebreak: bool = False,
                  rep_penalty: float = 0.02, worst_frac: float | None = None, convert: bool = False,
-                 repair_target: int = 0):
+                 repair_target: int = 0, wide_veto: bool = False):
         super().__init__(side, base, increment, seed, strict)
         if str(_VENDOR) not in sys.path:
             sys.path.insert(0, str(_VENDOR))
@@ -112,6 +113,7 @@ class MistySfAgent(Agent):
         self.history: dict[str, int] = {}
         self.convert = convert
         self.repair_target = repair_target
+        self.wide_veto = wide_veto
         self._raw = 0.0
         self._prev_view: str | None = None
         self._observe_seconds = 0.0
@@ -362,6 +364,28 @@ class MistySfAgent(Agent):
         after.push(move)
         return self.history.get(self._placement(after), 0)
 
+    def _risk(self, boards: list[chess.Board], move: chess.Move) -> tuple[int, int]:
+        """(boards where ``move`` leaves our king capturable, boards where the moved piece can be
+        taken while undefended or by a cheaper piece)."""
+        king_bad = hang = 0
+        for b in boards:
+            if not b.is_pseudo_legal(move):
+                continue
+            piece = b.piece_at(move.from_square)
+            after = b.copy(stack=False)
+            after.push(move)
+            king = after.king(self.side)
+            if king is None or after.is_attacked_by(after.turn, king):
+                king_bad += 1
+                continue
+            if piece is not None and piece.piece_type != chess.KING:
+                attackers = after.attackers(after.turn, move.to_square)
+                if attackers:
+                    cheapest = min(PIECE_VALUES[after.piece_type_at(q)] for q in attackers)
+                    if not after.attackers(self.side, move.to_square) or cheapest < PIECE_VALUES[piece.piece_type]:
+                        hang += 1
+        return king_bad, hang
+
     @staticmethod
     def _resets(board: chess.Board, move: chess.Move) -> bool:
         """True for pawn moves and captures (they reset the 50-move counter)."""
@@ -394,6 +418,19 @@ class MistySfAgent(Agent):
         halfmove = max(b.halfmove_clock for b in boards)
         if halfmove >= 60:
             cands += [m for m in moves if m not in cands and self._resets(boards[0], m)]
+        # King safety over many more boards than Stockfish searched: a king step next to a hidden
+        # enemy king on an unsampled board loses at once (seen in KR vs K tests).
+        wide = self._boards(SAFETY_BOARDS)
+        unsafe = lambda m: self._risk(wide, m)
+        risk = {m: unsafe(m) for m in cands}
+        if min(r[0] for r in risk.values()) > 0:  # every engine move risks the king: widen the pool
+            for m in moves:
+                if m not in risk:
+                    risk[m] = unsafe(m)
+                    if risk[m][0] == 0:
+                        cands.append(m)
+        floor = min(risk[m] for m in cands) if cands else None
+        cands = [m for m in cands if risk[m] <= floor]
         best, best_key = None, None
         cache: dict = {}
         for m in cands:
@@ -523,6 +560,14 @@ class MistySfAgent(Agent):
             best = max(pool, key=lambda m: (round(keys[m], 3), rawmean.get(m, 0.0))) if pool else None
         else:
             best = max(pool, key=lambda m: keys[m]) if pool else None
+        if self.wide_veto and best is not None and size > len(boards):
+            # Our king's safety checked on many more boards than were scored.
+            wide = self._boards(SAFETY_BOARDS)
+            king_risk = {m: self._risk(wide, m)[0] for m in pool}
+            low = min(king_risk.values())
+            if king_risk[best] > low:
+                safe = [m for m in pool if king_risk[m] == low]
+                best = max(safe, key=lambda m: (round(keys[m], 3), rawmean.get(m, 0.0)))
         best_key = keys.get(best)
         self.stats = {"boards": len(rows), "nodes": nodes, "evals": len(cache),
                       "best": round(best_key or 0.0, 3)}
