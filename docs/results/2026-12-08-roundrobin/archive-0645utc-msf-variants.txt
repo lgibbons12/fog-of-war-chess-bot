@@ -1,0 +1,41 @@
+games: 234  (white 152, black 79, draws 3)
+
+row vs column: score (games)
+          misty_sf      msf_cd        msf_cd_tm     msf_clock     msf_deep      msf_kcd       msf_kcd2      msf_kcd_clock2msf_kcd_wide  msf_king      total   95% CI
+misty_sf  -             1.5/6         3.0/5         6.0/9         1.0/6         4.0/7         2.0/4         1.0/4         2.0/4         2.5/8          43.4% (31-57) n=53
+msf_cd    4.5/6         -             1.0/4         2.0/5         4.0/4         4.0/4         4.0/6         2.0/3         1.0/4         2.0/4          61.3% (46-75) n=40
+msf_cd_tm 2.0/5         3.0/4         -             1.0/5         2.0/3         3.0/5         2.0/5         3.0/4         3.0/5         2.0/3          53.8% (39-68) n=39
+msf_clock 3.0/9         3.0/5         4.0/5         -             4.0/6         5.0/6         2.0/4         2.0/4         3.0/6         4.0/6          58.8% (45-71) n=51
+msf_deep  5.0/6         0.0/4         1.0/3         2.0/6         -             4.0/7         3.0/4         4.0/5         0.0/3         5.0/7          53.3% (39-67) n=45
+msf_kcd   3.0/7         0.0/4         2.0/5         1.0/6         3.0/7         -             6.0/7         4.0/5         1.5/4         4.0/8          46.2% (34-59) n=53
+msf_kcd2  2.0/4         2.0/6         3.0/5         2.0/4         1.0/4         1.0/7         -             8.0/9         1.0/4         1.0/4          44.7% (31-59) n=47
+msf_kcd_clock23.0/4         1.0/3         1.0/4         2.0/4         1.0/5         1.0/5         1.0/9         -             3.0/7         2.0/6          31.9% (20-46) n=47
+msf_kcd_wide2.0/4         3.0/4         2.0/5         3.0/6         3.0/3         2.5/4         3.0/4         4.0/7         -             1.0/5          56.0% (41-70) n=42
+msf_king  5.5/8         2.0/4         1.0/3         2.0/6         2.0/7         4.0/8         3.0/4         4.0/6         4.0/5         -              53.9% (40-67) n=51
+
+Elo (Bradley-Terry, mean 0; 95% bootstrap CI)  W-D-L
+  msf_cd        +73  [-26, +170]   24-1-15
+  msf_clock     +58  [-44, +136]   30-0-21
+  msf_kcd_wide    +34  [-61, +129]   23-1-18
+  msf_cd_tm     +23  [-92, +115]   21-0-18
+  msf_king      +20  [-62, +110]   27-1-23
+  msf_deep      +19  [-54, +110]   24-0-21
+  msf_kcd       -26  [-100, +63]   24-1-28
+  misty_sf      -34  [-116, +62]   22-2-29
+  msf_kcd2      -44  [-140, +40]   21-0-26
+  msf_kcd_clock2   -123  [-243, -21]   15-0-32
+
+end reasons: {'King capturable': 231, 'Threefold repetition': 3}
+failures (reason, loser): none
+
+clock: avg s/move, lowest final clock
+  misty_sf        0.85 s/move  min final  183.1 s  (n=53)
+  msf_cd          1.98 s/move  min final  108.4 s  (n=40)
+  msf_cd_tm       4.08 s/move  min final   37.3 s  (n=39)
+  msf_clock       1.95 s/move  min final  135.1 s  (n=51)
+  msf_deep        0.91 s/move  min final  195.2 s  (n=45)
+  msf_kcd         1.84 s/move  min final  141.4 s  (n=53)
+  msf_kcd2        1.95 s/move  min final  154.0 s  (n=47)
+  msf_kcd_clock2  2.97 s/move  min final   85.9 s  (n=47)
+  msf_kcd_wide    2.09 s/move  min final  133.3 s  (n=42)
+  msf_king        0.92 s/move  min final  194.3 s  (n=51)
