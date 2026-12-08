@@ -1,0 +1,5 @@
+{"pair": 4, "a_color": "white", "result": "1-0", "reason": "King capturable", "plies": 66, "a_think_total": 73.12829994299997, "a_think_max": 5.019048956000006}
+{"pair": 4, "a_color": "black", "result": "0-1", "reason": "King capturable", "plies": 65, "a_think_total": 68.67478049599987, "a_think_max": 4.865697425999997}
+{"pair": 5, "a_color": "white", "result": "1-0", "reason": "King capturable", "plies": 104, "a_think_total": 63.065064476, "a_think_max": 3.3088905920000116}
+{"pair": 5, "a_color": "black", "result": "1-0", "reason": "King capturable", "plies": 78, "a_think_total": 33.42016825399992, "a_think_max": 3.0008157940000046}
+#meta {"shard_seconds": 260.7317364215851, "play_seconds": 248.9879126548767, "python": "3.14.8", "cpus": 2}

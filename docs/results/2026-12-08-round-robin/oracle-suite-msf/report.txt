@@ -1,0 +1,13 @@
+each vs oracle_attacker: 20 pairs, seed 10, commit 24984fae34, 50 shards
+W/D/L (A): 174/10/16  (200 games)
+Score (A): 0.895  95% CI [0.845, 0.930]
+  A as white: 0.940  [0.875, 0.972]  n=100
+  A as black: 0.850  [0.767, 0.907]  n=100
+Reasons:
+    190  King capturable
+      9  Threefold repetition
+      1  50-move rule
+Mean plies: 66.7
+Think (A): mean 1914.189 ms/move, max 7775.009 ms
+Cloud: 38.1 min wall, up to 12 containers x 2 vCPU (1 games each at once); slowest shard played 9.9 min
+Cost: about $0.62 (5.48 container-hours, python 3.14.8)

@@ -24,25 +24,25 @@ Source commits: 8ee8ba0 (first run), 24984fa (msf run). Python 3.14.8 (`python:3
 
 | Bot | Games | Score vs oracle | 95% CI (Wilson) | W/D/L | Think mean / max (s) |
 |---|---:|---|---|---|---|
-| `msf_clock` | 32* | 0.938 | [0.799, 0.983] | 30/0/2 | 2.76 / 4.7 |
-| `msf_deep` | 32* | 0.938 | [0.799, 0.983] | 30/0/2 | 1.39 / 5.0 |
+| `msf_clock` | 40 | 0.950 | [0.835, 0.986] | 38/0/2 | 2.79 / 7.8 |
+| `msf_all` | 40 | 0.938 | [0.818, 0.980] | 37/1/2 | 2.64 / 4.5 |
+| `msf_deep` | 40 | 0.925 | [0.801, 0.974] | 37/0/3 | 1.44 / 5.0 |
 | `obscuro` | 36 | 0.944 | [0.819, 0.985] | 32/4/0 | 2.58 / 3.8 |
-| `msf_all` | 28* | 0.929 | [0.774, 0.980] | 26/0/2 | 2.77 / 4.5 |
-| `msf_king` | 32* | 0.859 | [0.701, 0.941] | 27/1/4 | 1.37 / 3.7 |
-| `misty_sf` | 36* | 0.806 | [0.650, 0.902] | 25/8/3 | 1.41 / 3.5 |
+| `msf_king` | 40 | 0.838 | [0.695, 0.921] | 33/1/6 | 1.41 / 4.1 |
+| `misty_sf` | 40 | 0.825 | [0.680, 0.913] | 29/8/3 | 1.44 / 3.9 |
 | `hybrid_all_sf` (sf-leaf) | 40 | 0.700 | [0.546, 0.819] | 27/2/11 | 2.54 / 4.5 |
 | `sf_top8` | 40 | 0.613 | [0.458, 0.747] | 22/5/13 | 1.40 / 2.4 |
 | `hybrid_all_deep_book` | 40 | 0.600 | [0.446, 0.737] | 17/14/9 | 2.35 / 4.5 |
 | `sf_all` | 40 | 0.575 | [0.422, 0.715] | 20/6/14 | 1.13 / 2.7 |
 | `hybrid_all_diag` (v7) | 40 | 0.438 | [0.296, 0.590] | 13/9/18 | 2.61 / 4.6 |
 
-\* msf run still finishing when this was committed (40 of 50 shards); see `oracle-suite-msf/` once added.
+The msf run is complete (50 shards, 200 games incl. both colors; raw rows and table in `oracle-suite-msf/`, 38 min on Azure, about $0.62). `obscuro` has 36 games because one shard was killed for memory.
 
 Findings:
 
 - **Exact belief wins (verified):** every bot on Misty's Rust belief (`obscuro`, `misty_sf`, `msf_*`)
   scores 0.81–0.94; every bot on our particle belief scores 0.44–0.70.
-- **The mate fix is visible here (verified):** `misty_sf` drew 8 of 36 by threefold repetition; the
+- **The mate fix is visible here (verified):** `misty_sf` drew 8 of 40 by threefold repetition; the
   `msf_*` bots (all with the mate fix) drew 0–1.
 - **`obscuro` ran out of memory (verified):** shard 34 was killed (exit 137 on a 4 GB container). Its
   log (`oracle-suite/shard034.log`) shows the belief set growing 3,622 → 53,525 → 457,800 → 2.5 M →
@@ -74,7 +74,7 @@ real game after a divergence). `sf_all` fixes the most earlier blunders. `deep_b
 
 - **`obscuro`:** cap the belief (`p_max_size`, e.g. 200k like `misty_sf`) and bound the observation
   step; without it, arena memory kills are likely.
-- **`msf_*`:** the oracle can't separate the top four (all ≥ 0.86); use the head-to-head round-robin
+- **`msf_*`:** the oracle can't separate `msf_clock`, `msf_all`, `msf_deep` (0.93–0.95, overlapping CIs); `msf_king` (0.84) is the weakest msf variant here, consistent with dropping king-first; use the head-to-head round-robin
   and the arena. The clock and deep changes are free wins on both tests; keep them.
 - **Particle-belief bots (`sf_*`, sf-leaf, deep_book):** their ceiling is the belief. Drop them in favour
   of the exact belief rather than tuning further.
