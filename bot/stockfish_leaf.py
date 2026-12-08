@@ -1,4 +1,4 @@
-"""Stockfish leaf values for the GT-CFR search (Dec 7 experiment, ADR 0037 draft).
+"""Stockfish leaf values for the GT-CFR search (Dec 7 experiment, ADR 0041).
 
 ``misty_search`` scores every new non-terminal node with a leaf value in
 (-1, 1) from our side's point of view. Upstream it is material only,

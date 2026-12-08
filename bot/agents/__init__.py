@@ -108,7 +108,7 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
                                max_seconds=4.5, max_expansions=800, search_worlds=16,
                                rewind=10, rewind_budget=1.0, cautious=True, caution_heavy_risk=0.10,
                                caution_thin=8, rebuild_prior=True, diag=True),
-    # Dec 7 experiment (ADR 0037): hybrid_all with Stockfish leaf values in the search
+    # Dec 7 experiment (ADR 0041): hybrid_all with Stockfish leaf values in the search
     # (bot/stockfish_leaf.py). _d2: engine leaves only within 2 plies of the root, material deeper.
     # _e2: two engine processes share each batch.
     **{name: partial(HybridMistyAgent, rerank=True, refill=True, heavy_guard=True, risk_pick=True,

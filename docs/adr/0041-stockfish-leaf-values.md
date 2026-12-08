@@ -1,4 +1,4 @@
-# 0037. Score the GT-CFR search's leaves with Stockfish instead of material
+# 0041. Score the GT-CFR search's leaves with Stockfish instead of material
 
 - **Status:** Proposed
 - **Date:** 2026-12-08

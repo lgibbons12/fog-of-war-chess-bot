@@ -1,7 +1,7 @@
 # Stockfish leaf values inside the GT-CFR search (`hybrid_all_sf`) vs v7
 
 Interim results, written when 15 of the 60 planned games had finished (Dec 8, ~03:45 UTC).
-ADR: [0037](../../adr/0037-stockfish-leaf-values.md).
+ADR: [0041](../../adr/0041-stockfish-leaf-values.md).
 
 ## What changed
 
