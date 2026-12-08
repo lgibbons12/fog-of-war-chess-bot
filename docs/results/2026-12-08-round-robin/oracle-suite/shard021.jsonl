@@ -1,0 +1,5 @@
+{"pair": 6, "a_color": "white", "result": "1-0", "reason": "King capturable", "plies": 54, "a_think_total": 62.95623016799998, "a_think_max": 4.507593176}
+{"pair": 6, "a_color": "black", "result": "1/2-1/2", "reason": "Threefold repetition", "plies": 93, "a_think_total": 123.53714237900006, "a_think_max": 4.5173404839999876}
+{"pair": 7, "a_color": "white", "result": "1/2-1/2", "reason": "Threefold repetition", "plies": 116, "a_think_total": 139.43202046199994, "a_think_max": 4.522730485000011}
+{"pair": 7, "a_color": "black", "result": "0-1", "reason": "King capturable", "plies": 105, "a_think_total": 112.81914978000003, "a_think_max": 4.517918302999988}
+#meta {"shard_seconds": 514.4837157726288, "play_seconds": 505.2277901172638, "python": "3.14.8", "cpus": 2}

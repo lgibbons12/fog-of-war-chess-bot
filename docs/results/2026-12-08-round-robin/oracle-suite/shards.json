@@ -1,0 +1,422 @@
+[
+ {
+  "index": 0,
+  "a": "sf_all",
+  "b": "oracle_attacker",
+  "lo": 0,
+  "hi": 2
+ },
+ {
+  "index": 1,
+  "a": "sf_top8",
+  "b": "oracle_attacker",
+  "lo": 0,
+  "hi": 2
+ },
+ {
+  "index": 2,
+  "a": "hybrid_all_sf",
+  "b": "oracle_attacker",
+  "lo": 0,
+  "hi": 2
+ },
+ {
+  "index": 3,
+  "a": "hybrid_all_deep_book",
+  "b": "oracle_attacker",
+  "lo": 0,
+  "hi": 2
+ },
+ {
+  "index": 4,
+  "a": "obscuro",
+  "b": "oracle_attacker",
+  "lo": 0,
+  "hi": 2
+ },
+ {
+  "index": 5,
+  "a": "hybrid_all_diag",
+  "b": "oracle_attacker",
+  "lo": 0,
+  "hi": 2
+ },
+ {
+  "index": 6,
+  "a": "sf_all",
+  "b": "oracle_attacker",
+  "lo": 2,
+  "hi": 4
+ },
+ {
+  "index": 7,
+  "a": "sf_top8",
+  "b": "oracle_attacker",
+  "lo": 2,
+  "hi": 4
+ },
+ {
+  "index": 8,
+  "a": "hybrid_all_sf",
+  "b": "oracle_attacker",
+  "lo": 2,
+  "hi": 4
+ },
+ {
+  "index": 9,
+  "a": "hybrid_all_deep_book",
+  "b": "oracle_attacker",
+  "lo": 2,
+  "hi": 4
+ },
+ {
+  "index": 10,
+  "a": "obscuro",
+  "b": "oracle_attacker",
+  "lo": 2,
+  "hi": 4
+ },
+ {
+  "index": 11,
+  "a": "hybrid_all_diag",
+  "b": "oracle_attacker",
+  "lo": 2,
+  "hi": 4
+ },
+ {
+  "index": 12,
+  "a": "sf_all",
+  "b": "oracle_attacker",
+  "lo": 4,
+  "hi": 6
+ },
+ {
+  "index": 13,
+  "a": "sf_top8",
+  "b": "oracle_attacker",
+  "lo": 4,
+  "hi": 6
+ },
+ {
+  "index": 14,
+  "a": "hybrid_all_sf",
+  "b": "oracle_attacker",
+  "lo": 4,
+  "hi": 6
+ },
+ {
+  "index": 15,
+  "a": "hybrid_all_deep_book",
+  "b": "oracle_attacker",
+  "lo": 4,
+  "hi": 6
+ },
+ {
+  "index": 16,
+  "a": "obscuro",
+  "b": "oracle_attacker",
+  "lo": 4,
+  "hi": 6
+ },
+ {
+  "index": 17,
+  "a": "hybrid_all_diag",
+  "b": "oracle_attacker",
+  "lo": 4,
+  "hi": 6
+ },
+ {
+  "index": 18,
+  "a": "sf_all",
+  "b": "oracle_attacker",
+  "lo": 6,
+  "hi": 8
+ },
+ {
+  "index": 19,
+  "a": "sf_top8",
+  "b": "oracle_attacker",
+  "lo": 6,
+  "hi": 8
+ },
+ {
+  "index": 20,
+  "a": "hybrid_all_sf",
+  "b": "oracle_attacker",
+  "lo": 6,
+  "hi": 8
+ },
+ {
+  "index": 21,
+  "a": "hybrid_all_deep_book",
+  "b": "oracle_attacker",
+  "lo": 6,
+  "hi": 8
+ },
+ {
+  "index": 22,
+  "a": "obscuro",
+  "b": "oracle_attacker",
+  "lo": 6,
+  "hi": 8
+ },
+ {
+  "index": 23,
+  "a": "hybrid_all_diag",
+  "b": "oracle_attacker",
+  "lo": 6,
+  "hi": 8
+ },
+ {
+  "index": 24,
+  "a": "sf_all",
+  "b": "oracle_attacker",
+  "lo": 8,
+  "hi": 10
+ },
+ {
+  "index": 25,
+  "a": "sf_top8",
+  "b": "oracle_attacker",
+  "lo": 8,
+  "hi": 10
+ },
+ {
+  "index": 26,
+  "a": "hybrid_all_sf",
+  "b": "oracle_attacker",
+  "lo": 8,
+  "hi": 10
+ },
+ {
+  "index": 27,
+  "a": "hybrid_all_deep_book",
+  "b": "oracle_attacker",
+  "lo": 8,
+  "hi": 10
+ },
+ {
+  "index": 28,
+  "a": "obscuro",
+  "b": "oracle_attacker",
+  "lo": 8,
+  "hi": 10
+ },
+ {
+  "index": 29,
+  "a": "hybrid_all_diag",
+  "b": "oracle_attacker",
+  "lo": 8,
+  "hi": 10
+ },
+ {
+  "index": 30,
+  "a": "sf_all",
+  "b": "oracle_attacker",
+  "lo": 10,
+  "hi": 12
+ },
+ {
+  "index": 31,
+  "a": "sf_top8",
+  "b": "oracle_attacker",
+  "lo": 10,
+  "hi": 12
+ },
+ {
+  "index": 32,
+  "a": "hybrid_all_sf",
+  "b": "oracle_attacker",
+  "lo": 10,
+  "hi": 12
+ },
+ {
+  "index": 33,
+  "a": "hybrid_all_deep_book",
+  "b": "oracle_attacker",
+  "lo": 10,
+  "hi": 12
+ },
+ {
+  "index": 34,
+  "a": "obscuro",
+  "b": "oracle_attacker",
+  "lo": 10,
+  "hi": 12
+ },
+ {
+  "index": 35,
+  "a": "hybrid_all_diag",
+  "b": "oracle_attacker",
+  "lo": 10,
+  "hi": 12
+ },
+ {
+  "index": 36,
+  "a": "sf_all",
+  "b": "oracle_attacker",
+  "lo": 12,
+  "hi": 14
+ },
+ {
+  "index": 37,
+  "a": "sf_top8",
+  "b": "oracle_attacker",
+  "lo": 12,
+  "hi": 14
+ },
+ {
+  "index": 38,
+  "a": "hybrid_all_sf",
+  "b": "oracle_attacker",
+  "lo": 12,
+  "hi": 14
+ },
+ {
+  "index": 39,
+  "a": "hybrid_all_deep_book",
+  "b": "oracle_attacker",
+  "lo": 12,
+  "hi": 14
+ },
+ {
+  "index": 40,
+  "a": "obscuro",
+  "b": "oracle_attacker",
+  "lo": 12,
+  "hi": 14
+ },
+ {
+  "index": 41,
+  "a": "hybrid_all_diag",
+  "b": "oracle_attacker",
+  "lo": 12,
+  "hi": 14
+ },
+ {
+  "index": 42,
+  "a": "sf_all",
+  "b": "oracle_attacker",
+  "lo": 14,
+  "hi": 16
+ },
+ {
+  "index": 43,
+  "a": "sf_top8",
+  "b": "oracle_attacker",
+  "lo": 14,
+  "hi": 16
+ },
+ {
+  "index": 44,
+  "a": "hybrid_all_sf",
+  "b": "oracle_attacker",
+  "lo": 14,
+  "hi": 16
+ },
+ {
+  "index": 45,
+  "a": "hybrid_all_deep_book",
+  "b": "oracle_attacker",
+  "lo": 14,
+  "hi": 16
+ },
+ {
+  "index": 46,
+  "a": "obscuro",
+  "b": "oracle_attacker",
+  "lo": 14,
+  "hi": 16
+ },
+ {
+  "index": 47,
+  "a": "hybrid_all_diag",
+  "b": "oracle_attacker",
+  "lo": 14,
+  "hi": 16
+ },
+ {
+  "index": 48,
+  "a": "sf_all",
+  "b": "oracle_attacker",
+  "lo": 16,
+  "hi": 18
+ },
+ {
+  "index": 49,
+  "a": "sf_top8",
+  "b": "oracle_attacker",
+  "lo": 16,
+  "hi": 18
+ },
+ {
+  "index": 50,
+  "a": "hybrid_all_sf",
+  "b": "oracle_attacker",
+  "lo": 16,
+  "hi": 18
+ },
+ {
+  "index": 51,
+  "a": "hybrid_all_deep_book",
+  "b": "oracle_attacker",
+  "lo": 16,
+  "hi": 18
+ },
+ {
+  "index": 52,
+  "a": "obscuro",
+  "b": "oracle_attacker",
+  "lo": 16,
+  "hi": 18
+ },
+ {
+  "index": 53,
+  "a": "hybrid_all_diag",
+  "b": "oracle_attacker",
+  "lo": 16,
+  "hi": 18
+ },
+ {
+  "index": 54,
+  "a": "sf_all",
+  "b": "oracle_attacker",
+  "lo": 18,
+  "hi": 20
+ },
+ {
+  "index": 55,
+  "a": "sf_top8",
+  "b": "oracle_attacker",
+  "lo": 18,
+  "hi": 20
+ },
+ {
+  "index": 56,
+  "a": "hybrid_all_sf",
+  "b": "oracle_attacker",
+  "lo": 18,
+  "hi": 20
+ },
+ {
+  "index": 57,
+  "a": "hybrid_all_deep_book",
+  "b": "oracle_attacker",
+  "lo": 18,
+  "hi": 20
+ },
+ {
+  "index": 58,
+  "a": "obscuro",
+  "b": "oracle_attacker",
+  "lo": 18,
+  "hi": 20
+ },
+ {
+  "index": 59,
+  "a": "hybrid_all_diag",
+  "b": "oracle_attacker",
+  "lo": 18,
+  "hi": 20
+ }
+]
