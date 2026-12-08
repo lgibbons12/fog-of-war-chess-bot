@@ -202,6 +202,8 @@ class Shard:
     rows: list = field(default_factory=list)
     meta: dict = field(default_factory=dict)
     error: str = ""
+    agent_a: str = ""   # set in --round-robin mode (else args.agent_a / args.agent_b)
+    agent_b: str = ""
 
 
 def region_slots(regions: list[str], cpus: int) -> dict[str, int]:
@@ -236,7 +238,9 @@ def container_spec(shard: Shard, args, boot: str, src_url: str, res_url: str) ->
         {"name": "FOW_BOOT", "value": boot},
         {"name": "FOW_SRC_URL", "secureValue": src_url},
         {"name": "FOW_RES_URL", "secureValue": res_url.replace("?", f"shard{shard.index:03d}?", 1)},
-        {"name": "FOW_A", "value": args.agent_a}, {"name": "FOW_B", "value": args.agent_b},
+        {"name": "FOW_A", "value": shard.agent_a or args.agent_a},
+        {"name": "FOW_B", "value": shard.agent_b or args.agent_b},
+        {"name": "FOW_STOCKFISH", "value": "/work/bot/engine_bin/stockfish-linux-x86-64-universal"},
         {"name": "FOW_SEED", "value": str(args.seed)},
         {"name": "FOW_LO", "value": str(shard.lo)}, {"name": "FOW_HI", "value": str(shard.hi)},
         {"name": "FOW_WORKERS", "value": str(args.workers)},
@@ -355,6 +359,11 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--memory", type=float, default=0, help="GB per container (default 2 per vCPU)")
     parser.add_argument("--workers", type=int, default=0, help="games at once per container (default --cpus)")
     parser.add_argument("--max-plies", type=int, default=1000)
+    parser.add_argument("--round-robin", default="",
+                        help="comma list of agents: play every pair of them (A-B in both colors, --pairs "
+                             "pairs each, in shards of --pairs-per-shard); agent_a/agent_b are not used")
+    parser.add_argument("--pairs-per-shard", type=int, default=2)
+    parser.add_argument("--vs", default="", help="with --round-robin: play each listed agent against this one only")
     parser.add_argument("--lenient", action="store_true",
                         help="like harness.cli --lenient: component failures switch the component off, "
                              "other agent errors score a loss (default: strict, an error fails the shard)")
@@ -367,8 +376,9 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--quota", action="store_true", help="only print container slots per region")
     args = parser.parse_args(argv)
     # Deep-search hybrids search on two cores per move, so they get two vCPUs per game.
-    two_core = any(a and a.startswith("hybrid") and "deep" in a and "1core" not in a
-                   for a in (args.agent_a, args.agent_b))
+    roster = [a for a in args.round_robin.split(",") if a]
+    two_core = bool(roster) or any(a and a.startswith("hybrid") and "deep" in a and "1core" not in a
+                                   for a in (args.agent_a, args.agent_b))
     args.workers = args.workers or max(1, args.cpus // (2 if two_core else 1))
     args.memory = args.memory or 2.0 * args.cpus
 
@@ -386,7 +396,9 @@ def main(argv: list[str] | None = None) -> None:
     log(f"container slots ({args.cpus} vCPU each): {slots}  total {capacity}")
     if args.quota:
         return
-    if not args.agent_a or not args.agent_b:
+    if roster:
+        args.agent_a, args.agent_b = ("each", args.vs) if args.vs else ("round-robin", "+".join(roster))
+    elif not args.agent_a or not args.agent_b:
         parser.error("agent_a and agent_b are required")
     if capacity == 0:
         sys.exit("no container quota available in any region")
@@ -398,13 +410,29 @@ def main(argv: list[str] | None = None) -> None:
     tarball = tmp / "src.tar.gz"
     commit = source_tarball(args.ref, args.bundle, tarball)
     registry = registry_names(commit)
-    for agent in (args.agent_a, args.agent_b):
-        if f'"{agent}"' not in registry:
+    harness_only = subprocess.run(["git", "-C", str(REPO), "show", f"{commit}:harness/oracle_agent.py"],
+                                  capture_output=True, text=True).stdout
+    for agent in (roster + ([args.vs] if args.vs else []) or [args.agent_a, args.agent_b]):
+        if (f'"{agent}"' not in registry and f'("{agent}"' not in registry
+                and f'"{agent}"' not in harness_only):
             sys.exit(f"agent {agent!r} is not in bot/agents/__init__.py at {commit[:10]}")
     log(f"source {commit[:10]} ({tarball.stat().st_size // 1024} KB)")
 
-    n_shards = min(args.shards or capacity, args.pairs)
-    shards = [Shard(k, k * args.pairs // n_shards, (k + 1) * args.pairs // n_shards) for k in range(n_shards)]
+    if roster:
+        # Round-robin: interleave the pairings so every pairing gets its first games early.
+        pairings = ([(a, args.vs) for a in roster] if args.vs
+                    else [(a, b) for i, a in enumerate(roster) for b in roster[i + 1:]])
+        chunks = [(lo, min(lo + args.pairs_per_shard, args.pairs)) for lo in range(0, args.pairs, args.pairs_per_shard)]
+        shards = [Shard(0, lo, hi, agent_a=a, agent_b=b) for lo, hi in chunks for a, b in pairings]
+        for k, shard in enumerate(shards):
+            shard.index = k
+        n_shards = len(shards)
+    else:
+        n_shards = min(args.shards or capacity, args.pairs)
+        shards = [Shard(k, k * args.pairs // n_shards, (k + 1) * args.pairs // n_shards) for k in range(n_shards)]
+    (out_dir / "shards.json").write_text(json.dumps(
+        [{"index": s.index, "a": s.agent_a or args.agent_a, "b": s.agent_b or args.agent_b, "lo": s.lo, "hi": s.hi}
+         for s in shards], indent=1))
     suffix = "".join(random.choices(string.ascii_lowercase + string.digits, k=8))
     rg = f"fow-match-{stamp}-{suffix}"
     home = next(iter(slots))

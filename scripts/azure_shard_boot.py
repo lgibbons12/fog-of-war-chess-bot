@@ -81,6 +81,8 @@ def main() -> None:
     requirements = os.path.join(WORK, "requirements.txt")
     pip = [sys.executable, "-m", "pip", "install", "-q", "--disable-pip-version-check", "--root-user-action=ignore"]
     subprocess.run(pip + (["-r", requirements] if os.path.exists(requirements) else ["chess==1.11.2"]), check=True)
+    if any(os.environ[k].startswith("obscuro") for k in ("FOW_A", "FOW_B")):
+        subprocess.run(pip + ["numpy==2.3.5"], check=True)  # preinstalled on the arena; vendored Misty may use it
     fetch_stockfish()
     fetch = os.path.join(WORK, "scripts", "fetch_stockfish.py")
     if os.path.exists(fetch):  # Stockfish agents need the (gitignored) engine binary
