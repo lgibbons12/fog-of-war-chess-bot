@@ -1,6 +1,6 @@
 # Obscuro (upstream Misty) vs v7, first results (Dec 8, 2026, ~03:40 UTC, partial)
 
-**Agent:** `obscuro` (`bot/agents/obscuro_agent.py`, ADR 0037): upstream Misty v1.6 profile, Rust exact beliefs,
+**Agent:** `obscuro` (`bot/agents/obscuro_agent.py`, ADR 0042): upstream Misty v1.6 profile, Rust exact beliefs,
 2-KLUSS + one-sided GT-CFR, Stockfish 19 leaves, arena time settings (`ARENA_ENV`).
 **Opponent:** `hybrid_all` (arena v7).
 

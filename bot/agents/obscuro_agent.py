@@ -18,6 +18,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 import sys
+import threading
 import time
 import traceback
 
@@ -69,13 +70,18 @@ ARENA_ENV = {
     "FOW_HV_PRUNE_WORLDS": "96",
     "FOW_COMMIT_RISK_WORLDS": "96",
 }
+# Seconds to wait for engine start-up before answering `ready` (limit 15 s).
+INIT_WAIT = 11.0
+# Pick time (s) above which the diagnostic stack profile is printed.
+SLOW_PICK = 5.0
 # Below this clock (seconds) search and guards shrink to stay solvent.
 PANIC_SECONDS = 25.0
-# Known-position override: when the belief holds one board and we lead by at
+# Known-position override: when the belief holds at most 8 boards and we lead by at
 # least this much material (P=1, N=B=3, R=5, Q=9), play Stockfish's full-search
 # move. Misty's depth-1 leaves are flat in won endings and shuffle into
 # threefold repetition (upstream issue #9).
 KNOWN_LEAD = 4
+KNOWN_MAX_WORLDS = 8
 _VALUES = {chess.PAWN: 1, chess.KNIGHT: 3, chess.BISHOP: 3, chess.ROOK: 5, chess.QUEEN: 9}
 
 
@@ -106,9 +112,6 @@ class ObscuroAgent(Agent):
         if profile_overrides:
             prof = dataclasses.replace(prof, **profile_overrides)
         self.profile = prof
-        self.strategy = prof.build_strategy(seed=self.rng.getrandbits(32), time_budget_seconds=1.5,
-                                            p_max_size=p_max_size)
-        self.strategy.reset(side)
         self.diag = diag
         self.failed = False
         self._prev_view: str | None = None
@@ -116,6 +119,44 @@ class ObscuroAgent(Agent):
         self._known_engine = None
         self.known_overrides = 0
         self.last_decision: dict = {}
+        self.strategy = None
+        # Stockfish 19 takes 3-17 s to load its network on a cold, busy machine, so
+        # the engines start in a background thread. We wait up to INIT_WAIT before
+        # answering `ready` (15 s limit) and join the thread on first use.
+        engine_seed = self.rng.getrandbits(32)
+        self._init_error: BaseException | None = None
+        self._init_thread = threading.Thread(target=self._init_engines,
+                                             args=(prof, engine_seed, p_max_size), daemon=True)
+        self._init_thread.start()
+        self._init_thread.join(INIT_WAIT)
+
+    def _init_engines(self, prof, engine_seed: int, p_max_size: int | None) -> None:
+        """Build Misty's strategy (spawns its Stockfish) and our known-position engine."""
+        try:
+            strategy = prof.build_strategy(seed=engine_seed, time_budget_seconds=1.5,
+                                           p_max_size=p_max_size)
+            strategy.reset(self.side)
+            self.strategy = strategy
+            path = _stockfish_path()
+            if path is not None:
+                from bot.uci_engine import UciEngine
+                engine = UciEngine(path)
+                engine.start()
+                self._known_engine = engine
+        except BaseException as error:  # reported on first use
+            self._init_error = error
+
+    def _ensure_ready(self) -> bool:
+        """Join engine start-up; False (and fallback mode) if it failed."""
+        if self._init_thread.is_alive():
+            self._init_thread.join()
+        if self.strategy is None and not self.failed:
+            print(f"OBSCURO init failed: {self._init_error!r}; using fallback", file=sys.stderr,
+                  flush=True)
+            if self.strict and self._init_error is not None:
+                raise self._init_error
+            self.failed = True
+        return not self.failed
 
     # -- observations ---------------------------------------------------------
     def _observation(self, view: str, after_own_move: bool):
@@ -148,7 +189,7 @@ class ObscuroAgent(Agent):
     def observe(self, obs: str) -> None:
         """Forward each post-ply view to Misty's belief (own or opponent ply)."""
         super().observe(obs)
-        if self.ply > 0 and not self.failed:
+        if self.ply > 0 and self._ensure_ready():
             after_own = ((self.ply - 1) % 2 == 0) == self.side
             t0 = time.perf_counter()
             try:
@@ -183,29 +224,44 @@ class ObscuroAgent(Agent):
         return ranked[0][-1]
 
     def _known_position_move(self, moves: list[chess.Move], remaining: float) -> chess.Move | None:
-        """Stockfish's move when exactly one board is consistent and we lead clearly."""
+        """Stockfish's move when few boards remain and we lead clearly in all of them.
+
+        With |P| <= KNOWN_MAX_WORLDS and a lead of at least KNOWN_LEAD on every
+        board, Stockfish searches each board and the move chosen on most boards
+        is played if it is chess-legal (king not left capturable) on every board
+        (ties: the board order from the deterministic sample). Returns
+        None (search as usual) on any doubt or failure.
+        """
         try:
             eng = getattr(self.strategy, "_engine", None)
             enum = getattr(eng, "enumerator", None)
-            if enum is None or enum.size != 1:
+            if enum is None or self._known_engine is None or not 1 <= enum.size <= KNOWN_MAX_WORLDS:
                 return None
-            fen = enum.sample_root_fens(n=1, rng=self.rng)[0]
-            board = chess.Board(fen)
-            lead = sum(v * (len(board.pieces(t, self.side)) - len(board.pieces(t, not self.side)))
-                       for t, v in _VALUES.items())
-            if lead < KNOWN_LEAD or board.turn != self.side:
-                return None
-            if self._known_engine is None:
-                from bot.uci_engine import UciEngine
-                path = _stockfish_path()
-                if path is None:
+            fens = enum.sample_root_fens(n=enum.size, rng=self.rng)
+            for fen in fens:
+                board = chess.Board(fen)
+                lead = sum(v * (len(board.pieces(t, self.side)) - len(board.pieces(t, not self.side)))
+                           for t, v in _VALUES.items())
+                if lead < KNOWN_LEAD or board.turn != self.side:
                     return None
-                self._known_engine = UciEngine(path)
-            uci = self._known_engine.best_move(fen, 400 if remaining > 60 else 150)
-            move = chess.Move.from_uci(uci) if uci else None
-            if move in moves:
-                self.known_overrides += 1
-                return move
+            per_board = max(60, min(400, int(800 / len(fens)))) if remaining > 60 else 60
+            votes: dict[chess.Move, int] = {}
+            order: list[chess.Move] = []
+            for fen in fens:
+                uci = self._known_engine.best_move(fen, per_board)
+                move = chess.Move.from_uci(uci) if uci else None
+                if move not in moves:
+                    return None
+                if move not in votes:
+                    order.append(move)
+                votes[move] = votes.get(move, 0) + 1
+            boards = [chess.Board(fen) for fen in fens]
+            for best in sorted(order, key=lambda m: -votes[m]):
+                # Never leave our king capturable on any consistent board.
+                if all(board.is_legal(best) for board in boards):
+                    self.known_overrides += 1
+                    return best
+            return None
         except Exception:
             traceback.print_exc(file=sys.stderr)
         return None
@@ -229,9 +285,9 @@ class ObscuroAgent(Agent):
         # A visible enemy king we can take ends the game: never miss it.
         for move in moves:
             if view[move.to_square] == ("k" if self.side else "K"):
-                    self._observe_seconds = 0.0
-        return move
+                return move
         move = None
+        self._ensure_ready()
         if remaining < PANIC_SECONDS and not self.failed:
             self._panic()
         if not self.failed and remaining > PANIC_SECONDS:
@@ -244,7 +300,20 @@ class ObscuroAgent(Agent):
                     visible_piece_map={sq: chess.Piece.from_symbol(c) for sq, c in enumerate(view)
                                        if c not in "?-"},
                     clock_remaining_ms=int(remaining * 1000), increment_ms=int(self.increment * 1000))
-                move = self.strategy.pick_move(pv)
+                sampler = None
+                if self.diag:
+                    from bot.stack_sampler import StackSampler
+                    sampler = StackSampler()
+                    sampler.start()
+                t_pick = time.perf_counter()
+                try:
+                    move = self.strategy.pick_move(pv)
+                finally:
+                    if sampler is not None:
+                        sampler.stop()
+                        if time.perf_counter() - t_pick > SLOW_PICK:
+                            print(f"OBSCURO slow pick {time.perf_counter() - t_pick:.1f}s "
+                                  + sampler.report(), file=sys.stderr, flush=True)
             except Exception:
                 self._fail("pick_move")
                 move = None
