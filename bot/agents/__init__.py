@@ -177,16 +177,27 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     # v3: v2 plus the jittered belief repair (misty_sf_agent.REPAIR_TARGET) and deeper evals
     # when few boards remain (max_nodes 4000).
     "misty_sf_v3": partial(MistySfAgent, sf_boards=96, sf_nodes=500, spend=0.7, king_first=True,
-                           heavy_w_mean=0.5, max_nodes=4000),
-    # v4 line (Dec 8): misty_sf + tie-break by raw Stockfish score / mate distance when win
-    # chances saturate, and a penalty for repeating our own placement (arena threefold draw).
-    "misty_sf_v4": partial(MistySfAgent, tiebreak=True),
-    # ... with the unused clock spent (96 boards, 500 nodes) and the worst case taken as the mean
-    # of the worst 1/32 of boards, so more boards don't make the score more pessimistic.
-    "misty_sf_v4_wide": partial(MistySfAgent, tiebreak=True, sf_boards=96, sf_nodes=500, spend=0.9,
-                                worst_frac=1 / 32),
-    # ... with v2's king-safety-first rule alone (ablation).
-    "misty_sf_v4_king": partial(MistySfAgent, tiebreak=True, king_first=True),
+                           heavy_w_mean=0.5, max_nodes=4000, repair_target=400),
+    # Dec 8 ablation (AJ): misty_sf + the won-ending fix ("mate": raw-score / mate-distance
+    # tie-break, no repeated placement when ahead, 50-move guard, Stockfish full-search candidates
+    # scored deep once every board is a clear win), each with ONE change from v2/v3, then all.
+    "msf_mate": partial(MistySfAgent, tiebreak=True, convert=True),
+    # (b) spend the clock: 96 boards x 500 nodes, 90% of the budget; worst case = mean of the
+    # worst 1/32 of boards so more boards do not make the score more pessimistic.
+    "msf_clock": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
+                         spend=0.9, worst_frac=1 / 32),
+    # (c) king safety first (v2's king_first).
+    "msf_king": partial(MistySfAgent, tiebreak=True, convert=True, king_first=True),
+    # (d) cautious queen / rook moves (worst-case weight 0.5 instead of 0.3).
+    "msf_heavy": partial(MistySfAgent, tiebreak=True, convert=True, heavy_w_mean=0.5),
+    # (e) v3's jittered belief repair (~400 varied boards when P empties).
+    "msf_repair": partial(MistySfAgent, tiebreak=True, convert=True, repair_target=400),
+    # (f) deeper evals when few boards remain (max_nodes 4000 instead of 2000).
+    "msf_deep": partial(MistySfAgent, tiebreak=True, convert=True, max_nodes=4000),
+    # (g) everything above together.
+    "msf_all": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
+                       spend=0.9, worst_frac=1 / 32, king_first=True, heavy_w_mean=0.5,
+                       repair_target=400, max_nodes=4000),
     "misty_clock_arena": partial(MistyAgent, use_profile=False, clock_target=0.40,
                                  coverage_priority=True, depth_priority=True),
 }

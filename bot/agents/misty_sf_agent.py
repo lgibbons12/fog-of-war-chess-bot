@@ -54,6 +54,12 @@ ENGINE_WAIT = 3.0
 LOW_CLOCK = 15.0
 REPAIR_POOL = 512
 REPAIR_TARGET = 400
+AHEAD_CP = 500.0
+REP_HEAVY = 0.3
+CONVERT_BOARDS = 16
+CONVERT_ENEMY = 3
+CONVERT_LEAD = 4
+CONVERT_NODES = 5000
 
 
 START_COUNTS = {chess.QUEEN: 1, chess.ROOK: 2, chess.BISHOP: 2, chess.KNIGHT: 2}
@@ -82,7 +88,8 @@ class MistySfAgent(Agent):
                  p_max_size: int | None = 200_000, diag: bool = True, spend: float = 1.0,
                  king_first: bool = False, king_slack: float = 0.02, king_override: float = 0.25,
                  heavy_w_mean: float | None = None, tiebreak: bool = False,
-                 rep_penalty: float = 0.02, worst_frac: float | None = None):
+                 rep_penalty: float = 0.02, worst_frac: float | None = None, convert: bool = False,
+                 repair_target: int = 0):
         super().__init__(side, base, increment, seed, strict)
         if str(_VENDOR) not in sys.path:
             sys.path.insert(0, str(_VENDOR))
@@ -103,6 +110,8 @@ class MistySfAgent(Agent):
         self.king_override, self.heavy_w_mean = king_override, heavy_w_mean
         self.tiebreak, self.rep_penalty, self.worst_frac = tiebreak, rep_penalty, worst_frac
         self.history: dict[str, int] = {}
+        self.convert = convert
+        self.repair_target = repair_target
         self._raw = 0.0
         self._prev_view: str | None = None
         self._observe_seconds = 0.0
@@ -229,7 +238,7 @@ class MistySfAgent(Agent):
         # Jitter: the old sample was wrong somewhere hidden, so add variants with hidden enemy
         # pieces moved to other hidden empty squares (kings and pawns too, one rank at most for pawns).
         base = sorted(fens)
-        per = max(0, -(-REPAIR_TARGET // len(base)) - 1)
+        per = max(0, -(-self.repair_target // len(base)) - 1) if self.repair_target else 0
         for fen in base:
             for _ in range(per):
                 board = chess.Board(fen)
@@ -325,6 +334,10 @@ class MistySfAgent(Agent):
             book_move = self._book_move(view, moves, boards)
             if book_move is not None:
                 return book_move, "book"
+        if self.convert and self.engine is not None and remaining > LOW_CLOCK:
+            move = self._convert_move(moves, deadline)
+            if move is not None:
+                return move, "convert"
         if size == 1 and self.known_search and self.engine is not None and remaining > LOW_CLOCK:
             board = self._boards(1)
             if board and stockfish_ok(board[0]):
@@ -339,6 +352,68 @@ class MistySfAgent(Agent):
                     if move in moves:
                         return move, "known"
         return self._scored_move(moves, deadline, size), "scored"
+
+    # -- converting won endings (v4) -------------------------------------------
+    def _repeats(self, board: chess.Board, move: chess.Move) -> int:
+        """How often our own placement after ``move`` has already occurred after our moves."""
+        if not board.is_pseudo_legal(move):
+            return 0
+        after = board.copy(stack=False)
+        after.push(move)
+        return self.history.get(self._placement(after), 0)
+
+    @staticmethod
+    def _resets(board: chess.Board, move: chess.Move) -> bool:
+        """True for pawn moves and captures (they reset the 50-move counter)."""
+        return board.piece_type_at(move.from_square) == chess.PAWN or board.piece_at(move.to_square) is not None
+
+    def _convert_move(self, moves: list[chess.Move], deadline: float) -> chess.Move | None:
+        """Few boards and a clear material lead on every one: Stockfish's full-search moves on
+        each board are the candidates, scored on every board with deep node counts; rank by
+        (worst-board win chance, mean raw score incl. mate distance), never repeating twice."""
+        boards = self._boards(CONVERT_BOARDS)
+        def won(b: chess.Board) -> bool:
+            enemy = chess.popcount(b.occupied_co[not self.side]) - 1
+            return stockfish_ok(b) and material(b, self.side) >= CONVERT_LEAD and enemy <= CONVERT_ENEMY
+        if not boards or not all(won(b) for b in boards):
+            return None
+        per = max(0.03, min(1.0, (deadline - time.perf_counter()) * 0.4 / len(boards)))
+        cands: list[chess.Move] = []
+        try:
+            for board in boards:
+                uci = self.engine.best_move(board.fen(), int(per * 1000))
+                move = chess.Move.from_uci(uci) if uci else None
+                if move in moves and move not in cands:
+                    cands.append(move)
+        except EngineError as error:
+            self._engine_lost(error)
+            return None
+        if not cands:
+            return None
+        # Always also consider every pawn move and capture when the 50-move counter is high.
+        halfmove = max(b.halfmove_clock for b in boards)
+        if halfmove >= 60:
+            cands += [m for m in moves if m not in cands and self._resets(boards[0], m)]
+        best, best_key = None, None
+        cache: dict = {}
+        for m in cands:
+            values, raws = [], []
+            for board in boards:
+                v = self._value(board, m, CONVERT_NODES if time.perf_counter() < deadline else 2000, cache)
+                if v is not None:
+                    values.append(v)
+                    raws.append(self._raw)
+            if not values:
+                continue
+            count = self._repeats(boards[0], m)
+            if count >= 2:
+                continue  # a third repetition would draw a won game
+            key = (round(min(values), 3) - REP_HEAVY * count, sum(raws) / len(raws))
+            if best_key is None or key > best_key:
+                best, best_key = m, key
+        self.stats = {"boards": len(boards), "cands": len(cands), "halfmove": halfmove,
+                      "key": None if best_key is None else (best_key[0], round(best_key[1]))}
+        return best
 
     # -- Stockfish scoring (sf_all) -------------------------------------------
     def _value(self, board: chess.Board, move: chess.Move, nodes: int, cache: dict) -> float | None:
@@ -435,6 +510,14 @@ class MistySfAgent(Agent):
             top = max(pool, key=lambda m: keys[m])
             if top not in safe and keys[top] < max(keys[m] for m in safe) + self.king_override:
                 pool = safe
+        if self.convert and keys and rawmean and max(rawmean.values()) >= AHEAD_CP:
+            # Ahead: a repeated position is a lost win (threefold draw), and so is the 50-move rule.
+            halfmove = max(b.halfmove_clock for b in boards)
+            for m in keys:
+                count = self._repeats(boards[0], m)
+                keys[m] -= REP_HEAVY * count + (1.0 if count >= 2 else 0.0)
+                if halfmove >= 40 and self._resets(boards[0], m):
+                    keys[m] += 0.02 if halfmove < 80 else 0.3
         if self.tiebreak:
             # Saturated win probabilities (won endings): rank near-ties by the raw score.
             best = max(pool, key=lambda m: (round(keys[m], 3), rawmean.get(m, 0.0))) if pool else None
