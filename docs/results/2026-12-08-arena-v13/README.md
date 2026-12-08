@@ -10,3 +10,11 @@ Run every ~20 minutes from AJ's laptop while AJ was away; this file is rewritten
   - We castled e8g8 while White's bishop had just moved d3→c4, a square hidden in our observation.
   - With f7 on f5 and d5 and e6 empty, nothing blocked c4 from g8, so the castle left our king capturable.
 - **assumed:** the soft veto (a = 4) let the castle through where the hard veto would not. The cloud thread confirmed this on replays.
+- **verified (18:30 ET):** 12 games, 8-0-4.
+  - New since 18:08: Strongly Invisible v42 0-2, smusebots v14 1-1 (now 3-1 overall).
+  - Final move of each loss (true board, our observation before the move):
+    - `q7i5634v`: castled into a hidden Bc4; 39 safe moves existed; material level.
+    - `ahj33tsz`: no safe move existed; down 5 vs 15.
+    - `qvrrk3t0`: no safe move existed; 23 vs 28.
+    - `fnr3y7lt`: 4 safe moves existed; down 1 vs 12.
+  - The three new losses were decided before the end, with no safe move or with us far behind, not by a single final king blunder.
