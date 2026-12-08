@@ -200,18 +200,25 @@ class StockfishLeafEval:
         self._spawn_engine()
 
     def _spawn_engine(self) -> None:
+        # Obscuro patch: FOW_LEAF_PAR=N keeps N-1 extra lean engine processes so
+        # evaluate_children_many can search N leaves at once (one per core).
+        self._par_clients = []
         if self.use_lean:
             self._engine = _FaithfulUCIClient(self.path, self.hash_mb, self.threads)
+            for _ in range(max(1, int(os.environ.get("FOW_LEAF_PAR", "1"))) - 1):
+                self._par_clients.append(
+                    _FaithfulUCIClient(self.path, self.hash_mb, self.threads))
         else:
             self._engine = chess.engine.SimpleEngine.popen_uci(self.path)
             self._engine.configure({"Hash": self.hash_mb, "Threads": self.threads})
         self._closed = False
 
     def _restart_engine(self) -> None:
-        try:
-            self._engine.quit()  # both SimpleEngine and _FaithfulUCIClient expose quit()
-        except Exception:
-            pass
+        for c in [self._engine] + list(getattr(self, "_par_clients", [])):
+            try:
+                c.quit()  # both SimpleEngine and _FaithfulUCIClient expose quit()
+            except Exception:
+                pass
         self._spawn_engine()
         self.restart_count += 1
 
@@ -233,10 +240,85 @@ class StockfishLeafEval:
         if getattr(self, "_closed", False):
             return
         self._closed = True
+        for c in [self._engine] + list(getattr(self, "_par_clients", [])):
+            try:
+                c.quit()
+            except (chess.engine.EngineError, OSError):
+                pass
+
+    @property
+    def parallel_width(self) -> int:
+        """How many leaves ``evaluate_children_many`` searches at once."""
+        return 1 + len(self._par_clients) if self.use_lean else 1
+
+    def evaluate_children_many(
+        self,
+        boards: list,
+        perspective: chess.Color,
+    ) -> list[dict[chess.Move, float]]:
+        """``evaluate_children`` for several boards, searched concurrently on the
+        extra engine processes (obscuro patch). ``None`` entries give ``{}``.
+        Results equal ``evaluate_children`` per board up to Stockfish hash state."""
+        _t0 = time.monotonic_ns()
         try:
-            self._engine.quit()
-        except (chess.engine.EngineError, OSError):
-            pass
+            out: list[dict[chess.Move, float]] = [{} for _ in boards]
+            if not self.use_lean or not self._par_clients:
+                for i, b in enumerate(boards):
+                    if b is not None:
+                        out[i] = self._evaluate_children(b, perspective)
+                return out
+            pending: dict[tuple, list] = {}
+            for i, b in enumerate(boards):
+                if b is None:
+                    continue
+                if not b.is_valid():
+                    self.fallback_count += 1
+                    continue
+                n_moves = b.legal_moves.count()
+                if n_moves == 0:
+                    continue
+                key = (b.epd(), perspective)
+                cached = self._children_cache.get(key)
+                if cached is not None:
+                    self._children_cache.move_to_end(key)
+                    self.children_cache_hits += 1
+                    out[i] = cached
+                    continue
+                if key in pending:
+                    pending[key][0].append(i)
+                    continue
+                self.children_cache_misses += 1
+                pending[key] = [[i], b, n_moves]
+            clients = [self._engine] + self._par_clients
+            items = list(pending.items())
+            for start in range(0, len(items), len(clients)):
+                chunk = items[start:start + len(clients)]
+                for c, (_key, (_idx, b, n)) in zip(clients, chunk):
+                    c.children_send(b.copy(stack=False).fen(en_passant="fen"), n)
+                failed = False
+                for c, (key, (idx, b, _n)) in zip(clients, chunk):
+                    try:
+                        raw = c.children_recv()
+                    except Exception:
+                        failed = True
+                        continue
+                    res = {
+                        chess.Move.from_uci(mv): _lean_score_to_eval(
+                            kind, val, b.turn, perspective, self.tanh_scale_cp)
+                        for mv, (kind, val) in raw.items()
+                    }
+                    self._children_cache[key] = res
+                    if len(self._children_cache) > self._cache_size:
+                        self._children_cache.popitem(last=False)
+                    for i in idx:
+                        out[i] = res
+                if failed:
+                    self.fallback_count += 1
+                    self._restart_engine()
+                    clients = [self._engine] + self._par_clients
+            return out
+        finally:
+            self.children_wall_ns += time.monotonic_ns() - _t0
 
     def evaluate(
         self,
@@ -512,6 +594,10 @@ class _FaithfulUCIClient:
         keeping the LAST scored line per index (python-chess merges info per index;
         the final depth-1 line wins)."""
         self._send(f"go depth {self._leaf_depth} movetime 500")
+        return self._read_go()
+
+    def _read_go(self) -> dict[int, tuple[str | None, str, int]]:
+        """Read ``info`` lines of a ``go`` already sent, until ``bestmove``."""
         per_mpv: dict[int, tuple[str | None, str, int]] = {}
         saw_bestmove = False
         for line in self.p.stdout:
@@ -556,6 +642,19 @@ class _FaithfulUCIClient:
         self._set_multipv(n_moves)
         self._send(self._position_line(fen))
         per_mpv = self._go_read()
+        return {mv: (kind, val) for (mv, kind, val) in per_mpv.values() if mv is not None}
+
+    def children_send(self, fen: str, n_moves: int) -> None:
+        """First half of ``children_eval``: send the search without waiting, so
+        several engine processes can search different leaves at once (obscuro
+        patch, FOW_LEAF_PAR)."""
+        self._set_multipv(n_moves)
+        self._send(self._position_line(fen))
+        self._send(f"go depth {self._leaf_depth} movetime 500")
+
+    def children_recv(self) -> dict[str, tuple[str, int]]:
+        """Second half of ``children_eval``: read the result of ``children_send``."""
+        per_mpv = self._read_go()
         return {mv: (kind, val) for (mv, kind, val) in per_mpv.values() if mv is not None}
 
     def quit(self) -> None:

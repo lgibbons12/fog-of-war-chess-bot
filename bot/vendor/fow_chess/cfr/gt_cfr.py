@@ -1303,6 +1303,45 @@ def _rust_expand_and_seed(
     return len(children)
 
 
+# Obscuro patch counters: [batches, leaves expanded, picks dropped (None/duplicate)].
+_par_stats = [0, 0, 0]
+_PAR_PROVISIONAL = 30
+
+
+def _rust_expand_and_seed_many(
+    eng, node_ids: list[int], stockfish_eval, perspective, rules, persp_white: bool
+) -> list[int]:
+    """``_rust_expand_and_seed`` for several leaves, with their Stockfish child
+    evals searched concurrently (obscuro patch, FOW_LEAF_PAR). Same seeding per
+    leaf as the single version; only the leaf-eval calls are batched."""
+    boards = []
+    for nid in node_ids:
+        board = rules.board_from_fen(eng.node_fen(nid))
+        boards.append(board if rules.is_search_valid(board) else None)
+    evals = stockfish_eval.evaluate_children_many(boards, perspective)
+    added = []
+    for nid, child_evals in zip(node_ids, evals):
+        children = eng.expand_node(nid, persp_white)
+        if not children:
+            added.append(0)
+            continue
+        values = []
+        for (frm, to, promo, cid, is_term, term_val, _wk, _bk) in children:
+            if is_term:
+                values.append(term_val)
+                continue
+            mv = rules.make_move(frm, to, promo)
+            if mv in child_evals:
+                values.append(child_evals[mv])
+            else:
+                values.append(
+                    rules.material_leaf_eval(rules.board_from_fen(eng.node_fen(cid)), perspective)
+                )
+        eng.seed_expansion(nid, values, persp_white)
+        added.append(len(children))
+    return added
+
+
 def _union_root_action_keys(eng, root_ids: list[int]) -> list[int]:
     """Union of the roots' child action keys = actions_at_root. (Order is
     irrelevant: current_strategy normalizes over the same key SET, so per-key
@@ -1875,6 +1914,9 @@ def solve_multiroot_rust_tree(
     _es_prev_top = None
     _es_stable = 0
     _es_stopped = False
+    # Obscuro patch: expand this many leaves per iteration, their Stockfish
+    # evals searched at once on separate engine processes (FOW_LEAF_PAR).
+    _leaf_par = getattr(stockfish_eval, "parallel_width", 1)
     for t in range(iterations):
         elapsed = time.monotonic() - t_start
         if time_budget_seconds is not None and elapsed >= time_budget_seconds:
@@ -1956,7 +1998,44 @@ def solve_multiroot_rust_tree(
                     }
                 )
 
-        if expansions_done < expansion_budget:
+        if (expansions_done < expansion_budget and _leaf_par > 1
+                and not (_iterative_gadget and _gadget_wexp)):
+            _t0 = time.monotonic_ns()
+            _picked: list[tuple[int, int]] = []
+            for _j in range(min(_leaf_par, expansion_budget - expansions_done)):
+                best_i = eng.pick_best_root(root_sizes)
+                if kluss_k is not None:
+                    _tk = time.monotonic_ns()
+                    eng.set_kluss_keep_from(root_ids, kluss_k)
+                    kluss_ns += time.monotonic_ns() - _tk
+                leaf = eng.select_leaf(root_ids[best_i], t % 2 == 0)
+                if leaf is None and kluss_k is not None and _kluss_soft:
+                    eng.clear_kluss_keep()
+                    leaf = eng.select_leaf(root_ids[best_i], t % 2 == 0)
+                # Spread picks across roots: count the pending leaf's children
+                # provisionally (about one expansion's worth) so the next pick
+                # goes to another world.
+                root_sizes[best_i] += _PAR_PROVISIONAL
+                if leaf is not None and all(leaf != p for p, _ in _picked):
+                    _picked.append((leaf, best_i))
+                    _par_stats[1] += 1
+                else:
+                    root_sizes[best_i] -= _PAR_PROVISIONAL
+                    _par_stats[2] += 1
+            _par_stats[0] += 1
+            for _leaf, _bi in _picked:
+                root_sizes[_bi] -= _PAR_PROVISIONAL
+            select_ns += time.monotonic_ns() - _t0
+            if _picked:
+                _t0 = time.monotonic_ns()
+                _added = _rust_expand_and_seed_many(
+                    eng, [p for p, _ in _picked], stockfish_eval, perspective,
+                    rules, persp_white)
+                expand_ns += time.monotonic_ns() - _t0
+                for (_leaf, _bi), _a in zip(_picked, _added):
+                    expansions_done += 1
+                    root_sizes[_bi] += _a
+        elif expansions_done < expansion_budget:
             # FOW_GADGET_WEXP (faithful expansion allocation): sample the
             # expansion root by the gadget world-weights alpha(J)·P(follow|J)
             # instead of size-balancing. pick_best_root spreads expansions
