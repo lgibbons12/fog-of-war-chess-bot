@@ -11,3 +11,22 @@ sf_all vs hybrid_all_diag: 27 games on disk, 73 to play
   10/73 pair 19 white 1-0
   11/73 pair 18 white 1-0
   12/73 pair 18 black 1/2-1/2
+  13/73 pair 19 black 0-1
+  14/73 pair 20 black 1-0
+  15/73 pair 22 white 1-0
+  16/73 pair 20 white 1-0
+  17/73 pair 21 white 0-1
+  18/73 pair 23 white 1-0
+  19/73 pair 23 black 0-1
+  20/73 pair 24 black 0-1
+  21/73 pair 21 black 0-1
+  22/73 pair 22 black 0-1
+  23/73 pair 24 white 1-0
+  24/73 pair 26 white 0-1
+  25/73 pair 25 white 0-1
+  26/73 pair 27 white 1-0
+  27/73 pair 25 black 1-0
+  28/73 pair 26 black 0-1
+  29/73 pair 27 black 0-1
+  30/73 pair 28 white 0-1
+  31/73 pair 29 white 1-0

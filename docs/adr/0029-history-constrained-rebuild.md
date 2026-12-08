@@ -1,10 +1,10 @@
-# 00XX. Rebuild collapsed particles from history-weighted supports, not by rewinding further
+# 0029. Rebuild collapsed particles from history-weighted supports, not by rewinding further
 
 - **Status:** Proposed
 - **Date:** 2026-12-07
 - **Step:** 5 (hybrid, experimental)
 - **Decided by:** Claude Code
-- **Source:** `/mnt/project-files/rebuild-study/README.md` (project files, not in git); number to be assigned on merge
+- **Source:** `/mnt/project-files/rebuild-study/README.md` and `docs/results/2026-12-07-rebuild-study/README.md`
 
 ## Context
 

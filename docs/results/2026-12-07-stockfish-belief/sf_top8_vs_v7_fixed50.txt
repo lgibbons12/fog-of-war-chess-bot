@@ -9,3 +9,20 @@ sf_top8 vs hybrid_all_diag: 42 games on disk, 58 to play
   8/58 pair 24 black 0-1
   9/58 pair 25 black 0-1
   10/58 pair 25 white 1-0
+  11/58 pair 26 black 0-1
+  12/58 pair 27 white 1-0
+  13/58 pair 26 white 1-0
+  14/58 pair 28 white 1-0
+  15/58 pair 27 black 0-1
+  16/58 pair 28 black 0-1
+  17/58 pair 30 white 1-0
+  18/58 pair 29 white 1-0
+  19/58 pair 29 black 0-1
+  20/58 pair 31 white 1-0
+  21/58 pair 30 black 0-1
+  22/58 pair 31 black 0-1
+  23/58 pair 32 white 1-0
+  24/58 pair 32 black 1-0
+  25/58 pair 33 white 1-0
+  26/58 pair 34 white 1-0
+  27/58 pair 33 black 1-0

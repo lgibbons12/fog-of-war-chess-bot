@@ -101,14 +101,23 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     "hybrid_all": partial(HybridMistyAgent, rerank=True, refill=True, heavy_guard=True, risk_pick=True,
                           king_calm=True, random_ties=True, spend_clock=True,
                           max_seconds=4.5, max_expansions=800, search_worlds=16,
-                          rewind=10, rewind_budget=1.0, cautious=True, caution_heavy_risk=0.10,
+                          topup=True, cautious=True, caution_heavy_risk=0.10,
                           caution_thin=8, rebuild_prior=True),
     # hybrid_all plus stderr diagnostics (bot/diag.py); plays the same.
     "hybrid_all_diag": partial(HybridMistyAgent, rerank=True, refill=True, heavy_guard=True, risk_pick=True,
                                king_calm=True, random_ties=True, spend_clock=True,
                                max_seconds=4.5, max_expansions=800, search_worlds=16,
-                               rewind=10, rewind_budget=1.0, cautious=True, caution_heavy_risk=0.10,
+                               topup=True, cautious=True, caution_heavy_risk=0.10,
                                caution_thin=8, rebuild_prior=True, diag=True),
+    # hybrid_rerank_refill with the deeper search (bot/deep_search.py, two cores; Dec 7 evening).
+    "hybrid_deep": partial(HybridMistyAgent, rerank=True, refill=True, deep=True),
+    "hybrid_deep_1core": partial(HybridMistyAgent, rerank=True, refill=True, deep=True, deep_parallel=False),
+    # hybrid_all with the deeper search (Dec 7 evening; same switches, Misty's PCFR+ replaced).
+    "hybrid_all_deep": partial(HybridMistyAgent, rerank=True, refill=True, heavy_guard=True, risk_pick=True,
+                               king_calm=True, random_ties=True, spend_clock=True,
+                               max_seconds=4.5, max_expansions=800, search_worlds=16,
+                               topup=True, cautious=True, caution_heavy_risk=0.10,
+                               caution_thin=8, rebuild_prior=True, deep=True),
     # Dec 7 Stockfish experiment (experimental): v7 (hybrid_all) with the final pick made by
     # Stockfish on sampled particle boards, 0.7 * mean + 0.3 * worst (bot/agents/stockfish_agent.py).
     "sf_top8": partial(StockfishAgent, sf_top_k=8, misty_share=0.5),

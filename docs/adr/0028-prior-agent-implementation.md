@@ -1,4 +1,4 @@
-# 0025. Prior agent (Step 4b Part B) implementation choices, and a top-K reply check as the next variant
+# 0028. Prior agent (Step 4b Part B) implementation choices, and a top-K reply check as the next variant
 
 - **Status:** Proposed
 - **Date:** 2026-12-06

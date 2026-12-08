@@ -6,7 +6,7 @@ A running list of every test we have run, newest first, in plain language. Kept 
 
 **Names.** v1 = `particle_ev100` (first arena upload). β 10 = `particle_ev100_prior10` (arena v4). Misty = JJ's `misty` (arena v3). Rerank = `hybrid_rerank` (Misty search + our safety filter + top-3 rerank). **Baseline since Dec 7, 2:10 PM ET: `hybrid_rerank_refill`** (rerank + refilling Misty's boards from β 10's particles). hunter and capture are simple local sparring bots.
 
-Last updated: Dec 7, 2026, ~4:15 PM ET.
+Last updated: Dec 7, 2026, ~5:45 PM ET (consolidation pass: arena rows, rebuild study, deeper search, v6 quiz). Overview: [SUMMARY.md](SUMMARY.md); folder map: [INDEX.md](INDEX.md).
 
 ## Dec 7 (afternoon and evening)
 
@@ -29,7 +29,10 @@ Last updated: Dec 7, 2026, ~4:15 PM ET.
 | Rewind tracker vs today's tracker, replayed on 150 arena games (no games played) | 150 replays | true board kept 28.0% vs 26.2% of moves; after a rebuild ~36% vs 35% accuracy | Rewinding up to 10 snapshots helps beliefs only a little; rebuilt boards are the weak spot (only 1–2% hold the true board) | `hybrid-design/rewind-replay/summary.txt` |
 | Bigger step-back (32 boards) vs 8 when the particles collapse, replayed on arena games | replays | no gain | Doesn't help | `hybrid-design/rebuild-replay/` |
 | Board-list coverage replays (Misty's list cap 256/1000/2000, random vs coverage) | replays | see files | Why Misty's list empties: the 256-board cap drops the true board at random | `hybrid-design/belief-replay/` |
-| In progress in other threads: exponential and history rebuilds, learned rebuild from arena replays | — | — | Not finished yet | `extra-caution/`, `rebuild-study/`, `hybrid-design/rebuild2-replay/`, `rebuild-prior/` |
+| `hrr_history` (history-weighted rebuild, p = 0.02) vs `hybrid_rerank_refill` | 50 | 0.500 [0.36, 0.64] (25 W, 0 D, 25 L) | No measurable gain in games, despite much better beliefs | `rebuild-study/README.md` |
+| History rebuild vs today's rebuild, replayed on 150 arena games (no games played) | 150 replays | after a rebuild: hidden pieces right 35% → 54%, true board kept 1.0% → 11%; collapses 426 → 361 | Big belief gain, ~0.1 s per rebuild | `rebuild-study/` |
+| Exponential rewind (1, 2, 4, 8, 16 plies back), replayed | 150 replays | rescued 10 of 418 collapses (172 with extra boards, but those boards were worse than the history rebuild's) | Doesn't pay: saved sets are tiny | `rebuild-study/` |
+| Top-up of thin particle sets + history + learned table, replayed | 150 replays | collapses 426 → 200; our moves with under 8 boards 27% → 3%; after a rebuild 58% right, 15% true board kept; update 177 ms mean, 3.9 s max | Big belief gain; clock-aware budget added after this (patch 0007). In v7 | `rebuild-study/` |
 
 ## Dec 7 (overnight and morning)
 
@@ -69,8 +72,10 @@ Last updated: Dec 7, 2026, ~4:15 PM ET.
 |---|---|---|---|
 | v1 (`particle_ev100`), first 30 | 0-0-30 | Every loss was our own move leaving the king capturable; risk underestimated ~6× on the arena | repo `docs/results/2026-11-29-arena-first-30/` |
 | v3 (Misty), 54 games to Dec 7 1 PM ET | 13-2-39, Elo ~1036 | 13-0-7 vs teams under 1250, 0-2-32 vs the rest. 34 of 39 losses came after Misty's board list emptied | `arena-loss-analysis/README.md` |
-| v4 (β 10), uploaded Dec 7 ~1:16 PM ET | not yet analysed | | `upload-beta10/` |
-| v6 (`hybrid_rerank_refill` with diagnostics) | packaged | | `upload-hybrid/` |
+| v4 (β 10), uploaded Dec 7 ~1:16 PM ET | no rated games | Passed its test games; replaced by v5 before the arena scheduled it | `upload-beta10/` |
+| v5 (β 10 + diagnostics) | no rated games | Replaced by v6 before the arena scheduled it | `upload-beta10/` |
+| v6 (`hybrid_rerank_refill_diag`), live Dec 7 ~2:15 PM ET | 2-0-6, Elo 1037, rank 61 of 65 | Beat only Czechmate (896); lost 0-2 each to Tiger (1520), Apricot Squad (1434), bigbacknobigbrain (1402). All 8 ended by king capture, 160+ s left on the clock. Queen lost in 3 games right after a rebuild; king walks on one wrong board (risk rated 0%) | `v6-arena-analysis/README.md` |
+| v7 (`hybrid_all_diag`), uploaded Dec 7 ~5:20 PM ET | not yet played | | `upload-combined/` |
 
 ## Earlier steps (Oct–Dec 5, from `docs/log.md` and `docs/results/` in the repo)
 
@@ -100,3 +105,21 @@ Tool: `replay-quiz/replay_quiz.py` (also `harness/replay_quiz.py` in the patch).
 | Dec 7 | `fix_all_refill` | **25/39** | **20/36** | 6 | **31/39** |
 
 Reading: the baseline would have avoided about half of Misty's arena losing moves (hidden checks are the hard case: 9 of 23). Every variant is at least as good; `fix_all_refill` and `hrr_rewind` look best, but with 39 losses a gap of about 4 is within luck. Next step is a match against the baseline with early stopping.
+
+## Dec 7 evening: combined bot `hybrid_all` (no rewind)
+`hybrid_all` = hybrid_rerank_refill + 5 fixes + extra caution + learned rebuild + top-up with clock-aware budget. Code: /mnt/project-files/hybrid-design/combined/v2/.
+
+| Date | Test | Result |
+|---|---|---|
+| Dec 7 | Replay quiz, 39 Misty losses (`hybrid_all`) | **26/39** losing moves avoided (baseline 20-21), bad earlier moves fixed 19/36, made worse 3, think 2.4 s mean / 4.55 s max |
+| Dec 7 | Replay quiz, Tiger v6 losses tvwwy1ll + 129vpdm5, every move (data: replay-quiz/data/v6-tiger-losses.txt) | hybrid_all and baseline both 1/2. Both avoid the g4 queen grab (d1g4) and the 129vpdm5 king walk (d8d7). Neither avoids d8e7 (queen into the known Bg5) or tvwwy1ll's final king move f1e1 |
+| Dec 7 | SPRT `hybrid_all` vs `hybrid_rerank_refill`, seed 0, `--stop sprt --min-pairs 10 --pairs 100`, 4 workers | **0.711 [0.552, 0.830]**, W/D/L 26/2/10, stopped at 19 pairs (accepts H1), 0 errors, think 2.6 s mean / 4.55 s max. Raw: hybrid-design/combined/sprt/ |
+| Dec 7 | check_package (py3.13) on neuman-combined-diag.zip (sha256 2b8ab64a…) | pass, both colors vs baseline |
+| Dec 7 | Replay quiz on v6's 6 arena losses (last 30 of our moves, seed 0): v6 / `hybrid_all` / `hybrid_all_deep` | final losing move avoided 1/6 / 3/6 / 2/6; earlier 3+ point blunders fixed 3/17 / 6/17 / 8/17; moves made worse 5 / 6 / 7; losses with a better path 3/6 / 5/6 / 4/6. Small sample: v6 itself repeats its arena move only 3 of 6 times. Raw: v6-arena-analysis/quiz/ |
+
+## Dec 7 evening: deeper search (`hybrid_deep`, `hybrid_all_deep`, ADR 0032)
+| Date | Test | Result |
+|---|---|---|
+| Dec 7 | Speed benchmark on 129 recorded search inputs (`deeper-search/cap.pkl`) | ~7k positions/s (Misty) → ~78k one core, ~100k two cores; depth 4–6 for the top candidates vs mostly 1–2; exchange prune drops 12% of candidates, never the best. Raw: deeper-search/raw/ |
+| Dec 7 | Smoke games | `hybrid_deep` 2-0 and `hybrid_all_deep` 2-0 vs `hybrid_rerank_refill`; think 3.8 s / 2.6 s mean, 4.8 s / 3.0 s max; referee protocol clean. No strength claim |
+| Dec 7 | Partial SPRT, stopped at 4 games when v7 went live | `hybrid_all_deep` vs v6: 1 W 1 L; vs v7 (`hybrid_all`): 1 W 1 D. 0 errors. Far too few to conclude. Raw and restart commands: deeper-search/partial-sprt-dec7/ |
