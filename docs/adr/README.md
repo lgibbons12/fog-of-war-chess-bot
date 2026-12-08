@@ -62,3 +62,4 @@ File name: `NNNN-short-kebab-title.md`, numbered in order and never reused. Copy
 | [0026](0026-misty-coverage-depth.md) | Tune Misty belief coverage and tactical depth separately | Proposed | Misty experiment | Codex |
 | [0030](0030-sequential-early-stopping.md) | Stop head-to-head matches early with an SPRT on pair scores (0.50 vs 0.60) | Proposed | tooling | Claude Code (asked for by AJ) |
 | [0031](0031-replay-quiz-prescreen.md) | Pre-screen variants with replay quizzes on real arena losses | Proposed | tooling | Claude Code (asked for by AJ) |
+| [0040](0040-stockfish-belief-scoring.md) | Score v7's candidate moves with Stockfish on sampled particle boards (sf_all) | Proposed | Track B | Claude Code (asked for by AJ) |
