@@ -124,8 +124,17 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     "sf_all": partial(StockfishAgent, sf_top_k=None, misty_share=0.3, sf_nodes=300),
     # sf_all rebuilt on the live arena v7 (top-up recovery), and the same plus the v8 opening book
     # (bot/opening_book.py; no hidden-danger penalty, no deep search). Dec 8, experimental.
-    "v8_sf": partial(StockfishAgent, live=True, sf_top_k=None, misty_share=0.3, sf_nodes=300),
-    "v8_sf_book": partial(StockfishAgent, live=True, sf_top_k=None, misty_share=0.3, sf_nodes=300, book=True),
+    # Dec 8 update: spend the spare clock (up to 4.5 s a move, up to 32 boards) and penalize possible
+    # hidden checkers (1.0 x king-loss probability over all particles + 0.05 per exposed hidden square).
+    # Also from the v7 arena review: Q/R moves use 0.5 mean + 0.5 worst, and a hidden-check override
+    # (if a hidden piece could be checking us, play the best fully king-safe move unless the best
+    # move is more than 0.25 better).
+    "v8_sf": partial(StockfishAgent, live=True, sf_top_k=None, misty_share=0.3, sf_nodes=300,
+                     sf_boards=32, spend=True, risk_loss=1.0, risk_exposed=0.05,
+                     w_mean_heavy=0.5, check_override=0.25),
+    "v8_sf_book": partial(StockfishAgent, live=True, sf_top_k=None, misty_share=0.3, sf_nodes=300,
+                          sf_boards=32, spend=True, risk_loss=1.0, risk_exposed=0.05,
+                          w_mean_heavy=0.5, check_override=0.25, book=True),
     # v7 / deep plus the hidden-danger penalty (bot/hidden_danger.py; Dec 7 evening, experimental).
     "hybrid_all_hd": partial(HybridMistyAgent, rerank=True, refill=True, heavy_guard=True, risk_pick=True,
                              king_calm=True, random_ties=True, spend_clock=True,

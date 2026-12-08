@@ -42,6 +42,7 @@ import time
 import chess
 
 from bot.agents.hybrid_misty_agent import HybridMistyAgent
+from bot.safety import apply_move, king_safety
 from bot.stockfish_engine import EngineError, Stockfish, find_binary, win_probability
 
 # hybrid_all's settings (the v7 arena agent minus its stderr diagnostics).
@@ -59,6 +60,9 @@ V7_LIVE_SETTINGS = dict(rerank=True, refill=True, heavy_guard=True, risk_pick=Tr
 
 SF_MIN_CLOCK = 20.0
 MAX_RESTARTS = 5
+SPEND_RESERVE = 30.0
+SPEND_CAP = 4.5
+SPEND_CAP_REBUILT = 6.0  # right after a particle rebuild (v7's cautious window), when boards are least sure
 ENGINE_WAIT = 3.0
 # Status flags that python-chess's fen() already repairs (castling rights, en passant square).
 IGNORED_STATUS = chess.STATUS_BAD_CASTLING_RIGHTS | chess.STATUS_INVALID_EP_SQUARE
@@ -117,7 +121,9 @@ class StockfishAgent(HybridMistyAgent):
     def __init__(self, side: chess.Color, base: float, increment: float, seed: int | None,
                  strict: bool = False, *, sf_boards: int = 16, sf_nodes: int = 500,
                  sf_top_k: int | None = 8, w_mean: float = 0.7, misty_share: float = 0.5,
-                 live: bool = False, **kwargs):
+                 live: bool = False, spend: bool = False, risk_loss: float = 0.0,
+                 risk_exposed: float = 0.0, w_mean_heavy: float | None = None,
+                 check_override: float | None = None, **kwargs):
         settings = dict(V7_LIVE_SETTINGS if live else V7_SETTINGS)
         settings.update(kwargs)
         super().__init__(side, base, increment, seed, strict, **settings)
@@ -127,6 +133,11 @@ class StockfishAgent(HybridMistyAgent):
         self.sf_top_k = sf_top_k
         self.w_mean = w_mean
         self.misty_share = misty_share
+        self.spend = spend
+        self.risk_loss = risk_loss
+        self.risk_exposed = risk_exposed
+        self.w_mean_heavy = w_mean_heavy
+        self.check_override = check_override
         self._sf_start = 0.0
         self._sf_total = 0.0
         self._sf_remaining = 0.0
@@ -182,6 +193,12 @@ class StockfishAgent(HybridMistyAgent):
     def _budget(self, remaining: float, threatened: bool, phase) -> float:
         """v7's budget T; Misty gets ``misty_share`` * T and Stockfish keeps the rest."""
         total = super()._budget(remaining, threatened, phase)
+        if self.spend and self.engine is not None and remaining >= SPEND_RESERVE:
+            # Spend the clock v7 leaves unused (arena sf_all finished with ~150 s): about
+            # 0.9 * increment + (remaining - 30 s) / 30, capped at 4.5 s (1.5 s in the opening).
+            # It settles near 36 s left; below 30 s v7's own budget takes over.
+            cap = 1.5 if self.ply < 8 else (SPEND_CAP_REBUILT if self.cautious_now else SPEND_CAP)
+            total = max(total, min(cap, 0.9 * self.increment + (remaining - SPEND_RESERVE) / 30.0))
         self._sf_start = time.perf_counter()
         self._sf_total = total
         self._sf_remaining = remaining
@@ -284,18 +301,75 @@ class StockfishAgent(HybridMistyAgent):
         if not values:
             return move
         total = sum(weights)
+        penalties = self._risk_penalties(candidates)
+        self.sf_stats_override = False
+        view = self.tracker.current
         scores = []
         for j, candidate in enumerate(candidates):
             column = [row[j] for row in values]
             mean = sum(w * v for w, v in zip(weights, column)) / total
-            scores.append((self.w_mean * mean + (1.0 - self.w_mean) * min(column), -j, candidate))
+            w_mean = self.w_mean
+            if self.w_mean_heavy is not None and view is not None and view[candidate.from_square].lower() in "qr":
+                w_mean = self.w_mean_heavy  # heavy pieces: weigh the worst board more
+            value = w_mean * mean + (1.0 - w_mean) * min(column) - penalties[j]
+            scores.append((value, -j, candidate))
         best = max(scores)
+        override = self._check_override(scores, view)
+        if override is not None:
+            best = override
         chosen = best[2]
         self.sf_stats = {"sf_used": True, "sf_boards": len(values), "sf_candidates": len(candidates),
                          "sf_evals": len(cache), "sf_seconds": round(time.perf_counter() - started, 4),
                          "sf_changed": chosen != move, "sf_best": round(best[0], 4),
-                         "sf_restarts": self.sf_restarts, "sf_fallbacks": self.sf_fallbacks}
+                         "sf_restarts": self.sf_restarts, "sf_fallbacks": self.sf_fallbacks,
+                         "sf_override": self.sf_stats_override}
         return chosen
+
+    def _check_override(self, scores: list, view: str | None):
+        """Hidden-check override (arena review, Dec 8). If a hidden piece could be attacking our
+        king now (possibility tracker), and some candidate leaves the king with no possible
+        attacker, return the best such candidate's score tuple unless the overall best beats it
+        by more than ``check_override``. None when off or not applicable. Never raises."""
+        if self.check_override is None or self.possibility is None or view is None:
+            return None
+        try:
+            if not king_safety(list(view), self.side, self.possibility).exposed:
+                return None
+            safe = [entry for entry in scores
+                    if not king_safety(apply_move(view, entry[2], self.side), self.side, self.possibility).exposed]
+        except Exception:  # noqa: BLE001
+            if self.strict:
+                raise
+            return None
+        if not safe:
+            return None
+        best_safe, best = max(safe), max(scores)
+        self.sf_stats_override = best_safe[2] != best[2] and best[0] - best_safe[0] <= self.check_override
+        return best_safe if best[0] - best_safe[0] <= self.check_override else None
+
+    def _risk_penalties(self, candidates: list[chess.Move]) -> list[float]:
+        """Hidden-checker penalty per candidate (zeros when both weights are 0).
+
+        ``risk_loss`` x king-loss probability over *all* particles (not just the sampled
+        boards), plus ``risk_exposed`` x the number of hidden squares from which the
+        possibility tracker says an enemy piece could capture our king after the move.
+        Both cover checkers the sampled boards miss. Never raises.
+        """
+        penalties = [0.0] * len(candidates)
+        if not (self.risk_loss or self.risk_exposed):
+            return penalties
+        view = self.tracker.current
+        for j, move in enumerate(candidates):
+            try:
+                if self.risk_loss and self.particles is not None:
+                    penalties[j] += self.risk_loss * (self.particles.loss_probability(move) or 0.0)
+                if self.risk_exposed and self.possibility is not None and view is not None:
+                    exposed = king_safety(apply_move(view, move, self.side), self.side, self.possibility).exposed
+                    penalties[j] += self.risk_exposed * len(exposed)
+            except Exception:  # noqa: BLE001 - a penalty is advisory; keep the Stockfish score
+                if self.strict:
+                    raise
+        return penalties
 
     def _extra_record(self) -> dict:
         record = super()._extra_record()
