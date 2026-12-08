@@ -224,6 +224,22 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     # prior: score on boards drawn from P weighted by where hidden pieces stand in public arena games.
     "msf_cd_prior": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
                             spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True, prior_beta=0.5),
+    # fog weight sweep (quiz first): 0.25 and 0.5, and fog 0.25 over all moves' top 12 on 48 boards.
+    "msf_cd_fog25": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
+                            spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True, fog_check=0.25),
+    "msf_cd_fog50": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
+                            spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True, fog_check=0.5),
+    "msf_cd_fog25w": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
+                             spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True, fog_check=0.25,
+                             fog_top=12, fog_boards=48),
+    # veto4k: wide_veto's king check also on 4096 boards (top 8 of the 512-board-safest moves).
+    "msf_cd_veto4k": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
+                             spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True, veto_boards=4096),
+    # tilt: draw scored boards with weight exp(tilt x hidden threat to our king zone / pieces).
+    "msf_cd_tilt05": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
+                             spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True, tilt=0.5),
+    "msf_cd_tilt1": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
+                            spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True, tilt=1.0),
     # msf_cd + book king check on up to 2000 belief boards (the 32-board sample missed a hidden
     # Qa5 and lost at ply 7 on the arena, game 9ltddqm7).
     "msf_cd_book": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500, spend=0.9,

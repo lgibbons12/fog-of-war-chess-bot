@@ -96,8 +96,10 @@ class MistySfAgent(Agent):
                  book_king_boards: int = 0, deepen: bool = False, deepen_top: int = 6,
                  deepen_max_nodes: int = 32000, fog_check: float = 0.0, fog_top: int = 8,
                  fog_boards: int = 24, hedge: int = 0, hedge_below: int = 64,
-                 prior_beta: float = 0.0, prior_pool: int = 4):
+                 prior_beta: float = 0.0, prior_pool: int = 4, veto_boards: int = 0):
         super().__init__(side, base, increment, seed, strict)
+        # veto_boards > 512 (ADR 0056): wide_veto's king check gets a second pass on this many boards.
+        self.veto_boards = veto_boards
         # prior_beta > 0 (ADR 0056): draw prior_pool x sf_boards boards uniformly from P, then keep
         # sf_boards of them with weight exp(beta x sum of log placement odds of hidden enemy
         # pieces), placement odds from the public-arena table bot/data/rebuild_prior.json.
@@ -581,7 +583,7 @@ class MistySfAgent(Agent):
     def _scored_move(self, moves: list[chess.Move], deadline: float, size: int) -> chess.Move | None:
         if len(moves) == 1:
             return moves[0]
-        if self.prior_beta > 0.0 and self._place is not None:
+        if self.tilt > 0.0 or (self.prior_beta > 0.0 and self._place is not None):
             boards = self._prior_boards(self.sf_boards)
         else:
             boards = self._boards(self.sf_boards)
@@ -677,13 +679,28 @@ class MistySfAgent(Agent):
         else:
             best = max(pool, key=lambda m: keys[m]) if pool else None
         if self.wide_veto and best is not None and size > len(boards):
-            # Our king's safety checked on many more boards than were scored.
-            wide = self._boards(SAFETY_BOARDS)
+            # Our king's safety checked on many more boards than were scored (drawn with the same
+            # weighting as the scored boards when tilt / prior are on).
+            if self.tilt > 0.0 or (self.prior_beta > 0.0 and self._place is not None):
+                wide = self._prior_boards(SAFETY_BOARDS)
+            else:
+                wide = self._boards(SAFETY_BOARDS)
             king_risk = {m: self._risk(wide, m)[0] for m in pool}
             low = min(king_risk.values())
             if king_risk[best] > low:
                 safe = [m for m in pool if king_risk[m] == low]
                 best = max(safe, key=lambda m: (round(keys[m], 3), rawmean.get(m, 0.0)))
+            if self.veto_boards > SAFETY_BOARDS and size > SAFETY_BOARDS:
+                # Second, wider pass: the top 8 of the 512-board-safest moves on veto_boards boards
+                # (all of P when smaller); fewest king-capturable boards first, then the score.
+                safe = sorted((m for m in pool if king_risk[m] == low),
+                              key=lambda m: (round(keys[m], 3), rawmean.get(m, 0.0)), reverse=True)[:8]
+                wider = self._boards(self.veto_boards)
+                risk2 = {m: self._risk(wider, m)[0] for m in safe}
+                low2 = min(risk2.values())
+                best = max((m for m in safe if risk2[m] == low2),
+                           key=lambda m: (round(keys[m], 3), rawmean.get(m, 0.0)))
+                self.stats["veto2"] = (len(wider), low2)
         best_key = keys.get(best)
         self.last_keys, self.last_rawmean = keys, rawmean
         self.stats.update({"boards": len(rows), "nodes": nodes, "evals": len(cache),
@@ -749,23 +766,32 @@ class MistySfAgent(Agent):
         pool = self._boards(n * self.prior_pool)
         if len(pool) <= n:
             return pool
-        edges, table = self._place
-        logodds = table[bisect.bisect_right(edges, self.ply)]
+        logodds = None
+        if self.prior_beta > 0.0 and self._place is not None:
+            edges, table = self._place
+            logodds = table[bisect.bisect_right(edges, self.ply)]
         view = self.tracker.current
         enemy = not self.side
         keyed = []
         for board in pool:
             score = 0.0
+            king = board.king(self.side)
+            zone = (chess.BB_KING_ATTACKS[king] | chess.BB_SQUARES[king]) if king is not None else 0
+            ours = board.occupied_co[self.side]
             for sq in chess.SquareSet(board.occupied_co[enemy]):
                 if view[sq] != "?":
                     continue
-                own_sq = sq if enemy == chess.WHITE else chess.square_mirror(sq)
-                score += logodds[board.piece_type_at(sq) - 1][own_sq]
-            w = math.exp(min(50.0, self.prior_beta * score))
+                if logodds is not None:
+                    own_sq = sq if enemy == chess.WHITE else chess.square_mirror(sq)
+                    score += self.prior_beta * logodds[board.piece_type_at(sq) - 1][own_sq]
+                if self.tilt > 0.0:
+                    att = int(board.attacks(sq))
+                    score += self.tilt * (chess.popcount(att & zone) + 0.5 * chess.popcount(att & ours))
+            w = math.exp(min(50.0, score))
             u = self.sample_rng.random()
             keyed.append((u ** (1.0 / w) if w > 0 else 0.0, board))
         keyed.sort(key=lambda kb: kb[0], reverse=True)
-        self.stats["prior"] = round(self.prior_beta, 2)
+        self.stats["prior"] = (round(self.prior_beta, 2), self.tilt)
         return [b for _, b in keyed[:n]]
 
     def _hedge_boards(self, boards: list[chess.Board]) -> list[chess.Board]:
