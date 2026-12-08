@@ -13,6 +13,10 @@ from harness.game import play_game
 
 BOT_DIR = Path(__file__).resolve().parent.parent / "bot"
 ALLOWED_TOP_LEVEL = set(sys.stdlib_module_names) | {"chess", "referee", "bot"}
+# Misty's packages, vendored under bot/vendor/ for the obscuro agent (ADR 0042).
+VENDORED = {"fow_chess", "fow_rust"}
+# Arena-preinstalled libraries (ADR 0021) that the vendored Misty code imports.
+VENDOR_RUNTIME = {"numpy", "torch"}
 OBSERVATION_CHARACTERS = set("?-PNBRQKpnbrqk")
 
 
@@ -46,10 +50,13 @@ class LeakageTests(unittest.TestCase):
         files = sorted(BOT_DIR.rglob("*.py"))
         self.assertTrue(files)
         for path in files:
+            allowed = ALLOWED_TOP_LEVEL | VENDORED
+            if "vendor" in path.relative_to(BOT_DIR).parts:
+                allowed = allowed | VENDOR_RUNTIME
             for name in imported_modules(path):
                 top = name.split(".")[0]
                 self.assertNotEqual(top, "harness", f"{path} imports {name}")
-                self.assertIn(top, ALLOWED_TOP_LEVEL, f"{path} imports {name}")
+                self.assertIn(top, allowed, f"{path} imports {name}")
 
     def test_possibility_tracker_imports_only_stdlib_chess_and_referee(self):
         for name in imported_modules(BOT_DIR / "possibility.py"):

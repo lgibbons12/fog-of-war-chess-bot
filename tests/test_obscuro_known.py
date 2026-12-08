@@ -67,6 +67,52 @@ class KnownPositionTest(unittest.TestCase):
         self.assertIsNone(agent._known_position_move(moves, 150.0))
         agent._known_engine.close()
 
+    def test_avoids_repeating_a_position(self):
+        # KQ vs K far from mate: block every position Stockfish's first choice
+        # would create, as if it had been played before; the agent must pick another.
+        fen = "8/8/8/3k4/8/8/7Q/K7 w - - 0 1"
+        agent = _agent([fen])
+        if agent is None:
+            self.skipTest("no bundled Stockfish")
+        moves = list(chess.Board(fen).pseudo_legal_moves)
+        first = agent._known_position_move(moves, 150.0)
+        self.assertIsNotNone(first)
+        agent._known_seen = {}
+        board = chess.Board(fen)
+        board.push(first)
+        agent._known_seen[oa._position_key(board)] = 2
+        second = agent._known_position_move(moves, 150.0)
+        agent._known_engine.close()
+        self.assertIsNotNone(second)
+        self.assertNotEqual(first, second)
+
+    def test_prefers_mate_in_one_over_longer_wins(self):
+        # Rook mate in one (Ra8#) next to many winning but slower moves.
+        fen = "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1"
+        agent = _agent([fen])
+        if agent is None:
+            self.skipTest("no bundled Stockfish")
+        moves = list(chess.Board(fen).pseudo_legal_moves)
+        move = agent._known_position_move(moves, 150.0)
+        agent._known_engine.close()
+        self.assertEqual(move, chess.Move.from_uci("a1a8"))
+
+    def test_engine_read_has_a_deadline(self):
+        # Stockfish never answers on a position where the side not to move is in
+        # check; the client must give up after movetime + 1.5 s instead of hanging.
+        import time
+        path = oa._stockfish_path()
+        if path is None:
+            self.skipTest("no bundled Stockfish")
+        from bot.uci_engine import UciEngine
+        engine = UciEngine(path)
+        t0 = time.perf_counter()
+        lines = engine.analyse("8/8/8/3k4/8/8/8/K6Q w - - 0 1", 100)
+        took = time.perf_counter() - t0
+        engine.close()
+        self.assertLess(took, 20.0)  # includes a cold engine start
+        self.assertIsInstance(lines, list)
+
 
 if __name__ == "__main__":
     unittest.main()

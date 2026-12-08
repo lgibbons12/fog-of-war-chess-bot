@@ -16,8 +16,9 @@ Invariants:
 from __future__ import annotations
 
 import os
+import random
 from pathlib import Path
-from concurrent.futures import ThreadPoolExecutor, wait as futures_wait
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeout, wait as futures_wait
 import sys
 import time
 import traceback
@@ -25,6 +26,7 @@ import traceback
 import chess
 
 from bot.agent import Agent, NoLegalMoves
+from bot.belief_repair import REPAIR_POOL, repair_boards
 from bot.safety import apply_move, king_safety, material_score
 
 _ROOT = Path(__file__).resolve().parents[2]
@@ -61,15 +63,55 @@ def _setup_misty_env(threads: int, hash_mb: int) -> None:
 
 
 # Arena time settings (2 cores, 180 s + 2 s). Misty's post-search guards
-# (_catastrophe_prune, _commit_material_check) are pure Python and scale with
-# the number of worlds they sample, outside the search budget; bound them.
+# (_catastrophe_prune, _commit_material_check) scale with the number of worlds
+# they sample, outside the search budget. In pure Python they must stay small;
+# the Rust scan (bot/misty_patches.py) affords Misty's own default of 1000.
+# FOW_LEAF_PAR: Stockfish leaf searches run at once, one engine process each.
 ARENA_ENV = {
-    "FOW_V2_TIME_HARD_CAP_S": "2.5",
+    "FOW_V2_TIME_HARD_CAP_S": "3.5",
     "FOW_V2_TIME_MOVES_TO_GO": "45",
     "FOW_V2_TIME_RESERVE_S": "10",
     "FOW_HV_PRUNE_WORLDS": "96",
     "FOW_COMMIT_RISK_WORLDS": "96",
+    "FOW_LEAF_PAR": "2",
+    # Apply the |P| cap while the opponent-move update is built, so memory stays
+    # near 2x the cap instead of the full consistent set (which reached 10.4M
+    # boards, 25 s and an out-of-memory kill in an oracle game).
+    "FOW_BOTTOMK_EXPANSION": "1",
 }
+# Hard deadline for one pick: this share of the clock, within [MIN_PICK_S, MAX_PICK_S].
+PICK_SHARE = 1 / 8
+MIN_PICK_S = 0.5
+MAX_PICK_S = 15.0
+# A belief update (or the search queued before it) taking longer than this many
+# seconds switches the agent to observation-only fallback moves for the game.
+OBSERVE_TIMEOUT = 20.0
+# Consecutive failed searches before the agent stops using Misty for the game.
+PICK_ERROR_LIMIT = 3
+# Repetition guard (_avoid_repetition).
+REPEAT_LIMIT = 2
+REPEAT_MIN_VALUE = 0.15
+REPEAT_VALUE_GAP = 0.25
+# Belief cap (boards). Uncapped, |P| grew 3.6K -> 10.4M in five plies.
+P_MAX_SIZE = 200_000
+# Memory guard (arena limit 4 GiB for the whole process tree, Stockfish included):
+# above MEM_SOFT bytes of our own RSS, halve the belief cap (not below MIN_P_CAP),
+# downsample now and drop Stockfish leaf caches.
+MEM_SOFT = 2_000_000_000
+MIN_P_CAP = 20_000
+
+
+def _rss_bytes() -> int:
+    """Resident set size of this process (Linux /proc), or 0 where unavailable."""
+    try:
+        with open("/proc/self/status") as f:
+            for line in f:
+                if line.startswith("VmRSS:"):
+                    return int(line.split()[1]) * 1024
+    except OSError:
+        pass
+    return 0
+RUST_GUARD_WORLDS = "1000"
 # Seconds to wait for Misty import + engine start-up before answering `ready`
 # (limit 15 s, which also covers interpreter start and our own imports).
 INIT_WAIT = 5.0
@@ -87,6 +129,14 @@ KNOWN_MAX_WORLDS = 8
 _VALUES = {chess.PAWN: 1, chess.KNIGHT: 3, chess.BISHOP: 3, chess.ROOK: 5, chess.QUEEN: 9}
 
 
+KNOWN_MULTIPV = 4
+
+
+def _position_key(board: chess.Board) -> str:
+    """Repetition identity of a position: placement, side to move, castling, en passant."""
+    return f"{board.board_fen()} {int(board.turn)} {board.castling_xfen()} {board.ep_square}"
+
+
 def _own_squares(view: str, side: chess.Color) -> set[int]:
     """Squares holding our pieces in an observation string."""
     return {sq for sq, c in enumerate(view) if c not in "?-" and c.isupper() == side}
@@ -98,12 +148,22 @@ class ObscuroAgent(Agent):
     def __init__(self, side: chess.Color, base: float, increment: float, seed: int | None,
                  strict: bool = False, *, profile: str = "v1.6", threads: int = 1,
                  hash_mb: int = 16, time_env: dict[str, str] | None = None,
-                 profile_overrides: dict | None = None, p_max_size: int | None = None,
-                 diag: bool = True):
+                 profile_overrides: dict | None = None, p_max_size: int | None = P_MAX_SIZE,
+                 diag: bool = True, rust_guards: bool = True):
         super().__init__(side, base, increment, seed, strict)
         _setup_misty_env(threads, hash_mb)
-        for key, value in {**ARENA_ENV, **(time_env or {})}.items():
+        env = dict(ARENA_ENV)
+        if rust_guards:
+            env["FOW_HV_PRUNE_WORLDS"] = env["FOW_COMMIT_RISK_WORLDS"] = RUST_GUARD_WORLDS
+        for key, value in {**env, **(time_env or {})}.items():
             os.environ[key] = value
+        self.rust_guards = rust_guards
+        self.repairs = 0
+        self.pick_errors = 0
+        self.repetition_swaps = 0
+        self.timeouts = 0
+        self.mem_guards = 0
+        self._repair_rng = random.Random(self.rng.getrandbits(64))
         self.diag = diag
         self.failed = False
         self._prev_view: str | None = None
@@ -137,6 +197,12 @@ class ObscuroAgent(Agent):
             from fow_chess.selfplay import PerspectiveView
             self._Observation = Observation
             self._View = PerspectiveView
+            if self.rust_guards:
+                from bot import misty_patches
+                if not misty_patches.install():
+                    self.rust_guards = False
+                    os.environ["FOW_HV_PRUNE_WORLDS"] = ARENA_ENV["FOW_HV_PRUNE_WORLDS"]
+                    os.environ["FOW_COMMIT_RISK_WORLDS"] = ARENA_ENV["FOW_COMMIT_RISK_WORLDS"]
             prof = PROFILES[profile]
             if overrides:
                 prof = dataclasses.replace(prof, **overrides)
@@ -202,14 +268,67 @@ class ObscuroAgent(Agent):
             t0 = time.perf_counter()
             try:
                 ob = self._observation(obs, after_own)
-                if after_own:
-                    self._call(self.strategy.observe_own_move, self.last_move, ob)
-                else:
-                    self._call(self.strategy.observe_opp_move, ob)
+                future = self._misty.submit(self._misty_observe, ob, obs, after_own)
+                try:
+                    future.result(timeout=OBSERVE_TIMEOUT)
+                except FuturesTimeout:
+                    # The worker is stuck (or far behind): stop relying on Misty.
+                    raise RuntimeError(f"belief update over {OBSERVE_TIMEOUT:.0f}s")
             except Exception:
                 self._fail("observe")
             self._observe_seconds += time.perf_counter() - t0
         self._prev_view = obs
+
+    def _misty_observe(self, ob, view: str, after_own: bool) -> None:
+        """Update Misty's belief (worker thread); rebuild it if the update empties it.
+
+        With a capped |P| the true board can be dropped, and a later update then
+        finds no consistent board. We keep a small sample of the belief from before
+        each update and, on that error, reseed P from it (``bot.belief_repair``).
+        """
+        eng = self.strategy._engine
+        enum = eng.enumerator
+        prev = enum.sample_root_fens(n=REPAIR_POOL, rng=self._repair_rng)
+        try:
+            if after_own:
+                self.strategy.observe_own_move(self.last_move, ob)
+            else:
+                self.strategy.observe_opp_move(ob)
+            self._memory_guard(eng)
+            return
+        except RuntimeError as error:
+            if "empty" not in str(error) or not enum.uses_rust_state:
+                raise
+        import fow_rust
+        fens = repair_boards(prev, view, self.side, self.last_move, after_own, self._repair_rng)
+        enum._pstate = fow_rust.PEnumState(fens)
+        if getattr(enum, "_bottomk", False) and enum.max_size is not None:
+            enum._pstate.set_bottomk_cap(enum.max_size)
+        eng._observed_plies = getattr(eng, "_observed_plies", 0) + 1
+        if after_own:
+            eng._prev_played_action_key = eng.rules.action_key(self.last_move)
+        self.repairs += 1
+        print(f"OBSCURO belief repaired at ply {self.ply} ({len(fens)} boards)", file=sys.stderr,
+              flush=True)
+
+    def _memory_guard(self, eng) -> None:
+        """Shrink the belief cap and drop leaf caches when our RSS passes MEM_SOFT."""
+        rss = _rss_bytes()
+        enum = eng.enumerator
+        if rss < MEM_SOFT or not enum.uses_rust_state:
+            return
+        cap = enum.max_size or P_MAX_SIZE
+        enum.max_size = max(MIN_P_CAP, min(cap, enum.size) // 2)
+        if getattr(enum, "_bottomk", False):
+            enum._pstate.set_bottomk_cap(enum.max_size)
+        enum._rust_downsample()
+        sf = getattr(eng, "_stockfish", None)
+        for cache in ("_children_cache", "_eval_cache"):
+            if hasattr(sf, cache):
+                getattr(sf, cache).clear()
+        self.mem_guards += 1
+        print(f"OBSCURO memory guard at ply {self.ply}: rss={rss / 1e9:.2f} GB, "
+              f"|P| cap -> {enum.max_size}, |P|={enum.size}", file=sys.stderr, flush=True)
 
     def _fail(self, where: str) -> None:
         print(f"OBSCURO component failed in {where}; using fallback", file=sys.stderr, flush=True)
@@ -235,10 +354,14 @@ class ObscuroAgent(Agent):
         """Stockfish's move when few boards remain and we lead clearly in all of them.
 
         With |P| <= KNOWN_MAX_WORLDS and a lead of at least KNOWN_LEAD on every
-        board, Stockfish searches each board and the move chosen on most boards
-        is played if it is chess-legal (king not left capturable) on every board
-        (ties: the board order from the deterministic sample). Returns
-        None (search as usual) on any doubt or failure.
+        board, Stockfish lists its top moves on each board (MultiPV). Among moves
+        chess-legal on every board (king never left capturable), it plays the one
+        whose worst score over the boards is best, where a shorter mate scores
+        higher, and avoids any move that recreates a position this override has
+        already seen (FoW has threefold-repetition draws, and Stockfish searches
+        each board without history). A move missing from a board's list scores
+        just below that board's last listed move. Returns None (search as usual)
+        on any doubt or failure.
         """
         try:
             eng = getattr(self.strategy, "_engine", None)
@@ -252,24 +375,46 @@ class ObscuroAgent(Agent):
                            for t, v in _VALUES.items())
                 if lead < KNOWN_LEAD or board.turn != self.side:
                     return None
+                # Stockfish hangs or exits on positions it calls invalid (enemy
+                # king already capturable, impossible piece counts): leave those
+                # to Misty, whose search takes the king.
+                if not board.is_valid():
+                    return None
             per_board = max(60, min(400, int(800 / len(fens)))) if remaining > 60 else 60
-            votes: dict[chess.Move, int] = {}
+            boards = [chess.Board(fen) for fen in fens]
+            tables: list[dict[chess.Move, int]] = []
             order: list[chess.Move] = []
             for fen in fens:
-                uci = self._known_engine.best_move(fen, per_board)
-                move = chess.Move.from_uci(uci) if uci else None
-                if move not in moves:
+                lines = self._known_engine.analyse(fen, per_board, multipv=KNOWN_MULTIPV)
+                if not lines:
                     return None
-                if move not in votes:
-                    order.append(move)
-                votes[move] = votes.get(move, 0) + 1
-            boards = [chess.Board(fen) for fen in fens]
-            for best in sorted(order, key=lambda m: -votes[m]):
+                table = {chess.Move.from_uci(u): s for u, s in lines}
+                tables.append(table)
+                order.extend(m for m in table if m not in order)
+            seen = self.__dict__.setdefault("_known_seen", {})
+            best, best_key = None, None
+            for move in order:
                 # Never leave our king capturable on any consistent board.
-                if all(board.is_legal(best) for board in boards):
-                    self.known_overrides += 1
-                    return best
-            return None
+                if move not in moves or not all(b.is_legal(move) for b in boards):
+                    continue
+                worst = min(t.get(move, min(t.values()) - 1) for t in tables)
+                repeats = 0
+                for b in boards:
+                    b.push(move)
+                    repeats = max(repeats, seen.get(_position_key(b), 0))
+                    b.pop()
+                key = (repeats > 0, -worst, order.index(move))
+                if best_key is None or key < best_key:
+                    best, best_key = move, key
+            if best is None:
+                return None
+            for b in boards:
+                seen[_position_key(b)] = seen.get(_position_key(b), 0) + 1
+                b.push(best)
+                seen[_position_key(b)] = seen.get(_position_key(b), 0) + 1
+                b.pop()
+            self.known_overrides += 1
+            return best
         except Exception:
             traceback.print_exc(file=sys.stderr)
         return None
@@ -328,7 +473,53 @@ class ObscuroAgent(Agent):
                 if time.perf_counter() - t_pick > SLOW_PICK:
                     print(f"OBSCURO slow pick {time.perf_counter() - t_pick:.1f}s "
                           + sampler.report(), file=sys.stderr, flush=True)
+        if move in moves:
+            move = self._avoid_repetition(move, moves, view, eng)
         return move, size
+
+    def _placement(self, view: str, move: chess.Move) -> str:
+        """Our pieces' placement after ``move`` (what we can tell about repetition)."""
+        cells = apply_move(view, move, self.side)
+        return "".join(c if c not in "?-" and c.isupper() == self.side else "." for c in cells)
+
+    def _avoid_repetition(self, move: chess.Move, moves: list[chess.Move], view: str,
+                          eng) -> chess.Move:
+        """Swap a move that recreates our placement a third time while we think we win.
+
+        Misty shuffles in won positions (upstream issue #9) and FoW scores threefold
+        repetition as a draw. When the search's best action value is at least
+        REPEAT_MIN_VALUE and ``move`` would give our pieces a placement already reached
+        REPEAT_LIMIT times after our moves, play the highest-valued move within
+        REPEAT_VALUE_GAP that does not, if the Rust guard scan finds it safe (king never
+        capturable, material hang in under 12% of up to 1000 belief boards).
+        """
+        hist = self.__dict__.setdefault("_placements", {})
+        key = self._placement(view, move)
+        try:
+            sol = getattr(eng, "last_solution", None)
+            values = dict(sol.action_values_at_root) if sol is not None else {}
+            best = max(values.values()) if values else -1.0
+            if hist.get(key, 0) >= REPEAT_LIMIT and best >= REPEAT_MIN_VALUE and self.rust_guards:
+                cands = [m for m in sorted(values, key=lambda m: -values[m])
+                         if m != move and m in moves and values[m] >= best - REPEAT_VALUE_GAP
+                         and hist.get(self._placement(view, m), 0) < REPEAT_LIMIT]
+                if cands:
+                    from bot import misty_patches
+                    enum = eng.enumerator
+                    fens = enum.sample_root_fens(n=min(enum.size, 1000), rng=random.Random(424245))
+                    table = misty_patches.risk_table(fens, cands, self.side, 300.0, 0.0)
+                    for m in cands:
+                        used, kf, mf, _ = table[m.uci()]
+                        if used and kf == 0 and mf / used < 0.12:
+                            print(f"OBSCURO repetition: {move.uci()} -> {m.uci()} at ply {self.ply}",
+                                  file=sys.stderr, flush=True)
+                            self.repetition_swaps += 1
+                            move, key = m, self._placement(view, m)
+                            break
+        except Exception:
+            traceback.print_exc(file=sys.stderr)
+        hist[key] = hist.get(key, 0) + 1
+        return move
 
     def _select(self, remaining: float) -> chess.Move:
         started = time.perf_counter()
@@ -346,17 +537,37 @@ class ObscuroAgent(Agent):
             self._adapt_to_clock(remaining)
         size = -1
         if not self.failed:
+            # Hard per-move deadline: if Misty overruns (an unbounded step we have not
+            # found yet), play the observation-only fallback now and let the search
+            # finish in the background; later calls queue behind it on the worker.
+            deadline = max(MIN_PICK_S, min(MAX_PICK_S, remaining * PICK_SHARE))
+            future = self._misty.submit(self._misty_move, moves, view, remaining)
             try:
-                move, size = self._call(self._misty_move, moves, view, remaining)
-            except Exception:
-                self._fail("pick_move")
+                move, size = future.result(timeout=deadline)
+                self.pick_errors = 0
+            except FuturesTimeout:
+                self.timeouts += 1
+                print(f"OBSCURO pick over {deadline:.1f}s deadline at ply {self.ply}; fallback",
+                      file=sys.stderr, flush=True)
                 move = None
+            except Exception:
+                # One bad search (e.g. "empty strategy at root" on a repaired belief)
+                # costs this move only; PICK_ERROR_LIMIT in a row switch Misty off.
+                self.pick_errors += 1
+                if self.strict or self.pick_errors >= PICK_ERROR_LIMIT:
+                    self._fail("pick_move")
+                else:
+                    print(f"OBSCURO pick error {self.pick_errors} at ply {self.ply}; fallback move",
+                          file=sys.stderr, flush=True)
+                    traceback.print_exc(file=sys.stderr)
+                move = None
+        self._last_size = size
         if move not in moves:
             if move is not None:
                 print(f"OBSCURO illegal pick {move}; fallback", file=sys.stderr, flush=True)
             move = self._fallback(moves)
         if self.diag:
             print(f"OBS ply={self.ply} t={time.perf_counter() - started:.2f} rem={remaining:.1f} "
-                  f"obs={self._observe_seconds:.2f} P={size} move={move.uci()} known={self.known_overrides} failed={int(self.failed)}", file=sys.stderr, flush=True)
+                  f"obs={self._observe_seconds:.2f} P={size} move={move.uci()} known={self.known_overrides} rep={self.repairs} failed={int(self.failed)}", file=sys.stderr, flush=True)
             self._observe_seconds = 0.0
         return move
