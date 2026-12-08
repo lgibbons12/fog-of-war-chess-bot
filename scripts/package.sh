@@ -67,8 +67,20 @@ with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
         info.external_attr = 0o100755 << 16
         archive.writestr(info, BUILD_SH)
     for path in sorted(Path("bot").rglob("*")):
-        if path.is_file() and "__pycache__" not in path.parts and path.suffix not in (".pyc", ".exe"):
+        if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc":
+            if "engine_bin" in path.parts:
+                # Stockfish agents only, and only the Linux binary plus its license (executable bit set).
+                if not agent.startswith("sf_") or path.suffix == ".exe":
+                    continue
+                info = zipfile.ZipInfo.from_file(path, path.as_posix())
+                info.external_attr = (0o100755 if path.suffix == "" else 0o100644) << 16
+                info.compress_type = zipfile.ZIP_DEFLATED
+                with open(path, "rb") as handle:
+                    archive.writestr(info, handle.read())
+                continue
             archive.write(path, path.as_posix())
+    if agent.startswith("sf_") and not (Path("bot/engine_bin") / "stockfish-linux-x86-64-universal").is_file():
+        raise SystemExit("bot/engine_bin/stockfish-linux-x86-64-universal missing: run scripts/fetch_stockfish.sh")
     names = archive.namelist()
 print(f"{output}: agent {agent}, {len(names)} files")
 for name in names:
