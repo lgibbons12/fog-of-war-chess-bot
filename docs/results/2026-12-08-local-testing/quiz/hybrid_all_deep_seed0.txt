@@ -1,0 +1,10 @@
+Replay quiz: hybrid_all_deep (seed 0, last 5 of our moves, 51 losses, 0 errors)
+  Losing moves avoided:   32/51  (same move as the arena: 7/51)
+  Bad earlier moves fixed: 26/49  (earlier moves that hung 3+ points)
+  Earlier moves changed:  158/201, made worse: 4
+  Losses with an escape:  39/51
+  Losing moves avoided, not lost next turn either: 26/51
+  Lost-next-turn moves fixed: 6/14  (in 11 losses); made lost-next-turn: 4
+  Losses with a real escape: 30/51
+  Think in quiz plies:    mean 2.35 s, max 4.52 s
+  Wall time: 1224 s (3 workers)

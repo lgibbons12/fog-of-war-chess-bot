@@ -1,0 +1,29 @@
+=2.77 rem=155.1 obs=0.00 P=312 move=g4h4 known=0 failed=0
+OBS ply=64 t=2.79 rem=154.3 obs=0.00 P=1365 move=f5d4 known=0 failed=0
+OBS ply=66 t=2.87 rem=153.5 obs=0.01 P=7713 move=g2g3 known=0 failed=0
+OBS ply=68 t=2.93 rem=152.7 obs=0.02 P=5951 move=f2g3 known=0 failed=0
+OBS ply=70 t=2.90 rem=151.7 obs=0.02 P=5951 move=a1f1 known=0 failed=0
+OBS ply=72 t=2.97 rem=150.8 obs=0.01 P=6944 move=c3b4 known=0 failed=0
+OBS ply=74 t=3.00 rem=149.9 obs=0.01 P=3670 move=f1f2 known=0 failed=0
+OBS ply=76 t=2.94 rem=148.9 obs=0.01 P=887 move=d4f5 known=0 failed=0
+OBS ply=78 t=2.78 rem=147.9 obs=0.00 P=199 move=f2c2 known=0 failed=0
+OBS ply=80 t=2.87 rem=147.1 obs=0.00 P=1390 move=g1g2 known=0 failed=0
+OBS ply=82 t=2.73 rem=146.3 obs=0.00 P=199 move=f5h6 known=0 failed=0
+OBS ply=84 t=2.71 rem=145.5 obs=0.00 P=432 move=h6g4 known=0 failed=0
+OBS ply=86 t=2.67 rem=144.8 obs=0.00 P=2398 move=g4f2 known=0 failed=0
+OBS ply=88 t=2.65 rem=144.2 obs=0.01 P=2034 move=h4g4 known=0 failed=0
+OBS ply=90 t=2.63 rem=143.5 obs=0.01 P=9111 move=g4f4 known=0 failed=0
+OBS ply=92 t=2.82 rem=142.9 obs=0.02 P=20721 move=f4e4 known=0 failed=0
+OBS ply=94 t=2.83 rem=142.1 obs=0.05 P=72313 move=e4g4 known=0 failed=0
+OBS ply=96 t=2.78 rem=141.2 obs=0.09 P=84130 move=g4e4 known=0 failed=0
+OBS ply=98 t=2.80 rem=140.4 obs=0.53 P=488924 move=g3g4 known=0 failed=0
+OBS ply=100 t=2.80 rem=139.6 obs=1.29 P=942576 move=g4g5 known=0 failed=0
+OBS ply=102 t=2.68 rem=138.8 obs=0.68 P=18795 move=g5g6 known=0 failed=0
+OBS ply=104 t=2.59 rem=138.2 obs=0.02 P=8315 move=g6g7 known=0 failed=0
+OBS ply=106 t=2.57 rem=137.6 obs=0.01 P=3622 move=g2f3 known=0 failed=0
+OBS ply=108 t=2.57 rem=137.0 obs=0.01 P=3622 move=f3e4 known=0 failed=0
+OBS ply=110 t=2.57 rem=136.4 obs=0.03 P=53525 move=e4f3 known=0 failed=0
+OBS ply=112 t=2.56 rem=135.9 obs=0.37 P=457800 move=f3e4 known=0 failed=0
+OBS ply=114 t=2.56 rem=135.3 obs=3.44 P=2539805 move=e4f3 known=0 failed=0
+OBS ply=116 t=2.57 rem=134.7 obs=25.12 P=10383581 move=f3g2 known=0 failed=0
+

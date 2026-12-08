@@ -35,4 +35,12 @@ Replays and large binaries do not go here (`replays/` is gitignored). Keep each 
 | [2026-12-07-deeper-search](2026-12-07-deeper-search/README.md) | Hybrid | Alpha-beta search over guessed boards on two cores (`hybrid_deep`, `hybrid_all_deep`): ~13x positions/s, depth 4+ (ADR 0032) |
 | [2026-12-07-consolidation](2026-12-07-consolidation/README.md) | Summary | Plain-language overview of the bot line through arena v7 (`hybrid_all`), for the report (ADR 0036) |
 | [2026-12-07-v8-vs-v7](2026-12-07-v8-vs-v7/README.md) | Hybrid | v8 candidates (`deep_book`, `deep_hd_book`, `deep_hd_half_book`) vs v7 with SPRT, after the hidden-danger fixes (ADR 0037) |
+| [2026-12-07-stockfish-belief](2026-12-07-stockfish-belief/README.md) | Track B | `sf_all` / `sf_top8`: Stockfish scoring on v7's sampled boards vs v7 (ADR 0040) |
+| [2026-12-07-stockfish-leaf](2026-12-07-stockfish-leaf/README.md) | Track B | Stockfish leaf values in v7's search (`hybrid_all_sf`) vs v7 (ADR 0041) |
+| [2026-12-07-v7-first-losses](2026-12-07-v7-first-losses/README.md) | Arena review | v7's first two arena losses (Liam; ADR 0038) |
+| [2026-12-08-local-testing](2026-12-08-local-testing/README.md) | Method | Oracle attacker and lost-next-turn quiz (Liam; ADR 0038) |
+| [2026-12-08-obscuro-vs-v7](2026-12-08-obscuro-vs-v7/README.md) | Track B | Upstream Misty `obscuro` vs v7: 37/38 harness, 6/6 referee games (ADR 0042) |
+| [2026-12-08-misty-sf](2026-12-08-misty-sf/README.md) | Track B | `misty_sf` and the `msf_*` ablation (ADR 0050) |
+| [2026-12-08-oracle-suite](2026-12-08-oracle-suite/README.md) | Method | Azure oracle suite: each candidate vs `oracle_attacker` (ADRs 0045, 0048) |
+| [2026-12-08-round-robin-cloud](2026-12-08-round-robin-cloud/README.md) | Method | Cloud round-robin of the Dec 8 candidates, Bradley-Terry Elo (ADRs 0045, 0048, 0053) |
 | [2026-12-08-v7-review](2026-12-08-v7-review/README.md) | Arena review | v7 arena losses classified (hidden attackers, unseen checks, openings), replay quiz of sf_all, deep_book, sf-leaf and Obscuro on them; first arena games of sf_all (v9) and misty_sf (v10) |

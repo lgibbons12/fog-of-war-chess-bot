@@ -1,0 +1,7 @@
+agent vs oracle_attacker: score / games, 95% normal CI, missing games, max move s, mean s/move
+  obscuro                34.0/36  = 0.944 [0.870, 1.000]  missing 4  max 3.8s  mean 2.50s
+  hybrid_all_sf          28.0/40  = 0.700 [0.558, 0.842]  missing 0  max 4.5s  mean 2.50s
+  sf_top8                24.5/40  = 0.613 [0.462, 0.763]  missing 0  max 2.4s  mean 1.38s
+  hybrid_all_deep_book   21.0/36  = 0.583 [0.422, 0.744]  missing 4  max 4.5s  mean 2.32s
+  sf_all                 23.0/40  = 0.575 [0.422, 0.728]  missing 0  max 2.7s  mean 1.13s
+  hybrid_all_diag        15.5/36  = 0.431 [0.269, 0.592]  missing 4  max 4.6s  mean 2.57s

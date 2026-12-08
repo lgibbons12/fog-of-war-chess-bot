@@ -70,6 +70,27 @@ File name: `NNNN-short-kebab-title.md`, numbered in order and never reused. Copy
 | [0035](0035-danger-scout-particles.md) | Danger scout particles (was a second 0026) | Rejected (shelved by AJ) | 4 | Claude Code (idea by AJ) |
 | [0036](0036-hybrid-line-and-v7.md) | Hybrid Misty line: filter alone not adopted; refill baseline; ship `hybrid_all` as arena v7 | Proposed | Hybrid | AJ (uploads), Claude Code (write-up) |
 | [0037](0037-hidden-danger-fixes-and-v8-pick.md) | Fix two hidden-danger bugs (random moves after an error, double-counted piece types); `hybrid_all_deep_book` leads the v8 candidates | Proposed | Hybrid | Claude Code (asked for by AJ) |
+| [0038](0038-oracle-attacker-and-deep-candidate.md) | Oracle attacker opponent and "loses next turn" quiz score; propose `hybrid_all_deep` (Liam's; was 0037 on `lgibbons/local-testing`) | Proposed | Hybrid | Claude Code (Liam's session) |
+| [0039](0039-outside-code-and-engine-binaries.md) | Allow outside code: vendor Misty (GPL-3), bundle Stockfish 19 | Accepted | Track B | AJ |
+| [0040](0040-stockfish-belief-scoring.md) | Score v7's candidate moves with Stockfish on sampled boards (`sf_all`, `sf_top8`) | Proposed | Track B | Claude Code (asked for by AJ) |
+| [0041](0041-stockfish-leaf-values.md) | Stockfish leaf values inside v7's search (`hybrid_all_sf`) | Proposed | Track B | Claude Code |
+| [0042](0042-upstream-misty-obscuro-agent.md) | Upstream Misty (Obscuro rebuild) as agent `obscuro` | Proposed | Track B | Claude Code (asked for by AJ) |
 | [0043](0043-v7-arena-review-fixes.md) | v7 arena review: hidden-check override, king-capturable below lost, remember last-seen pieces, spend the clock, no repetition when winning | Proposed | Arena review | Claude Code (asked for by AJ) |
+| [0044](0044-pivot-to-engine-backed-bots.md) | Move from tuning v7 to engine-backed bots, several tracks in parallel | Accepted | post-4b | AJ |
+| [0045](0045-testing-methods-round-robin-oracle-quiz.md) | Judge candidates by cross round-robin, oracle attacker and arena-loss quiz, not vs v7 | Proposed | Method | AJ (ask), Claude Code |
+| [0046](0046-upload-sf-all-arena-v9.md) | Upload `sf_all` as arena v9 instead of `deep_book` (went 3-0-3) | Accepted | Arena | AJ |
+| [0047](0047-upload-misty-sf-arena-v10.md) | Upload `misty_sf` as arena v10 (5-1-0 in its first 6) | Accepted | Arena | AJ |
+| [0048](0048-drop-v7-belief-line.md) | Drop bots built on v7's particle belief (`v8_sf`, `v8_sf_book`, `sf_all`, `sf_top8`, `deep_book`, `hybrid_all_sf`) | Proposed | Selection | Claude Code |
+| [0049](0049-obscuro-rust-port-two-cores.md) | Port Obscuro's hot Python paths to Rust, two Stockfish engines on two cores | Proposed (in progress) | Track B | AJ (ask), Claude Code |
+| [0050](0050-misty-sf-exact-belief-stockfish.md) | `misty_sf`: Misty's exact Rust belief + Stockfish scoring; mate fix; `msf_*` ablation | Proposed | Track B | Claude Code (asked for by AJ) |
+| 0051, 0052 | Reserved for the misty_sf thread | – | – | – |
+| [0053](0053-round-robin-standings-dec8.md) | Round-robin standings Dec 8 05:45 UTC: keep clock, king-first, deep, mate fix; drop v2/v3/v4, heavy, repair | Proposed | Selection | Claude Code |
 
 Numbering note (Dec 7): PR 3 (Misty) uses 0025 to 0027, so our second 0025 became 0028, the unnumbered history-rebuild draft 0029, and the side-branch drafts for 128 particles, the learned rebuild and danger scouts 0033 to 0035.
+
+Numbering note (Dec 8, branch `adr-dec8`): ADRs were numbered on separate branches and collided. Canonical numbers from here on:
+- 0037 is the hidden-danger fixes / v8 pick. Liam's oracle-attacker ADR (0037 on `lgibbons/local-testing`) is **0038**; delete the old `0037-oracle-attacker-and-deep-candidate.md` when that branch merges.
+- 0042 is upstream Misty / `obscuro`. `roundrobin-dec7` (local) renumbered the hidden-danger ADR as `0042-hidden-danger-fixes-and-v8-pick.md`, which duplicates 0037; `misty-sf-dec8` carries a stale `0037-upstream-misty-obscuro-agent.md` that duplicates 0042. Delete both copies on merge.
+- On `sf-leaf-dec7`, `0025-prior-agent-implementation.md` is 0028 and `00XX-history-constrained-rebuild.md` is 0029.
+- 0051 and 0052 are reserved for the misty_sf thread. Next free number: 0054.
+- `docs/decision-log.md` lists every decision with its results folder; `docs/bots/README.md` has one record per bot.

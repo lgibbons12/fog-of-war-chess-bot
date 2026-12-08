@@ -1,0 +1,9 @@
+misty_sf
+obscuro
+msf_mate
+msf_clock
+msf_king
+msf_heavy
+msf_repair
+msf_deep
+msf_all

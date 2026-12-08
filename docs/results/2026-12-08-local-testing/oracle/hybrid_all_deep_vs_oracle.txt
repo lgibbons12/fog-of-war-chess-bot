@@ -1,0 +1,12 @@
+hybrid_all_deep vs oracle_attacker: 30 pairs per seed, seeds [0]
+  seed 0: 0.475  [0.354, 0.599]  W/D/L 21/15/24
+W/D/L (A): 21/15/24  (60 games)
+Score (A): 0.475  95% CI [0.354, 0.599]
+  A as white: 0.400  [0.246, 0.577]  n=30
+  A as black: 0.550  [0.377, 0.712]  n=30
+Reasons:
+     45  King capturable
+     15  Threefold repetition
+Mean plies: 99.0
+Think (A): mean 2397.109 ms/move, max 4536.047 ms
+Throughput: 0.03 games/s (2097.2 s, 4 workers)

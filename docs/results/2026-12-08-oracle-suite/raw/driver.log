@@ -1,0 +1,130 @@
+[23:33:55] container slots (2 vCPU each): {'swedencentral': 3, 'denmarkeast': 3, 'francecentral': 3, 'belgiumcentral': 3, 'canadacentral': 3}  total 15
+[23:34:11] source 8ee8ba0354 (10402 KB)
+[23:34:11] creating resource group fow-match-20261207-233355-4e9wk6bf in swedencentral
+[23:47:50] shard 0 pairs [0,2) started in swedencentral
+[23:47:57] shard 1 pairs [0,2) started in denmarkeast
+[23:48:03] shard 2 could not start in francecentral: az container create -g failed: ERROR: (RegistryErrorResponse) An error response is received from the docker registry 'index.docker.io'. Please retry later.
+Code: RegistryErrorResponse
+Message: An error response is received from the docker registry 'index.docker.io'. Please retry later.
+[23:48:03] shard 3 pairs [0,2) started in belgiumcentral
+[23:48:05] shard 4 pairs [0,2) started in canadacentral
+[23:48:05] shard 5 pairs [0,2) started in swedencentral
+[23:48:05] shard 6 pairs [2,4) started in denmarkeast
+[23:48:05] shard 7 could not start in francecentral: az container create -g failed: ERROR: (RegistryErrorResponse) An error response is received from the docker registry 'index.docker.io'. Please retry later.
+Code: RegistryErrorResponse
+Message: An error response is received from the docker registry 'index.docker.io'. Please retry later.
+[23:49:26] shard 8 pairs [2,4) started in belgiumcentral
+[23:49:26] shard 9 pairs [2,4) started in canadacentral
+[23:49:26] shard 10 pairs [2,4) started in swedencentral
+[23:49:26] shard 11 pairs [2,4) started in denmarkeast
+[23:49:30] shard 12 could not start in francecentral: az container create -g failed: ERROR: (RegistryErrorResponse) An error response is received from the docker registry 'index.docker.io'. Please retry later.
+Code: RegistryErrorResponse
+Message: An error response is received from the docker registry 'index.docker.io'. Please retry later.
+[23:49:30] shard 13 pairs [4,6) started in belgiumcentral
+[23:49:33] shard 14 pairs [4,6) started in canadacentral
+[23:53:22] shard 6 done: 4 games in 2.1 min (1/60)
+[23:54:26] shard 12 pairs [4,6) started in denmarkeast
+[23:57:12] shard 0 done: 4 games in 3.5 min (2/60)
+[23:58:11] shard 1 done: 4 games in 5.1 min (3/60)
+[23:59:10] shard 3 done: 4 games in 7.0 min (4/60)
+[00:00:01] shard 4 done: 4 games in 5.5 min (5/60)
+[00:00:56] shard 13 done: 4 games in 4.3 min (6/60)
+[00:01:58] shard 7 pairs [2,4) started in belgiumcentral
+[00:01:58] shard 2 pairs [0,2) started in swedencentral
+[00:01:58] shard 15 pairs [4,6) started in denmarkeast
+[00:01:58] shard 16 pairs [4,6) started in belgiumcentral
+[00:01:58] shard 17 pairs [4,6) started in canadacentral
+[00:04:27] shard 5 done: 4 games in 10.4 min (7/60)
+[00:05:09] shard 8 done: 4 games in 6.9 min (8/60)
+[00:05:42] shard 9 done: 4 games in 6.8 min (9/60)
+[00:06:03] shard 10 done: 4 games in 6.1 min (10/60)
+[00:06:22] shard 14 done: 4 games in 10.3 min (11/60)
+[00:06:41] shard 12 done: 4 games in 3.2 min (12/60)
+[00:07:12] shard 18 pairs [6,8) started in swedencentral
+[00:07:12] shard 19 pairs [6,8) started in canadacentral
+[00:07:13] shard 20 pairs [6,8) started in swedencentral
+[00:07:14] shard 21 pairs [6,8) started in denmarkeast
+[00:07:14] shard 22 pairs [6,8) started in belgiumcentral
+[00:07:14] shard 23 pairs [6,8) started in canadacentral
+[00:08:35] shard 7 done: 4 games in 2.6 min (13/60)
+[00:08:57] shard 24 pairs [8,10) started in belgiumcentral
+[00:10:14] shard 2 done: 4 games in 5.7 min (14/60)
+[00:10:30] shard 16 done: 4 games in 7.0 min (15/60)
+[00:10:51] shard 25 pairs [8,10) started in swedencentral
+[00:10:52] shard 26 pairs [8,10) started in belgiumcentral
+[00:12:02] shard 11 done: 4 games in 20.4 min (16/60)
+[00:12:21] shard 18 done: 4 games in 2.6 min (17/60)
+[00:12:36] shard 19 done: 4 games in 3.7 min (18/60)
+[00:12:56] shard 27 pairs [8,10) started in swedencentral
+[00:12:56] shard 28 pairs [8,10) started in denmarkeast
+[00:12:56] shard 29 pairs [8,10) started in canadacentral
+[00:14:57] shard 17 done: 4 games in 11.2 min (19/60)
+[00:15:10] shard 24 done: 4 games in 4.5 min (20/60)
+[00:15:27] shard 30 pairs [10,12) started in belgiumcentral
+[00:15:28] shard 31 pairs [10,12) started in canadacentral
+[00:16:27] shard 15 done: 4 games in 12.9 min (21/60)
+[00:16:41] shard 20 done: 4 games in 7.8 min (22/60)
+[00:16:57] shard 22 done: 4 games in 7.2 min (23/60)
+[00:17:16] shard 32 pairs [10,12) started in swedencentral
+[00:17:16] shard 33 pairs [10,12) started in denmarkeast
+[00:17:16] shard 34 pairs [10,12) started in belgiumcentral
+[00:18:20] shard 21 done: 4 games in 8.6 min (24/60)
+[00:18:35] shard 35 pairs [10,12) started in denmarkeast
+[00:19:41] shard 25 done: 4 games in 7.5 min (25/60)
+[00:19:59] shard 30 done: 4 games in 2.7 min (26/60)
+[00:20:14] shard 36 pairs [12,14) started in swedencentral
+[00:20:14] shard 37 pairs [12,14) started in belgiumcentral
+[00:21:16] shard 28 done: 4 games in 6.7 min (27/60)
+[00:21:31] shard 31 done: 4 games in 4.7 min (28/60)
+[00:21:47] shard 38 pairs [12,14) started in denmarkeast
+[00:21:47] shard 39 pairs [12,14) started in canadacentral
+[00:23:52] shard 23 done: 4 games in 15.2 min (29/60)
+[00:24:13] shard 27 done: 4 games in 9.8 min (30/60)
+[00:24:33] shard 29 done: 4 games in 9.9 min (31/60)
+[00:24:52] shard 40 pairs [12,14) started in canadacentral
+[00:24:52] shard 41 pairs [12,14) started in swedencentral
+[00:24:53] shard 42 pairs [14,16) started in canadacentral
+[00:26:06] shard 26 done: 4 games in 13.9 min (32/60)
+[00:26:22] shard 35 done: 4 games in 6.2 min (33/60)
+[00:26:41] shard 36 done: 4 games in 4.4 min (34/60)
+[00:27:01] shard 37 done: 4 games in 4.5 min (35/60)
+[00:27:29] shard 43 pairs [14,16) started in belgiumcentral
+[00:27:29] shard 44 pairs [14,16) started in swedencentral
+[00:27:29] shard 45 pairs [14,16) started in denmarkeast
+[00:27:29] shard 46 pairs [14,16) started in belgiumcentral
+[00:28:39] shard 32 done: 4 games in 10.0 min (36/60)
+[00:29:15] shard 34 FAILED (Terminated exit 137); log in replays\azure\oracle-suite\shard034.log
+[00:29:32] shard 38 done: 4 games in 5.5 min (38/60)
+[00:29:55] shard 47 pairs [14,16) started in swedencentral
+[00:29:55] shard 48 pairs [16,18) started in denmarkeast
+[00:29:55] shard 49 pairs [16,18) started in belgiumcentral
+[00:31:02] shard 33 done: 4 games in 12.2 min (39/60)
+[00:31:21] shard 42 done: 4 games in 3.5 min (40/60)
+[00:31:40] shard 50 pairs [16,18) started in denmarkeast
+[00:31:40] shard 51 pairs [16,18) started in canadacentral
+[00:33:21] shard 41 done: 4 games in 7.0 min (41/60)
+[00:33:35] shard 43 done: 4 games in 4.8 min (42/60)
+[00:33:53] shard 52 pairs [16,18) started in swedencentral
+[00:33:53] shard 53 pairs [16,18) started in belgiumcentral
+[00:34:57] shard 40 done: 4 games in 9.0 min (43/60)
+[00:35:13] shard 46 done: 4 games in 6.7 min (44/60)
+[00:35:28] shard 48 done: 4 games in 3.5 min (45/60)
+[00:35:53] shard 54 pairs [18,20) started in denmarkeast
+[00:35:53] shard 55 pairs [18,20) started in belgiumcentral
+[00:35:53] shard 56 pairs [18,20) started in canadacentral
+[00:37:32] shard 39 done: 4 games in 12.4 min (46/60)
+[00:37:47] shard 44 done: 4 games in 8.3 min (47/60)
+[00:37:59] shard 49 done: 4 games in 5.8 min (48/60)
+[00:38:14] shard 57 pairs [18,20) started in swedencentral
+[00:38:14] shard 58 pairs [18,20) started in belgiumcentral
+[00:38:14] shard 59 pairs [18,20) started in canadacentral
+[00:38:58] shard 50 done: 4 games in 4.9 min (49/60)
+[00:39:09] shard 52 done: 4 games in 4.0 min (50/60)
+[00:39:49] shard 54 done: 4 games in 3.3 min (51/60)
+[00:39:58] shard 55 done: 4 games in 3.2 min (52/60)
+[00:40:36] shard 45 done: 4 games in 12.3 min (53/60)
+[00:41:17] shard 56 done: 4 games in 4.8 min (54/60)
+[00:42:49] shard 51 done: 4 games in 9.4 min (55/60)
+[00:43:33] shard 58 done: 4 games in 4.3 min (56/60)
+[00:45:16] shard 47 done: 4 games in 14.5 min (57/60)
+[00:45:40] shard 53 done: 4 games in 10.6 min (58/60)

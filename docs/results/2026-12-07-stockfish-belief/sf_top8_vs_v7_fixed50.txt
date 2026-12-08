@@ -1,0 +1,63 @@
+sf_top8 vs hybrid_all_diag: 50 pairs per seed, seeds [8]
+  seed 8: 0.875  [0.796, 0.926]  W/D/L 87/1/12
+W/D/L (A): 87/1/12  (100 games)
+Score (A): 0.875  95% CI [0.796, 0.926]
+  A as white: 0.870  [0.750, 0.937]  n=50
+  A as black: 0.880  [0.762, 0.944]  n=50
+Reasons:
+     99  King capturable
+      1  Threefold repetition
+Mean plies: 73.9
+Think (A): mean 3325.200 ms/move, max 2648102.585 ms
+Throughput: 0.01 games/s (11762.3 s, 4 workers)
+  16/58 pair 28 black 0-1
+  17/58 pair 30 white 1-0
+  18/58 pair 29 white 1-0
+  19/58 pair 29 black 0-1
+  20/58 pair 31 white 1-0
+  21/58 pair 30 black 0-1
+  22/58 pair 31 black 0-1
+  23/58 pair 32 white 1-0
+  24/58 pair 32 black 1-0
+  25/58 pair 33 white 1-0
+  26/58 pair 34 white 1-0
+  27/58 pair 33 black 1-0
+  28/58 pair 35 white 1-0
+  29/58 pair 34 black 0-1
+  30/58 pair 35 black 0-1
+  31/58 pair 36 black 1-0
+  32/58 pair 37 black 0-1
+  33/58 pair 36 white 0-1
+  34/58 pair 38 black 0-1
+  35/58 pair 37 white 1-0
+  36/58 pair 38 white 1-0
+  37/58 pair 40 white 1-0
+  38/58 pair 39 black 0-1
+  39/58 pair 39 white 1-0
+  40/58 pair 40 black 0-1
+  41/58 pair 42 white 1-0
+  42/58 pair 41 black 0-1
+  43/58 pair 42 black 0-1
+  44/58 pair 41 white 1-0
+  45/58 pair 43 black 0-1
+  46/58 pair 43 white 1-0
+  47/58 pair 44 black 0-1
+  48/58 pair 44 white 1-0
+  49/58 pair 45 black 0-1
+  50/58 pair 45 white 1-0
+  51/58 pair 46 black 0-1
+  52/58 pair 47 white 1-0
+  53/58 pair 47 black 0-1
+  54/58 pair 49 white 1-0
+  55/58 pair 46 white 0-1
+  56/58 pair 48 black 0-1
+  57/58 pair 48 white 1-0
+  58/58 pair 49 black 0-1
+W/D/L (A): 84/1/15  (100 games)
+Score (A): 0.845  95% CI [0.761, 0.903]
+  A as white: 0.830  [0.703, 0.910]  n=50
+  A as black: 0.860  [0.738, 0.930]  n=50
+Reasons:
+     99  King capturable
+      1  Threefold repetition
+Mean plies: 78.8

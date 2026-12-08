@@ -1,0 +1,5 @@
+{"pair": 14, "a_color": "white", "result": "1/2-1/2", "reason": "Threefold repetition", "plies": 108, "a_think_total": 121.07631877999998, "a_think_max": 4.5108967050000075}
+{"pair": 14, "a_color": "black", "result": "1/2-1/2", "reason": "Threefold repetition", "plies": 191, "a_think_total": 197.45560087000007, "a_think_max": 4.512760698000022}
+{"pair": 15, "a_color": "white", "result": "1/2-1/2", "reason": "Threefold repetition", "plies": 154, "a_think_total": 184.20554834199964, "a_think_max": 4.518464586999926}
+{"pair": 15, "a_color": "black", "result": "1/2-1/2", "reason": "Threefold repetition", "plies": 133, "a_think_total": 135.75373199100034, "a_think_max": 4.51164639000001}
+#meta {"shard_seconds": 735.8323090076447, "play_seconds": 726.7746784687042, "python": "3.14.8", "cpus": 2}

@@ -1,0 +1,7 @@
+game,obscuro_color,result,reason,plies,max_move_s,mean_move_s,min_clock_s
+g1_w.json,white,1-0,King capturable,46,9.18,3.28,151.6
+g2_b.json,black,0-1,King capturable,73,9.64,5.0,52.3
+g3_w.json,white,1-0,King capturable,44,10.44,4.51,121.3
+g4_b.json,black,0-1,King capturable,17,2.91,2.34,172.3
+g5_w.json,white,1-0,King capturable,40,8.33,5.69,109.7
+g6_b.json,black,0-1,King capturable,91,5.83,2.75,133.9
