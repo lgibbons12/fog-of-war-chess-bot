@@ -5,7 +5,7 @@ prints W-D-L. `export.py CACHE games.txt` writes one line per game:
 `id|v13|opponent (version)|our colour|result reason plies|uci moves|clocks` (white,black seconds after each ply).
 Run every ~20 minutes from AJ's laptop while AJ was away; this file is rewritten with every new batch.
 
-- **verified (17:30 ET):** 4 games, all vs TA Baseline S v3. Results 3-0-1, all ending in king capture. No forfeits, timeouts or errors.
+- **verified (17:48 ET):** 6 games, 5-0-1: 4 vs TA Baseline S v3 (3-1), 2 vs Nightjar v1 (2-0). All ended in king capture; no forfeits, timeouts or errors.
 - **verified (17:30 ET), the loss `q7i5634v`, 22 plies, as Black:**
   - We castled e8g8 while White's bishop had just moved d3→c4, a square hidden in our observation.
   - With f7 on f5 and d5 and e6 empty, nothing blocked c4 from g8, so the castle left our king capturable.
