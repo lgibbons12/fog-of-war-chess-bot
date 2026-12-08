@@ -43,4 +43,5 @@ Replays and large binaries do not go here (`replays/` is gitignored). Keep each 
 - [2026-12-08-opp-model-stage1](2026-12-08-opp-model-stage1/README.md): learned opponent-position model stage 1 (linear, Rust full-list scan), quiz and match vs msf_cd_bc (ADR 0058)
 - [2026-12-08-opp-model-data](2026-12-08-opp-model-data/README.md): Azure replay-data passes for the opponent model, crash recovery (ADR 0059)
 - [2026-12-08-opp-model-trial1182](2026-12-08-opp-model-trial1182/README.md): trial refit on 1,182 games vs the 422-side model, survival by list size, preliminary board mixes (ADR 0061)
+- [2026-12-08-opp-model-interim2687](2026-12-08-opp-model-interim2687/README.md): interim retrain on 2,687 games vs the trial and 422 models; deployed (ADR 0061 addendum)
 - [2026-12-08-opp-model-boardselect](2026-12-08-opp-model-boardselect/README.md): quiz items: rebuilt 111-item strong-team quiz, items from our v11/v12 arena losses (ADR 0061)

@@ -60,3 +60,33 @@ Survival (true board in the model's top K of the whole list), 422-side model →
 - The ~3,300 game-side interim retrain (running on the laptop) and the full retrain replace these weights through an addendum here if they score better on the same evaluation set.
 - Board-mix variants (A–G, ADR 0058 item 9) are paused until the msf_om1 refit is tested.
 - No arena upload without AJ.
+
+## Addendum (Dec 8, 18:30 ET): interim retrain on 2,687 games swapped in
+
+- **Decided by:** Claude Code, on the standing instruction to swap in the interim retrain if it scores better on held-out data. AJ was away and had granted full permissions. Status remains Proposed.
+- **What changed:** `bot/data/opp_model.json` is now the table-only fit (threat weights trained at 0) of the interim retrain.
+  - Data: 132 chunks, 135,526 positions, 2,687 games. Lambda 1.0, chosen from a grid of 0.1–30.
+  - Numbers: `docs/results/2026-12-08-opp-model-interim2687/`.
+  - This changes every agent that reads the file on this branch (`msf_om1`, `msf_om2`, `msf_om3`).
+  - **The uploaded arena v13 zip is NOT changed.** It carries the trial weights; see ADR 0062 for its hash. Rebuild a zip to get the new weights.
+- **Evidence (verified):** trial → interim, on 22,352 test positions from 1,063 game-sides that neither trained on (`bysize.txt`):
+
+| list size | n | top 32 | top 64 | top 96 | top 1,000 | pctile |
+| --- | --- | --- | --- | --- | --- | --- |
+| 97–1k | 5,137 | 0.59 → 0.62 | 0.73 → 0.75 | 0.81 → 0.82 | 1.00 | 0.163 → 0.154 |
+| 1k–10k | 4,618 | 0.32 → 0.33 | 0.41 → 0.42 | 0.47 → 0.48 | 0.86 → 0.87 | 0.133 → 0.127 |
+| 10k–100k | 3,458 | 0.18 → 0.18 | 0.23 → 0.24 | 0.27 → 0.27 | 0.54 → 0.55 | 0.118 → 0.112 |
+| 100k–400k | 1,308 | 0.10 → 0.10 | 0.13 → 0.14 | 0.15 → 0.16 | 0.36 → 0.37 | 0.098 → 0.095 |
+| 400k+ | 1,715 | 0.12 → 0.12 | 0.12 → 0.12 | 0.12 → 0.12 | 0.23 → 0.24 | 0.088 → 0.082 |
+
+- **The interim trainer's own report** (`report.txt`), on its 9,339 test positions with |P| > 1,000. Top-1,000 recall:
+  - 422-side model: 0.569
+  - trial: 0.597
+  - interim: 0.604
+  - uniform: 0.180
+
+  On held-out teams it is 0.588 / 0.619 / 0.614 respectively. That is level with the trial, within noise.
+- **Reading:**
+  - The gain from 1,182 to 2,687 games is small, a 1–3 point gain per bucket, much smaller than the gain from 422 to 1,182.
+  - The linear model is close to its ceiling on this feature set, so the full ~6,000-game retrain is expected to add little.
+  - Spread is unchanged: the top 64 cover 6.9 enemy king squares, against 15.3 for random boards.
