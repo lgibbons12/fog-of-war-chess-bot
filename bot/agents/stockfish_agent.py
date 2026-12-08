@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import random
 import sys
+import threading
 import time
 
 import chess
@@ -49,6 +50,7 @@ V7_SETTINGS = dict(rerank=True, refill=True, heavy_guard=True, risk_pick=True,
 
 SF_MIN_CLOCK = 20.0
 MAX_RESTARTS = 5
+ENGINE_WAIT = 3.0
 # Status flags that python-chess's fen() already repairs (castling rights, en passant square).
 IGNORED_STATUS = chess.STATUS_BAD_CASTLING_RIGHTS | chess.STATUS_INVALID_EP_SQUARE
 PIECE_VALUES = {chess.PAWN: 1, chess.KNIGHT: 3, chess.BISHOP: 3, chess.ROOK: 5, chess.QUEEN: 9}
@@ -106,14 +108,24 @@ class StockfishAgent(HybridMistyAgent):
         self.sf_stats: dict = {}
         self.sf_restarts = 0
         self.sf_fallbacks = 0
-        self.engine = shared_engine()
-        if self.engine is not None:
+        # Start the engine off the init path so `ready` never waits on it (15 s arena limit);
+        # the first move waits up to ENGINE_WAIT seconds for it, later moves retry.
+        self.engine: Stockfish | None = None
+        self._engine_ready: Stockfish | None = None
+        self._engine_thread: threading.Thread | None = threading.Thread(target=self._start_engine, daemon=True)
+        self._engine_thread.start()
+
+    def _start_engine(self) -> None:
+        engine = shared_engine()
+        if engine is not None:
             try:
-                self.engine._send("ucinewgame")
-                self.engine._send("isready")
-                self.engine._wait_for("readyok")
-            except EngineError:
-                self._engine_failed()
+                engine._send("ucinewgame")
+                engine._send("isready")
+                engine._wait_for("readyok")
+            except EngineError as error:
+                print(f"stockfish: start failed ({error})", file=sys.stderr, flush=True)
+                engine = None
+        self._engine_ready = engine
 
     def _restart_engine(self) -> None:
         global _ENGINE
@@ -155,6 +167,11 @@ class StockfishAgent(HybridMistyAgent):
     def _select(self, remaining: float) -> chess.Move:
         self.sf_stats = {"sf_used": False}
         self._sf_total = 0.0
+        if self._engine_thread is not None:
+            self._engine_thread.join(timeout=ENGINE_WAIT)
+            if not self._engine_thread.is_alive():
+                self.engine = self._engine_ready
+                self._engine_thread = None
         return super()._select(remaining)
 
     # ----- the Stockfish pick -----------------------------------------------------------------

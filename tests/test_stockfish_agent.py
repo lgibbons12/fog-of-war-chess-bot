@@ -38,7 +38,9 @@ def make_agent(side=chess.WHITE, **kwargs) -> StockfishAgent:
             mock.patch.object(stockfish_agent, "_ENGINE", None), \
             mock.patch.object(stockfish_agent, "_ENGINE_FAILED", False):
         agent = StockfishAgent(side, 180.0, 2.0, 0, **kwargs)
-    assert agent.engine is None
+        agent._engine_thread.join()
+    assert agent.engine is None and agent._engine_ready is None
+    agent._engine_thread = None
     return agent
 
 
