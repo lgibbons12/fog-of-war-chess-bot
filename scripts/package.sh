@@ -39,6 +39,14 @@ chmod +x engines/stockfish-linux
 python3 -m compileall -q bot referee.py || true
 """
 
+SF_AGENTS = ("sf_", "misty_sf")
+BUILD_SH_SF = """#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+chmod +x bot/engine_bin/stockfish-linux-x86-64-universal || true
+python3 -m compileall -q bot referee.py || true
+"""
+
 output.parent.mkdir(parents=True, exist_ok=True)
 with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
     info = zipfile.ZipInfo("run.sh")
@@ -66,11 +74,15 @@ with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
         info = zipfile.ZipInfo("build.sh")
         info.external_attr = 0o100755 << 16
         archive.writestr(info, BUILD_SH)
+    if agent.startswith("misty_sf"):
+        info = zipfile.ZipInfo("build.sh")
+        info.external_attr = 0o100755 << 16
+        archive.writestr(info, BUILD_SH_SF)
     for path in sorted(Path("bot").rglob("*")):
         if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc":
             if "engine_bin" in path.parts:
                 # Stockfish agents only, and only the Linux binary plus its license (executable bit set).
-                if not agent.startswith("sf_") or path.suffix == ".exe":
+                if not agent.startswith(SF_AGENTS) or path.suffix == ".exe":
                     continue
                 info = zipfile.ZipInfo.from_file(path, path.as_posix())
                 info.external_attr = (0o100755 if path.suffix == "" else 0o100644) << 16
@@ -79,7 +91,7 @@ with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
                     archive.writestr(info, handle.read())
                 continue
             archive.write(path, path.as_posix())
-    if agent.startswith("sf_") and not (Path("bot/engine_bin") / "stockfish-linux-x86-64-universal").is_file():
+    if agent.startswith(SF_AGENTS) and not (Path("bot/engine_bin") / "stockfish-linux-x86-64-universal").is_file():
         raise SystemExit("bot/engine_bin/stockfish-linux-x86-64-universal missing: run scripts/fetch_stockfish.sh")
     names = archive.namelist()
 print(f"{output}: agent {agent}, {len(names)} files")
