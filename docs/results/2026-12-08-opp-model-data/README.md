@@ -56,7 +56,7 @@ WORKERS=12 python scripts/opp_model/train_linear.py replays/opp-model/linear-170
 - **verified:** replay cost is about 50–60 CPU-s per game-side, against the 15 s assumed in ADR 0058. The full 9,619 take about 145 CPU-hours.
 - **verified:** pass-1 workers at 4 GB died partway through. 744 of the first 2,064 game-sides were saved (shards 6, 7, 8, 9, 11, 12).
 - **unverified:** the cause, OOM or Rust panic. Pass 2's supervisor log lines will tell.
-- **unverified:** `hit=True` in 73 of 73 smoke-test positions suggests `ag._boards()` is not a uniform draw from the belief. Check this before trusting the "uniform" baseline in the stage-1 gate.
+- **resolved:** `hit=True` in 73 of 73 smoke-test positions was a gen.py bug (`hit` compared k boards against k + 1), not a sampling problem. The field is unused in training and evaluation. Fixed in commit 4b4489f for later runs.
 
 ## Cleanup
 

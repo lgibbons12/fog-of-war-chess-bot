@@ -49,7 +49,7 @@ The first pass (started 12:44 EST) went wrong in three ways:
 - **verified:** container logs show throughput of 75 of 172 games after 3,725 s, and 50 of 172 after 3,018 s, per worker.
 - **verified:** a smoke test of the fixed pipeline on Azure (4 game-sides, 1 shard, 16 GB) took 5.5 minutes, produced 2 chunks, and its resource group was deleted.
 - **unverified:** whether OOM or Rust panics killed the workers. The supervisor's restart lines (`worker s<sub> exit <code> on game <n>`) and the `.bad` files will tell: exit code -9 means OOM, anything else a crash.
-- **unverified, but important for ADR 0058:** the "uniform" lineup draws may not be uniform. In the pass-1 smoke test, 73 of 73 positions had `hit=True`, meaning the true board was among the ~32 boards drawn, even at |P| ≈ 61k. If `ag._boards()` is not a uniform draw, the negatives and the "uniform baseline" numbers are biased. This needs a check before the stage-1 gate is trusted.
+- **resolved, not a sampling problem:** `hit=True` in all smoke-test positions was a gen.py bug: `hit` compared the truncated `cands` (k boards) against `drawn` (k + 1), so it was always True. The field is unused in training and evaluation, and the uniform baseline comes from the 4,000-board `wide` samples. Fixed on this branch (commit 4b4489f) for later runs; passes 1 and 2 carry the always-True value. The original note, kept for the record: the "uniform" lineup draws may not be uniform. In the pass-1 smoke test, 73 of 73 positions had `hit=True`, meaning the true board was among the ~32 boards drawn, even at |P| ≈ 61k. If `ag._boards()` is not a uniform draw, the negatives and the "uniform baseline" numbers are biased. This needs a check before the stage-1 gate is trusted.
 
 ## Consequences
 
@@ -58,5 +58,4 @@ The first pass (started 12:44 EST) went wrong in three ways:
 - **Training:** linear training on the full set waits for pass 2 and the collector. A trial run on the 744 saved game-sides checks the trainer end to end.
 - **Follow-ups:**
   - Gap pass for the old shards.
-  - Check `_boards()` uniformity.
   - Port the gen.py fix to `opp-model-dec8` if that branch is kept as the main line.
