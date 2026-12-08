@@ -18,7 +18,11 @@ the quiz replays the real game for AGENT on our side:
   ``hang``: the most material the opponent can win with one capture, counting a
   recapture by us (pawn 1, knight/bishop 3, rook 5, queen 9; ``hang >= 3`` means a
   piece or more left for nothing);
-  ``queen``: our queen can be taken for profit.
+  ``queen``: our queen can be taken for profit;
+  ``king2`` ("loses next turn"): the king isn't capturable right away, but the opponent
+  has a reply after which every move of ours leaves the king capturable (a forced king
+  capture). v7's first arena losses were decided by such moves, which ``king`` and
+  ``hang`` both pass (``docs/results/2026-12-07-v7-first-losses/``).
 
 Scores printed at the end:
 
@@ -29,6 +33,11 @@ Scores printed at the end:
 - **Earlier moves made worse**: the agent's different move leaves the king capturable
   or hangs at least 3 more than the real move did.
 - **Losses with an escape**: losing move avoided, or a bad earlier move fixed.
+- **Lost-next-turn moves fixed**: earlier moves in the window with ``king2``, where the
+  agent's move has neither ``king`` nor ``king2``. **Made lost-next-turn**: the agent's
+  different move has ``king2`` (or ``king``) where the real move had neither.
+- **Losses with a real escape**: the final move avoided with no ``king2`` either, or a
+  ``king2`` earlier move fixed.
 
 Limits (read before trusting a number): after the agent diverges we still feed the
 real game, because the opponent's reply to a different move is unknown. So "fixed"
@@ -83,15 +92,43 @@ def load_games(paths: list[str], include_ids: set[str] | None = None) -> list[di
     return games
 
 
+def forced_king_capture(board: FowBoard, us: chess.Color) -> bool:
+    """Opponent to move on ``board``: is there a reply after which every move of ours leaves our king capturable?
+
+    A reply that leaves the opponent's own king capturable doesn't count (we would just
+    take it). We having no move at all counts as forced. ``board`` is restored.
+    """
+    them = not us
+    for reply in fow_moves(board):
+        board.push(reply)
+        try:
+            own = board.king(them)
+            if own is not None and board.is_attacked_by(us, own):
+                continue
+            escaped = False
+            for ours in fow_moves(board):
+                board.push(ours)
+                king = board.king(us)
+                escaped = king is not None and not board.is_attacked_by(them, king)
+                board.pop()
+                if escaped:
+                    break
+            if not escaped:
+                return True
+        finally:
+            board.pop()
+    return False
+
+
 def judge(board: FowBoard, move: chess.Move, us: chess.Color) -> dict:
-    """Score ``move`` on the true ``board`` (our turn): king capturable, material hung, queen hung.
+    """Score ``move`` on the true ``board`` (our turn): king capturable, lost next turn, material hung, queen hung.
 
     ``hang`` is the best single capture for the opponent after the move: victim value,
     minus the capturer's value when we can recapture on that square; never below 0.
     Pure: ``board`` is not changed.
     """
     if move not in fow_moves(board):
-        return {"legal": False, "king": True, "hang": 99, "queen": False}
+        return {"legal": False, "king": True, "king2": True, "hang": 99, "queen": False}
     after = board.copy(stack=False)
     after.push(move)
     king = after.king(us)
@@ -111,7 +148,8 @@ def judge(board: FowBoard, move: chess.Move, us: chess.Color) -> dict:
         best = max(best, gain)
         if victim.piece_type == chess.QUEEN and gain > 0:
             queen = True
-    return {"legal": True, "king": king_capturable, "hang": best, "queen": queen}
+    king2 = king_capturable or forced_king_capture(after, us)
+    return {"legal": True, "king": king_capturable, "king2": king2, "hang": best, "queen": queen}
 
 
 def quiz_game(task: tuple) -> dict:
@@ -166,14 +204,23 @@ def quiz_game(task: tuple) -> dict:
 
 def classify(row: dict) -> dict:
     """Per-loss verdicts from the quiz entries (see module docstring for definitions)."""
-    out = {"final_avoided": False, "final_same": None, "bad_earlier": 0, "fixed_earlier": 0,
-           "worse_earlier": 0, "diverged_earlier": 0}
+    out = {"final_avoided": False, "final_avoided2": False, "final_same": None, "bad_earlier": 0,
+           "fixed_earlier": 0, "worse_earlier": 0, "diverged_earlier": 0,
+           "king2_earlier": 0, "king2_fixed": 0, "king2_made": 0}
     for entry in row["quiz"]:
         real, alt = entry["real_judge"], entry.get("agent_judge")
         if entry["ply"] == row["final_ply"]:
             out["final_same"] = entry["same"]
             out["final_avoided"] = alt is not None and alt["legal"] and not alt["king"]
+            out["final_avoided2"] = out["final_avoided"] and not alt.get("king2", True)
             continue
+        lost2 = real.get("king2", False) and not real["king"]
+        out["king2_earlier"] += lost2
+        if alt is not None:
+            if lost2 and not alt["king"] and not alt.get("king2", True):
+                out["king2_fixed"] += 1
+            if not real.get("king2", False) and not real["king"] and (alt["king"] or alt.get("king2", False)):
+                out["king2_made"] += 1
         bad = real["hang"] >= 3
         out["bad_earlier"] += bad
         if alt is None:
@@ -184,6 +231,7 @@ def classify(row: dict) -> dict:
         if alt["king"] or alt["hang"] >= real["hang"] + 3:
             out["worse_earlier"] += 1
     out["escape"] = out["final_avoided"] or out["fixed_earlier"] > 0
+    out["escape2"] = out["final_avoided2"] or out["king2_fixed"] > 0
     return out
 
 
@@ -200,6 +248,12 @@ def score_block(agent: str, seed: int, window: int, rows: list[dict]) -> str:
     worse = sum(v["worse_earlier"] for v in verdicts)
     earlier = sum(len(r["quiz"]) - 1 for r in rows if not r["error"] and r["quiz"])
     escape = sum(v["escape"] for v in verdicts)
+    final2 = sum(v["final_avoided2"] for v in verdicts)
+    k2 = sum(v["king2_earlier"] for v in verdicts)
+    k2_fixed = sum(v["king2_fixed"] for v in verdicts)
+    k2_made = sum(v["king2_made"] for v in verdicts)
+    k2_games = sum(1 for v in verdicts if v["king2_earlier"])
+    escape2 = sum(v["escape2"] for v in verdicts)
     thinks = [e["think"] for r in rows for e in r["quiz"]]
     lines = [
         f"Replay quiz: {agent} (seed {seed}, last {window} of our moves, {n} losses, {errors} errors)",
@@ -207,6 +261,9 @@ def score_block(agent: str, seed: int, window: int, rows: list[dict]) -> str:
         f"  Bad earlier moves fixed: {fixed}/{bad}  (earlier moves that hung 3+ points)",
         f"  Earlier moves changed:  {diverged}/{earlier}, made worse: {worse}",
         f"  Losses with an escape:  {escape}/{n}",
+        f"  Losing moves avoided, not lost next turn either: {final2}/{n}",
+        f"  Lost-next-turn moves fixed: {k2_fixed}/{k2}  (in {k2_games} losses); made lost-next-turn: {k2_made}",
+        f"  Losses with a real escape: {escape2}/{n}",
         f"  Think in quiz plies:    mean {sum(thinks) / max(len(thinks), 1):.2f} s, max {max(thinks, default=0):.2f} s",
     ]
     return "\n".join(lines)

@@ -34,6 +34,8 @@ Replays and large binaries do not go here (`replays/` is gitignored). Keep each 
 | [2026-12-07-replay-quiz](2026-12-07-replay-quiz/README.md) | Tooling | Replay quiz on real arena losses and SPRT early stopping (ADRs 0030, 0031) |
 | [2026-12-07-deeper-search](2026-12-07-deeper-search/README.md) | Hybrid | Alpha-beta search over guessed boards on two cores (`hybrid_deep`, `hybrid_all_deep`): ~13x positions/s, depth 4+ (ADR 0032) |
 | [2026-12-07-consolidation](2026-12-07-consolidation/README.md) | Summary | Plain-language overview of the bot line through arena v7 (`hybrid_all`), for the report (ADR 0036) |
-| [2026-12-07-v8-vs-v7](2026-12-07-v8-vs-v7/README.md) | Hybrid | v8 candidates (`deep_book`, `deep_hd_book`, `deep_hd_half_book`) vs v7 with SPRT, after the hidden-danger fixes (ADR 0037) |
+| [2026-12-07-v8-vs-v7](2026-12-07-v8-vs-v7/README.md) | Hybrid | v8 candidates (`deep_book`, `deep_hd_book`, `deep_hd_half_book`) vs v7 with SPRT, after the hidden-danger fixes (ADR 0042) |
 | [2026-12-07-stockfish-belief](2026-12-07-stockfish-belief/README.md) | Stockfish | sf_all / sf_top8: Stockfish scores v7's candidates on sampled particle boards (ADR 0040) |
 | [2026-12-07-stockfish-leaf](2026-12-07-stockfish-leaf/README.md) | Hybrid | Stockfish `go depth 1` leaf values in the GT-CFR search (`hybrid_all_sf`) vs v7, interim |
+| [2026-12-07-v7-first-losses](2026-12-07-v7-first-losses/README.md) | Arena analysis | v7's first two losses (HYPOTHERMIA): decided a move before the king fell, attackers absent from every belief; the quiz and local opponents miss both |
+| [2026-12-08-local-testing](2026-12-08-local-testing/README.md) | Local testing | Oracle attacker (true-board, forced king captures) and the quiz's "loses next turn" score: v6 ≈ v7 ≈ 0.33 vs the oracle, `hybrid_all_deep` 0.51, paired +0.175 [+0.067, +0.279] (ADR 0042) |

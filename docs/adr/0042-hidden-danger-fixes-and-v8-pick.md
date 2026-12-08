@@ -1,4 +1,4 @@
-# 0037. Fix two hidden-danger bugs; `hybrid_all_deep_book` is the leading v8 candidate
+# 0042. Fix two hidden-danger bugs; `hybrid_all_deep_book` is the leading v8 candidate
 
 - **Status:** Proposed
 - **Date:** 2026-12-08

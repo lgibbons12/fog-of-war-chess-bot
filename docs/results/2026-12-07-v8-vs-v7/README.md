@@ -1,6 +1,6 @@
 # v8 candidates vs v7 (`hybrid_all_diag`), Dec 7–8 2026
 
-Branch `v8-hdfix` (off `v8-candidates`), which also carries two hidden-danger fixes (ADR 0037).
+Branch `v8-hdfix` (off `v8-candidates`), which also carries two hidden-danger fixes (ADR 0042).
 Status: **partial**. Seed 1 runs were still going when this was written; see "Still running".
 
 ## Commands
@@ -55,4 +55,4 @@ Seed 1, up to 40 pairs each with SPRT, same three candidates. At the time of wri
 - `seed0-partial/`: the two stopped `hd` runs (progress lines, rows rebuilt from replays, score).
 - `score_replays.py`: scores a folder of harness replays (complete pairs only, Wilson CI).
 
-Used by: ADR 0037.
+Used by: ADR 0042 (numbered 0037 on v8-hdfix; renumbered because 0037 is taken on lgibbons/local-testing).

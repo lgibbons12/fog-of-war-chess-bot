@@ -10,7 +10,7 @@ import traceback
 import chess
 
 from bot.agent import NoLegalMoves
-from bot.agents import REGISTRY
+from harness.agents import lookup  # bot agents (live registry) plus harness-only opponents
 from referee import FowBoard, fow_moves, make_frame, observation, outcome, position_key
 
 BASE_SECONDS = 180.0
@@ -87,7 +87,7 @@ def play_game(white: str, black: str, seed_white: int, seed_black: int,
     agents = []
     for index, (name, seed) in enumerate([(white, seed_white), (black, seed_black)]):
         try:
-            agents.append(REGISTRY[name](index == 0, BASE_SECONDS, INCREMENT_SECONDS, seed,
+            agents.append(lookup(name)(index == 0, BASE_SECONDS, INCREMENT_SECONDS, seed,
                                          strict=strict))
         except Exception:
             if strict:
@@ -109,6 +109,10 @@ def play_game(white: str, black: str, seed_white: int, seed_black: int,
                     raise
                 return loss(index, "Bot exited", traceback.format_exc())
         index = 0 if board.turn else 1
+        # Harness-only opponents (harness/oracle_agent.py) may look at the true board;
+        # submittable agents in bot/ have no such hook.
+        if hasattr(agents[index], "see_true_board"):
+            agents[index].see_true_board(board.copy(stack=False))
         started = time.perf_counter()
         try:
             uci = agents[index].choose_move(clocks[index]).uci()

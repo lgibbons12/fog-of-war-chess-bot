@@ -1,0 +1,12 @@
+hybrid_rerank_refill vs oracle_attacker: 30 pairs per seed, seeds [0]
+  seed 0: 0.300  [0.199, 0.425]  W/D/L 15/6/39
+W/D/L (A): 15/6/39  (60 games)
+Score (A): 0.300  95% CI [0.199, 0.425]
+  A as white: 0.333  [0.192, 0.512]  n=30
+  A as black: 0.267  [0.142, 0.444]  n=30
+Reasons:
+     54  King capturable
+      6  Threefold repetition
+Mean plies: 107.2
+Think (A): mean 1520.106 ms/move, max 2443.789 ms
+Throughput: 0.07 games/s (901.2 s, 6 workers)
