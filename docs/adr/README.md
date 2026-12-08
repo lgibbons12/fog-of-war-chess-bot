@@ -78,4 +78,6 @@ Numbering note (Dec 7): PR 3 (Misty) uses 0025 to 0027, so our second 0025 becam
 | [0057](0057-no-engine-fixes-msf-cd-bc.md) | No-engine fixes for every `msf_*` agent (Stockfish restart, capture-aware fallback); define `msf_cd_bc` | Proposed | Misty line | Claude Code (asked for by AJ) |
 | [0060](0060-upload-msf-cd-bc-arena-v12.md) | Upload `msf_cd_bc` as arena v12 | Accepted | arena uploads | AJ (upload), Claude Code (record) |
 
-Numbering note (Dec 8): 0056 (overnight variants) is reserved but not written yet; 0058–0059 (opponent model) are on `claude/project-thread-03xwzp`. The arena upload history, one section per version, is [`docs/uploads.md`](../uploads.md).
+| [0056](0056-msf-cd-overnight-variants.md) | Four one-change `msf_cd` variants from the v11 arena losses: deepen, fog, cap1m, hedge | Proposed | Misty line | Claude Code (overnight run asked for by AJ) |
+
+Numbering note (Dec 8): 0058–0059 (opponent model) are on `claude/project-thread-03xwzp`. The arena upload history, one section per version, is [`docs/uploads.md`](../uploads.md).

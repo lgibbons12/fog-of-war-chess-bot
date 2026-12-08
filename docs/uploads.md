@@ -26,7 +26,7 @@ One section per arena version, for the final report: what we uploaded, what chan
 | v11 | `msf_cd` | first game Dec 8 08:17 | 30-0-12 (0.714) | 0053, [0055](adr/0055-msf-cd-book-king-check.md); no upload ADR |
 | v12 | `msf_cd_bc` | uploaded Dec 8 ~19:30 | in progress | [0057](adr/0057-no-engine-fixes-msf-cd-bc.md), [0060](adr/0060-upload-msf-cd-bc-arena-v12.md) |
 
-Arena Elo is unknown for every version. Coordinator notes give v11 about 1282, but that was not checked against a saved record.
+Arena Elo is unknown for every version except v11: 1282, from the leaderboard rating field at about 19:20 UTC Dec 8 (checked by the coordinator session).
 
 ## v1 — `particle_ev100` (Nov 29)
 

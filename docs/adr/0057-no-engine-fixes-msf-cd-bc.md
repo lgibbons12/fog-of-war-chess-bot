@@ -9,7 +9,7 @@
 ## Context
 
 - Arena v11 (`msf_cd`) lost game `pv4hte4u` to duck (2067) without Stockfish running. It thought for under a second per move and gave its queen away on move 3 (Qxd7 into Bxd7). When the engine was missing, `MistySfAgent` scored moves by plain material. So it saw a capture as a gain even when the piece could be taken straight back. **Verified** (v11 replay). Why Stockfish failed to start is **unknown**: the private v11 logs have not been read.
-- Overnight wave 1 (Azure, 40 games each vs `msf_cd`; ADR 0056, not yet written) had two variants above 0.5:
+- Overnight wave 1 (Azure, 40 games each vs `msf_cd`; ADR [0056](0056-msf-cd-overnight-variants.md)) had two variants above 0.5:
   - `msf_cd_cap1m`: 1M belief cap instead of 200k, about 0.575. The 200k cap dropped the true board in arena game `fm9b4pkb`.
   - `msf_cd_book`: the book king check on up to 2000 boards, about 0.562 (ADR 0055).
 
