@@ -124,7 +124,7 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     "sf_all": partial(StockfishAgent, sf_top_k=None, misty_share=0.3, sf_nodes=300),
     # sf_all rebuilt on the live arena v7 (top-up recovery), and the same plus the v8 opening book
     # (bot/opening_book.py; no hidden-danger penalty, no deep search). Dec 8, experimental.
-    # Dec 8 update: spend the spare clock (up to 4.5 s a move, up to 32 boards) and penalize possible
+    # Dec 8 update: spend the spare clock (up to 4 s a move, 5 s after a rebuild, up to 32 boards) and penalize possible
     # hidden checkers (1.0 x king-loss probability over all particles + 0.05 per exposed hidden square).
     # Also from the v7 arena review: Q/R moves use 0.5 mean + 0.5 worst, and a hidden-check override
     # (if a hidden piece could be checking us, play the best fully king-safe move unless the best
