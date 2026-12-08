@@ -81,7 +81,12 @@ def main() -> None:
     requirements = os.path.join(WORK, "requirements.txt")
     pip = [sys.executable, "-m", "pip", "install", "-q", "--disable-pip-version-check", "--root-user-action=ignore"]
     subprocess.run(pip + (["-r", requirements] if os.path.exists(requirements) else ["chess==1.11.2"]), check=True)
+    if any(os.environ[k].startswith(("obscuro", "misty_sf", "msf_")) for k in ("FOW_A", "FOW_B")):
+        subprocess.run(pip + ["numpy==2.3.5"], check=True)  # preinstalled on the arena; vendored Misty may use it
     fetch_stockfish()
+    fetch = os.path.join(WORK, "scripts", "fetch_stockfish.py")
+    if os.path.exists(fetch):  # Stockfish agents need the (gitignored) engine binary
+        subprocess.run([sys.executable, fetch], check=True)
     os.chdir(WORK)
     sys.path.insert(0, WORK)
     # PYTHONPATH named WORK before it existed, so Python cached "nothing here" for it.
@@ -97,11 +102,12 @@ def main() -> None:
     agent_a, agent_b = os.environ["FOW_A"], os.environ["FOW_B"]
     seed, lo, hi = int(os.environ["FOW_SEED"]), int(os.environ["FOW_LO"]), int(os.environ["FOW_HI"])
     workers, max_plies = int(os.environ["FOW_WORKERS"]), int(os.environ["FOW_MAX_PLIES"])
+    strict = os.environ.get("FOW_STRICT", "1") != "0"
     tasks = []
     for pair in range(lo, hi):
         seed_a, seed_b = pair_seeds(seed, pair)
         for a_color in ("white", "black"):
-            tasks.append((agent_a, agent_b, pair, a_color, seed_a, seed_b, max_plies, None, True))
+            tasks.append((agent_a, agent_b, pair, a_color, seed_a, seed_b, max_plies, None, strict))
     lines = []
     play_started = time.time()
     def consume(results) -> None:
