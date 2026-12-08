@@ -97,8 +97,24 @@ class MistySfAgent(Agent):
                  deepen_max_nodes: int = 32000, fog_check: float = 0.0, fog_top: int = 8,
                  fog_boards: int = 24, hedge: int = 0, hedge_below: int = 64,
                  prior_beta: float = 0.0, prior_pool: int = 4, veto_boards: int = 0,
-                 tilt: float = 0.0):
+                 tilt: float = 0.0, om: bool = False, om_top: int = 64, om_pool: int = 1000,
+                 om_budget: float = 0.5):
         super().__init__(side, base, increment, seed, strict)
+        # om (ADR 0058, stage 1): a linear opponent-position model, trained on arena replays, scores
+        # EVERY board in P in Rust (time-boxed at om_budget s); the om_top best of its top om_pool are
+        # scored by Stockfish and the rest of the sf_boards come uniformly from P (safety margin).
+        # King checks (wide_veto, book) stay uniform.
+        self.om_top, self.om_pool, self.om_budget = om_top, om_pool, om_budget
+        self._om_w = None
+        self._om_mem = None
+        if om:
+            from bot import opp_model
+            model = opp_model.OppModel.load()
+            if model is None:
+                print("misty_sf: opp model missing; uniform boards", file=sys.stderr, flush=True)
+            else:
+                self._om_w = model.w
+                self._om_mem = opp_model.SquareMemory()
         # tilt > 0 (ADR 0056): like prior_beta, but the weight is exp(tilt x threat), threat = attacks
         # by hidden enemy pieces on our king's zone + 0.5 x on our pieces (uniform P underrates threats).
         self.tilt = tilt
@@ -200,6 +216,8 @@ class MistySfAgent(Agent):
 
     def observe(self, obs: str) -> None:
         super().observe(obs)
+        if self._om_mem is not None:
+            self._om_mem.update(obs, self.ply)
         if self.ply > 0 and not self.failed:
             after_own = ((self.ply - 1) % 2 == 0) == self.side
             t0 = time.perf_counter()
@@ -614,7 +632,9 @@ class MistySfAgent(Agent):
     def _scored_move(self, moves: list[chess.Move], deadline: float, size: int) -> chess.Move | None:
         if len(moves) == 1:
             return moves[0]
-        if self.tilt > 0.0 or (self.prior_beta > 0.0 and self._place is not None):
+        if self._om_w is not None:
+            boards = self._om_boards(self.sf_boards, deadline)
+        elif self.tilt > 0.0 or (self.prior_beta > 0.0 and self._place is not None):
             boards = self._prior_boards(self.sf_boards)
         else:
             boards = self._boards(self.sf_boards)
@@ -824,6 +844,39 @@ class MistySfAgent(Agent):
         keyed.sort(key=lambda kb: kb[0], reverse=True)
         self.stats["prior"] = (round(self.prior_beta, 2), self.tilt)
         return [b for _, b in keyed[:n]]
+
+    def _om_boards(self, n: int, deadline: float | None = None) -> list[chess.Board]:
+        """``n`` boards for Stockfish: the ``om_top`` boards of P the opponent model rates most likely
+        (every board of P scored in Rust, unless the ``om_budget`` time box runs out first), then
+        uniform draws from P for the rest, without duplicates. Plain uniform when P has at most
+        ``n`` boards or the scan fails. The scan gets at most ``om_budget`` s and 15% of the time left
+        before ``deadline``; a cut-short scan covers a spread-out part of P. Deterministic given
+        ``sample_rng`` unless the time box cuts the scan."""
+        size = self.enum.size
+        if size <= n:
+            return self._boards(n)
+        try:
+            from bot.opp_model import move_table
+            t0 = time.perf_counter()
+            table = move_table(self._om_w, self.tracker.current, self._om_mem, self.side, self.ply)
+            box = self.om_budget
+            if deadline is not None:
+                box = min(box, max(0.02, 0.15 * (deadline - time.perf_counter())))
+            idx, _, scanned = self.enum._pstate.score_top_k(table, min(self.om_pool, size), box)
+            fens = list(self.enum._pstate.get_by_index(list(idx[:self.om_top])))
+            self.stats["om"] = (len(fens), scanned, round(time.perf_counter() - t0, 3))
+        except Exception as error:
+            print(f"misty_sf: opp model scan failed ({error!r}); uniform boards", file=sys.stderr, flush=True)
+            return self._boards(n)
+        seen = set(fens)
+        for fen in self.enum.sample_root_fens(n=n, rng=self.sample_rng):
+            if len(fens) >= n:
+                break
+            if fen not in seen:
+                seen.add(fen)
+                fens.append(fen)
+        boards = [chess.Board(f) for f in fens]
+        return [b for b in boards if b.turn == self.side]
 
     def _hedge_boards(self, boards: list[chess.Board]) -> list[chess.Board]:
         """For each board, up to ``hedge`` copies where one hidden enemy piece (not the king)

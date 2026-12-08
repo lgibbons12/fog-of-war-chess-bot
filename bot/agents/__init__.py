@@ -241,6 +241,11 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     "msf_cd_bc": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
                          spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,
                          book_king_boards=2000, p_max_size=1_000_000),
+    # msf_cd_bc + learned opponent-position model, stage 1 (ADR 0058): 64 of the 96 Stockfish boards are
+    # the boards the linear model (trained on arena replays) rates most likely after scanning all of P.
+    "msf_om1": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
+                       spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,
+                       book_king_boards=2000, p_max_size=1_000_000, om=True),
     # tilt: draw scored boards with weight exp(tilt x hidden threat to our king zone / pieces).
     "msf_cd_tilt05": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
                              spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True, tilt=0.5),
