@@ -197,6 +197,18 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     # (h) the round-robin's best singles together: king safety, clock, deeper evals (+ mate fix).
     "msf_kcd": partial(MistySfAgent, tiebreak=True, convert=True, king_first=True, sf_boards=96,
                        sf_nodes=500, spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True),
+    # msf_kcd follow-ups (Dec 8, after heavy / repair / mate-only were dropped):
+    # bigger clock: budget (remaining - 10) / 25 + 1.6 s, cap 6.5 s (about 4 to 6 s a move early),
+    # all of it spent, up to 160 boards x 700 nodes.
+    "msf_kcd_clock2": partial(MistySfAgent, tiebreak=True, convert=True, king_first=True, sf_boards=160,
+                              sf_nodes=700, spend=1.0, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,
+                              moves_to_go=25.0, max_move_s=6.5),
+    # clock + deep without king-first: does king-first still help once the clock is spent?
+    "msf_cd": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500, spend=0.9,
+                      worst_frac=1 / 32, max_nodes=4000, wide_veto=True),
+    # boards vs nodes at kcd's time: twice the boards (192) at half the nodes (250).
+    "msf_kcd_wide": partial(MistySfAgent, tiebreak=True, convert=True, king_first=True, sf_boards=192,
+                            sf_nodes=250, spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True),
     # (g) everything above together.
     "msf_all": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
                        spend=0.9, worst_frac=1 / 32, king_first=True, heavy_w_mean=0.5,

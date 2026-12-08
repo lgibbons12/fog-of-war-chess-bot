@@ -90,7 +90,7 @@ class MistySfAgent(Agent):
                  king_first: bool = False, king_slack: float = 0.02, king_override: float = 0.25,
                  heavy_w_mean: float | None = None, tiebreak: bool = False,
                  rep_penalty: float = 0.02, worst_frac: float | None = None, convert: bool = False,
-                 repair_target: int = 0, wide_veto: bool = False):
+                 repair_target: int = 0, wide_veto: bool = False, moves_to_go: float = 35.0):
         super().__init__(side, base, increment, seed, strict)
         if str(_VENDOR) not in sys.path:
             sys.path.insert(0, str(_VENDOR))
@@ -114,6 +114,7 @@ class MistySfAgent(Agent):
         self.convert = convert
         self.repair_target = repair_target
         self.wide_veto = wide_veto
+        self.moves_to_go = moves_to_go
         self._raw = 0.0
         self._prev_view: str | None = None
         self._observe_seconds = 0.0
@@ -286,7 +287,7 @@ class MistySfAgent(Agent):
     def _budget(self, remaining: float) -> float:
         if remaining < LOW_CLOCK:
             return max(0.05, remaining / 60.0)
-        return max(0.2, min(self.max_move_s, (remaining - 10.0) / 35.0 + 0.8 * self.increment))
+        return max(0.2, min(self.max_move_s, (remaining - 10.0) / self.moves_to_go + 0.8 * self.increment))
 
     # -- move choice ----------------------------------------------------------
     def _select(self, remaining: float) -> chess.Move:
