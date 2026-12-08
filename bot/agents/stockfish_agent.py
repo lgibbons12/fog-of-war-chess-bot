@@ -65,6 +65,22 @@ IGNORED_STATUS = chess.STATUS_BAD_CASTLING_RIGHTS | chess.STATUS_INVALID_EP_SQUA
 PIECE_VALUES = {chess.PAWN: 1, chess.KNIGHT: 3, chess.BISHOP: 3, chess.ROOK: 5, chess.QUEEN: 9}
 
 
+def counts_ok(board: chess.Board) -> bool:
+    """True if each side's piece counts are possible in real chess: one king, at most 8 pawns,
+    at most 16 pieces, and no more promoted extras (queens beyond 1, rooks/bishops/knights beyond 2)
+    than missing pawns. Stockfish exits on a FEN that breaks these (e.g. "Too many pieces"),
+    and particle boards can break them, since fog-of-war promotions are not constrained."""
+    for color in (chess.WHITE, chess.BLACK):
+        pawns = len(board.pieces(chess.PAWN, color))
+        extras = (max(0, len(board.pieces(chess.QUEEN, color)) - 1)
+                  + sum(max(0, len(board.pieces(piece, color)) - 2)
+                        for piece in (chess.ROOK, chess.BISHOP, chess.KNIGHT)))
+        if (len(board.pieces(chess.KING, color)) != 1 or pawns > 8 or extras > 8 - pawns
+                or chess.popcount(board.occupied_co[color]) > 16):
+            return False
+    return True
+
+
 def material(board: chess.Board, side: chess.Color) -> int:
     """Material balance for ``side`` in pawns (P1 N3 B3 R5 Q9)."""
     return sum(value * (len(board.pieces(piece, side)) - len(board.pieces(piece, not side)))
@@ -225,8 +241,8 @@ class StockfishAgent(HybridMistyAgent):
             return 0.0
         if after.king(after.turn) is None:
             return 1.0
-        if after.status() & ~IGNORED_STATUS:
-            # Not a position Stockfish is built for (e.g. three checkers): material instead.
+        if (after.status() & ~IGNORED_STATUS) or not counts_ok(after):
+            # Not a position Stockfish accepts (impossible piece counts, three checkers): material instead.
             self.sf_fallbacks += 1
             return win_probability(100.0 * material(after, self.side))
         fen = after.fen()

@@ -89,6 +89,17 @@ class TestValue(unittest.TestCase):
         self.assertEqual(agent.sf_fallbacks, 1)
 
 
+    def test_impossible_piece_counts_use_material(self):
+        """Stockfish 19 exits on 'too many pieces' FENs, so they never reach it."""
+        agent = make_agent()
+        agent.engine = FakeEngine()
+        board = FowBoard("4k3/8/8/8/8/8/PPPPPPPP/QQQQKQQ1 w - - 0 1")  # 8 pawns and 6 queens
+        value = agent._value(board, chess.Move.from_uci("g1h1"), {})
+        self.assertEqual(agent.engine.calls, 0)
+        self.assertAlmostEqual(value, win_probability(100.0 * (8 + 54)))
+        self.assertTrue(stockfish_agent.counts_ok(FowBoard()))
+
+
 class TestPick(unittest.TestCase):
     def test_mean_and_worst_combination(self):
         """Move A is great on one board and loses the king on the other; B is solid on both."""
