@@ -99,7 +99,7 @@ class MistySfAgent(Agent):
                  prior_beta: float = 0.0, prior_pool: int = 4, veto_boards: int = 0,
                  tilt: float = 0.0, om: bool = False, om_top: int = 64, om_pool: int = 1000,
                  om_budget: float = 0.5, om_model: int = 0, om_temp: float = 1.0,
-                 om_king: int = 0, veto_soft: float = 0.0):
+                 om_king: int = 0, veto_soft: float = 0.0, om_nn: bool = False):
         super().__init__(side, base, increment, seed, strict)
         # om (ADR 0058, stage 1): a linear opponent-position model, trained on arena replays, scores
         # EVERY board in P in Rust (time-boxed at om_budget s); the om_top best of its top om_pool are
@@ -114,6 +114,14 @@ class MistySfAgent(Agent):
         # on the om_king boards the opponent model rates most likely, on top of their uniform boards,
         # so the boards where a hidden piece is near our king are covered more often.
         self.om_king = om_king
+        # om_nn (ADR 0063): a small neural net (bot/opp_nn.py, NumPy) reorders the linear model's top
+        # om_pool boards before the om_top best are taken. Off if the weights are missing.
+        self._om_nn = None
+        if om and om_nn:
+            from bot.opp_nn import OppNN
+            self._om_nn = OppNN.load()
+            if self._om_nn is None:
+                print("misty_sf: om_nn weights missing; linear order", file=sys.stderr, flush=True)
         # veto_soft > 0 (ADR 0062): wide_veto stops being a hard filter. Each move's key is scaled by
         # (1 - veto_soft x share of the wide boards where it leaves our king capturable) and the best
         # scaled key wins. The hard filter chose Rb2 (2nr57fh8) and Bf5 (cnbwa9qa) into VISIBLE pawns
@@ -886,8 +894,15 @@ class MistySfAgent(Agent):
             picked: list[int] = []
             scanned = 0
             if self.om_top > 0:
-                idx, _, scanned = self.enum._pstate.score_top_k(table, min(self.om_pool, size), box)
+                idx, lin, scanned = self.enum._pstate.score_top_k(table, min(self.om_pool, size), box)
                 picked = list(idx[:self.om_top])
+                if self._om_nn is not None and len(idx) > self.om_top:
+                    import numpy as np
+                    pool_boards = [chess.Board(f) for f in self.enum._pstate.get_by_index(list(idx))]
+                    s = self._om_nn.scores(pool_boards, np.asarray(lin, np.float32), self.tracker.current,
+                                           self._om_mem, self.side, self.ply, size)
+                    order = np.argsort(-s, kind="stable")[:self.om_top]
+                    picked = [idx[int(j)] for j in order]
             if self.om_model > 0:
                 taken = set(picked)
                 k = min(size, self.om_model + len(picked))
