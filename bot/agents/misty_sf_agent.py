@@ -96,8 +96,12 @@ class MistySfAgent(Agent):
                  book_king_boards: int = 0, deepen: bool = False, deepen_top: int = 6,
                  deepen_max_nodes: int = 32000, fog_check: float = 0.0, fog_top: int = 8,
                  fog_boards: int = 24, hedge: int = 0, hedge_below: int = 64,
-                 prior_beta: float = 0.0, prior_pool: int = 4, veto_boards: int = 0):
+                 prior_beta: float = 0.0, prior_pool: int = 4, veto_boards: int = 0,
+                 tilt: float = 0.0):
         super().__init__(side, base, increment, seed, strict)
+        # tilt > 0 (ADR 0056): like prior_beta, but the weight is exp(tilt x threat), threat = attacks
+        # by hidden enemy pieces on our king's zone + 0.5 x on our pieces (uniform P underrates threats).
+        self.tilt = tilt
         # veto_boards > 512 (ADR 0056): wide_veto's king check gets a second pass on this many boards.
         self.veto_boards = veto_boards
         # prior_beta > 0 (ADR 0056): draw prior_pool x sf_boards boards uniformly from P, then keep
@@ -156,6 +160,7 @@ class MistySfAgent(Agent):
         self.stats: dict = {}
         self.counts = {"book": 0, "known": 0, "scored": 0, "fallback": 0, "king": 0}
         self.engine = None
+        self._engine_retry_ply = 0
         self._engine_ready = None
         self._engine_thread: threading.Thread | None = threading.Thread(target=self._start_engine,
                                                                         daemon=True)
@@ -373,6 +378,15 @@ class MistySfAgent(Agent):
             if not self._engine_thread.is_alive():
                 self.engine = self._engine_ready
                 self._engine_thread = None
+        elif self.engine is None and self.ply >= self._engine_retry_ply:
+            # No engine (failed to start or died): try again in the background every 6 plies
+            # (arena game pv4hte4u, v11, was played without Stockfish from the first move).
+            import bot.agents.stockfish_agent as sfa
+            sfa._ENGINE_FAILED = False
+            self._engine_retry_ply = self.ply + 6
+            self._engine_thread = threading.Thread(target=self._start_engine, daemon=True)
+            self._engine_thread.start()
+            print(f"misty_sf: no engine at ply {self.ply}; restarting it", file=sys.stderr, flush=True)
         view = self.tracker.current
         self.stats = {}
         move, how = None, ""
@@ -563,7 +577,7 @@ class MistySfAgent(Agent):
                 self._raw = 300.0
                 return 0.6
         if self.engine is None or not stockfish_ok(after):
-            self._raw = 100.0 * material(after, self.side)
+            self._raw = 100.0 * (material(after, self.side) - self._best_capture(after))
             return win_probability(self._raw)
         fen = after.fen()
         if fen not in cache:
@@ -575,6 +589,23 @@ class MistySfAgent(Agent):
                 return win_probability(self._raw)
         self._raw = cache[fen]
         return win_probability(self._raw)
+
+    @staticmethod
+    def _best_capture(after: chess.Board) -> float:
+        """No-engine fallback (ADR 0057): the most material the side to move in ``after`` (the
+        enemy) wins with one capture, counting the capturer as lost when the square is defended.
+        Replaces plain material, which let v11 play Qxd7 into Bxd7 when Stockfish was missing."""
+        best = 0.0
+        mover = after.turn
+        for move in after.generate_pseudo_legal_captures():
+            victim = after.piece_at(move.to_square)
+            if victim is None or victim.color == mover:
+                continue
+            gain = PIECE_VALUES[victim.piece_type] if victim.piece_type != chess.KING else 0
+            if after.is_attacked_by(not mover, move.to_square):
+                gain -= PIECE_VALUES[after.piece_type_at(move.from_square)]
+            best = max(best, gain)
+        return float(best)
 
     def _placement(self, board: chess.Board) -> str:
         """Our own pieces on ``board`` (the repetition key: we always see all of them)."""

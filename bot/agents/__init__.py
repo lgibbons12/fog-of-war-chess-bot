@@ -235,6 +235,12 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     # veto4k: wide_veto's king check also on 4096 boards (top 8 of the 512-board-safest moves).
     "msf_cd_veto4k": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
                              spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True, veto_boards=4096),
+    # Dec 8 morning candidate (ADRs 0055-0057): msf_cd + book king check on 2000 boards + 1M belief cap
+    # (the two wave-1 variants that scored above 0.5 vs msf_cd); every msf agent now also has the
+    # no-engine fixes (engine restart, capture-aware material fallback).
+    "msf_cd_bc": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
+                         spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,
+                         book_king_boards=2000, p_max_size=1_000_000),
     # tilt: draw scored boards with weight exp(tilt x hidden threat to our king zone / pieces).
     "msf_cd_tilt05": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
                              spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True, tilt=0.5),
