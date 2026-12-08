@@ -95,8 +95,26 @@ class MistySfAgent(Agent):
                  tm_ceiling: float = 12.0, tm_close: float = 0.03, sf_threads: int = 1,
                  book_king_boards: int = 0, deepen: bool = False, deepen_top: int = 6,
                  deepen_max_nodes: int = 32000, fog_check: float = 0.0, fog_top: int = 8,
-                 fog_boards: int = 24):
+                 fog_boards: int = 24, hedge: int = 0, hedge_below: int = 64,
+                 prior_beta: float = 0.0, prior_pool: int = 4, veto_boards: int = 0,
+                 tilt: float = 0.0):
         super().__init__(side, base, increment, seed, strict)
+        # tilt > 0 (ADR 0056): like prior_beta, but the weight is exp(tilt x threat), threat = attacks
+        # by hidden enemy pieces on our king's zone + 0.5 x on our pieces (uniform P underrates threats).
+        self.tilt = tilt
+        # veto_boards > 512 (ADR 0056): wide_veto's king check gets a second pass on this many boards.
+        self.veto_boards = veto_boards
+        # prior_beta > 0 (ADR 0056): draw prior_pool x sf_boards boards uniformly from P, then keep
+        # sf_boards of them with weight exp(beta x sum of log placement odds of hidden enemy
+        # pieces), placement odds from the public-arena table bot/data/rebuild_prior.json.
+        self.prior_beta, self.prior_pool = prior_beta, prior_pool
+        self._place = None
+        if prior_beta > 0.0:
+            self._place = self._load_placement()
+        # hedge > 0 (ADR 0056): once the belief cap has fired, a small belief may be wrong (the
+        # true board can be dropped by the cap); add ``hedge`` one-move-off copies of each sampled
+        # board when fewer than ``hedge_below`` boards remain.
+        self.hedge, self.hedge_below = hedge, hedge_below
         # Dec 8 overnight variants (ADR 0056): deepen = spend time left after every sampled
         # board is scored re-scoring the top ``deepen_top`` moves at doubled node counts;
         # fog_check = penalty weight for moves after which the enemy has a check our next
@@ -142,6 +160,7 @@ class MistySfAgent(Agent):
         self.stats: dict = {}
         self.counts = {"book": 0, "known": 0, "scored": 0, "fallback": 0, "king": 0}
         self.engine = None
+        self._engine_retry_ply = 0
         self._engine_ready = None
         self._engine_thread: threading.Thread | None = threading.Thread(target=self._start_engine,
                                                                         daemon=True)
@@ -359,6 +378,15 @@ class MistySfAgent(Agent):
             if not self._engine_thread.is_alive():
                 self.engine = self._engine_ready
                 self._engine_thread = None
+        elif self.engine is None and self.ply >= self._engine_retry_ply:
+            # No engine (failed to start or died): try again in the background every 6 plies
+            # (arena game pv4hte4u, v11, was played without Stockfish from the first move).
+            import bot.agents.stockfish_agent as sfa
+            sfa._ENGINE_FAILED = False
+            self._engine_retry_ply = self.ply + 6
+            self._engine_thread = threading.Thread(target=self._start_engine, daemon=True)
+            self._engine_thread.start()
+            print(f"misty_sf: no engine at ply {self.ply}; restarting it", file=sys.stderr, flush=True)
         view = self.tracker.current
         self.stats = {}
         move, how = None, ""
@@ -549,7 +577,7 @@ class MistySfAgent(Agent):
                 self._raw = 300.0
                 return 0.6
         if self.engine is None or not stockfish_ok(after):
-            self._raw = 100.0 * material(after, self.side)
+            self._raw = 100.0 * (material(after, self.side) - self._best_capture(after))
             return win_probability(self._raw)
         fen = after.fen()
         if fen not in cache:
@@ -562,6 +590,23 @@ class MistySfAgent(Agent):
         self._raw = cache[fen]
         return win_probability(self._raw)
 
+    @staticmethod
+    def _best_capture(after: chess.Board) -> float:
+        """No-engine fallback (ADR 0057): the most material the side to move in ``after`` (the
+        enemy) wins with one capture, counting the capturer as lost when the square is defended.
+        Replaces plain material, which let v11 play Qxd7 into Bxd7 when Stockfish was missing."""
+        best = 0.0
+        mover = after.turn
+        for move in after.generate_pseudo_legal_captures():
+            victim = after.piece_at(move.to_square)
+            if victim is None or victim.color == mover:
+                continue
+            gain = PIECE_VALUES[victim.piece_type] if victim.piece_type != chess.KING else 0
+            if after.is_attacked_by(not mover, move.to_square):
+                gain -= PIECE_VALUES[after.piece_type_at(move.from_square)]
+            best = max(best, gain)
+        return float(best)
+
     def _placement(self, board: chess.Board) -> str:
         """Our own pieces on ``board`` (the repetition key: we always see all of them)."""
         return "".join(f"{sq}{board.piece_at(sq).symbol()}" for sq in chess.SquareSet(board.occupied_co[self.side]))
@@ -569,9 +614,16 @@ class MistySfAgent(Agent):
     def _scored_move(self, moves: list[chess.Move], deadline: float, size: int) -> chess.Move | None:
         if len(moves) == 1:
             return moves[0]
-        boards = self._boards(self.sf_boards)
+        if self.tilt > 0.0 or (self.prior_beta > 0.0 and self._place is not None):
+            boards = self._prior_boards(self.sf_boards)
+        else:
+            boards = self._boards(self.sf_boards)
         if not boards:
             return None
+        if (self.hedge and size < self.hedge_below
+                and getattr(self.enum, "downsample_count", 0) > 0):
+            boards = boards + self._hedge_boards(boards)
+            self.stats["hedge"] = len(boards)
         nodes = self.sf_nodes
         if len(boards) < 16:
             nodes = min(self.max_nodes, int(self.sf_nodes * 16 / len(boards)))
@@ -658,13 +710,28 @@ class MistySfAgent(Agent):
         else:
             best = max(pool, key=lambda m: keys[m]) if pool else None
         if self.wide_veto and best is not None and size > len(boards):
-            # Our king's safety checked on many more boards than were scored.
-            wide = self._boards(SAFETY_BOARDS)
+            # Our king's safety checked on many more boards than were scored (drawn with the same
+            # weighting as the scored boards when tilt / prior are on).
+            if self.tilt > 0.0 or (self.prior_beta > 0.0 and self._place is not None):
+                wide = self._prior_boards(SAFETY_BOARDS)
+            else:
+                wide = self._boards(SAFETY_BOARDS)
             king_risk = {m: self._risk(wide, m)[0] for m in pool}
             low = min(king_risk.values())
             if king_risk[best] > low:
                 safe = [m for m in pool if king_risk[m] == low]
                 best = max(safe, key=lambda m: (round(keys[m], 3), rawmean.get(m, 0.0)))
+            if self.veto_boards > SAFETY_BOARDS and size > SAFETY_BOARDS:
+                # Second, wider pass: the top 8 of the 512-board-safest moves on veto_boards boards
+                # (all of P when smaller); fewest king-capturable boards first, then the score.
+                safe = sorted((m for m in pool if king_risk[m] == low),
+                              key=lambda m: (round(keys[m], 3), rawmean.get(m, 0.0)), reverse=True)[:8]
+                wider = self._boards(self.veto_boards)
+                risk2 = {m: self._risk(wider, m)[0] for m in safe}
+                low2 = min(risk2.values())
+                best = max((m for m in safe if risk2[m] == low2),
+                           key=lambda m: (round(keys[m], 3), rawmean.get(m, 0.0)))
+                self.stats["veto2"] = (len(wider), low2)
         best_key = keys.get(best)
         self.last_keys, self.last_rawmean = keys, rawmean
         self.stats.update({"boards": len(rows), "nodes": nodes, "evals": len(cache),
@@ -699,6 +766,89 @@ class MistySfAgent(Agent):
             if done < len(boards):
                 break
         self.stats["deepen"] = (passes, nodes)
+
+    @staticmethod
+    def _load_placement() -> tuple[list[int], list[list[list[float]]]] | None:
+        """(edges, logodds[bucket][type][square]) from the rebuild-prior table, summed over the
+        starting type, add-0.5 smoothed, as log(p / (1/64)); squares from the owner's (White's) side."""
+        import json
+        import math
+        path = Path(__file__).resolve().parent.parent / "data" / "rebuild_prior.json"
+        try:
+            data = json.loads(path.read_text())
+        except OSError:
+            return None
+        table = []
+        for bucket in data["counts"]:
+            per_type = []
+            for t in range(6):
+                row = [sum(origin[t][sq] for origin in bucket) + 0.5 for sq in range(64)]
+                total = sum(row)
+                per_type.append([math.log(64.0 * x / total) for x in row])
+            table.append(per_type)
+        return list(data["edges"]), table
+
+    def _prior_boards(self, n: int) -> list[chess.Board]:
+        """Up to ``n`` boards, chosen from ``prior_pool x n`` uniform draws from P with weight
+        exp(beta x sum over hidden enemy pieces of the placement log-odds), without replacement
+        (Efraimidis-Spirakis keys from ``sample_rng``). With P no larger than n, returns P's sample."""
+        import bisect
+        import math
+        pool = self._boards(n * self.prior_pool)
+        if len(pool) <= n:
+            return pool
+        logodds = None
+        if self.prior_beta > 0.0 and self._place is not None:
+            edges, table = self._place
+            logodds = table[bisect.bisect_right(edges, self.ply)]
+        view = self.tracker.current
+        enemy = not self.side
+        keyed = []
+        for board in pool:
+            score = 0.0
+            king = board.king(self.side)
+            zone = (chess.BB_KING_ATTACKS[king] | chess.BB_SQUARES[king]) if king is not None else 0
+            ours = board.occupied_co[self.side]
+            for sq in chess.SquareSet(board.occupied_co[enemy]):
+                if view[sq] != "?":
+                    continue
+                if logodds is not None:
+                    own_sq = sq if enemy == chess.WHITE else chess.square_mirror(sq)
+                    score += self.prior_beta * logodds[board.piece_type_at(sq) - 1][own_sq]
+                if self.tilt > 0.0:
+                    att = int(board.attacks(sq))
+                    score += self.tilt * (chess.popcount(att & zone) + 0.5 * chess.popcount(att & ours))
+            w = math.exp(min(50.0, score))
+            u = self.sample_rng.random()
+            keyed.append((u ** (1.0 / w) if w > 0 else 0.0, board))
+        keyed.sort(key=lambda kb: kb[0], reverse=True)
+        self.stats["prior"] = (round(self.prior_beta, 2), self.tilt)
+        return [b for _, b in keyed[:n]]
+
+    def _hedge_boards(self, boards: list[chess.Board]) -> list[chess.Board]:
+        """For each board, up to ``hedge`` copies where one hidden enemy piece (not the king)
+        made a different quiet move to another hidden empty square: the boards the belief would
+        hold had the opponent's unseen move been different. Squares seen in our current view are
+        never changed, so every copy still matches the current observation."""
+        view = self.tracker.current
+        enemy = not self.side
+        out: list[chess.Board] = []
+        for board in boards:
+            probe = board.copy(stack=False)
+            probe.turn = enemy
+            options = [m for m in probe.generate_pseudo_legal_moves()
+                       if view[m.from_square] == "?" and view[m.to_square] == "?"
+                       and probe.piece_type_at(m.from_square) != chess.KING
+                       and probe.piece_at(m.to_square) is None and m.promotion is None]
+            self.sample_rng.shuffle(options)
+            for m in options[:self.hedge]:
+                copy = board.copy(stack=False)
+                piece = copy.piece_at(m.from_square)
+                copy.remove_piece_at(m.from_square)
+                copy.set_piece_at(m.to_square, piece)
+                copy.castling_rights = copy.clean_castling_rights()
+                out.append(copy)
+        return out
 
     def _fog_penalty(self, keys: dict, boards: list[chess.Board]) -> None:
         """Subtract ``fog_check`` x (fraction of boards on which, after our move, some enemy
