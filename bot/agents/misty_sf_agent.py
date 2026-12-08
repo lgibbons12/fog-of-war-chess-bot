@@ -52,6 +52,23 @@ PIECE_VALUES = {chess.PAWN: 1, chess.KNIGHT: 3, chess.BISHOP: 3, chess.ROOK: 5, 
                 chess.KING: 100}
 ENGINE_WAIT = 3.0
 LOW_CLOCK = 15.0
+REPAIR_POOL = 512
+
+
+START_COUNTS = {chess.QUEEN: 1, chess.ROOK: 2, chess.BISHOP: 2, chess.KNIGHT: 2}
+
+
+def stockfish_ok(board: chess.Board) -> bool:
+    """False for boards Stockfish 19 refuses ("Too many pieces"): more pieces than could
+    exist given each side's pawns (promotions need a missing pawn), or a bad status."""
+    if board.status() & ~IGNORED_STATUS:
+        return False
+    for color in chess.COLORS:
+        pawns = len(board.pieces(chess.PAWN, color))
+        extra = sum(max(0, len(board.pieces(t, color)) - n) for t, n in START_COUNTS.items())
+        if pawns + extra > 8 or chess.popcount(board.occupied_co[color]) > 16:
+            return False
+    return True
 
 
 class MistySfAgent(Agent):
@@ -77,6 +94,7 @@ class MistySfAgent(Agent):
         self.w_mean, self.book_hang = w_mean, book_hang
         self.known_search, self.max_move_s, self.diag = known_search, max_move_s, diag
         self.failed = False
+        self.repairs = 0
         self._prev_view: str | None = None
         self._observe_seconds = 0.0
         self._own_start = 16
@@ -118,14 +136,88 @@ class MistySfAgent(Agent):
             t0 = time.perf_counter()
             try:
                 ob = self._observation(obs, after_own)
-                if after_own:
-                    self.enum.update_own_move(self.last_move, ob)
-                else:
-                    self.enum.update_opp_move(ob)
+                prev = self.enum.sample_root_fens(n=REPAIR_POOL, rng=self.sample_rng)
+                try:
+                    if after_own:
+                        self.enum.update_own_move(self.last_move, ob)
+                    else:
+                        self.enum.update_opp_move(ob)
+                except RuntimeError:
+                    # P emptied: the true board was dropped by the |P| cap earlier (or a
+                    # translation slip). Rebuild P from repaired copies of the old sample.
+                    self._repair(prev, obs, after_own)
             except Exception:
                 self._fail("observe")
             self._observe_seconds += time.perf_counter() - t0
         self._prev_view = obs
+
+    def _repair(self, prev: list[str], view: str, after_own: bool) -> None:
+        """Reseed P with old-sample boards forced to agree with ``view``.
+
+        Each old board: our move is applied (after our ply), then every visible square is
+        set exactly as observed. Enemy pieces displaced from now-visible squares move to a
+        random hidden empty square (material is kept); a missing enemy king is put on one.
+        Approximate (no longer exact), but the game goes on with a sensible belief.
+        """
+        import fow_rust
+        from fow_chess.p_enum.fen import belief_fen
+        enemy = not self.side
+        hidden = [sq for sq, c in enumerate(view) if c == "?"]
+        fens: set[str] = set()
+        for fen in prev:
+            board = chess.Board(fen)
+            if after_own:
+                move = self.last_move
+                if board.is_pseudo_legal(move):
+                    board.push(move)
+                else:
+                    board.turn = enemy
+            else:
+                board.turn = self.side
+            displaced = []
+            for sq, c in enumerate(view):
+                if c == "?":
+                    continue
+                old = board.piece_at(sq)
+                if old is not None and old.color == enemy and (c == "-" or chess.Piece.from_symbol(c) != old):
+                    displaced.append(old)
+                new = None if c == "-" else chess.Piece.from_symbol(c)
+                if new is not None and new.color == enemy and new != old:
+                    # The seen piece came from a hidden square: take one such piece from there.
+                    for src in board.pieces(new.piece_type, enemy):
+                        if view[src] == "?":
+                            board.remove_piece_at(src)
+                            break
+                board.set_piece_at(sq, new)
+            for sq in chess.SQUARES:  # our own pieces are exactly the visible ones
+                piece = board.piece_at(sq)
+                if piece is not None and piece.color == self.side and view[sq] == "?":
+                    board.remove_piece_at(sq)
+            free = [sq for sq in hidden if board.piece_at(sq) is None]
+            self.sample_rng.shuffle(free)
+            if board.king(enemy) is None and not any(p.piece_type == chess.KING for p in displaced):
+                displaced.append(chess.Piece(chess.KING, enemy))
+            ok = True
+            for piece in sorted(displaced, key=lambda p: p.piece_type != chess.KING):
+                spots = [sq for sq in free if not (piece.piece_type == chess.PAWN
+                                                   and chess.square_rank(sq) in (0, 7))]
+                if not spots:
+                    ok = ok and piece.piece_type != chess.KING
+                    continue
+                board.set_piece_at(spots[0], piece)
+                free.remove(spots[0])
+            if not ok or board.king(enemy) is None or board.king(self.side) is None:
+                continue
+            board.castling_rights = board.clean_castling_rights()
+            board.ep_square = None
+            fens.add(belief_fen(board))
+        if not fens:
+            raise RuntimeError("repair produced no boards")
+        self.enum._pstate = fow_rust.PEnumState(sorted(fens))
+        if getattr(self.enum, "_bottomk", False) and self.enum.max_size is not None:
+            self.enum._pstate.set_bottomk_cap(self.enum.max_size)
+        self.repairs += 1
+        print(f"misty_sf: belief repaired at ply {self.ply} ({len(fens)} boards)", file=sys.stderr, flush=True)
 
     def _fail(self, where: str) -> None:
         print(f"misty_sf: belief failed in {where}; observation-only moves from now on",
@@ -196,7 +288,7 @@ class MistySfAgent(Agent):
                 return book_move, "book"
         if size == 1 and self.known_search and self.engine is not None and remaining > LOW_CLOCK:
             board = self._boards(1)
-            if board:
+            if board and stockfish_ok(board[0]):
                 ms = int(max(50.0, min(3.0, deadline - time.perf_counter()) * 1000))
                 try:
                     uci = self.engine.best_move(board[0].fen(), ms)
@@ -223,7 +315,7 @@ class MistySfAgent(Agent):
             return 0.0
         if after.king(after.turn) is None:
             return 1.0
-        if self.engine is None or after.status() & ~IGNORED_STATUS:
+        if self.engine is None or not stockfish_ok(after):
             return win_probability(100.0 * material(after, self.side))
         fen = after.fen()
         if fen not in cache:
