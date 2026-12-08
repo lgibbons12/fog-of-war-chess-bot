@@ -95,8 +95,12 @@ class MistySfAgent(Agent):
                  tm_ceiling: float = 12.0, tm_close: float = 0.03, sf_threads: int = 1,
                  book_king_boards: int = 0, deepen: bool = False, deepen_top: int = 6,
                  deepen_max_nodes: int = 32000, fog_check: float = 0.0, fog_top: int = 8,
-                 fog_boards: int = 24):
+                 fog_boards: int = 24, hedge: int = 0, hedge_below: int = 64):
         super().__init__(side, base, increment, seed, strict)
+        # hedge > 0 (ADR 0056): once the belief cap has fired, a small belief may be wrong (the
+        # true board can be dropped by the cap); add ``hedge`` one-move-off copies of each sampled
+        # board when fewer than ``hedge_below`` boards remain.
+        self.hedge, self.hedge_below = hedge, hedge_below
         # Dec 8 overnight variants (ADR 0056): deepen = spend time left after every sampled
         # board is scored re-scoring the top ``deepen_top`` moves at doubled node counts;
         # fog_check = penalty weight for moves after which the enemy has a check our next
@@ -572,6 +576,10 @@ class MistySfAgent(Agent):
         boards = self._boards(self.sf_boards)
         if not boards:
             return None
+        if (self.hedge and size < self.hedge_below
+                and getattr(self.enum, "downsample_count", 0) > 0):
+            boards = boards + self._hedge_boards(boards)
+            self.stats["hedge"] = len(boards)
         nodes = self.sf_nodes
         if len(boards) < 16:
             nodes = min(self.max_nodes, int(self.sf_nodes * 16 / len(boards)))
@@ -699,6 +707,31 @@ class MistySfAgent(Agent):
             if done < len(boards):
                 break
         self.stats["deepen"] = (passes, nodes)
+
+    def _hedge_boards(self, boards: list[chess.Board]) -> list[chess.Board]:
+        """For each board, up to ``hedge`` copies where one hidden enemy piece (not the king)
+        made a different quiet move to another hidden empty square: the boards the belief would
+        hold had the opponent's unseen move been different. Squares seen in our current view are
+        never changed, so every copy still matches the current observation."""
+        view = self.tracker.current
+        enemy = not self.side
+        out: list[chess.Board] = []
+        for board in boards:
+            probe = board.copy(stack=False)
+            probe.turn = enemy
+            options = [m for m in probe.generate_pseudo_legal_moves()
+                       if view[m.from_square] == "?" and view[m.to_square] == "?"
+                       and probe.piece_type_at(m.from_square) != chess.KING
+                       and probe.piece_at(m.to_square) is None and m.promotion is None]
+            self.sample_rng.shuffle(options)
+            for m in options[:self.hedge]:
+                copy = board.copy(stack=False)
+                piece = copy.piece_at(m.from_square)
+                copy.remove_piece_at(m.from_square)
+                copy.set_piece_at(m.to_square, piece)
+                copy.castling_rights = copy.clean_castling_rights()
+                out.append(copy)
+        return out
 
     def _fog_penalty(self, keys: dict, boards: list[chess.Board]) -> None:
         """Subtract ``fog_check`` x (fraction of boards on which, after our move, some enemy
