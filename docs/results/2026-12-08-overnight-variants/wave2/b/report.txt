@@ -1,0 +1,11 @@
+each vs msf_clock: 10 pairs, seed 0, commit be29bb71f2, 5 shards
+W/D/L (A): 11/0/9  (20 games)
+Score (A): 0.550  95% CI [0.342, 0.742]
+  A as white: 0.900  [0.596, 0.982]  n=10
+  A as black: 0.200  [0.057, 0.510]  n=10
+Reasons:
+     20  King capturable
+Mean plies: 72.3
+Think (A): mean 2563.409 ms/move, max 5404.123 ms
+Cloud: 19.5 min wall, up to 5 containers x 2 vCPU (1 games each at once); slowest shard played 15.9 min
+Cost: about $0.13 (1.16 container-hours, python 3.14.8)

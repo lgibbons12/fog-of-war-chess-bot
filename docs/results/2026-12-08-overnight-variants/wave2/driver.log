@@ -1,0 +1,74 @@
+[11:40:51] container slots (2 vCPU each): {'swedencentral': 3, 'denmarkeast': 3, 'francecentral': 3, 'belgiumcentral': 3, 'canadacentral': 3}  total 15
+[11:40:52] source be29bb71f2 (10362 KB)
+[11:40:52] creating resource group fow-match-20261208-114051-n6o3gtu2 in swedencentral
+[11:42:26] shard 0 pairs [0,2) started in swedencentral
+[11:42:26] shard 1 pairs [2,4) started in denmarkeast
+[11:42:26] shard 2 could not start in francecentral: az container create -g failed: ERROR: (RegistryErrorResponse) An error response is received from the docker registry 'index.docker.io'. Please retry later.
+Code: RegistryErrorResponse
+Message: An error response is received from the docker registry 'index.docker.io'. Please retry later.
+[11:42:26] shard 3 pairs [6,8) started in belgiumcentral
+[11:42:27] shard 4 pairs [8,10) started in canadacentral
+[11:42:27] shard 5 pairs [10,12) started in swedencentral
+[11:42:27] shard 6 pairs [12,14) started in denmarkeast
+[11:42:27] shard 7 pairs [14,16) started in francecentral
+[11:42:38] shard 8 pairs [16,18) started in belgiumcentral
+[11:42:39] shard 9 pairs [18,20) started in canadacentral
+[11:42:39] shard 10 pairs [20,22) started in swedencentral
+[11:42:39] shard 11 pairs [22,24) started in denmarkeast
+[11:42:39] shard 12 could not start in francecentral: az container create -g failed: ERROR: (RegistryErrorResponse) An error response is received from the docker registry 'index.docker.io'. Please retry later.
+Code: RegistryErrorResponse
+Message: An error response is received from the docker registry 'index.docker.io'. Please retry later.
+[11:42:40] shard 13 pairs [26,28) started in belgiumcentral
+[11:42:40] shard 14 pairs [28,30) started in canadacentral
+[11:53:26] shard 5 done: 4 games in 10.0 min (1/15)
+[11:53:34] shard 14 done: 4 games in 10.0 min (2/15)
+[11:53:42] shard 12 pairs [24,26) started in swedencentral
+[11:53:43] shard 2 pairs [4,6) started in canadacentral
+[11:54:19] shard 11 done: 4 games in 10.4 min (3/15)
+[11:54:56] shard 4 done: 4 games in 11.3 min (4/15)
+[11:55:31] shard 1 done: 4 games in 12.4 min (5/15)
+[11:55:38] shard 9 done: 4 games in 12.2 min (6/15)
+[11:56:11] shard 3 done: 4 games in 12.7 min (7/15)
+[11:56:18] shard 6 done: 4 games in 12.7 min (8/15)
+[11:56:25] shard 7 done: 4 games in 12.7 min (9/15)
+[11:57:16] shard 10 done: 4 games in 14.0 min (10/15)
+[11:58:07] shard 8 done: 4 games in 14.6 min (11/15)
+[11:58:35] shard 0 done: 4 games in 15.4 min (12/15)
+[11:59:23] shard 13 done: 4 games in 16.2 min (13/15)
+[12:04:07] shard 2 done: 4 games in 9.8 min (14/15)
+[12:07:33] shard 12 done: 4 games in 13.0 min (15/15)
+[12:07:38] deleting resource group fow-match-20261208-114051-n6o3gtu2 (waits until gone)
+[12:08:53] cleanup confirmed: resource group gone
+[12:08:53] saved to replays\azure\overnight-wave2a
+[12:09:38] container slots (2 vCPU each): {'swedencentral': 3, 'denmarkeast': 3, 'francecentral': 3, 'belgiumcentral': 3, 'canadacentral': 3}  total 15
+[12:09:39] source be29bb71f2 (10362 KB)
+[12:09:39] creating resource group fow-match-20261208-120938-2qc74xnd in swedencentral
+[12:10:57] shard 0 pairs [0,2) started in swedencentral
+[12:10:57] shard 1 pairs [2,4) started in denmarkeast
+[12:10:57] shard 2 pairs [4,6) started in francecentral
+[12:10:57] shard 3 pairs [6,8) started in belgiumcentral
+[12:10:57] shard 4 pairs [8,10) started in canadacentral
+[12:20:30] shard 3 done: 4 games in 9.0 min (1/5)
+[12:24:20] shard 1 done: 4 games in 12.7 min (2/5)
+[12:25:31] shard 0 done: 4 games in 13.9 min (3/5)
+[12:27:01] shard 4 done: 4 games in 15.2 min (4/5)
+[12:27:48] shard 2 done: 4 games in 16.1 min (5/5)
+[12:27:53] deleting resource group fow-match-20261208-120938-2qc74xnd (waits until gone)
+[12:29:08] cleanup confirmed: resource group gone
+[12:29:08] saved to replays\azure\overnight-wave2b
+[12:29:50] container slots (2 vCPU each): {'swedencentral': 3, 'denmarkeast': 3, 'francecentral': 3, 'belgiumcentral': 3, 'canadacentral': 3}  total 15
+[12:29:51] source be29bb71f2 (10362 KB)
+[12:29:51] creating resource group fow-match-20261208-122950-rf0gj26s in swedencentral
+[12:31:12] shard 0 pairs [0,2) started in swedencentral
+[12:31:12] shard 1 pairs [2,4) started in denmarkeast
+[12:31:12] shard 2 pairs [4,6) started in francecentral
+[12:31:12] shard 3 pairs [6,8) started in belgiumcentral
+[12:31:12] shard 4 pairs [8,10) started in canadacentral
+[12:39:24] shard 3 done: 4 games in 7.4 min (1/5)
+[12:39:54] shard 0 done: 4 games in 7.9 min (2/5)
+[12:41:08] shard 4 done: 4 games in 9.3 min (3/5)
+[12:42:39] shard 1 done: 4 games in 10.7 min (4/5)
+[12:45:07] shard 2 done: 4 games in 13.1 min (5/5)
+[12:45:13] deleting resource group fow-match-20261208-122950-rf0gj26s (waits until gone)
+[12:46:31] cleanup confirmed: resource group gone
+[12:46:31] saved to replays\azure\overnight-wave2c

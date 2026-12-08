@@ -39,3 +39,5 @@ Replays and large binaries do not go here (`replays/` is gitignored). Keep each 
 | [2026-12-08-misty-sf](2026-12-08-misty-sf/README.md) | Obscuro / Track B | `misty_sf` and the `msf_*` ablation: interim round-robin (176 games), sources for the mate-fix and arena numbers (ADR 0050) |
 | [2026-12-08-obscuro-vs-v7](2026-12-08-obscuro-vs-v7/README.md) | Obscuro | Upstream Misty (`obscuro`) vs v7 `hybrid_all`: 16.5/17 in the first games (partial), timing outliers (ADR 0042) |
 - [2026-12-08-msf-cd-book](2026-12-08-msf-cd-book/README.md): book king check replays + quick match vs msf_cd (ADR 0055)
+- [2026-12-08-overnight-variants](2026-12-08-overnight-variants/README.md): Azure waves 1 and 2 vs `msf_cd`, `msf_cd_bc` package check (ADRs 0057, 0060)
+- [2026-12-08-arena-by-version](2026-12-08-arena-by-version/README.md): NeuMan public arena record per version, 976 games (`docs/uploads.md`)

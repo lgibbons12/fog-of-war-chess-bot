@@ -75,3 +75,7 @@ Numbering note (Dec 7): PR 3 (Misty) uses 0025 to 0027, so our second 0025 becam
 | [0040](0040-stockfish-belief-scoring.md) | Score v7's candidate moves with Stockfish on sampled particle boards (sf_all) | Proposed | Track B | Claude Code (asked for by AJ) |
 | [0050](0050-misty-sf-exact-belief-stockfish.md) | `misty_sf`: Misty's exact Rust belief + Stockfish scoring on sampled boards + book + known-board search; `msf_*` ablation (keep mate fix, king-first, clock, deep; drop heavy, repair) | Proposed | Obscuro / Track B | Claude Code (asked for by AJ) |
 | [0055](0055-msf-cd-book-king-check.md) | `msf_cd_book`: opening-book moves must keep the king safe on up to 2000 belief boards, not 32 | Proposed | Misty line | Claude Code (asked for by AJ) |
+| [0057](0057-no-engine-fixes-msf-cd-bc.md) | No-engine fixes for every `msf_*` agent (Stockfish restart, capture-aware fallback); define `msf_cd_bc` | Proposed | Misty line | Claude Code (asked for by AJ) |
+| [0060](0060-upload-msf-cd-bc-arena-v12.md) | Upload `msf_cd_bc` as arena v12 | Accepted | arena uploads | AJ (upload), Claude Code (record) |
+
+Numbering note (Dec 8): 0056 (overnight variants) is reserved but not written yet; 0058–0059 (opponent model) are on `claude/project-thread-03xwzp`. The arena upload history, one section per version, is [`docs/uploads.md`](../uploads.md).
