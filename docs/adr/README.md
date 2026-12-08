@@ -69,7 +69,7 @@ File name: `NNNN-short-kebab-title.md`, numbered in order and never reused. Copy
 | [0034](0034-learned-rebuild-placement.md) | Draw full particle rebuilds from arena-learned placement weights (on in `hybrid_all`) | Proposed | Hybrid | Claude Code (idea requested by AJ) |
 | [0035](0035-danger-scout-particles.md) | Danger scout particles (was a second 0026) | Rejected (shelved by AJ) | 4 | Claude Code (idea by AJ) |
 | [0036](0036-hybrid-line-and-v7.md) | Hybrid Misty line: filter alone not adopted; refill baseline; ship `hybrid_all` as arena v7 | Proposed | Hybrid | AJ (uploads), Claude Code (write-up) |
-| [0037](0037-upstream-misty-obscuro-agent.md) | Run upstream Misty (Obscuro reimplementation) as `obscuro`, Rust core + bundled Stockfish 19 | Proposed | Obscuro | Claude Code (asked for by AJ) |
+| [0042](0042-upstream-misty-obscuro-agent.md) | Run upstream Misty (Obscuro reimplementation) as `obscuro`, Rust core + bundled Stockfish 19 | Proposed | Obscuro | Claude Code (asked for by AJ) |
 
 Numbering note (Dec 7): PR 3 (Misty) uses 0025 to 0027, so our second 0025 became 0028, the unnumbered history-rebuild draft 0029, and the side-branch drafts for 128 particles, the learned rebuild and danger scouts 0033 to 0035.
 | [0040](0040-stockfish-belief-scoring.md) | Score v7's candidate moves with Stockfish on sampled particle boards (sf_all) | Proposed | Track B | Claude Code (asked for by AJ) |

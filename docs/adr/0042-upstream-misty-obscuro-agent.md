@@ -1,4 +1,4 @@
-# 0037. Run upstream Misty (Obscuro reimplementation) as the `obscuro` agent, with its Rust core and a bundled Stockfish
+# 0042. Run upstream Misty (Obscuro reimplementation) as the `obscuro` agent, with its Rust core and a bundled Stockfish
 
 - **Status:** Proposed
 - **Date:** 2026-12-08

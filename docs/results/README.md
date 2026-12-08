@@ -37,3 +37,4 @@ Replays and large binaries do not go here (`replays/` is gitignored). Keep each 
 | [2026-12-08-obscuro-vs-v7](2026-12-08-obscuro-vs-v7/README.md) | Obscuro | Upstream Misty (`obscuro`) vs v7 `hybrid_all`: 16.5/17 in the first games (partial), timing outliers (ADR 0037) |
 | [2026-12-07-stockfish-belief](2026-12-07-stockfish-belief/README.md) | Stockfish | sf_all / sf_top8: Stockfish scores v7's candidates on sampled particle boards (ADR 0040) |
 | [2026-12-08-misty-sf](2026-12-08-misty-sf/README.md) | Obscuro / Track B | `misty_sf` and the `msf_*` ablation: interim round-robin (176 games), sources for the mate-fix and arena numbers (ADR 0050) |
+| [2026-12-08-obscuro-vs-v7](2026-12-08-obscuro-vs-v7/README.md) | Obscuro | Upstream Misty (`obscuro`) vs v7 `hybrid_all`: 16.5/17 in the first games (partial), timing outliers (ADR 0042) |

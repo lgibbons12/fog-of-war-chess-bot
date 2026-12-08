@@ -135,7 +135,7 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
                                   topup=True, cautious=True, caution_heavy_risk=0.10,
                                   caution_thin=8, rebuild_prior=True, deep=True, hidden_danger=0.7,
                                   king_look=600.0),
-    # Dec 7 night (experimental, ADR 0037): the same agents with the opening book (bot/opening_book.py).
+    # Dec 7 night (experimental, ADR 0042): the same agents with the opening book (bot/opening_book.py).
     "hybrid_all_book": partial(HybridMistyAgent, rerank=True, refill=True, heavy_guard=True, risk_pick=True,
                                king_calm=True, random_ties=True, spend_clock=True,
                                max_seconds=4.5, max_expansions=800, search_worlds=16,

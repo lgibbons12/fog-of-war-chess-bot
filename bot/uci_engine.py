@@ -19,15 +19,19 @@ class UciEngine:
         self.hash_mb = hash_mb
         self.proc: subprocess.Popen | None = None
 
+    def start(self) -> None:
+        """Launch the engine and wait for readyok (can take seconds: network load)."""
+        self._start()
+
     def _start(self) -> None:
         self.proc = subprocess.Popen([self.path], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                      stderr=subprocess.DEVNULL, text=True, bufsize=1)
         self._send("uci")
-        self._wait("uciok", 10.0)
+        self._wait("uciok", 60.0)
         self._send(f"setoption name Threads value {self.threads}")
         self._send(f"setoption name Hash value {self.hash_mb}")
         self._send("isready")
-        self._wait("readyok", 10.0)
+        self._wait("readyok", 60.0)
 
     def _send(self, line: str) -> None:
         assert self.proc is not None and self.proc.stdin is not None
