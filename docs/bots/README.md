@@ -107,7 +107,7 @@ roster that bot played in, so numbers from different rosters don't compare direc
 ### `obscuro`
 - **What:** upstream Misty v1.6 (open-source Obscuro rebuild): exact Rust belief, 2-KLUSS + one-sided GT-CFR, Stockfish 19 leaves, arena time settings; capped Python guards, clock tiers, known-position Stockfish override (ADR 0042).
 - **Code:** `obscuro-dec7` ad46c7c (fb3edcf fixed a bug where the pushed 1cde32c always played its last legal move).
-- **Tests:** vs v7 37/38 = 0.974 (harness), 6/6 referee games on 2 CPUs (max move 10.4 s). Oracle 0.944 (36), best of all. Round-robin −31 (05:35), −76 (05:45, current roster). v7 quiz: re-running in Docker.
+- **Tests:** vs v7 37/38 = 0.974 (harness), 6/6 referee games on 2 CPUs (max move 10.4 s). Oracle 0.944 (36), best of all. Round-robin −31 (05:35), −76 (05:45, current roster). v7 quiz: never finished; the process reached 8.2 GiB and was killed twice (exit 137), so check peak memory against the arena's 4 GiB before upload.
 - **Status:** candidate. The Rust port and two-core search are in progress (ADR 0049).
 
 ### `misty_sf` (arena v10)
