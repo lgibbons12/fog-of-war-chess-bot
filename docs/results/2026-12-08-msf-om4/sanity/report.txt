@@ -1,0 +1,10 @@
+  seed 31: 0.625  [0.306, 0.863]  W/D/L 5/0/3
+W/D/L (A): 5/0/3  (8 games)
+Score (A): 0.625  95% CI [0.306, 0.863]
+  A as white: 0.750  [0.301, 0.954]  n=4
+  A as black: 0.500  [0.150, 0.850]  n=4
+Reasons:
+      8  King capturable
+Mean plies: 79.6
+Think (A): mean 2264.971 ms/move, max 6052.421 ms
+Throughput: 0.01 games/s (935.5 s, 2 workers)

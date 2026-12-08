@@ -267,6 +267,11 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     "msf_om2": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
                        spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,
                        book_king_boards=2000, p_max_size=1_000_000, om=True, om_king=2000, veto_soft=4.0),
+    # v14 candidate (ADR 0063): msf_om1 + model king check + hard king veto that never forces a move
+    # into a visible attacker; every msf agent now scores castling under the arena rule (FowRulesBoard).
+    "msf_om4": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
+                       spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,
+                       book_king_boards=2000, p_max_size=1_000_000, om=True, om_king=2000, veto_visible=True),
     # Board-selection experiment (ADR 0061): 96 Stockfish boards = top / model-sampled / uniform.
     "om_t64_u32": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
                        spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,

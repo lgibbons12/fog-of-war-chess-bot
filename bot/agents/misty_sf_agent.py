@@ -79,6 +79,37 @@ def stockfish_ok(board: chess.Board) -> bool:
     return True
 
 
+
+class FowRulesBoard(chess.Board):
+    """chess.Board with the arena's castling rule (ADR 0063): castling needs only the rights, the rook
+    and empty squares between; it may start in, pass through or land in check (referee.FowBoard).
+    python-chess refuses castling through attacked squares even as a pseudo-legal move, so on every
+    belief board where a hidden piece covers f8/g8 (or d1/c1...) our castling was skipped as
+    "inconsistent with that board" instead of being scored as a king capture. v13 castled into a hidden
+    Bc4 (q7i5634v) with 40% of its belief boards holding that bishop."""
+
+    def generate_castling_moves(self, from_mask=chess.BB_ALL, to_mask=chess.BB_ALL):
+        rank = 0 if self.turn == chess.WHITE else 7
+        king = chess.square(4, rank)
+        if not (from_mask & chess.BB_SQUARES[king]):
+            return
+        if self.piece_at(king) != chess.Piece(chess.KING, self.turn):
+            return
+        if self.promoted & chess.BB_SQUARES[king]:
+            return
+        rights = self.clean_castling_rights()
+        for rook_file, target_file, empty_files in [(7, 6, (5, 6)), (0, 2, (1, 2, 3))]:
+            rook = chess.square(rook_file, rank)
+            target = chess.square(target_file, rank)
+            if not (rights & chess.BB_SQUARES[rook] and to_mask & chess.BB_SQUARES[target]):
+                continue
+            if self.piece_at(rook) != chess.Piece(chess.ROOK, self.turn):
+                continue
+            if any(self.piece_at(chess.square(f, rank)) for f in empty_files):
+                continue
+            yield chess.Move(king, target)
+
+
 class MistySfAgent(Agent):
     """Exact belief (Misty, Rust) + Stockfish scoring + book + known-board search."""
 
@@ -99,7 +130,8 @@ class MistySfAgent(Agent):
                  prior_beta: float = 0.0, prior_pool: int = 4, veto_boards: int = 0,
                  tilt: float = 0.0, om: bool = False, om_top: int = 64, om_pool: int = 1000,
                  om_budget: float = 0.5, om_model: int = 0, om_temp: float = 1.0,
-                 om_king: int = 0, veto_soft: float = 0.0):
+                 om_king: int = 0, veto_soft: float = 0.0,
+                 veto_margin: float = 0.0, veto_visible: bool = False):
         super().__init__(side, base, increment, seed, strict)
         # om (ADR 0058, stage 1): a linear opponent-position model, trained on arena replays, scores
         # EVERY board in P in Rust (time-boxed at om_budget s); the om_top best of its top om_pool are
@@ -119,6 +151,13 @@ class MistySfAgent(Agent):
         # scaled key wins. The hard filter chose Rb2 (2nr57fh8) and Bf5 (cnbwa9qa) into VISIBLE pawns
         # because they had a few fewer king-risk boards than every sound move.
         self.veto_soft = veto_soft
+        # veto_margin > 0 (ADR 0063): keep the hard king veto, but only among moves whose key is within
+        # veto_margin of the best key; a much worse 'safer' move (Rb2, Bf5) is no longer forced.
+        self.veto_margin = veto_margin
+        # veto_visible (ADR 0063): keep the hard king veto (the soft one let king captures through:
+        # v13 castled into a hidden bishop), but never let it force a move that puts a piece where a
+        # VISIBLE enemy piece takes it for free or cheaper (v12's Rb2 and Bf5).
+        self.veto_visible = veto_visible
         self._om_w = None
         self._om_mem = None
         if om:
@@ -270,7 +309,7 @@ class MistySfAgent(Agent):
         hidden = [sq for sq, c in enumerate(view) if c == "?"]
         fens: set[str] = set()
         for fen in prev:
-            board = chess.Board(fen)
+            board = FowRulesBoard(fen)
             if after_own:
                 move = self.last_move
                 if board.is_pseudo_legal(move):
@@ -324,7 +363,7 @@ class MistySfAgent(Agent):
         per = max(0, -(-self.repair_target // len(base)) - 1) if self.repair_target else 0
         for fen in base:
             for _ in range(per):
-                board = chess.Board(fen)
+                board = FowRulesBoard(fen)
                 movable = [sq for sq in chess.SQUARES if view[sq] == "?" and board.color_at(sq) == enemy]
                 free = [sq for sq in hidden if board.piece_at(sq) is None]
                 for sq in movable:
@@ -360,7 +399,7 @@ class MistySfAgent(Agent):
 
     def _boards(self, n: int) -> list[chess.Board]:
         fens = self.enum.sample_root_fens(n=n, rng=self.sample_rng)
-        boards = [chess.Board(f) for f in fens]
+        boards = [FowRulesBoard(f) for f in fens]
         return [b for b in boards if b.turn == self.side]
 
     # -- time -----------------------------------------------------------------
@@ -752,13 +791,30 @@ class MistySfAgent(Agent):
                 wide = self._om_king_boards(self._boards(SAFETY_BOARDS))
             king_risk = {m: self._risk(wide, m)[0] for m in pool}
             low = min(king_risk.values())
-            if self.veto_soft > 0.0:
+            if self.veto_margin > 0.0:
+                top_key = keys[best]
+                near = [m for m in pool if keys[m] >= top_key - self.veto_margin]
+                low_n = min(king_risk[m] for m in near)
+                pick = max((m for m in near if king_risk[m] == low_n),
+                           key=lambda m: (round(keys[m], 3), rawmean.get(m, 0.0)))
+                if pick != best:
+                    self.stats["margin_veto"] = (best.uci(), pick.uci(), king_risk[best], king_risk[pick])
+                best = pick
+            elif self.veto_soft > 0.0:
                 nw = max(1, len(wide))
                 scaled = {m: keys[m] * max(0.0, 1.0 - self.veto_soft * king_risk[m] / nw) for m in pool}
                 pick = max(pool, key=lambda m: (round(scaled[m], 3), rawmean.get(m, 0.0)))
                 if pick != best:
                     self.stats["soft_veto"] = (best.uci(), pick.uci(), king_risk[best], king_risk[pick], nw)
                 best = pick
+            elif self.veto_visible and king_risk[best] > low:
+                ok = [m for m in pool if not self._visible_hang(boards[0], m)] or pool
+                low_v = min(king_risk[m] for m in ok)
+                if king_risk[best] > low_v:
+                    safe = [m for m in ok if king_risk[m] == low_v]
+                    pick = max(safe, key=lambda m: (round(keys[m], 3), rawmean.get(m, 0.0)))
+                    self.stats["vis_veto"] = (best.uci(), pick.uci(), king_risk[best], low_v)
+                    best = pick
             elif king_risk[best] > low:
                 safe = [m for m in pool if king_risk[m] == low]
                 best = max(safe, key=lambda m: (round(keys[m], 3), rawmean.get(m, 0.0)))
@@ -908,7 +964,7 @@ class MistySfAgent(Agent):
             if fen not in seen:
                 seen.add(fen)
                 fens.append(fen)
-        boards = [chess.Board(f) for f in fens]
+        boards = [FowRulesBoard(f) for f in fens]
         return [b for b in boards if b.turn == self.side]
 
     def _om_king_boards(self, uniform: list[chess.Board]) -> list[chess.Board]:
@@ -927,10 +983,27 @@ class MistySfAgent(Agent):
             print(f"misty_sf: om king scan failed ({error!r})", file=sys.stderr, flush=True)
             return uniform
         seen = {b.fen() for b in uniform}
-        extra = [chess.Board(f) for f in fens if f not in seen]
+        extra = [FowRulesBoard(f) for f in fens if f not in seen]
         extra = [b for b in extra if b.turn == self.side]
         self.stats["om_king"] = (len(extra), round(time.perf_counter() - t0, 3))
         return uniform + extra
+
+    def _visible_hang(self, board: chess.Board, move: chess.Move) -> bool:
+        """True when ``move`` puts the moved piece (not the king) on a square that a visible enemy
+        piece attacks, and it is undefended there or the cheapest visible attacker is worth less."""
+        view = self.tracker.current
+        if not board.is_pseudo_legal(move):
+            return False
+        piece = board.piece_at(move.from_square)
+        if piece is None or piece.piece_type == chess.KING:
+            return False
+        after = board.copy(stack=False)
+        after.push(move)
+        att = [q for q in after.attackers(not self.side, move.to_square) if view[q] not in "?-"]
+        if not att:
+            return False
+        cheapest = min(PIECE_VALUES[after.piece_type_at(q)] for q in att)
+        return not after.attackers(self.side, move.to_square) or cheapest < PIECE_VALUES[piece.piece_type]
 
     def _hedge_boards(self, boards: list[chess.Board]) -> list[chess.Board]:
         """For each board, up to ``hedge`` copies where one hidden enemy piece (not the king)
