@@ -25,6 +25,9 @@ class PureFunctionTest(unittest.TestCase):
         self.assertFalse(stockfish_leaf.engine_safe(FowBoard("8/8/8/8/8/8/8/4K3 w - - 0 1")))  # no black king
         # Side not to move in check (a referee terminal; never sent to the engine).
         self.assertFalse(stockfish_leaf.engine_safe(FowBoard("4k3/4R3/8/8/8/8/8/4K3 w - - 0 1")))
+        # Piece counts no promotion can reach make Stockfish 19 exit ("Too many pieces").
+        self.assertFalse(stockfish_leaf.engine_safe(FowBoard("4k3/8/8/8/8/QQQ5/PPPPPPPP/4K3 w - - 0 1")))
+        self.assertTrue(stockfish_leaf.engine_safe(FowBoard("4k3/8/8/8/8/QQ6/1PPPPPPP/4K3 w - - 0 1")))
 
 
 @unittest.skipIf(find_binary() is None, "no Stockfish binary (scripts/fetch_stockfish.sh)")

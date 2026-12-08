@@ -78,6 +78,15 @@ def engine_safe(board: chess.Board) -> bool:
         return False
     if (board.kings & board.occupied_co[chess.BLACK]).bit_count() != 1:
         return False
+    for color in chess.COLORS:
+        # Stockfish exits on piece counts no promotion sequence can reach (sampled worlds can
+        # hold them): at most 8 pawns, 16 men, and extra pieces only out of missing pawns.
+        own = board.occupied_co[color]
+        pawns = (board.pawns & own).bit_count()
+        extra = (max(0, (board.knights & own).bit_count() - 2) + max(0, (board.bishops & own).bit_count() - 2)
+                 + max(0, (board.rooks & own).bit_count() - 2) + max(0, (board.queens & own).bit_count() - 1))
+        if pawns > 8 or own.bit_count() > 16 or pawns + extra > 8:
+            return False
     king = board.king(not board.turn)
     if king is None or board.is_attacked_by(board.turn, king):
         return False  # side not to move in check: a referee terminal, never sent
@@ -240,11 +249,15 @@ def shared(limit: str = "depth 1", engines: int = 1) -> StockfishLeaf | None:
     return _SHARED[key]
 
 
-def drop_shared(leaf: StockfishLeaf) -> None:
-    """Forget (and stop) a failed shared evaluator so no caller uses it again."""
+def drop_shared(leaf: StockfishLeaf, forget: bool = False) -> None:
+    """Stop a failed shared evaluator. ``forget`` lets the next ``shared()`` call start a fresh
+    engine; otherwise these settings stay off for the rest of the process."""
     for key, value in list(_SHARED.items()):
         if value is leaf:
-            _SHARED[key] = None
+            if forget:
+                del _SHARED[key]
+            else:
+                _SHARED[key] = None
     try:
         leaf.close()
     except Exception:

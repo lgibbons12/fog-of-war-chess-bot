@@ -18,6 +18,9 @@ from bot.safety import apply_move, king_safety, material_score
 from bot import stockfish_leaf
 
 
+LEAF_RESTARTS = 3
+
+
 def move_budget(remaining: float, increment: float, ply: int, *,
                 threatened: bool, cap: float, fixed: float | None = None) -> float:
     """Allocate wall time below the clock, protecting the bank on long games."""
@@ -47,6 +50,8 @@ class MistyAgent(Agent):
         # Optional Stockfish leaf values (bot/stockfish_leaf.py, Dec 7 experiment): ``leaf_engine``
         # is the UCI search limit, e.g. "depth 1". No binary or a failed start leaves material
         # leaves; the evaluator draws no randomness, so RNG calls are unchanged either way.
+        self.leaf_settings = (leaf_engine, leaf_engines)
+        self.leaf_restarts = 0  # engine restarts left after a failure: LEAF_RESTARTS per game
         self.leaf = stockfish_leaf.shared(leaf_engine, leaf_engines) if leaf_engine else None
         self.leaf_max_depth = leaf_max_depth
         self.leaf_evals_total = 0
@@ -153,11 +158,18 @@ class MistyAgent(Agent):
                             depth_priority=self.depth_priority,
                             leaf_eval=self.leaf.values if self.leaf is not None else None,
                             leaf_max_depth=self.leaf_max_depth)
-            if result.leaf_failed and self.leaf is not None:
-                print(f"misty: stockfish leaf off at ply {self.ply}", file=sys.stderr, flush=True)
-                stockfish_leaf.drop_shared(self.leaf)
-                self.leaf = None
+            failed_leaf = self.leaf if result.leaf_failed else None
             leaf_seconds = (self.leaf.seconds - leaf_before) if self.leaf is not None else 0.0
+            if failed_leaf is not None:
+                # A dead engine is replaced (a fresh process) up to LEAF_RESTARTS times a game;
+                # after that the search keeps material leaves.
+                stockfish_leaf.drop_shared(failed_leaf, forget=self.leaf_restarts < LEAF_RESTARTS)
+                self.leaf = None
+                if self.leaf_restarts < LEAF_RESTARTS:
+                    self.leaf_restarts += 1
+                    self.leaf = stockfish_leaf.shared(*self.leaf_settings)
+                print(f"misty: stockfish leaf failed at ply {self.ply}; "
+                      f"{'restarted' if self.leaf is not None else 'off'}", file=sys.stderr, flush=True)
             self.leaf_evals_total += result.leaf_evals
             move = self._final_move(result, roots)
             search_seconds = time.perf_counter() - search_started
