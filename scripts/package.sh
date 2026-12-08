@@ -32,6 +32,13 @@ cd "$(dirname "$0")"
 exec python3 -u -m bot.protocol --agent {agent}
 """
 
+BUILD_SH = """#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+chmod +x engines/stockfish-linux
+python3 -m compileall -q bot referee.py || true
+"""
+
 output.parent.mkdir(parents=True, exist_ok=True)
 with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
     info = zipfile.ZipInfo("run.sh")
@@ -41,8 +48,26 @@ with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
     archive.write("referee.py", "referee.py")
     archive.write("credits.txt", "credits.txt")
     archive.write("GPL-2.0.txt", "GPL-2.0.txt")
+    if agent.startswith("obscuro"):
+        # Bundled Stockfish 19 (GPLv3: binary, license, authors and source) and a
+        # build.sh that marks it executable and precompiles the bot (ADR 0037).
+        engine = Path("engines/stockfish-linux")
+        if not engine.is_file():
+            raise SystemExit("engines/stockfish-linux missing: see docs/adr/0037")
+        info = zipfile.ZipInfo("engines/stockfish-linux")
+        info.external_attr = 0o100755 << 16
+        info.compress_type = zipfile.ZIP_DEFLATED
+        archive.writestr(info, engine.read_bytes())
+        for extra in ("engines/STOCKFISH-COPYING.txt", "engines/STOCKFISH-AUTHORS.txt"):
+            archive.write(extra, extra)
+        for path in sorted(Path("engines/stockfish-src").rglob("*")):
+            if path.is_file():
+                archive.write(path, path.as_posix())
+        info = zipfile.ZipInfo("build.sh")
+        info.external_attr = 0o100755 << 16
+        archive.writestr(info, BUILD_SH)
     for path in sorted(Path("bot").rglob("*")):
-        if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc":
+        if path.is_file() and "__pycache__" not in path.parts and path.suffix not in (".pyc", ".exe"):
             archive.write(path, path.as_posix())
     names = archive.namelist()
 print(f"{output}: agent {agent}, {len(names)} files")

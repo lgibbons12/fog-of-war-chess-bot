@@ -13,6 +13,7 @@ from bot.agents.baseline_agent import BaselineAgent
 from bot.agents.hunter_agent import HunterAgent
 from bot.agents.hybrid_misty_agent import HybridMistyAgent
 from bot.agents.misty_agent import MistyAgent
+from bot.agents.obscuro_agent import ObscuroAgent
 from bot.agents.particle_agent import ParticleAgent
 from bot.agents.random_agent import RandomAgent
 from bot.agents.safety_agent import (BINARY_FIRST, COUNT_FIRST, MATERIAL_FIRST, MATERIAL_ONLY,
@@ -57,6 +58,9 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     # Step 4 Part E: test opponent that plays the fitted opponent model (not a candidate).
     "hunter": HunterAgent,
     "misty": MistyAgent,
+    # Upstream Misty (Obscuro reimplementation): Rust exact beliefs, KLUSS + GT-CFR, Stockfish leaves.
+    "obscuro": ObscuroAgent,
+    "obscuro_v1_2": partial(ObscuroAgent, profile="v1.2"),
     "misty_core": partial(MistyAgent, use_profile=False),
     "misty_fixed": partial(MistyAgent, use_profile=False, fixed_seconds=0.20),
     "misty_coverage": partial(MistyAgent, use_profile=False, fixed_seconds=0.20, coverage_priority=True),
