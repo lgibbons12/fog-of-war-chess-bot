@@ -11,6 +11,7 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 import math
 import random
+import sys
 import time
 
 import chess
@@ -18,6 +19,9 @@ import chess
 from referee import FowBoard, fow_moves, observation, outcome, position_key
 
 OpponentProfile = Callable[[FowBoard, Sequence[chess.Move]], Mapping[chess.Move, float]]
+# Optional batch leaf evaluator (bot/stockfish_leaf.py): non-terminal boards and our side ->
+# values in [-0.99, 0.99] on the material leaf's scale. Any exception switches it off.
+LeafEval = Callable[[Sequence[FowBoard], chess.Color], Sequence[float]]
 PositionKey = tuple[str, chess.Color, int, int | None]
 PIECE_VALUES = (100, 320, 330, 500, 900)
 PROFILE_MIX = 0.20
@@ -44,6 +48,8 @@ class SearchResult:
     # no bootstrap completed. Used by the experimental hybrid rerank (ADR draft, Dec 7).
     root_scores: tuple[float, ...] = ()
     root_means: tuple[float, ...] = ()
+    leaf_evals: int = 0  # leaf values asked of the optional engine evaluator (Dec 7 experiment)
+    leaf_failed: bool = False  # the engine evaluator raised; material values were used after that
 
 
 class _Deadline(Exception):
@@ -145,8 +151,13 @@ def _material_value(board: FowBoard, side: chess.Color) -> float:
 
 class _Search:
     def __init__(self, side: chess.Color, rng: random.Random, deadline: float,
-                 profile: OpponentProfile | None, depth_priority: bool):
+                 profile: OpponentProfile | None, depth_priority: bool,
+                 leaf_eval: LeafEval | None = None, leaf_max_depth: int = 1_000_000):
         self.side = side
+        self.leaf_eval = leaf_eval
+        self.leaf_max_depth = leaf_max_depth
+        self.leaf_evals = 0
+        self.leaf_failed = False
         self.rng = rng
         self.equilibrium_rng = random.Random(rng.getrandbits(64))
         self.deadline = deadline
@@ -218,13 +229,16 @@ class _Search:
                 result = outcome(board, child_repetitions)
                 key = child_repetitions.key
             if result is None:
-                value = _material_value(board, self.side)
+                value = 0.0 if self.leaf_eval is not None and depth <= self.leaf_max_depth                     else _material_value(board, self.side)
             else:
                 winner = result[0]
                 value = 0.0 if winner == "1/2-1/2" else (1.0 if (winner == "1-0") == self.side else -1.0)
             first_action = node.first_action or (1 << index)
             children.append((move, action, _Node(board, key, histories, action, value,
                                                   result is None, depth, first_action)))
+
+        if self.leaf_eval is not None and depth <= self.leaf_max_depth:
+            self._engine_values([child for _, _, child in children if child.expandable])
 
         info_id = histories[turn]
         weights = []
@@ -249,6 +263,25 @@ class _Search:
         node.expandable = any(child.expandable for _, _, child in children)
         self.nodes += len(children)
         self.tree_depth = max(self.tree_depth, depth)
+
+    def _engine_values(self, leaves: list[_Node]) -> None:
+        """Set engine leaf values on new non-terminal children, or material values if it fails."""
+        if not leaves:
+            return
+        values = None
+        if self.leaf_eval is not None:
+            try:
+                values = list(self.leaf_eval([leaf.board for leaf in leaves], self.side))
+                if len(values) != len(leaves):
+                    raise ValueError("leaf evaluator returned the wrong number of values")
+                self.leaf_evals += len(leaves)
+            except Exception as error:
+                print(f"misty_search: leaf evaluator failed: {error!r}", file=sys.stderr, flush=True)
+                self.leaf_eval = None
+                self.leaf_failed = True
+                values = None
+        for index, leaf in enumerate(leaves):
+            leaf.value = values[index] if values is not None else _material_value(leaf.board, self.side)
 
     def equilibrium(self, node: _Node, player: chess.Color) -> float:
         """Traverse all actions for the updating player and sample the other player's reply."""
@@ -368,7 +401,8 @@ def _tactical_branch(trees: Sequence[tuple[_Node, Counter[PositionKey]]],
 def search(boards: Sequence[FowBoard], roots: Sequence[chess.Move], side: chess.Color,
            rng: random.Random, *, deadline: float, max_expansions: int,
            opponent_profile: OpponentProfile | None = None,
-           depth_priority: bool = False) -> SearchResult:
+           depth_priority: bool = False, leaf_eval: LeafEval | None = None,
+           leaf_max_depth: int = 1_000_000) -> SearchResult:
     """Choose a root move by shared-information-set PCFR+, returning the last complete pass.
 
     ``boards`` are hypotheses derived from our observations and must agree on our
@@ -378,6 +412,9 @@ def search(boards: Sequence[FowBoard], roots: Sequence[chess.Move], side: chess.
     limits post-bootstrap expansion so changing time alone can be measured.
     Depth priority batches growth and covers replies and continuations across
     promising root actions before spending more search on an individual line.
+    ``leaf_eval`` (optional) replaces the material leaf value of new non-terminal
+    nodes at most ``leaf_max_depth`` plies below the root; deeper nodes and any
+    node after an evaluator exception keep the material value.
     """
     if not roots:
         raise ValueError("Search requires at least one observation-legal root move")
@@ -389,7 +426,7 @@ def search(boards: Sequence[FowBoard], roots: Sequence[chess.Move], side: chess.
     timed_out = False
     root_scores: tuple[float, ...] = ()
     root_means: tuple[float, ...] = ()
-    solver = _Search(side, rng, deadline, opponent_profile, depth_priority)
+    solver = _Search(side, rng, deadline, opponent_profile, depth_priority, leaf_eval, leaf_max_depth)
     trees: list[tuple[_Node, Counter[PositionKey]]] = []
     try:
         root_set = set(roots)
@@ -473,4 +510,4 @@ def search(boards: Sequence[FowBoard], roots: Sequence[chess.Move], side: chess.
     return SearchResult(selected, expansions, depth, worlds, solver.nodes, iterations,
                         solver.tree_depth, solver.profile_infosets, timed_out,
                         replies.bit_count(), continuations.bit_count(), counter_replies.bit_count(),
-                        root_scores, root_means)
+                        root_scores, root_means, solver.leaf_evals, solver.leaf_failed)
