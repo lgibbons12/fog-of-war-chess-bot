@@ -14,7 +14,7 @@ import argparse
 import os
 import time
 
-from bot.agents import REGISTRY
+from harness.agents import ALL as REGISTRY  # bot agents plus harness-only opponents
 from harness.match import run_match_pairs, write_jsonl
 from harness.sequential import StopRule, status_line
 from harness.stats import a_moves, reason_histogram, score_with_ci, wdl
