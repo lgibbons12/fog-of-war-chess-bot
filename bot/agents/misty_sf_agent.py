@@ -95,8 +95,16 @@ class MistySfAgent(Agent):
                  tm_ceiling: float = 12.0, tm_close: float = 0.03, sf_threads: int = 1,
                  book_king_boards: int = 0, deepen: bool = False, deepen_top: int = 6,
                  deepen_max_nodes: int = 32000, fog_check: float = 0.0, fog_top: int = 8,
-                 fog_boards: int = 24, hedge: int = 0, hedge_below: int = 64):
+                 fog_boards: int = 24, hedge: int = 0, hedge_below: int = 64,
+                 prior_beta: float = 0.0, prior_pool: int = 4):
         super().__init__(side, base, increment, seed, strict)
+        # prior_beta > 0 (ADR 0056): draw prior_pool x sf_boards boards uniformly from P, then keep
+        # sf_boards of them with weight exp(beta x sum of log placement odds of hidden enemy
+        # pieces), placement odds from the public-arena table bot/data/rebuild_prior.json.
+        self.prior_beta, self.prior_pool = prior_beta, prior_pool
+        self._place = None
+        if prior_beta > 0.0:
+            self._place = self._load_placement()
         # hedge > 0 (ADR 0056): once the belief cap has fired, a small belief may be wrong (the
         # true board can be dropped by the cap); add ``hedge`` one-move-off copies of each sampled
         # board when fewer than ``hedge_below`` boards remain.
@@ -573,7 +581,10 @@ class MistySfAgent(Agent):
     def _scored_move(self, moves: list[chess.Move], deadline: float, size: int) -> chess.Move | None:
         if len(moves) == 1:
             return moves[0]
-        boards = self._boards(self.sf_boards)
+        if self.prior_beta > 0.0 and self._place is not None:
+            boards = self._prior_boards(self.sf_boards)
+        else:
+            boards = self._boards(self.sf_boards)
         if not boards:
             return None
         if (self.hedge and size < self.hedge_below
@@ -707,6 +718,55 @@ class MistySfAgent(Agent):
             if done < len(boards):
                 break
         self.stats["deepen"] = (passes, nodes)
+
+    @staticmethod
+    def _load_placement() -> tuple[list[int], list[list[list[float]]]] | None:
+        """(edges, logodds[bucket][type][square]) from the rebuild-prior table, summed over the
+        starting type, add-0.5 smoothed, as log(p / (1/64)); squares from the owner's (White's) side."""
+        import json
+        import math
+        path = Path(__file__).resolve().parent.parent / "data" / "rebuild_prior.json"
+        try:
+            data = json.loads(path.read_text())
+        except OSError:
+            return None
+        table = []
+        for bucket in data["counts"]:
+            per_type = []
+            for t in range(6):
+                row = [sum(origin[t][sq] for origin in bucket) + 0.5 for sq in range(64)]
+                total = sum(row)
+                per_type.append([math.log(64.0 * x / total) for x in row])
+            table.append(per_type)
+        return list(data["edges"]), table
+
+    def _prior_boards(self, n: int) -> list[chess.Board]:
+        """Up to ``n`` boards, chosen from ``prior_pool x n`` uniform draws from P with weight
+        exp(beta x sum over hidden enemy pieces of the placement log-odds), without replacement
+        (Efraimidis-Spirakis keys from ``sample_rng``). With P no larger than n, returns P's sample."""
+        import bisect
+        import math
+        pool = self._boards(n * self.prior_pool)
+        if len(pool) <= n:
+            return pool
+        edges, table = self._place
+        logodds = table[bisect.bisect_right(edges, self.ply)]
+        view = self.tracker.current
+        enemy = not self.side
+        keyed = []
+        for board in pool:
+            score = 0.0
+            for sq in chess.SquareSet(board.occupied_co[enemy]):
+                if view[sq] != "?":
+                    continue
+                own_sq = sq if enemy == chess.WHITE else chess.square_mirror(sq)
+                score += logodds[board.piece_type_at(sq) - 1][own_sq]
+            w = math.exp(min(50.0, self.prior_beta * score))
+            u = self.sample_rng.random()
+            keyed.append((u ** (1.0 / w) if w > 0 else 0.0, board))
+        keyed.sort(key=lambda kb: kb[0], reverse=True)
+        self.stats["prior"] = round(self.prior_beta, 2)
+        return [b for _, b in keyed[:n]]
 
     def _hedge_boards(self, boards: list[chess.Board]) -> list[chess.Board]:
         """For each board, up to ``hedge`` copies where one hidden enemy piece (not the king)

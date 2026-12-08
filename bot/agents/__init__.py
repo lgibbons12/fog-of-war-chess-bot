@@ -221,6 +221,9 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     # hedge: once the cap has fired and under 64 boards remain, add 2 one-move-off copies per board.
     "msf_cd_hedge": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
                             spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True, hedge=2),
+    # prior: score on boards drawn from P weighted by where hidden pieces stand in public arena games.
+    "msf_cd_prior": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
+                            spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True, prior_beta=0.5),
     # msf_cd + book king check on up to 2000 belief boards (the 32-board sample missed a hidden
     # Qa5 and lost at ply 7 on the arena, game 9ltddqm7).
     "msf_cd_book": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500, spend=0.9,
