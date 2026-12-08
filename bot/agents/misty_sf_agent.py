@@ -98,13 +98,17 @@ class MistySfAgent(Agent):
                  fog_boards: int = 24, hedge: int = 0, hedge_below: int = 64,
                  prior_beta: float = 0.0, prior_pool: int = 4, veto_boards: int = 0,
                  tilt: float = 0.0, om: bool = False, om_top: int = 64, om_pool: int = 1000,
-                 om_budget: float = 0.5):
+                 om_budget: float = 0.5, om_model: int = 0, om_temp: float = 1.0):
         super().__init__(side, base, increment, seed, strict)
         # om (ADR 0058, stage 1): a linear opponent-position model, trained on arena replays, scores
         # EVERY board in P in Rust (time-boxed at om_budget s); the om_top best of its top om_pool are
         # scored by Stockfish and the rest of the sf_boards come uniformly from P (safety margin).
         # King checks (wide_veto, book) stay uniform.
         self.om_top, self.om_pool, self.om_budget = om_top, om_pool, om_budget
+        # Board-selection experiment (ADR 0061): after the om_top best boards, om_model boards are an
+        # exact sample without replacement from the rest of P with probability proportional to
+        # exp(score / om_temp) (Gumbel-top-k in the Rust scan); the remaining sf_boards are uniform.
+        self.om_model, self.om_temp = om_model, om_temp
         self._om_w = None
         self._om_mem = None
         if om:
@@ -862,8 +866,20 @@ class MistySfAgent(Agent):
             box = self.om_budget
             if deadline is not None:
                 box = min(box, max(0.02, 0.15 * (deadline - time.perf_counter())))
-            idx, _, scanned = self.enum._pstate.score_top_k(table, min(self.om_pool, size), box)
-            fens = list(self.enum._pstate.get_by_index(list(idx[:self.om_top])))
+            picked: list[int] = []
+            scanned = 0
+            if self.om_top > 0:
+                idx, _, scanned = self.enum._pstate.score_top_k(table, min(self.om_pool, size), box)
+                picked = list(idx[:self.om_top])
+            if self.om_model > 0:
+                taken = set(picked)
+                k = min(size, self.om_model + len(picked))
+                gidx, _, scanned2 = self.enum._pstate.score_top_k(
+                    table, k, box, self.sample_rng.getrandbits(63), float(self.om_temp))
+                scanned = max(scanned, scanned2)
+                extra = [i for i in gidx if i not in taken][:self.om_model]
+                picked += extra
+            fens = list(self.enum._pstate.get_by_index(picked)) if picked else []
             self.stats["om"] = (len(fens), scanned, round(time.perf_counter() - t0, 3))
         except Exception as error:
             print(f"misty_sf: opp model scan failed ({error!r}); uniform boards", file=sys.stderr, flush=True)
