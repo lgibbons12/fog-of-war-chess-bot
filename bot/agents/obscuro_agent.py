@@ -17,8 +17,8 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor, wait as futures_wait
 import sys
-import threading
 import time
 import traceback
 
@@ -70,8 +70,9 @@ ARENA_ENV = {
     "FOW_HV_PRUNE_WORLDS": "96",
     "FOW_COMMIT_RISK_WORLDS": "96",
 }
-# Seconds to wait for engine start-up before answering `ready` (limit 15 s).
-INIT_WAIT = 11.0
+# Seconds to wait for Misty import + engine start-up before answering `ready`
+# (limit 15 s, which also covers interpreter start and our own imports).
+INIT_WAIT = 5.0
 # Pick time (s) above which the diagnostic stack profile is printed.
 SLOW_PICK = 5.0
 # Below this clock (seconds) search and guards shrink to stay solvent.
@@ -102,16 +103,6 @@ class ObscuroAgent(Agent):
         _setup_misty_env(threads, hash_mb)
         for key, value in {**ARENA_ENV, **(time_env or {})}.items():
             os.environ[key] = value
-        import dataclasses
-        from fow_chess.engine_profile import PROFILES
-        from fow_chess.observation import Observation
-        from fow_chess.selfplay import PerspectiveView
-        self._Observation = Observation
-        self._View = PerspectiveView
-        prof = PROFILES[profile]
-        if profile_overrides:
-            prof = dataclasses.replace(prof, **profile_overrides)
-        self.profile = prof
         self.diag = diag
         self.failed = False
         self._prev_view: str | None = None
@@ -120,19 +111,35 @@ class ObscuroAgent(Agent):
         self.known_overrides = 0
         self.last_decision: dict = {}
         self.strategy = None
-        # Stockfish 19 takes 3-17 s to load its network on a cold, busy machine, so
-        # the engines start in a background thread. We wait up to INIT_WAIT before
-        # answering `ready` (15 s limit) and join the thread on first use.
+        # Misty runs on one dedicated worker thread for its whole life: its Rust
+        # objects are thread-bound (PyO3 "unsendable"), and Stockfish 19 takes
+        # 3-17 s to load on a cold, busy machine, so start-up happens there while
+        # we wait at most INIT_WAIT before answering `ready` (15 s limit).
         engine_seed = self.rng.getrandbits(32)
         self._init_error: BaseException | None = None
-        self._init_thread = threading.Thread(target=self._init_engines,
-                                             args=(prof, engine_seed, p_max_size), daemon=True)
-        self._init_thread.start()
-        self._init_thread.join(INIT_WAIT)
+        self._misty = ThreadPoolExecutor(max_workers=1, thread_name_prefix="misty")
+        self._init_future = self._misty.submit(self._init_engines, profile, profile_overrides,
+                                               engine_seed, p_max_size)
+        futures_wait([self._init_future], timeout=INIT_WAIT)
 
-    def _init_engines(self, prof, engine_seed: int, p_max_size: int | None) -> None:
-        """Build Misty's strategy (spawns its Stockfish) and our known-position engine."""
+    def _call(self, fn, *args):
+        """Run ``fn(*args)`` on the Misty worker thread and return its result."""
+        return self._misty.submit(fn, *args).result()
+
+    def _init_engines(self, profile: str, overrides: dict | None, engine_seed: int,
+                      p_max_size: int | None) -> None:
+        """Import Misty, build its strategy (spawns Stockfish) and our known-position engine."""
         try:
+            import dataclasses
+            from fow_chess.engine_profile import PROFILES
+            from fow_chess.observation import Observation
+            from fow_chess.selfplay import PerspectiveView
+            self._Observation = Observation
+            self._View = PerspectiveView
+            prof = PROFILES[profile]
+            if overrides:
+                prof = dataclasses.replace(prof, **overrides)
+            self.profile = prof
             strategy = prof.build_strategy(seed=engine_seed, time_budget_seconds=1.5,
                                            p_max_size=p_max_size)
             strategy.reset(self.side)
@@ -148,8 +155,8 @@ class ObscuroAgent(Agent):
 
     def _ensure_ready(self) -> bool:
         """Join engine start-up; False (and fallback mode) if it failed."""
-        if self._init_thread.is_alive():
-            self._init_thread.join()
+        if not self._init_future.done():
+            futures_wait([self._init_future])
         if self.strategy is None and not self.failed:
             print(f"OBSCURO init failed: {self._init_error!r}; using fallback", file=sys.stderr,
                   flush=True)
@@ -195,9 +202,9 @@ class ObscuroAgent(Agent):
             try:
                 ob = self._observation(obs, after_own)
                 if after_own:
-                    self.strategy.observe_own_move(self.last_move, ob)
+                    self._call(self.strategy.observe_own_move, self.last_move, ob)
                 else:
-                    self.strategy.observe_opp_move(ob)
+                    self._call(self.strategy.observe_opp_move, ob)
             except Exception:
                 self._fail("observe")
             self._observe_seconds += time.perf_counter() - t0
@@ -276,6 +283,38 @@ class ObscuroAgent(Agent):
         os.environ["FOW_HV_PRUNE_WORLDS"] = "24"
         os.environ["FOW_COMMIT_RISK_WORLDS"] = "24"
 
+    def _misty_move(self, moves: list[chess.Move], view: str,
+                    remaining: float) -> tuple[chess.Move | None, int]:
+        """(move, |P|) from Misty; runs on the Misty worker thread."""
+        eng = getattr(self.strategy, "_engine", None)
+        enum = getattr(eng, "enumerator", None)
+        size = enum.size if enum is not None else -1
+        if remaining > PANIC_SECONDS:
+            move = self._known_position_move(moves, remaining)
+            if move is not None:
+                return move, size
+        pv = self._View(
+            perspective=self.side, own_legal_moves=list(moves),
+            visible_squares=chess.SquareSet([sq for sq, c in enumerate(view) if c != "?"]),
+            visible_piece_map={sq: chess.Piece.from_symbol(c) for sq, c in enumerate(view)
+                               if c not in "?-"},
+            clock_remaining_ms=int(remaining * 1000), increment_ms=int(self.increment * 1000))
+        sampler = None
+        if self.diag:
+            from bot.stack_sampler import StackSampler
+            sampler = StackSampler()
+            sampler.start()
+        t_pick = time.perf_counter()
+        try:
+            move = self.strategy.pick_move(pv)
+        finally:
+            if sampler is not None:
+                sampler.stop()
+                if time.perf_counter() - t_pick > SLOW_PICK:
+                    print(f"OBSCURO slow pick {time.perf_counter() - t_pick:.1f}s "
+                          + sampler.report(), file=sys.stderr, flush=True)
+        return move, size
+
     def _select(self, remaining: float) -> chess.Move:
         started = time.perf_counter()
         moves = self.tracker.legal_moves()
@@ -290,30 +329,10 @@ class ObscuroAgent(Agent):
         self._ensure_ready()
         if remaining < PANIC_SECONDS and not self.failed:
             self._panic()
-        if not self.failed and remaining > PANIC_SECONDS:
-            move = self._known_position_move(moves, remaining)
-        if move is None and not self.failed:
+        size = -1
+        if not self.failed:
             try:
-                pv = self._View(
-                    perspective=self.side, own_legal_moves=list(moves),
-                    visible_squares=chess.SquareSet([sq for sq, c in enumerate(view) if c != "?"]),
-                    visible_piece_map={sq: chess.Piece.from_symbol(c) for sq, c in enumerate(view)
-                                       if c not in "?-"},
-                    clock_remaining_ms=int(remaining * 1000), increment_ms=int(self.increment * 1000))
-                sampler = None
-                if self.diag:
-                    from bot.stack_sampler import StackSampler
-                    sampler = StackSampler()
-                    sampler.start()
-                t_pick = time.perf_counter()
-                try:
-                    move = self.strategy.pick_move(pv)
-                finally:
-                    if sampler is not None:
-                        sampler.stop()
-                        if time.perf_counter() - t_pick > SLOW_PICK:
-                            print(f"OBSCURO slow pick {time.perf_counter() - t_pick:.1f}s "
-                                  + sampler.report(), file=sys.stderr, flush=True)
+                move, size = self._call(self._misty_move, moves, view, remaining)
             except Exception:
                 self._fail("pick_move")
                 move = None
@@ -322,8 +341,6 @@ class ObscuroAgent(Agent):
                 print(f"OBSCURO illegal pick {move}; fallback", file=sys.stderr, flush=True)
             move = self._fallback(moves)
         if self.diag:
-            eng = getattr(self.strategy, "_engine", None)
-            size = getattr(getattr(eng, "enumerator", None), "size", -1) if eng else -1
             print(f"OBS ply={self.ply} t={time.perf_counter() - started:.2f} rem={remaining:.1f} "
                   f"obs={self._observe_seconds:.2f} P={size} move={move.uci()} known={self.known_overrides} failed={int(self.failed)}", file=sys.stderr, flush=True)
             self._observe_seconds = 0.0
