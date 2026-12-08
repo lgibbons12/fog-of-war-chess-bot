@@ -28,11 +28,24 @@ roster that bot played in, so numbers from different rosters don't compare direc
 | `sf_top8` | – | Dropped | 0040, 0048 |
 | `v8_sf`, `v8_sf_book` (old and final `2` builds) | – | Dropped | 0048 |
 | `hybrid_all_sf` (sf-leaf) | – | Dropped | 0041, 0048 |
-| `obscuro` | – | Candidate (Rust port in progress) | 0042, 0049 |
+| `obscuro` | – | Dropped from the active round-robin pool at 22% (Rust port in progress) | 0042, 0049 |
 | `misty_sf` | v10: 8-1-1 | **Live** | 0047, 0050 |
 | `misty_sf_v2`, `_v3`, `_v4`, `_v4_wide`, `_v4_king` | – | Dropped as lines | 0050, 0053 |
 | `msf_mate`, `msf_clock`, `msf_king`, `msf_deep`, `msf_heavy`, `msf_repair`, `msf_all` | – | Ablation; clock/king/deep/mate kept | 0050, 0053 |
-| `msf_kcd` | – | To build | 0053 |
+| `msf_cd` (clock + deep, no king rule) | – | **Leads the round-robin, 65%** (01:20 ET) | 0050, 0053 |
+| `msf_kcd`, `msf_kcd2`, `msf_kcd_wide`, `msf_kcd_clock2` | – | Tested: king-first hurts in combination (33–57%) | 0053 |
+
+## Latest round-robin standings (Dec 8, 01:20 ET)
+
+Active pool, from `docs/results/2026-12-08-roundrobin/` (724 raw games, ADR 0053):
+`msf_cd` 65% (23-1-12), `msf_clock` 58%, `msf_kcd_wide` 57%, `msf_king` 55%, `msf_deep` 52%,
+`msf_kcd` 47%, `misty_sf` 43%, `msf_kcd2` 43%, `msf_kcd_clock2` 33%.
+
+- **`msf_cd` (clock + deep, no king rule) leads at 65%**, not yet separated from the next two (36–45 games each).
+- **King-first helps alone but seems to hurt in combination:** `msf_king` led the 00:35 ablation (+206 Elo), but
+  every king+clock+deep build scores below `msf_cd`.
+- **`obscuro` was dropped from the active pool at 22%** (0.314 over 102 games vs `misty_sf`/`msf_*`; one time
+  forfeit; out of memory in the Azure oracle suite at 10.4 million boards).
 
 ## Records
 
