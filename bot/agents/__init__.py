@@ -13,6 +13,7 @@ from bot.agents.baseline_agent import BaselineAgent
 from bot.agents.hunter_agent import HunterAgent
 from bot.agents.hybrid_misty_agent import HybridMistyAgent
 from bot.agents.misty_agent import MistyAgent
+from bot.agents.misty_sf_agent import MistySfAgent
 from bot.agents.obscuro_agent import ObscuroAgent
 from bot.agents.particle_agent import ParticleAgent
 from bot.agents.random_agent import RandomAgent
@@ -166,6 +167,9 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     # Stockfish on sampled particle boards, 0.7 * mean + 0.3 * worst (bot/agents/stockfish_agent.py).
     "sf_top8": partial(StockfishAgent, sf_top_k=8, misty_share=0.5),
     "sf_all": partial(StockfishAgent, sf_top_k=None, misty_share=0.3, sf_nodes=300),
+    # Dec 8 (experimental): Misty's exact Rust belief + sf_all scoring + v8 book + known-board search.
+    "misty_sf": MistySfAgent,
+    "misty_sf_nobook": partial(MistySfAgent, book=False),
     "misty_clock_arena": partial(MistyAgent, use_profile=False, clock_target=0.40,
                                  coverage_priority=True, depth_priority=True),
 }
