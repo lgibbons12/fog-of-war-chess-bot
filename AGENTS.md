@@ -85,6 +85,8 @@ bot/          # the bot/ package as-is (bot/run.sh is for running from inside th
 
 **Arena agent: `hybrid_all_diag`** (registry name; arena v7 since Dec 7, ADR 0036; previously `hybrid_rerank_refill_diag`, `particle_ev100_prior10`, `misty`, `particle_ev100`). Build the zip with `scripts/package.sh hybrid_all_diag` (the script's default is `misty`). Before uploading, run `scripts/check_package.sh`, which needs Linux/macOS or WSL. It unzips the build and plays one referee game in each color against `baseline.py`.
 
+**Every arena upload adds a section to [`docs/uploads.md`](docs/uploads.md)** (version, registry agent, what changed vs the previous upload, why, the evidence beforehand with ADR links, and the arena result), plus an upload ADR. The current arena agent is `msf_cd_bc` (v12, ADR 0060).
+
 ## Commands
 
 `referee.run_match` is POSIX-only: it uses `select` on pipes, `os.killpg`, and process groups. Tests that start the subprocess referee skip on Windows: `tests/test_equivalence.py`, the referee half of `tests/test_protocol.py`, and two starter tests in `test_uniform_random.py`. A step is done only when the full suite passes on Linux or macOS.

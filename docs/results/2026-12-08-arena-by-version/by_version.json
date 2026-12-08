@@ -1,0 +1,103 @@
+{
+ "v1": {
+  "W": 178,
+  "D": 10,
+  "L": 636,
+  "first": "2026-11-29T21:43",
+  "last": "2026-12-07T04:21",
+  "wW": 94.5,
+  "wn": 412,
+  "bW": 88.5,
+  "bn": 412,
+  "reasons": {
+   "King capturable": 814,
+   "Threefold repetition": 10
+  }
+ },
+ "v3": {
+  "W": 13,
+  "D": 2,
+  "L": 43,
+  "first": "2026-12-07T04:29",
+  "last": "2026-12-07T18:04",
+  "wW": 7.5,
+  "wn": 29,
+  "bW": 6.5,
+  "bn": 29,
+  "reasons": {
+   "King capturable": 56,
+   "Threefold repetition": 2
+  }
+ },
+ "v6": {
+  "W": 2,
+  "D": 0,
+  "L": 6,
+  "first": "2026-12-07T20:04",
+  "last": "2026-12-07T21:18",
+  "wW": 1,
+  "wn": 4,
+  "bW": 1,
+  "bn": 4,
+  "reasons": {
+   "King capturable": 8
+  }
+ },
+ "v7": {
+  "W": 9,
+  "D": 0,
+  "L": 15,
+  "first": "2026-12-07T22:30",
+  "last": "2026-12-08T03:32",
+  "wW": 4,
+  "wn": 12,
+  "bW": 5,
+  "bn": 12,
+  "reasons": {
+   "King capturable": 24
+  }
+ },
+ "v9": {
+  "W": 3,
+  "D": 0,
+  "L": 3,
+  "first": "2026-12-08T04:21",
+  "last": "2026-12-08T04:27",
+  "wW": 2,
+  "wn": 3,
+  "bW": 1,
+  "bn": 3,
+  "reasons": {
+   "King capturable": 6
+  }
+ },
+ "v10": {
+  "W": 11,
+  "D": 1,
+  "L": 2,
+  "first": "2026-12-08T04:45",
+  "last": "2026-12-08T07:42",
+  "wW": 5.5,
+  "wn": 7,
+  "bW": 6,
+  "bn": 7,
+  "reasons": {
+   "King capturable": 13,
+   "Threefold repetition": 1
+  }
+ },
+ "v11": {
+  "W": 30,
+  "D": 0,
+  "L": 12,
+  "first": "2026-12-08T08:17",
+  "last": "2026-12-08T17:54",
+  "wW": 17,
+  "wn": 21,
+  "bW": 13,
+  "bn": 21,
+  "reasons": {
+   "King capturable": 42
+  }
+ }
+}
