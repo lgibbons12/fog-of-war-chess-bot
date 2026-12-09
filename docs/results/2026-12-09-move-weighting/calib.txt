@@ -1,0 +1,29 @@
+positions loaded 10632
+positions used (|P| > 96, true in P, held-out splits unless CALIB_ALL) 2242
+
+== Linear model, full-belief probabilities (|P| > 96) ==
+temperature scan, mean -log p(true): T=0.5: 6.885  T=0.7: 6.273  T=0.85: 6.138  T=1.0: 6.116  T=1.2: 6.166  T=1.5: 6.300  T=2.0: 6.534  T=3.0: 6.877
+best T = 1.0; uniform baseline mean -log(1/|P|) = 7.914
+
+-- T = 1.0 --
+reliability (pool boards binned by p): bin, boards, expected trues (sum p), observed trues
+  [0.5,1)                7       4.5      5
+  [0.2,0.5)            156      42.8     46
+  [0.1,0.2)            559      76.3     81
+  [0.05,0.1)          1594     108.5    121
+  [0.02,0.05)         6632     195.7    178
+  [0.01,0.02)        14986     204.6    189
+  [0.001,0.01)      307870     792.0    755
+  [0,0.001)        1378840     452.5    514
+mass on the top-k vs how often the true board is there, by |P| (n positions):
+  |P|                  n top1     p/obs  top8     p/obs  top64    p/obs  top96    p/obs  top1000  p/obs  median p(true)
+  97-1000            877 0.102/0.109   0.359/0.331   0.750/0.716   0.824/0.783   1.000/1.000   1.01e-02
+  1000-10000         765 0.038/0.055   0.153/0.161   0.398/0.386   0.462/0.460   0.873/0.831   1.43e-03
+  10000-100000       404 0.022/0.042   0.087/0.077   0.234/0.228   0.276/0.287   0.603/0.641   3.29e-04
+  100000-inf         196 0.009/0.031   0.045/0.087   0.148/0.158   0.180/0.199   0.454/0.597   1.92e-04
+
+== Pool-conditional (true board in the linear top 1000), held-out splits, n = 1889 ==
+linear: mean -log q(true) by T: 0.5: 6.035  0.7: 5.501  0.85: 5.372  1.0: 5.337  1.2: 5.354  1.5: 5.428  2.0: 5.565  3.0: 5.770  -> best T 1.0
+  linear T=1.0: top-1 mean prob 0.068 vs top-1 correct 0.085; bins (boards, expected, observed): [0.5,1) 7 4.5 5; [0.2,0.5) 156 42.8 46; [0.1,0.2) 563 77.0 82; [0.05,0.1) 1613 109.8 122; [0.02,0.05) 6679 196.7 180; [0.01,0.02) 15363 209.7 194; [0.001,0.01) 348922 872.2 851; [0,0.001) 984341 376.2 409
+net: mean -log q(true) by T: 0.5: 5.941  0.7: 5.309  0.85: 5.145  1.0: 5.092  1.2: 5.103  1.5: 5.183  2.0: 5.345  3.0: 5.596  -> best T 1.0
+  net T=1.0: top-1 mean prob 0.090 vs top-1 correct 0.094; bins (boards, expected, observed): [0.5,1) 31 18.8 18; [0.2,0.5) 237 68.2 84; [0.1,0.2) 639 84.7 91; [0.05,0.1) 1982 136.0 123; [0.02,0.05) 7604 224.5 205; [0.01,0.02) 16762 230.0 180; [0.001,0.01) 313926 851.8 855; [0,0.001) 1016463 275.1 333
