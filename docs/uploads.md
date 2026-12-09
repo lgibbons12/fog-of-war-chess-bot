@@ -136,8 +136,19 @@ Arena Elo is unknown for every version except v11: 1282, from the leaderboard ra
 
 ## v15 — `msf_om2t` (uploaded Dec 9, ~03:50 UTC / 10:50 PM ET Dec 8)
 
-- **What:** v14 (`msf_om2`, castling fix, trial weights) plus the model-ranked belief trim (ADR 0066). When the belief passes 1M boards, keep the 800k the linear model ranks highest plus 200k at random, instead of a uniform 1M. Nothing else changed.
+- **What:** v14 (`msf_om2`, castling fix) plus the model-ranked belief trim (ADR 0066). When the belief passes 1M boards, keep the 800k the linear model ranks highest plus 200k at random, instead of a uniform 1M. **Correction:** it also carries the interim weights (2,687 games) instead of v14's trial weights (1,182 games); see the ADR 0066 addendum.
 - **Why:** in 4 of v13's 8 arena losses the uniform trim dropped the true board. Over 352 cap events in 83 replayed game-sides, the true board survives the trim 86% of the time with 80/20 vs 38% with uniform, and through a whole game 73% vs 21%. 100/0 is slightly higher on average but always loses the board when the model ranks it outside the top 1M (43 of 352 events), so AJ chose a 20% random slice.
 - **Evidence:** move quality on our 5 capped loss games unchanged (king captures 5 vs 4, same mean eval); sanity 4-0-4 vs v14 (8 games, no errors, max 6.8 s/move); package check passed. Stockfish-startup fix NOT included (tested separately next).
 - **Zip:** sha256 `cd6de427243eeae5a8678716275e87371361710b4c28c4d6698fef979be21738`, 82,151,168 bytes, `scripts/package.sh msf_om2t`. Copy at `/mnt/project-files/opp-model-dec8/msf_om2t.zip`.
 - **Arena:** uploaded by AJ Dec 9 ~03:50 UTC (10:50 PM ET Dec 8). 2-4 by 05:15 UTC; lost tn0r416f on time (belief-update spikes of 12-22 s, ADR 0068).
+
+## v16 — `msf_om2tg_rust` (uploaded Dec 9, ~07:10 UTC / 2:10 AM ET)
+
+- **Why:** v15 lost tn0r416f on time (12-22 s moves; ADR 0068). A profile of a 1M-board move found ~20 s: belief updates ~10 s, model trim ~2 s (mostly Python plumbing), and the Python king-safety check 2.5 s past the move deadline.
+- **Changes vs v15 (exactly three):**
+  1. **Rust ports (ADR 0069), NO decision change:** the king-safety / hanging check (`_risk`) and the trim's keep step run in Rust. Evidence: Rust = Python on 2.02M board-move checks (0 mismatches); beliefs identical after every trim on two replayed games; replayed move choices differ Rust-vs-Python no more than Python-vs-Python (Stockfish noise). Speed: king check 18.8 s -> 0.14 s per game; trim 2.6-5.0 s -> 1.0-3.4 s.
+  2. **Low-clock guard (ADR 0068), a BEHAVIOUR change only when low on clock:** under 90 s left the model trim is skipped (uniform trim at 1M, v14 behaviour); under 60 s the belief is cut to 200k boards before each update. Above 90 s nothing changes.
+  3. **Weights:** unchanged from v15 (interim, 2,687 games). Note v15 already differed from v14 here (ADR 0066 addendum).
+- **Evidence:** package check passed; sanity vs v14 3-0-1 (4 games, max 5.4 s/move, think 56-141 s per game).
+- **Zip:** `msf_om2tg_rust.zip`, sha256 `d7b57869aef80803eef070c25fa6be7def08827c5689362d114b467944887993`, 82,158,782 bytes, runs agent `msf_om2tg`. Copy at `/mnt/project-files/opp-model-dec8/msf_om2tg_rust.zip`. AJ uploaded it from the laptop.
+- **Arena:** in progress.

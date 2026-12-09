@@ -128,7 +128,7 @@ certain whenever the model ranks it outside the top 1M (43 of 352 events), which
 the random slice. 60/40 is lower on big lists. AJ asked to ship the trim alone tonight to get arena data.
 
 **Zip:** `msf_om2t.zip`, sha256 `cd6de427243eeae5a8678716275e87371361710b4c28c4d6698fef979be21738`,
-82,151,168 bytes, `scripts/package.sh msf_om2t` from this commit's code (trial weights, same as v14).
+82,151,168 bytes, `scripts/package.sh msf_om2t` from this commit's code. **Correction (Dec 9 ~07:10 UTC):** this zip carries the INTERIM weights (2,687 games, commit 7e16253, `bot/data/opp_model.json` sha256 51987837...), not v14's trial weights (1,182 games, 499d86f5...): the laptop's interim commit was merged into this branch before packaging. So v15 = v14 + trim + interim weights, two changes, not one. The interim refit was +1-3 points of true-board survival over trial (ADR 0061 addendum), small next to the trim's effect.
 Package check passed (`check_package.txt`).
 
 **Sanity match `msf_om2t` vs v14 (`msf_om2`)** (verified, `sanity/`): **4-0-4** = 0.500 [0.215, 0.785],
@@ -162,3 +162,11 @@ bzpn9hdh 58 Rxb2         N d3     yes, 4x             yes (both)        12 v15 /
 - Implication: these losses are about how a 10-25% minority of dangerous boards is weighed
   (0.7 mean + 0.3 worst-1/32), not about belief coverage. That is the hanging-piece / risk-weighting
   question, still on hold with AJ.
+
+## Addendum (Dec 9, ~07:10 UTC): weight correction
+
+v15 (`msf_om2t`) and the v16 candidates (`msf_om2tg`, `msf_om2tg_rust`) all ship the interim weights
+(2,687 games); v13 and v14 shipped the trial weights (1,182 games). Found by hashing
+`bot/data/opp_model.json` inside each zip. The full retrain on 6,555 games finished on the laptop at
+00:57 ET: top-96 true-board share on held-out hard positions 0.638 vs interim 0.625 vs trial 0.619
+(uniform 0.182), so the three weight sets are within ~2 points of each other.

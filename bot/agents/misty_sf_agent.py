@@ -110,6 +110,17 @@ class FowRulesBoard(chess.Board):
             yield chess.Move(king, target)
 
 
+def _fow_board(fen: str) -> "FowRulesBoard":
+    """A belief board that remembers the FEN it was built from (ADR 0069: the Rust king check reads it)."""
+    board = FowRulesBoard(fen)
+    board._fen = fen
+    return board
+
+
+# ADR 0069: FOW_PY_PORTS=1 forces the original Python king check and trim (for A/B checks).
+_PY_PORTS = bool(os.environ.get("FOW_PY_PORTS"))
+
+
 class MistySfAgent(Agent):
     """Exact belief (Misty, Rust) + Stockfish scoring + book + known-board search."""
 
@@ -352,14 +363,28 @@ class MistySfAgent(Agent):
             taken = set(keep)
             need = cap - len(keep)
             rng = self.sample_rng
-            while need > 0:
-                extra = [i for i in rng.sample(range(size), min(size, need + need // 2 + 1000))
-                         if i not in taken][:need]
-                taken.update(extra)
-                keep.extend(extra)
-                need = cap - len(keep)
-            fens = ps.get_by_index(keep)
-            self.enum._pstate = fow_rust.PEnumState(list(fens))
+            if _PY_PORTS or not hasattr(ps, "retain_indices"):
+                while need > 0:
+                    extra = [i for i in rng.sample(range(size), min(size, need + need // 2 + 1000))
+                             if i not in taken][:need]
+                    taken.update(extra)
+                    keep.extend(extra)
+                    need = cap - len(keep)
+                fens = ps.get_by_index(keep)
+                self.enum._pstate = fow_rust.PEnumState(list(fens))
+            else:
+                # ADR 0069: the same random draws as above (same rng calls), filtered with numpy,
+                # and the kept worlds selected inside Rust (no FEN round trip).
+                import numpy as np
+                taken_mask = np.zeros(size, dtype=bool)
+                taken_mask[np.asarray(keep, dtype=np.int64)] = True
+                while need > 0:
+                    draw = np.asarray(rng.sample(range(size), min(size, need + need // 2 + 1000)), dtype=np.int64)
+                    extra = draw[~taken_mask[draw]][:need]
+                    taken_mask[extra] = True
+                    keep.extend(extra.tolist())
+                    need = cap - len(keep)
+                ps.retain_indices(keep)
             self.enum.downsample_count += 1
             self.enum.last_was_downsampled = True
             print(f"misty_sf: model trim |P| {size} -> {len(keep)} (model {k}, scanned {scanned}) "
@@ -474,7 +499,7 @@ class MistySfAgent(Agent):
 
     def _boards(self, n: int) -> list[chess.Board]:
         fens = self.enum.sample_root_fens(n=n, rng=self.sample_rng)
-        boards = [FowRulesBoard(f) for f in fens]
+        boards = [_fow_board(f) for f in fens]
         return [b for b in boards if b.turn == self.side]
 
     # -- time -----------------------------------------------------------------
@@ -603,6 +628,23 @@ class MistySfAgent(Agent):
         after.push(move)
         return self.history.get(self._placement(after), 0)
 
+    def _risk_many(self, boards: list[chess.Board], moves) -> dict:
+        """``{move: self._risk(boards, move)}`` for every move, in one Rust call (ADR 0069) when every
+        board carries its FEN; otherwise the Python loop. Same numbers either way."""
+        moves = list(moves)
+        if not _PY_PORTS and moves:
+            fens = [getattr(b, "_fen", None) for b in boards]
+            if all(f is not None for f in fens):
+                try:
+                    import fow_rust
+                    out = fow_rust.king_hang_table(
+                        fens, [(m.from_square, m.to_square, m.promotion or 0) for m in moves],
+                        self.side == chess.WHITE)
+                    return {m: tuple(r) for m, r in zip(moves, out)}
+                except Exception as error:
+                    print(f"misty_sf: rust king check failed ({error!r}); python", file=sys.stderr, flush=True)
+        return {m: self._risk(boards, m) for m in moves}
+
     def _risk(self, boards: list[chess.Board], move: chess.Move) -> tuple[int, int]:
         """(boards where ``move`` leaves our king capturable, boards where the moved piece can be
         taken while undefended or by a cheaper piece)."""
@@ -660,12 +702,12 @@ class MistySfAgent(Agent):
         # King safety over many more boards than Stockfish searched: a king step next to a hidden
         # enemy king on an unsampled board loses at once (seen in KR vs K tests).
         wide = self._boards(SAFETY_BOARDS)
-        unsafe = lambda m: self._risk(wide, m)
-        risk = {m: unsafe(m) for m in cands}
+        risk = self._risk_many(wide, cands)
         if min(r[0] for r in risk.values()) > 0:  # every engine move risks the king: widen the pool
+            rest = self._risk_many(wide, [m for m in moves if m not in risk])
             for m in moves:
                 if m not in risk:
-                    risk[m] = unsafe(m)
+                    risk[m] = rest[m]
                     if risk[m][0] == 0:
                         cands.append(m)
         floor = min(risk[m] for m in cands) if cands else None
@@ -865,7 +907,7 @@ class MistySfAgent(Agent):
                 wide = self._prior_boards(SAFETY_BOARDS)
             else:
                 wide = self._om_king_boards(self._boards(SAFETY_BOARDS))
-            king_risk = {m: self._risk(wide, m)[0] for m in pool}
+            king_risk = {m: r[0] for m, r in self._risk_many(wide, pool).items()}
             low = min(king_risk.values())
             if self.veto_margin > 0.0:
                 top_key = keys[best]
@@ -900,7 +942,7 @@ class MistySfAgent(Agent):
                 safe = sorted((m for m in pool if king_risk[m] == low),
                               key=lambda m: (round(keys[m], 3), rawmean.get(m, 0.0)), reverse=True)[:8]
                 wider = self._boards(self.veto_boards)
-                risk2 = {m: self._risk(wider, m)[0] for m in safe}
+                risk2 = {m: r[0] for m, r in self._risk_many(wider, safe).items()}
                 low2 = min(risk2.values())
                 best = max((m for m in safe if risk2[m] == low2),
                            key=lambda m: (round(keys[m], 3), rawmean.get(m, 0.0)))
@@ -1069,7 +1111,7 @@ class MistySfAgent(Agent):
             if fen not in seen:
                 seen.add(fen)
                 fens.append(fen)
-        boards = [FowRulesBoard(f) for f in fens]
+        boards = [_fow_board(f) for f in fens]
         return [b for b in boards if b.turn == self.side]
 
     def _om_king_boards(self, uniform: list[chess.Board]) -> list[chess.Board]:
@@ -1088,7 +1130,7 @@ class MistySfAgent(Agent):
             print(f"misty_sf: om king scan failed ({error!r})", file=sys.stderr, flush=True)
             return uniform
         seen = {b.fen() for b in uniform}
-        extra = [FowRulesBoard(f) for f in fens if f not in seen]
+        extra = [_fow_board(f) for f in fens if f not in seen]
         extra = [b for b in extra if b.turn == self.side]
         self.stats["om_king"] = (len(extra), round(time.perf_counter() - t0, 3))
         return uniform + extra

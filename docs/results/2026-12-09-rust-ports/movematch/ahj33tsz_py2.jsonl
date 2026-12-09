@@ -1,0 +1,53 @@
+{"ply": 1, "P": 20, "Phash": "89eb378bc37f", "move": "c7c6", "t": 1.2, "obs": 0.0, "stats": {}}
+{"ply": 3, "P": 302, "Phash": "c5323c2bb9be", "move": "d7d5", "t": 0.02, "obs": 0.0, "stats": {}}
+{"ply": 5, "P": 1, "Phash": "62c1e17ffca7", "move": "c6d5", "t": 3.0, "obs": 0.0, "stats": {}}
+{"ply": 7, "P": 22, "Phash": "3966c5b00ae3", "move": "b8c6", "t": 0.75, "obs": 0.0, "stats": {"boards": "22", "nodes": "500", "evals": "593", "best": "0.514"}}
+{"ply": 9, "P": 333, "Phash": "be85a89cd457", "move": "g8f6", "t": 3.04, "obs": 0.0, "stats": {"om": "(64, 333, 0.0)", "boards": "96", "nodes": "500", "evals": "2729", "best": "0.536"}}
+{"ply": 11, "P": 3799, "Phash": "30eac0fcd88e", "move": "a7a6", "t": 4.81, "obs": 0.01, "stats": {"om": "(64, 3799, 0.001)", "om_king": "(1737, 0.142)", "boards": "96", "nodes": "500", "evals": "2792", "best": "0.553"}}
+{"ply": 13, "P": 19360, "Phash": "0c374f02620c", "move": "e7e6", "t": 4.42, "obs": 0.03, "stats": {"om": "(64, 19360, 0.008)", "om_king": "(1954, 0.158)", "boards": "96", "nodes": "500", "evals": "3078", "best": "0.551"}}
+{"ply": 15, "P": 83038, "Phash": "0888fc28f5fc", "move": "c8d7", "t": 5.35, "obs": 0.09, "stats": {"om": "(64, 83038, 0.026)", "om_king": "(1994, 0.199)", "boards": "96", "nodes": "500", "evals": "3381", "best": "0.557"}}
+{"ply": 17, "P": 612984, "Phash": "2bcd18b6a91e", "move": "e8g8", "t": 6.27, "obs": 0.9, "stats": {"om": "(64, 612984, 0.254)", "om_king": "(2000, 0.299)", "boards": "96", "nodes": "500", "evals": "3432", "best": "0.555"}}
+{"ply": 19, "P": 1000000, "Phash": "252141e2f1c9", "move": "c8d7", "t": 5.74, "obs": 10.87, "stats": {"om": "(64, 1000000, 0.281)", "om_king": "(1997, 0.419)", "boards": "96", "nodes": "500", "evals": "3066", "best": "0.537"}}
+{"ply": 21, "P": 1000000, "Phash": "b5dbe1561f3f", "move": "a8c8", "t": 4.94, "obs": 19.49, "stats": {"om": "(64, 1000000, 0.251)", "om_king": "(1998, 0.331)", "boards": "96", "nodes": "500", "evals": "3099", "best": "0.53"}}
+{"ply": 23, "P": 51219, "Phash": "3bed6531537e", "move": "b4d3", "t": 4.33, "obs": 0.21, "stats": {"om": "(64, 51219, 0.006)", "om_king": "(1980, 0.107)", "boards": "96", "nodes": "500", "evals": "3264", "best": "0.695"}}
+{"ply": 25, "P": 333, "Phash": "672b02678571", "move": "a8c8", "t": 3.24, "obs": 0.0, "stats": {"om": "(64, 333, 0.0)", "boards": "96", "nodes": "500", "evals": "3072", "best": "0.607"}}
+{"ply": 27, "P": 83, "Phash": "fa9a47eda28a", "move": "g7g5", "t": 3.25, "obs": 0.0, "stats": {"boards": "83", "nodes": "500", "evals": "3320", "best": "0.76"}}
+{"ply": 29, "P": 14, "Phash": "3f72712b295c", "move": "a8c8", "t": 0.55, "obs": 0.0, "stats": {"boards": "14", "nodes": "571", "evals": "518", "best": "0.721"}}
+{"ply": 31, "P": 18, "Phash": "4a92d16c1b39", "move": "e4c3", "t": 0.63, "obs": 0.0, "stats": {"boards": "18", "nodes": "500", "evals": "638", "best": "0.771"}}
+{"ply": 33, "P": 12, "Phash": "3d47791c1393", "move": "c8c1", "t": 0.63, "obs": 0.0, "stats": {"boards": "12", "nodes": "666", "evals": "426", "best": "0.487"}}
+{"ply": 35, "P": 4, "Phash": "b185002184a1", "move": "a6b5", "t": 0.39, "obs": 0.0, "stats": {"boards": "4", "nodes": "2000", "evals": "118", "best": "0.272"}}
+{"ply": 37, "P": 55, "Phash": "c9645f413fd7", "move": "f7f6", "t": 1.41, "obs": 0.0, "stats": {"boards": "55", "nodes": "500", "evals": "1513", "best": "0.432"}}
+{"ply": 39, "P": 20, "Phash": "5f961d7e5aba", "move": "e7d6", "t": 0.52, "obs": 0.0, "stats": {"boards": "20", "nodes": "500", "evals": "580", "best": "0.381"}}
+{"ply": 41, "P": 6, "Phash": "7b62e2b89b72", "move": "e4d6", "t": 0.46, "obs": 0.0, "stats": {"boards": "6", "nodes": "1333", "evals": "192", "best": "0.359"}}
+{"ply": 43, "P": 6, "Phash": "5b72f8b82fec", "move": "e7d6", "t": 0.4, "obs": 0.0, "stats": {"boards": "6", "nodes": "1333", "evals": "138", "best": "0.419"}}
+{"ply": 45, "P": 6, "Phash": "fcec04a8bc42", "move": "h7h6", "t": 0.44, "obs": 0.0, "stats": {"boards": "6", "nodes": "1333", "evals": "174", "best": "0.448"}}
+{"ply": 47, "P": 6, "Phash": "f403bc0c5dde", "move": "d8f6", "t": 0.35, "obs": 0.0, "stats": {"boards": "6", "nodes": "1333", "evals": "174", "best": "0.396"}}
+{"ply": 49, "P": 96, "Phash": "52d481118a3e", "move": "f6d4", "t": 2.91, "obs": 0.0, "stats": {"boards": "96", "nodes": "500", "evals": "2976", "best": "0.463"}}
+{"ply": 51, "P": 78, "Phash": "276e58e429dc", "move": "d6e5", "t": 2.79, "obs": 0.0, "stats": {"boards": "78", "nodes": "500", "evals": "2652", "best": "0.41"}}
+{"ply": 53, "P": 78, "Phash": "6aaf56752753", "move": "f6e7", "t": 2.3, "obs": 0.0, "stats": {"boards": "78", "nodes": "500", "evals": "2262", "best": "0.3"}}
+{"ply": 55, "P": 687, "Phash": "25a34f556bdb", "move": "g8h8", "t": 2.04, "obs": 0.0, "stats": {"om": "(64, 687, 0.001)", "om_king": "(175, 0.013)", "boards": "96", "nodes": "500", "evals": "2297", "best": "0.368"}}
+{"ply": 57, "P": 3707, "Phash": "5be278272210", "move": "a8g8", "t": 2.61, "obs": 0.01, "stats": {"om": "(64, 3707, 0.001)", "om_king": "(1734, 0.06)", "boards": "96", "nodes": "500", "evals": "2286", "best": "0.414"}}
+{"ply": 59, "P": 4045, "Phash": "ba69741533e9", "move": "h6g6", "t": 2.4, "obs": 0.01, "stats": {"om": "(64, 4045, 0.001)", "om_king": "(1743, 0.067)", "boards": "96", "nodes": "500", "evals": "2294", "best": "0.394"}}
+{"ply": 61, "P": 10030, "Phash": "ff6b03b6247d", "move": "h7h6", "t": 2.58, "obs": 0.02, "stats": {"om": "(64, 10030, 0.021)", "om_king": "(1899, 0.112)", "boards": "96", "nodes": "500", "evals": "2107", "best": "0.426"}}
+{"ply": 63, "P": 21124, "Phash": "5d715e9bd9cd", "move": "g8g7", "t": 2.52, "obs": 0.05, "stats": {"om": "(64, 21124, 0.006)", "om_king": "(1954, 0.071)", "boards": "96", "nodes": "500", "evals": "2088", "best": "0.432"}}
+{"ply": 65, "P": 33197, "Phash": "1e26e0843ed3", "move": "h8h7", "t": 2.14, "obs": 0.09, "stats": {"om": "(64, 33197, 0.015)", "om_king": "(1960, 0.069)", "boards": "96", "nodes": "500", "evals": "1806", "best": "0.509"}}
+{"ply": 67, "P": 56835, "Phash": "a91387b4498d", "move": "h6h5", "t": 2.07, "obs": 0.16, "stats": {"om": "(64, 56835, 0.008)", "om_king": "(1982, 0.095)", "boards": "96", "nodes": "500", "evals": "1688", "best": "0.471"}}
+{"ply": 69, "P": 14379, "Phash": "b684529a5d66", "move": "g7g8", "t": 2.58, "obs": 0.04, "stats": {"om": "(64, 14379, 0.001)", "om_king": "(1923, 0.074)", "boards": "96", "nodes": "500", "evals": "1788", "best": "0.429"}}
+{"ply": 71, "P": 12189, "Phash": "7bae4c726abd", "move": "h7h6", "t": 2.5, "obs": 0.04, "stats": {"om": "(64, 12189, 0.001)", "om_king": "(1908, 0.073)", "boards": "96", "nodes": "500", "evals": "2059", "best": "0.468"}}
+{"ply": 73, "P": 12920, "Phash": "d2ba2af4aa21", "move": "g8g7", "t": 2.24, "obs": 0.04, "stats": {"om": "(64, 12920, 0.002)", "om_king": "(1926, 0.102)", "boards": "96", "nodes": "500", "evals": "2094", "best": "0.432"}}
+{"ply": 75, "P": 13666, "Phash": "34144324e80d", "move": "g6f7", "t": 2.03, "obs": 0.03, "stats": {"om": "(64, 13666, 0.002)", "om_king": "(1921, 0.128)", "boards": "96", "nodes": "500", "evals": "1728", "best": "0.384"}}
+{"ply": 77, "P": 14898, "Phash": "04867e063c13", "move": "h6g6", "t": 2.42, "obs": 0.05, "stats": {"om": "(64, 14898, 0.001)", "om_king": "(1939, 0.07)", "soft_veto": "('g7g8', 'h6g6', 144, 0, 2451)", "boards": "96", "nodes": "500", "evals": "1794", "best": "0.285"}}
+{"ply": 79, "P": 31872, "Phash": "13ba385a0dc4", "move": "f7e7", "t": 2.06, "obs": 0.06, "stats": {"om": "(64, 31872, 0.003)", "om_king": "(1971, 0.084)", "boards": "96", "nodes": "500", "evals": "1314", "best": "0.33"}}
+{"ply": 81, "P": 33304, "Phash": "b57f4f0dbe2f", "move": "g6h6", "t": 2.78, "obs": 0.06, "stats": {"om": "(64, 33304, 0.003)", "om_king": "(1977, 0.065)", "boards": "96", "nodes": "500", "evals": "2012", "best": "0.431"}}
+{"ply": 83, "P": 460, "Phash": "2fe519440c98", "move": "g8g3", "t": 2.85, "obs": 0.0, "stats": {"om": "(64, 460, 0.0)", "boards": "96", "nodes": "500", "evals": "2400", "best": "0.552"}}
+{"ply": 85, "P": 20, "Phash": "8e16224c0eb2", "move": "f7g6", "t": 0.29, "obs": 0.0, "stats": {"boards": "20", "nodes": "500", "evals": "282", "best": "0.43"}}
+{"ply": 87, "P": 138, "Phash": "47a85f55d71a", "move": "g6e8", "t": 1.61, "obs": 0.0, "stats": {"om": "(64, 138, 0.0)", "boards": "96", "nodes": "500", "evals": "1440", "best": "0.439"}}
+{"ply": 89, "P": 420, "Phash": "92bec2e6e456", "move": "g8e8", "t": 2.17, "obs": 0.0, "stats": {"om": "(64, 420, 0.001)", "boards": "96", "nodes": "500", "evals": "2008", "best": "0.439"}}
+{"ply": 91, "P": 939, "Phash": "4b2416ee4b61", "move": "b7b6", "t": 1.75, "obs": 0.0, "stats": {"om": "(64, 939, 0.0)", "om_king": "(427, 0.042)", "boards": "96", "nodes": "500", "evals": "1720", "best": "0.417"}}
+{"ply": 93, "P": 291, "Phash": "308c6b0c21eb", "move": "e8g8", "t": 1.66, "obs": 0.0, "stats": {"om": "(64, 291, 0.0)", "boards": "96", "nodes": "500", "evals": "1616", "best": "0.42"}}
+{"ply": 95, "P": 166, "Phash": "0f2a82e05c68", "move": "d5d4", "t": 1.88, "obs": 0.0, "stats": {"om": "(64, 166, 0.0)", "boards": "96", "nodes": "500", "evals": "1810", "best": "0.41"}}
+{"ply": 97, "P": 17, "Phash": "628857c0dd90", "move": "g8g4", "t": 0.32, "obs": 0.0, "stats": {"boards": "17", "nodes": "500", "evals": "306", "best": "0.386"}}
+{"ply": 99, "P": 160, "Phash": "4287c5ef96d9", "move": "c8g8", "t": 1.96, "obs": 0.0, "stats": {"om": "(64, 160, 0.0)", "boards": "96", "nodes": "500", "evals": "1920", "best": "0.264"}}
+{"ply": 101, "P": 637, "Phash": "9ed39c4036f0", "move": "g6h6", "t": 2.22, "obs": 0.0, "stats": {"om": "(64, 637, 0.0)", "om_king": "(125, 0.011)", "boards": "96", "nodes": "500", "evals": "1956", "best": "0.189"}}
+{"ply": 103, "P": 1444, "Phash": "5cd1d0609d92", "move": "c8g8", "t": 2.3, "obs": 0.0, "stats": {"om": "(64, 1444, 0.001)", "om_king": "(932, 0.033)", "boards": "96", "nodes": "500", "evals": "1899", "best": "0.227"}}
+{"ply": 105, "P": 18, "Phash": "069ab1b2cb5b", "move": "h6h7", "t": 0.0, "obs": 0.0, "stats": {"boards": "18", "nodes": "500", "evals": "0", "best": "0.0"}}
