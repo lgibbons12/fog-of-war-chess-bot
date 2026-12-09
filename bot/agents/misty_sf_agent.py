@@ -144,7 +144,8 @@ class MistySfAgent(Agent):
                  om_king: int = 0, veto_soft: float = 0.0,
                  veto_margin: float = 0.0, veto_visible: bool = False,
                  king2: int = 0, king2_top: int = 8, trim_model: float = 0.0,
-                 guard_clock: float = 0.0, guard_small_clock: float = 45.0, guard_small_cap: int = 200_000):
+                 guard_clock: float = 0.0, guard_small_clock: float = 45.0, guard_small_cap: int = 200_000,
+                 worst_k: int = 0, hang_pawn: float = 0.0):
         super().__init__(side, base, increment, seed, strict)
         # om (ADR 0058, stage 1): a linear opponent-position model, trained on arena replays, scores
         # EVERY board in P in Rust (time-boxed at om_budget s); the om_top best of its top om_pool are
@@ -246,6 +247,11 @@ class MistySfAgent(Agent):
         self.spend, self.king_first, self.king_slack = spend, king_first, king_slack
         self.king_override, self.heavy_w_mean = king_override, heavy_w_mean
         self.tiebreak, self.rep_penalty, self.worst_frac = tiebreak, rep_penalty, worst_frac
+        # ADR 0070: worst_k > 0 = the worst term is the mean of the move's worst worst_k boards (overrides
+        # worst_frac). hang_pawn > 0 = soft hanging penalty: key -= hang_pawn x (share of SAFETY_BOARDS
+        # uniform boards where the moved piece can be taken undefended or by a cheaper piece) x (its
+        # value minus a visible piece it captures, in pawns). The same uniform boards feed the king check.
+        self.worst_k, self.hang_pawn = worst_k, hang_pawn
         self.history: dict[str, int] = {}
         self.convert = convert
         self.repair_target = repair_target
@@ -862,7 +868,10 @@ class MistySfAgent(Agent):
             if not column:
                 continue
             w = self.heavy_w_mean if (m in heavy and self.heavy_w_mean is not None) else self.w_mean
-            if self.worst_frac is None:
+            if self.worst_k > 0:
+                k = min(len(column), self.worst_k)
+                worst = sum(sorted(column)[:k]) / k
+            elif self.worst_frac is None:
                 worst = min(column)
             else:
                 k = max(1, round(len(column) * self.worst_frac))
@@ -878,6 +887,20 @@ class MistySfAgent(Agent):
             losses[m] = sum(1 for v in column if v == 0.0) / len(column)
         if self.fog_check > 0.0 and keys:
             self._fog_penalty(keys, boards[:len(rows)])
+        uniform_wide = None
+        if self.hang_pawn > 0.0 and keys:
+            uniform_wide = self._boards(SAFETY_BOARDS)
+            if uniform_wide:
+                view = self.tracker.current
+                hang = self._risk_many(uniform_wide, list(keys))
+                n_u = len(uniform_wide)
+                for m in keys:
+                    moved = PIECE_VALUES.get(chess.Piece.from_symbol(view[m.from_square]).piece_type, 0) \
+                        if view[m.from_square] not in "?-" else 0
+                    tgt = view[m.to_square]
+                    took = PIECE_VALUES.get(chess.Piece.from_symbol(tgt).piece_type, 0) if tgt not in "?-" else 0
+                    keys[m] -= self.hang_pawn * (hang[m][1] / n_u) * max(0, moved - took)
+                self.stats["hang"] = n_u
         pool = list(keys)
         if self.king_first and pool:
             # King safety first: keep the moves whose chance of leaving our king capturable
@@ -906,7 +929,7 @@ class MistySfAgent(Agent):
             if self.tilt > 0.0 or (self.prior_beta > 0.0 and self._place is not None):
                 wide = self._prior_boards(SAFETY_BOARDS)
             else:
-                wide = self._om_king_boards(self._boards(SAFETY_BOARDS))
+                wide = self._om_king_boards(uniform_wide or self._boards(SAFETY_BOARDS))
             king_risk = {m: r[0] for m, r in self._risk_many(wide, pool).items()}
             low = min(king_risk.values())
             if self.veto_margin > 0.0:

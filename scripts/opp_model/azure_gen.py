@@ -33,13 +33,13 @@ import azure_match as am  # noqa: E402
 TAG = "purpose=fow-azure-match"   # same tag, so azure_match.py --cleanup also finds leftovers
 
 
-def make_tarball(list_path: Path, games_root: Path, dest: Path) -> int:
+def make_tarball(list_path: Path, games_root: Path, dest: Path, engine: bool = False) -> int:
     rows = [json.loads(line) for line in list_path.read_text().splitlines() if line.strip()]
     with tarfile.open(dest, "w:gz") as tar:
         for name in ("referee.py", "requirements.txt"):
             tar.add(REPO / name, arcname=name)
         tar.add(REPO / "bot", arcname="bot",
-                filter=lambda ti: None if ("__pycache__" in ti.name or "engine_bin" in ti.name) else ti)
+                filter=lambda ti: None if ("__pycache__" in ti.name or ("engine_bin" in ti.name and not engine)) else ti)
         tar.add(REPO / "scripts" / "opp_model", arcname="scripts/opp_model",
                 filter=lambda ti: None if "__pycache__" in ti.name else ti)
         data = "".join(json.dumps(r) + "\n" for r in rows).encode()
@@ -57,6 +57,7 @@ def spec(name, region, args, boot, src_url, res_url, shard, nshards) -> dict:
            {"name": "FOW_RES_URL", "secureValue": res_url.replace("?", f"shard{shard:03d}?", 1)},
            {"name": "FOW_SHARD", "value": str(shard)}, {"name": "FOW_NSHARDS", "value": str(nshards)},
            {"name": "FOW_WORKERS", "value": str(args.cpus)}, {"name": "FOW_K", "value": str(args.k)},
+           {"name": "FOW_SCRIPT", "value": args.script},
            {"name": "PYTHONUNBUFFERED", "value": "1"}]
     command = ["python", "-c", "import base64,os;exec(compile(base64.b64decode(os.environ['FOW_BOOT']),'boot','exec'))"]
     return {"apiVersion": "2023-05-01", "type": "Microsoft.ContainerInstance/containerGroups",
@@ -75,6 +76,8 @@ def main() -> None:
     ap.add_argument("--cpus", type=int, default=2)
     ap.add_argument("--memory", type=float, default=0, help="GB (default 4 per vCPU; the 1M belief cap peaks above 2 GB per worker)")
     ap.add_argument("--k", type=int, default=31)
+    ap.add_argument("--script", default="gen.py", help="worker script in scripts/opp_model (gen_moves.py: ADR 0071)")
+    ap.add_argument("--engine", action="store_true", help="ship bot/engine_bin (Stockfish) in the tarball")
     ap.add_argument("--regions", default="")
     ap.add_argument("--image", default="python:3.14.8-slim")
     ap.add_argument("--out", default="")
@@ -95,7 +98,7 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="fow-gen-"))
     tarball = tmp / "src.tar.gz"
-    n = make_tarball(args.list, args.games_root, tarball)
+    n = make_tarball(args.list, args.games_root, tarball, engine=args.engine)
     am.log(f"{n} game-sides, source {tarball.stat().st_size // 1024} KB, {nshards} shards")
     suffix = "".join(random.choices(string.ascii_lowercase + string.digits, k=8))
     rg = f"fow-gen-{stamp}-{suffix}"

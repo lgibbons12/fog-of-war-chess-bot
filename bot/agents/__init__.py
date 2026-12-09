@@ -287,6 +287,12 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
                        spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,
                        book_king_boards=2000, p_max_size=1_000_000, om=True, om_king=2000, veto_soft=4.0,
                        trim_model=0.8, guard_clock=90.0, guard_small_clock=60.0),
+    # v16 + tail-heavier split (0.5 mean / 0.5 worst 10 boards) + soft hanging penalty 0.05 per net pawn (ADR 0070).
+    "msf_om2tg_hang": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
+                       spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,
+                       book_king_boards=2000, p_max_size=1_000_000, om=True, om_king=2000, veto_soft=4.0,
+                       trim_model=0.8, guard_clock=90.0, guard_small_clock=60.0,
+                       w_mean=0.5, worst_k=10, hang_pawn=0.05),
     # v14 + model-ranked belief trim, 60/40 by score / random (ADR 0066).
     "msf_om2t6": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
                        spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,

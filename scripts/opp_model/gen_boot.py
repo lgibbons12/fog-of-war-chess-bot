@@ -1,7 +1,8 @@
 """Runs inside one Azure container for scripts/opp_model/azure_gen.py (ADR 0058). Standard library only.
 
 Environment: FOW_SRC_URL (tar.gz: code + game list + games), FOW_RES_URL (SAS prefix; a suffix is
-added before '?'), FOW_SHARD, FOW_NSHARDS, FOW_WORKERS, FOW_K. Runs FOW_WORKERS gen.py processes on
+added before '?'), FOW_SHARD, FOW_NSHARDS, FOW_WORKERS, FOW_K, FOW_SCRIPT (worker script, default gen.py;
+gen_moves.py for ADR 0071, which also needs --engine so Stockfish is in the tarball). Runs FOW_WORKERS gen.py processes on
 sub-shards shard*W+w of nshards*W, then uploads one tar.gz of the chunk files (and .err on failure).
 """
 import io
@@ -53,7 +54,7 @@ def main():
         sub = shard * w + j
         out = os.path.join(WORK, "out")
         for restart in range(40):
-            code = subprocess.Popen([sys.executable, "scripts/opp_model/gen.py", "list.jsonl", "out",
+            code = subprocess.Popen([sys.executable, "scripts/opp_model/" + os.environ.get("FOW_SCRIPT", "gen.py"), "list.jsonl", "out",
                                      str(sub), str(nsh * w), k], cwd=WORK, env=env).wait()
             if code == 0:
                 return code

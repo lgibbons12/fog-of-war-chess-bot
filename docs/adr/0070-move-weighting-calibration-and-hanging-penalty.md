@@ -125,3 +125,9 @@ Recommendation: implement A first. It doesn't depend on the model's probabilitie
 - The probabilities can be trusted as weights from now on, e.g. for the king check (AJ's queued test (a), ADR 0058) or for risk shares.
 - The remaining blunders are belief and coverage problems (ADR 0066), not weighting problems.
 - Follow-up: implement A as a registry entry (`msf_om2t` + `w_mean=0.5, worst_k=10, hang_pawn=0.05`), run a sanity match and a 40-60 game match, then decide on an upload with AJ.
+
+## Addendum (Dec 9, ~08:00 UTC): variant A built on v16
+
+- `msf_om2tg_hang` = v16 (`msf_om2tg`) + `w_mean=0.5`, `worst_k=10` (new option: mean of the move's worst 10 boards) + `hang_pawn=0.05` (new option: key -= 0.05 x share of the 512 uniform king-check boards where the moved piece hangs, per `_risk`, x (moved value - visible captured value)). The same uniform boards then feed the king check, so no extra boards are drawn. The hang counts come from the Rust `king_hang_table` (ADR 0069).
+- Sanity: 2 local games vs v16 (3+2, alternating colours), A won both, no errors (**verified**, cloud VM, `/root/work/match2`, not committed).
+- AJ moved the learned move scorer (ADR 0071) ahead of the long head-to-head, which is still to run.
