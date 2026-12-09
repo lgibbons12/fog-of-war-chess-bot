@@ -282,6 +282,11 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
                        spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,
                        book_king_boards=2000, p_max_size=1_000_000, om=True, om_king=2000, veto_soft=4.0,
                        trim_model=0.8),
+    # v15 (80/20 model trim) + low-clock guard (ADR 0068): no model trim under 90 s, P shrunk to 200k under 60 s.
+    "msf_om2tg": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
+                       spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,
+                       book_king_boards=2000, p_max_size=1_000_000, om=True, om_king=2000, veto_soft=4.0,
+                       trim_model=0.8, guard_clock=90.0, guard_small_clock=60.0),
     # v14 + model-ranked belief trim, 60/40 by score / random (ADR 0066).
     "msf_om2t6": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
                        spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,

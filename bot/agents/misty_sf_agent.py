@@ -132,7 +132,8 @@ class MistySfAgent(Agent):
                  om_budget: float = 0.5, om_model: int = 0, om_temp: float = 1.0,
                  om_king: int = 0, veto_soft: float = 0.0,
                  veto_margin: float = 0.0, veto_visible: bool = False,
-                 king2: int = 0, king2_top: int = 8, trim_model: float = 0.0):
+                 king2: int = 0, king2_top: int = 8, trim_model: float = 0.0,
+                 guard_clock: float = 0.0, guard_small_clock: float = 45.0, guard_small_cap: int = 200_000):
         super().__init__(side, base, increment, seed, strict)
         # om (ADR 0058, stage 1): a linear opponent-position model, trained on arena replays, scores
         # EVERY board in P in Rust (time-boxed at om_budget s); the om_top best of its top om_pool are
@@ -170,6 +171,13 @@ class MistySfAgent(Agent):
         # a uniform trim. v13 lost the true board to the uniform trim in ahj33tsz / r65rwdjw.
         self.trim_model = trim_model
         self._trim_cap = None
+        # guard_clock > 0 (ADR 0068): v15 lost tn0r416f on time because belief updates on huge lists
+        # (plus the model trim) ran outside the move budget. Below guard_clock s left: no model trim
+        # (uniform Rust trim at the cap). Below guard_small_clock s: shrink P to guard_small_cap BEFORE
+        # each update, so the expansion itself stays cheap.
+        self.guard_clock, self.guard_small_clock, self.guard_small_cap = guard_clock, guard_small_clock, guard_small_cap
+        self._clock_left = 180.0
+        self._base_cap = p_max_size
         self._om_w = None
         self._om_mem = None
         if om:
@@ -296,12 +304,25 @@ class MistySfAgent(Agent):
                                   if c not in "?-" and c.isupper() == self.side)
                     self.history[own] = self.history.get(own, 0) + 1
                 prev = self.enum.sample_root_fens(n=REPAIR_POOL, rng=self.sample_rng)
+                use_model_trim = self._trim_cap is not None
+                if self.guard_clock > 0 and self._base_cap:
+                    left = self._clock_left - self._observe_seconds
+                    if left < self.guard_small_clock:
+                        use_model_trim = False
+                        self.enum.max_size = min(self._base_cap, self.guard_small_cap)
+                        if self.enum.size > self.enum.max_size:
+                            self.enum._rust_downsample()
+                    elif left < self.guard_clock:
+                        use_model_trim = False
+                        self.enum.max_size = self._base_cap
+                    else:
+                        self.enum.max_size = None if self._trim_cap is not None else self._base_cap
                 try:
                     if after_own:
                         self.enum.update_own_move(self.last_move, ob)
                     else:
                         self.enum.update_opp_move(ob)
-                    if self._trim_cap is not None:
+                    if use_model_trim:
                         self._model_trim()
                 except RuntimeError:
                     # P emptied: the true board was dropped by the |P| cap earlier (or a
@@ -543,6 +564,7 @@ class MistySfAgent(Agent):
                   f"rem={remaining:.1f} obs={self._observe_seconds:.2f} P={self.enum.size} "
                   f"how={how} move={move.uci()} {self.stats}", file=sys.stderr, flush=True)
         self._observe_seconds = 0.0
+        self._clock_left = remaining - (time.perf_counter() - started) + self.increment
         return move
 
     def _belief_move(self, view: str, moves: list[chess.Move], remaining: float,

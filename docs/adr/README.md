@@ -85,3 +85,4 @@ Numbering note (Dec 7): PR 3 (Misty) uses 0025 to 0027, so our second 0025 becam
 | [0065](0065-upload-msf-om2c-arena-v14.md) | Upload `msf_om2c` (v13 + arena castling rule on belief boards) as arena v14 | Accepted | Step 4 (ADR 0058) | AJ (upload), Claude Code |
 | [0066](0066-model-ranked-belief-trim.md) | Trim the belief at the 1M cap by opponent-model rank plus a random slice (60/40, 80/20, 100/0 tested), not uniformly; v13 lost the true board at the cap in 4 of 8 losses | Proposed | Step 4 (ADR 0058) | AJ (idea, splits), Claude Code |
 | [0067](0067-arena-loss-patterns-v11-to-v14.md) | Rank the next fixes by where arena games are lost (v11-v14 arena review) | Accepted | Misty line / opp model | Claude Code (asked for by AJ) |
+| [0068](0068-low-clock-guard-for-belief-updates.md) | Low-clock guard: no model trim under 90 s left, belief cut to 200k before updates under 60 s (v15 lost tn0r416f on time) | Proposed | Step 4 (ADR 0058) | Claude Code |
