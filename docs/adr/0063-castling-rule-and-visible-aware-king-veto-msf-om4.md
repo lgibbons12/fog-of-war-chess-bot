@@ -53,3 +53,10 @@ Replay test with the castling fix in all variants (verified, `replay/`): one bel
 
 - Upload `msf_om4` as v14 once the sanity match shows no crash or clock problem.
 - The neural reranker (ADR 0064, branch `claude/nn-rerank-dec8`) should be rebased on these settings before it is matched or uploaded.
+
+## Addendum (Dec 9, ~00:45 UTC): `msf_om4` loses to v13 in play; recommend v14 = v13 + castling fix only
+
+- **Match `msf_om4` vs `msf_om2`, both with the castling fix** (verified, `docs/results/2026-12-08-msf-om4/match-vs-om2/`): **13.5/36 = 0.375 [0.236, 0.538]** (one pair per seed, seeds 200-217, harness local referee, 2 games at a time on a 4-core VM; cut at 36 games by a container restart). The hard veto with `veto_visible` scores fewer king captures on the replay items (29-32 vs 36-38) but plays worse games: its false blocks in normal play cost more than the king captures it saves.
+- **Two-move king check** (`king2`, ADR 0065 draft, code on this branch, off by default): on the full replay set (verified, `replay-king2/`), king captures v13+fix 48/80, v13+fix+king2 49/80, `msf_om4`+king2 (`msf_om6`) 43/80; turning moves 14 / 14 / 13 of 27. It fixes qvrrk3t0 ply 51 (Bh4 instead of Rg8) but not ahj33tsz ply 103. Not adopted.
+- **Net reranker** (`msf_om5`, ADR 0064): 12 vs 11 of 27 turning moves vs `msf_om4`, 4 better / 3 worse. Not adopted.
+- **Recommendation:** v14 = `msf_om2` with the castling fix and nothing else (same trial weights as v13). Zip `dist/msf_om2c.zip`, sha256 `925f15868a29d90d628387987a0b22e880bee29599d2e4703f8bb73292782ed2`, package check passed. `msf_om4` is not proposed for upload.
