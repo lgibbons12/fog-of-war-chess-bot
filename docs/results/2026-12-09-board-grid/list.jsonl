@@ -1,0 +1,607 @@
+{"path": "v16/mzdshkgv.json", "side": "w", "plies": [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66], "id": "mzdshkgv", "opp": "ResBot", "elo": 1891, "kind": "L", "turning": [58, 62]}
+{"path": "v16/j3pmhyri.json", "side": "b", "plies": [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85], "id": "j3pmhyri", "opp": "Shadow Strategy", "elo": 1216, "kind": "L", "turning": [79]}
+{"path": "v16/pf669qkl.json", "side": "w", "plies": [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70], "id": "pf669qkl", "opp": "Fogitos", "elo": 1954, "kind": "L", "turning": [18]}
+{"path": "v16/a8aerg6s.json", "side": "w", "plies": [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34], "id": "a8aerg6s", "opp": "Surprise!", "elo": 1761, "kind": "L", "turning": [20]}
+{"path": "v16/dita3qsw.json", "side": "b", "plies": [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93], "id": "dita3qsw", "opp": "Instructors", "elo": 1707, "kind": "L", "turning": [29, 49]}
+{"path": "v16/dbxc9sss.json", "side": "w", "plies": [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82], "id": "dbxc9sss", "opp": "Instructors", "elo": 1707, "kind": "L", "turning": [60]}
+{"path": "v16/sift5ib7.json", "side": "b", "plies": [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37], "id": "sift5ib7", "opp": "Nightjar", "elo": 1471, "kind": "L", "turning": [35, 37]}
+{"path": "v16/0jsjcnzc.json", "side": "b", "plies": [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93, 95, 97, 99, 101, 103], "id": "0jsjcnzc", "opp": "Resting Bishop Faces", "elo": 1642, "kind": "L", "turning": [89]}
+{"path": "v16/jz16a152.json", "side": "w", "plies": [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108, 110, 112, 114, 116, 118, 120], "id": "jz16a152", "opp": "Cross-Registered Players", "elo": 1632, "kind": "L", "turning": [72]}
+{"path": "v16/g7qx5akq.json", "side": "b", "plies": [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93, 95, 97], "id": "g7qx5akq", "opp": "Fogitos", "elo": 1954, "kind": "L", "turning": [97]}
+{"path": "v16/fbxynffx.json", "side": "b", "plies": [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41], "id": "fbxynffx", "opp": "Strongly Invisible", "elo": 1842, "kind": "L", "turning": [21]}
+{"path": "v16/zhm5ncno.json", "side": "b", "plies": [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89], "id": "zhm5ncno", "opp": "Mist Opportunities", "elo": 1676, "kind": "L", "turning": [25]}
+{"path": "v16/wprldqfp.json", "side": "b", "plies": [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83], "id": "wprldqfp", "opp": "Mist Opportunities", "elo": 1676, "kind": "L", "turning": [29]}
+{"path": "v16/5mz2px5c.json", "side": "b", "plies": [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79], "id": "5mz2px5c", "opp": "ResBot", "elo": 1891, "kind": "L", "turning": [27, 35]}
+{"path": "data/arena/u3t383jd.json", "side": "b", "plies": [15, 23, 71, 79], "id": "u3t383jd", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/klbwyhzx.json", "side": "b", "plies": [63, 71, 87, 95, 111, 119, 135, 143], "id": "klbwyhzx", "src": "public", "tier": "", "opp": "Magnus RLsen", "elo": 2054, "split": "test", "kind": "S"}
+{"path": "data/arena/bvshflls.json", "side": "b", "plies": [47, 63], "id": "bvshflls", "src": "public", "tier": "", "opp": "Strongly Invisible", "elo": 1869, "split": "test", "kind": "S"}
+{"path": "data/arena/jz9bnsui.json", "side": "w", "plies": [22, 78], "id": "jz9bnsui", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/whiftpcn.json", "side": "w", "plies": [38, 78], "id": "whiftpcn", "src": "public", "tier": "", "opp": "Fogitos", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/4xuu2p7r.json", "side": "w", "plies": [22, 46, 126], "id": "4xuu2p7r", "src": "public", "tier": "", "opp": "Instructors", "elo": 1719, "split": "test", "kind": "S"}
+{"path": "data/arena/iqffzbck.json", "side": "b", "plies": [31, 55, 63, 79, 127, 135, 143], "id": "iqffzbck", "src": "public", "tier": "", "opp": "2jesters1king", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/sm1sswvz.json", "side": "w", "plies": [54, 78], "id": "sm1sswvz", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/nahirxpb.json", "side": "w", "plies": [86], "id": "nahirxpb", "src": "public", "tier": "", "opp": "Gravel Road", "elo": 1786, "split": "test", "kind": "S"}
+{"path": "data/arena/wmhvrihl.json", "side": "w", "plies": [30, 38, 78, 86, 94, 126], "id": "wmhvrihl", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/vp32m9mj.json", "side": "b", "plies": [15], "id": "vp32m9mj", "src": "public", "tier": "", "opp": "IAmAVirus", "elo": 1826, "split": "test", "kind": "S"}
+{"path": "data/arena/g27gfhix.json", "side": "w", "plies": [70, 78, 94, 110], "id": "g27gfhix", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/amc870kk.json", "side": "b", "plies": [15], "id": "amc870kk", "src": "public", "tier": "", "opp": "Preface", "elo": 1842, "split": "test", "kind": "S"}
+{"path": "data/arena/erzc9leu.json", "side": "w", "plies": [110], "id": "erzc9leu", "src": "public", "tier": "", "opp": "Troup", "elo": 1850, "split": "test", "kind": "S"}
+{"path": "data/arena/ewisbpur.json", "side": "w", "plies": [22, 30, 38, 78, 86, 94], "id": "ewisbpur", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/vqqh7sbo.json", "side": "w", "plies": [46, 62, 78, 86, 118, 134, 142], "id": "vqqh7sbo", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/a0g6rd2y.json", "side": "b", "plies": [23], "id": "a0g6rd2y", "src": "public", "tier": "", "opp": "Instructors", "elo": 1719, "split": "test", "kind": "S"}
+{"path": "data/arena/r34op870.json", "side": "b", "plies": [23, 79], "id": "r34op870", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/ow4cl61r.json", "side": "b", "plies": [39, 63, 79, 87, 95, 127], "id": "ow4cl61r", "src": "public", "tier": "", "opp": "HYPOTHERMIA", "elo": 1771, "split": "test", "kind": "S"}
+{"path": "data/arena/vmopnv0x.json", "side": "b", "plies": [47, 63], "id": "vmopnv0x", "src": "public", "tier": "", "opp": "RATIRL", "elo": 1765, "split": "test", "kind": "S"}
+{"path": "data/arena/qcek3hj1.json", "side": "w", "plies": [22, 54], "id": "qcek3hj1", "src": "public", "tier": "", "opp": "2jesters1king", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/w9tffemg.json", "side": "w", "plies": [6, 38, 78, 86, 110], "id": "w9tffemg", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/c54ic8cp.json", "side": "b", "plies": [23, 63], "id": "c54ic8cp", "src": "public", "tier": "", "opp": "Crimson Fog", "elo": 1867, "split": "test", "kind": "S"}
+{"path": "data/arena/zo33rb0g.json", "side": "w", "plies": [6], "id": "zo33rb0g", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/fufz93i9.json", "side": "b", "plies": [23, 55, 63, 87, 111], "id": "fufz93i9", "src": "public", "tier": "", "opp": "Fogitos", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/4bu67m64.json", "side": "b", "plies": [7, 15, 23, 31], "id": "4bu67m64", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/ku1qlmp5.json", "side": "b", "plies": [47], "id": "ku1qlmp5", "src": "public", "tier": "", "opp": "Crimson Fog", "elo": 1867, "split": "test", "kind": "S"}
+{"path": "data/arena/036lj4zd.json", "side": "b", "plies": [23, 31, 39, 63], "id": "036lj4zd", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/afxx5rsz.json", "side": "b", "plies": [15, 23, 47, 79, 95, 119], "id": "afxx5rsz", "src": "public", "tier": "", "opp": "frog", "elo": 1781, "split": "test", "kind": "S"}
+{"path": "data/arena/eps7en2q.json", "side": "b", "plies": [31, 47, 63, 87, 95, 111], "id": "eps7en2q", "src": "public", "tier": "", "opp": "Instructors", "elo": 1719, "split": "test", "kind": "S"}
+{"path": "data/arena/nat54ik7.json", "side": "w", "plies": [14, 22], "id": "nat54ik7", "src": "public", "tier": "", "opp": "2jesters1king", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/oc1mw519.json", "side": "w", "plies": [38, 46], "id": "oc1mw519", "src": "public", "tier": "", "opp": "Decent Chess Bot", "elo": 1827, "split": "test", "kind": "S"}
+{"path": "data/arena/low4zmx1.json", "side": "b", "plies": [47], "id": "low4zmx1", "src": "public", "tier": "", "opp": "Fogitos", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/sup3nc73.json", "side": "b", "plies": [31, 111], "id": "sup3nc73", "src": "public", "tier": "", "opp": "Magnus RLsen", "elo": 2054, "split": "test", "kind": "S"}
+{"path": "data/arena/n7gojuzo.json", "side": "b", "plies": [15, 55, 87], "id": "n7gojuzo", "src": "public", "tier": "", "opp": "2jesters1king", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/mqe2avjw.json", "side": "b", "plies": [7, 15], "id": "mqe2avjw", "src": "ours", "tier": "", "opp": "IAmAVirus", "elo": 1826, "split": "test", "kind": "S"}
+{"path": "data/arena/g0wuhmv7.json", "side": "b", "plies": [79, 103, 127], "id": "g0wuhmv7", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/g9va11pg.json", "side": "b", "plies": [39, 47], "id": "g9va11pg", "src": "public", "tier": "", "opp": "Magnus RLsen", "elo": 2054, "split": "test", "kind": "S"}
+{"path": "data/arena/kwc6nljh.json", "side": "w", "plies": [22, 38, 46, 54, 110], "id": "kwc6nljh", "src": "public", "tier": "", "opp": "HYPOTHERMIA", "elo": 1771, "split": "test", "kind": "S"}
+{"path": "data/arena/dqrftnxj.json", "side": "w", "plies": [14, 22, 38, 62, 94], "id": "dqrftnxj", "src": "public", "tier": "", "opp": "Gravel Road", "elo": 1786, "split": "test", "kind": "S"}
+{"path": "data/arena/96hxb2of.json", "side": "b", "plies": [31, 47], "id": "96hxb2of", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/mten34xa.json", "side": "b", "plies": [47, 55], "id": "mten34xa", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/cc5ncdiv.json", "side": "b", "plies": [15, 55, 63], "id": "cc5ncdiv", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/kti9xtqy.json", "side": "w", "plies": [70, 86, 102, 134], "id": "kti9xtqy", "src": "public", "tier": "", "opp": "Cranberry Lemon", "elo": 1777, "split": "test", "kind": "S"}
+{"path": "data/arena/fbrhggxo.json", "side": "b", "plies": [15, 23, 55, 71, 119], "id": "fbrhggxo", "src": "public", "tier": "", "opp": "Strongly Invisible", "elo": 1869, "split": "test", "kind": "S"}
+{"path": "data/arena/zlb0jh3p.json", "side": "b", "plies": [55, 71, 103], "id": "zlb0jh3p", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/ibm4k9x4.json", "side": "b", "plies": [15, 23], "id": "ibm4k9x4", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/t0tthqzz.json", "side": "w", "plies": [62], "id": "t0tthqzz", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/rynfcsr8.json", "side": "b", "plies": [23, 63], "id": "rynfcsr8", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/jyentcql.json", "side": "b", "plies": [39, 63], "id": "jyentcql", "src": "public", "tier": "", "opp": "Preface", "elo": 1842, "split": "test", "kind": "S"}
+{"path": "data/arena/uwg9b1y3.json", "side": "b", "plies": [87, 95], "id": "uwg9b1y3", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/3p17tpf4.json", "side": "w", "plies": [102, 126, 158], "id": "3p17tpf4", "src": "public", "tier": "", "opp": "Strongly Invisible", "elo": 1869, "split": "test", "kind": "S"}
+{"path": "data/arena/nyowrmej.json", "side": "w", "plies": [46, 86], "id": "nyowrmej", "src": "public", "tier": "", "opp": "HYPOTHERMIA", "elo": 1771, "split": "test", "kind": "S"}
+{"path": "data/arena/ndncdldg.json", "side": "w", "plies": [62, 86, 102], "id": "ndncdldg", "src": "public", "tier": "", "opp": "duck", "elo": 2067, "split": "test", "kind": "S"}
+{"path": "data/arena/yis9vylf.json", "side": "b", "plies": [15, 23, 55], "id": "yis9vylf", "src": "public", "tier": "", "opp": "Greek Gift", "elo": 2203, "split": "test", "kind": "S"}
+{"path": "data/arena/unz6wmhg.json", "side": "w", "plies": [14, 22, 86], "id": "unz6wmhg", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/sh4panpt.json", "side": "w", "plies": [22, 30, 38, 62], "id": "sh4panpt", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/1udncgw5.json", "side": "w", "plies": [22, 54], "id": "1udncgw5", "src": "public", "tier": "", "opp": "Magnus RLsen", "elo": 2054, "split": "test", "kind": "S"}
+{"path": "data/arena/77mob1kd.json", "side": "w", "plies": [30], "id": "77mob1kd", "src": "public", "tier": "", "opp": "Cranberry Lemon", "elo": 1777, "split": "test", "kind": "S"}
+{"path": "data/arena/11fwjpsu.json", "side": "w", "plies": [14, 22, 30], "id": "11fwjpsu", "src": "public", "tier": "", "opp": "Surprise!", "elo": 1795, "split": "test", "kind": "S"}
+{"path": "data/arena/8a4e231c.json", "side": "w", "plies": [54, 62, 86], "id": "8a4e231c", "src": "public", "tier": "", "opp": "Instructors", "elo": 1719, "split": "test", "kind": "S"}
+{"path": "data/arena/fu42sq0o.json", "side": "b", "plies": [15], "id": "fu42sq0o", "src": "public", "tier": "", "opp": "HYPOTHERMIA", "elo": 1771, "split": "test", "kind": "S"}
+{"path": "data/arena/l4iid4ka.json", "side": "b", "plies": [7, 23, 71, 79, 95], "id": "l4iid4ka", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/iwrchuvi.json", "side": "b", "plies": [55], "id": "iwrchuvi", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/v8mclgk6.json", "side": "b", "plies": [55, 63], "id": "v8mclgk6", "src": "public", "tier": "", "opp": "Troup", "elo": 1850, "split": "test", "kind": "S"}
+{"path": "data/arena/wajpdbxh.json", "side": "b", "plies": [31, 47, 87, 95], "id": "wajpdbxh", "src": "public", "tier": "", "opp": "2jesters1king", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/azoqc5ag.json", "side": "w", "plies": [6, 14], "id": "azoqc5ag", "src": "public", "tier": "", "opp": "Troup", "elo": 1850, "split": "test", "kind": "S"}
+{"path": "data/arena/kwxfp263.json", "side": "w", "plies": [6, 14, 62], "id": "kwxfp263", "src": "public", "tier": "", "opp": "Magnus RLsen", "elo": 2054, "split": "test", "kind": "S"}
+{"path": "data/arena/z221k08q.json", "side": "w", "plies": [6], "id": "z221k08q", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/p9jky837.json", "side": "b", "plies": [7], "id": "p9jky837", "src": "public", "tier": "", "opp": "Troup", "elo": 1850, "split": "test", "kind": "S"}
+{"path": "data/arena/pkye3lh7.json", "side": "b", "plies": [47], "id": "pkye3lh7", "src": "public", "tier": "", "opp": "Strongly Invisible", "elo": 1869, "split": "test", "kind": "S"}
+{"path": "data/arena/06zrs9mc.json", "side": "b", "plies": [39, 47], "id": "06zrs9mc", "src": "public", "tier": "", "opp": "duck", "elo": 2067, "split": "test", "kind": "S"}
+{"path": "data/arena/ektqgdxx.json", "side": "b", "plies": [31, 47, 55, 79, 103], "id": "ektqgdxx", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/3b8lqvs2.json", "side": "w", "plies": [14, 22, 30, 54, 94, 102], "id": "3b8lqvs2", "src": "public", "tier": "", "opp": "Next", "elo": 2037, "split": "test", "kind": "S"}
+{"path": "data/arena/h78x5e9i.json", "side": "b", "plies": [23, 71, 79], "id": "h78x5e9i", "src": "public", "tier": "", "opp": "Decent Chess Bot", "elo": 1827, "split": "test", "kind": "S"}
+{"path": "data/arena/43qvnjei.json", "side": "b", "plies": [31, 55, 63, 111, 143], "id": "43qvnjei", "src": "public", "tier": "", "opp": "Next", "elo": 2037, "split": "test", "kind": "S"}
+{"path": "data/arena/jqdzzaxg.json", "side": "b", "plies": [15], "id": "jqdzzaxg", "src": "public", "tier": "", "opp": "Preface", "elo": 1842, "split": "test", "kind": "S"}
+{"path": "data/arena/mkv0eumj.json", "side": "w", "plies": [54, 102, 110], "id": "mkv0eumj", "src": "public", "tier": "", "opp": "Magnus RLsen", "elo": 2054, "split": "test", "kind": "S"}
+{"path": "data/arena/77rw9ykb.json", "side": "b", "plies": [39, 79, 87], "id": "77rw9ykb", "src": "public", "tier": "", "opp": "Gravel Road", "elo": 1786, "split": "test", "kind": "S"}
+{"path": "data/arena/1vpe5k1e.json", "side": "w", "plies": [30, 38, 54], "id": "1vpe5k1e", "src": "public", "tier": "", "opp": "HYPOTHERMIA", "elo": 1771, "split": "test", "kind": "S"}
+{"path": "data/arena/fy2s42tx.json", "side": "w", "plies": [54, 70], "id": "fy2s42tx", "src": "public", "tier": "", "opp": "Troup", "elo": 1850, "split": "test", "kind": "S"}
+{"path": "data/arena/7pvkxe88.json", "side": "w", "plies": [14, 30, 46, 54], "id": "7pvkxe88", "src": "public", "tier": "", "opp": "Team 319", "elo": 1881, "split": "test", "kind": "S"}
+{"path": "data/arena/lz3y8nfo.json", "side": "b", "plies": [71, 87, 103, 135], "id": "lz3y8nfo", "src": "public", "tier": "", "opp": "Instructors", "elo": 1719, "split": "test", "kind": "S"}
+{"path": "data/arena/5lhhha41.json", "side": "b", "plies": [7, 15, 23], "id": "5lhhha41", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/elip5s0p.json", "side": "w", "plies": [14], "id": "elip5s0p", "src": "public", "tier": "", "opp": "Magnus RLsen", "elo": 2054, "split": "test", "kind": "S"}
+{"path": "data/arena/sy9l7tbg.json", "side": "b", "plies": [7, 87], "id": "sy9l7tbg", "src": "public", "tier": "", "opp": "Decent Chess Bot", "elo": 1827, "split": "test", "kind": "S"}
+{"path": "data/arena/etwu54al.json", "side": "b", "plies": [23, 39], "id": "etwu54al", "src": "public", "tier": "", "opp": "duck", "elo": 2067, "split": "test", "kind": "S"}
+{"path": "data/arena/v6n40cci.json", "side": "b", "plies": [39], "id": "v6n40cci", "src": "public", "tier": "", "opp": "2jesters1king", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/8mizl714.json", "side": "w", "plies": [118], "id": "8mizl714", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/doyyijui.json", "side": "b", "plies": [23, 47], "id": "doyyijui", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/yflbgb7p.json", "side": "b", "plies": [71], "id": "yflbgb7p", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/5jh6qgbg.json", "side": "b", "plies": [79], "id": "5jh6qgbg", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/0xdqbnd1.json", "side": "w", "plies": [14, 22, 30, 70, 94, 118], "id": "0xdqbnd1", "src": "public", "tier": "", "opp": "HYPOTHERMIA", "elo": 1771, "split": "test", "kind": "S"}
+{"path": "data/arena/ivj672v0.json", "side": "w", "plies": [22, 38], "id": "ivj672v0", "src": "public", "tier": "", "opp": "Gravel Road", "elo": 1786, "split": "test", "kind": "S"}
+{"path": "data/arena/m33wj9v2.json", "side": "b", "plies": [31], "id": "m33wj9v2", "src": "public", "tier": "", "opp": "Magnus Monte Carlsen", "elo": 1737, "split": "test", "kind": "S"}
+{"path": "data/arena/mvisbecu.json", "side": "w", "plies": [6, 62], "id": "mvisbecu", "src": "public", "tier": "", "opp": "Gravel Road", "elo": 1786, "split": "test", "kind": "S"}
+{"path": "data/arena/imj39m4h.json", "side": "w", "plies": [30], "id": "imj39m4h", "src": "public", "tier": "", "opp": "frog", "elo": 1781, "split": "test", "kind": "S"}
+{"path": "data/arena/eq6ugot7.json", "side": "w", "plies": [62, 78, 86], "id": "eq6ugot7", "src": "public", "tier": "", "opp": "Magnus RLsen", "elo": 2054, "split": "test", "kind": "S"}
+{"path": "data/arena/lpx5awsy.json", "side": "w", "plies": [86], "id": "lpx5awsy", "src": "public", "tier": "", "opp": "TUM", "elo": 1714, "split": "test", "kind": "S"}
+{"path": "data/arena/riw45cnr.json", "side": "w", "plies": [38, 46], "id": "riw45cnr", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/u5y714yn.json", "side": "b", "plies": [7, 15], "id": "u5y714yn", "src": "public", "tier": "", "opp": "Instructors", "elo": 1719, "split": "test", "kind": "S"}
+{"path": "data/arena/aa9uzcla.json", "side": "b", "plies": [15], "id": "aa9uzcla", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/0dgvfqpb.json", "side": "w", "plies": [6, 22, 38, 54], "id": "0dgvfqpb", "src": "public", "tier": "", "opp": "Next", "elo": 2037, "split": "test", "kind": "S"}
+{"path": "data/arena/2ipvv54w.json", "side": "b", "plies": [23, 39, 95], "id": "2ipvv54w", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/5f8i62pj.json", "side": "b", "plies": [31], "id": "5f8i62pj", "src": "public", "tier": "", "opp": "RATIRL", "elo": 1765, "split": "test", "kind": "S"}
+{"path": "data/arena/tnnder1m.json", "side": "b", "plies": [15], "id": "tnnder1m", "src": "public", "tier": "", "opp": "Cranberry Lemon", "elo": 1777, "split": "test", "kind": "S"}
+{"path": "data/arena/rz4niowe.json", "side": "b", "plies": [15, 79, 95], "id": "rz4niowe", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/g5a1f03k.json", "side": "b", "plies": [15, 31, 39, 71, 79, 119, 127], "id": "g5a1f03k", "src": "public", "tier": "", "opp": "Fogitos", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/qld4vuan.json", "side": "b", "plies": [39], "id": "qld4vuan", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/pltqlbon.json", "side": "w", "plies": [54, 94], "id": "pltqlbon", "src": "public", "tier": "", "opp": "Instructors", "elo": 1719, "split": "test", "kind": "S"}
+{"path": "data/arena/mbxw1nb7.json", "side": "b", "plies": [87, 119, 151, 159], "id": "mbxw1nb7", "src": "public", "tier": "", "opp": "2jesters1king", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/w8iu1jc9.json", "side": "b", "plies": [23, 31], "id": "w8iu1jc9", "src": "public", "tier": "", "opp": "Gravel Road", "elo": 1786, "split": "test", "kind": "S"}
+{"path": "data/arena/oeqlgxua.json", "side": "b", "plies": [23, 63, 79, 103, 159], "id": "oeqlgxua", "src": "public", "tier": "", "opp": "Preface", "elo": 1842, "split": "test", "kind": "S"}
+{"path": "data/arena/xapu60zi.json", "side": "w", "plies": [30], "id": "xapu60zi", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/a0g6rd2y.json", "side": "w", "plies": [54], "id": "a0g6rd2y", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/ds7vvkyi.json", "side": "w", "plies": [54, 70, 86], "id": "ds7vvkyi", "src": "public", "tier": "", "opp": "Fogitos", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/wqxic7i9.json", "side": "b", "plies": [7, 23, 39, 103], "id": "wqxic7i9", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/3kle6804.json", "side": "b", "plies": [7, 47, 55], "id": "3kle6804", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/yypuoq54.json", "side": "w", "plies": [54, 86], "id": "yypuoq54", "src": "public", "tier": "", "opp": "Gravel Road", "elo": 1786, "split": "test", "kind": "S"}
+{"path": "data/arena/tkyseuwa.json", "side": "w", "plies": [14, 46, 54], "id": "tkyseuwa", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/r9xcrhk1.json", "side": "w", "plies": [30], "id": "r9xcrhk1", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/wvcm2xca.json", "side": "w", "plies": [30, 62], "id": "wvcm2xca", "src": "public", "tier": "", "opp": "Magnus Monte Carlsen", "elo": 1737, "split": "test", "kind": "S"}
+{"path": "data/arena/2ym39qts.json", "side": "w", "plies": [30, 118, 126], "id": "2ym39qts", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/952lke5z.json", "side": "w", "plies": [14, 30, 54], "id": "952lke5z", "src": "public", "tier": "", "opp": "Magnus Monte Carlsen", "elo": 1737, "split": "test", "kind": "S"}
+{"path": "data/arena/iw8bnbe5.json", "side": "b", "plies": [39, 71, 79], "id": "iw8bnbe5", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/wep447vl.json", "side": "b", "plies": [63, 71, 95, 135], "id": "wep447vl", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/ent9zblp.json", "side": "b", "plies": [39], "id": "ent9zblp", "src": "public", "tier": "", "opp": "2jesters1king", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/jampsibz.json", "side": "b", "plies": [7, 63], "id": "jampsibz", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/0qionon4.json", "side": "w", "plies": [38, 54, 86, 102, 110, 118, 142, 150], "id": "0qionon4", "src": "public", "tier": "", "opp": "sillygeese", "elo": 1893, "split": "test", "kind": "S"}
+{"path": "data/arena/kzarfzmc.json", "side": "w", "plies": [54, 78], "id": "kzarfzmc", "src": "public", "tier": "", "opp": "HYPOTHERMIA", "elo": 1771, "split": "test", "kind": "S"}
+{"path": "data/arena/adfutiby.json", "side": "w", "plies": [14, 46], "id": "adfutiby", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/14c9q3rq.json", "side": "w", "plies": [22, 38, 46], "id": "14c9q3rq", "src": "public", "tier": "", "opp": "Magnus Monte Carlsen", "elo": 1737, "split": "test", "kind": "S"}
+{"path": "data/arena/yhjgnswv.json", "side": "b", "plies": [79], "id": "yhjgnswv", "src": "public", "tier": "", "opp": "Instructors", "elo": 1719, "split": "test", "kind": "S"}
+{"path": "data/arena/mxl596bw.json", "side": "w", "plies": [14, 38, 46], "id": "mxl596bw", "src": "public", "tier": "", "opp": "Magnus Monte Carlsen", "elo": 1737, "split": "test", "kind": "S"}
+{"path": "data/arena/6bpqqkco.json", "side": "w", "plies": [54], "id": "6bpqqkco", "src": "public", "tier": "", "opp": "Cranberry Lemon", "elo": 1777, "split": "test", "kind": "S"}
+{"path": "data/arena/y68ekp5r.json", "side": "b", "plies": [39], "id": "y68ekp5r", "src": "public", "tier": "", "opp": "Decent Chess Bot", "elo": 1827, "split": "test", "kind": "S"}
+{"path": "data/arena/co23gee9.json", "side": "b", "plies": [31], "id": "co23gee9", "src": "public", "tier": "", "opp": "Strongly Invisible", "elo": 1869, "split": "test", "kind": "S"}
+{"path": "data/arena/qzlwrs84.json", "side": "w", "plies": [22, 38], "id": "qzlwrs84", "src": "public", "tier": "", "opp": "RATIRL", "elo": 1765, "split": "test", "kind": "S"}
+{"path": "data/arena/ls1tsxet.json", "side": "w", "plies": [30, 70], "id": "ls1tsxet", "src": "public", "tier": "", "opp": "IAmAVirus", "elo": 1826, "split": "test", "kind": "S"}
+{"path": "data/arena/gmpqyzhb.json", "side": "b", "plies": [87, 135], "id": "gmpqyzhb", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/u6l74hhk.json", "side": "w", "plies": [6, 38, 62, 70, 110, 118, 134], "id": "u6l74hhk", "src": "public", "tier": "", "opp": "Troup", "elo": 1850, "split": "test", "kind": "S"}
+{"path": "data/arena/qu8hvz0a.json", "side": "b", "plies": [23, 31, 39, 71], "id": "qu8hvz0a", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/5v6n3vhb.json", "side": "b", "plies": [15], "id": "5v6n3vhb", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/rbtr5vxu.json", "side": "w", "plies": [22, 38], "id": "rbtr5vxu", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/spbsr7rp.json", "side": "w", "plies": [102], "id": "spbsr7rp", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/mnii3ora.json", "side": "w", "plies": [22, 30, 54], "id": "mnii3ora", "src": "public", "tier": "", "opp": "Strongly Invisible", "elo": 1869, "split": "test", "kind": "S"}
+{"path": "data/arena/hp77djfa.json", "side": "w", "plies": [14, 22, 54], "id": "hp77djfa", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena-neuman/1a8gtww3.json", "side": "b", "plies": [23, 39], "id": "1a8gtww3", "src": "ours", "tier": "", "opp": "RATIRL", "elo": 1765, "split": "test", "kind": "S"}
+{"path": "data/arena/jboqx5lo.json", "side": "w", "plies": [22, 62], "id": "jboqx5lo", "src": "public", "tier": "", "opp": "Crimson Fog", "elo": 1867, "split": "test", "kind": "S"}
+{"path": "data/arena/83t2unkz.json", "side": "b", "plies": [23, 39, 79], "id": "83t2unkz", "src": "public", "tier": "", "opp": "Team 319", "elo": 1881, "split": "test", "kind": "S"}
+{"path": "data/arena/krrtlrjj.json", "side": "w", "plies": [78], "id": "krrtlrjj", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/nhl0pnk6.json", "side": "b", "plies": [15], "id": "nhl0pnk6", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/hrycvbhg.json", "side": "b", "plies": [87], "id": "hrycvbhg", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/ub76e09g.json", "side": "b", "plies": [15, 23, 31, 39, 119], "id": "ub76e09g", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena-neuman/q3u497cm.json", "side": "b", "plies": [39], "id": "q3u497cm", "src": "ours", "tier": "", "opp": "Trojan Horse", "elo": 1671, "split": "test", "kind": "S"}
+{"path": "data/arena/fufz93i9.json", "side": "w", "plies": [22, 30], "id": "fufz93i9", "src": "public", "tier": "", "opp": "sillygeese", "elo": 1893, "split": "test", "kind": "S"}
+{"path": "data/arena/r5wv6kip.json", "side": "w", "plies": [38, 102], "id": "r5wv6kip", "src": "public", "tier": "", "opp": "Troup", "elo": 1850, "split": "test", "kind": "S"}
+{"path": "data/arena/7vjha22g.json", "side": "w", "plies": [14, 30, 38, 86], "id": "7vjha22g", "src": "public", "tier": "", "opp": "Greek Gift", "elo": 2203, "split": "test", "kind": "S"}
+{"path": "data/arena/271o9270.json", "side": "w", "plies": [14, 46, 70], "id": "271o9270", "src": "public", "tier": "", "opp": "Knight Vision", "elo": 1973, "split": "test", "kind": "S"}
+{"path": "data/arena/3wm6un7j.json", "side": "b", "plies": [7, 47], "id": "3wm6un7j", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/la6z6wdb.json", "side": "w", "plies": [6, 30, 54, 62, 70], "id": "la6z6wdb", "src": "public", "tier": "", "opp": "Magnus RLsen", "elo": 2054, "split": "test", "kind": "S"}
+{"path": "data/arena/9f60ods6.json", "side": "b", "plies": [55], "id": "9f60ods6", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/f9a8mzcw.json", "side": "w", "plies": [6, 22], "id": "f9a8mzcw", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/wi3m2rkj.json", "side": "w", "plies": [70, 78, 94, 110], "id": "wi3m2rkj", "src": "public", "tier": "", "opp": "Magnus RLsen", "elo": 2054, "split": "test", "kind": "S"}
+{"path": "data/arena/i0iwzo8s.json", "side": "b", "plies": [15, 47], "id": "i0iwzo8s", "src": "public", "tier": "", "opp": "In Pawn Sight", "elo": 1773, "split": "test", "kind": "S"}
+{"path": "data/arena/o951z2yt.json", "side": "w", "plies": [38], "id": "o951z2yt", "src": "public", "tier": "", "opp": "2jesters1king", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/2odtc9n1.json", "side": "w", "plies": [30, 118], "id": "2odtc9n1", "src": "public", "tier": "", "opp": "HYPOTHERMIA", "elo": 1771, "split": "test", "kind": "S"}
+{"path": "data/arena/t9ya3b0s.json", "side": "w", "plies": [30, 38, 86, 94], "id": "t9ya3b0s", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/cg12nenr.json", "side": "w", "plies": [14], "id": "cg12nenr", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/l44dbhe0.json", "side": "b", "plies": [39, 79, 95], "id": "l44dbhe0", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/jjjr57am.json", "side": "b", "plies": [15, 39, 79, 95], "id": "jjjr57am", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/8ktts581.json", "side": "b", "plies": [15, 39, 87, 95], "id": "8ktts581", "src": "public", "tier": "", "opp": "duck", "elo": 2067, "split": "test", "kind": "S"}
+{"path": "data/arena/quao9oo3.json", "side": "b", "plies": [39, 47, 63, 71, 95], "id": "quao9oo3", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/byxbgybb.json", "side": "b", "plies": [23, 31, 79, 111], "id": "byxbgybb", "src": "public", "tier": "", "opp": "Next", "elo": 2037, "split": "test", "kind": "S"}
+{"path": "data/arena/ke9z1ckr.json", "side": "w", "plies": [62], "id": "ke9z1ckr", "src": "public", "tier": "", "opp": "HYPOTHERMIA", "elo": 1771, "split": "test", "kind": "S"}
+{"path": "data/arena/cqv2tked.json", "side": "w", "plies": [30, 38], "id": "cqv2tked", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/22eu32jw.json", "side": "b", "plies": [23], "id": "22eu32jw", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/rckoac97.json", "side": "w", "plies": [54, 86], "id": "rckoac97", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/bz202zzj.json", "side": "b", "plies": [23, 39, 55, 63], "id": "bz202zzj", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/ujth6t3l.json", "side": "b", "plies": [87, 95], "id": "ujth6t3l", "src": "public", "tier": "", "opp": "Fogitos", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/nkj0s7gp.json", "side": "w", "plies": [86], "id": "nkj0s7gp", "src": "public", "tier": "", "opp": "Fogitos", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/84dzrly1.json", "side": "b", "plies": [7], "id": "84dzrly1", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/20vetuha.json", "side": "w", "plies": [6], "id": "20vetuha", "src": "public", "tier": "", "opp": "Gravel Road", "elo": 1786, "split": "test", "kind": "S"}
+{"path": "data/arena/oolkydjj.json", "side": "b", "plies": [39], "id": "oolkydjj", "src": "public", "tier": "", "opp": "Strongly Invisible", "elo": 1869, "split": "test", "kind": "S"}
+{"path": "data/arena/q8ckzibe.json", "side": "b", "plies": [15, 31, 55], "id": "q8ckzibe", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/u6hhnbw3.json", "side": "b", "plies": [23, 39, 47, 55, 71, 111], "id": "u6hhnbw3", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/0t51gpek.json", "side": "w", "plies": [14, 38, 46], "id": "0t51gpek", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/qut5ku79.json", "side": "b", "plies": [23, 55], "id": "qut5ku79", "src": "public", "tier": "", "opp": "Gravel Road", "elo": 1786, "split": "test", "kind": "S"}
+{"path": "data/arena/4x9fzx99.json", "side": "w", "plies": [30], "id": "4x9fzx99", "src": "public", "tier": "", "opp": "Magnus RLsen", "elo": 2054, "split": "test", "kind": "S"}
+{"path": "data/arena/uldn2qje.json", "side": "b", "plies": [63, 79, 87], "id": "uldn2qje", "src": "public", "tier": "", "opp": "IAmAVirus", "elo": 1826, "split": "test", "kind": "S"}
+{"path": "data/arena/7eyc2mct.json", "side": "b", "plies": [71], "id": "7eyc2mct", "src": "public", "tier": "", "opp": "Crimson Fog", "elo": 1867, "split": "test", "kind": "S"}
+{"path": "data/arena/0yu9l89y.json", "side": "b", "plies": [47, 103], "id": "0yu9l89y", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/5vr07c3y.json", "side": "b", "plies": [87], "id": "5vr07c3y", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/nkmd0ch8.json", "side": "b", "plies": [31], "id": "nkmd0ch8", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/nwbfxktq.json", "side": "w", "plies": [38, 94], "id": "nwbfxktq", "src": "public", "tier": "", "opp": "In Pawn Sight", "elo": 1773, "split": "test", "kind": "S"}
+{"path": "data/arena/2hguknqc.json", "side": "b", "plies": [63], "id": "2hguknqc", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/vnlgbqwk.json", "side": "w", "plies": [14, 22, 30, 54], "id": "vnlgbqwk", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/idorzo9w.json", "side": "w", "plies": [6, 62, 78, 102], "id": "idorzo9w", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/0f32qgqt.json", "side": "b", "plies": [23, 55], "id": "0f32qgqt", "src": "public", "tier": "", "opp": "Team 319", "elo": 1881, "split": "test", "kind": "S"}
+{"path": "data/arena/ww2wn93l.json", "side": "w", "plies": [30, 38, 158], "id": "ww2wn93l", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/r3dha6w8.json", "side": "b", "plies": [31, 103, 119, 151], "id": "r3dha6w8", "src": "public", "tier": "", "opp": "Fogitos", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/oakzd6hz.json", "side": "b", "plies": [15, 23, 31, 63, 71], "id": "oakzd6hz", "src": "public", "tier": "", "opp": "IAmAVirus", "elo": 1826, "split": "test", "kind": "S"}
+{"path": "data/arena/5edgxb6v.json", "side": "b", "plies": [39, 47], "id": "5edgxb6v", "src": "public", "tier": "", "opp": "Next", "elo": 2037, "split": "test", "kind": "S"}
+{"path": "data/arena/zdkta68g.json", "side": "b", "plies": [7], "id": "zdkta68g", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/kwajg9n3.json", "side": "w", "plies": [30, 38, 62], "id": "kwajg9n3", "src": "public", "tier": "", "opp": "sillygeese", "elo": 1893, "split": "test", "kind": "S"}
+{"path": "data/arena/jqb2gadn.json", "side": "b", "plies": [23], "id": "jqb2gadn", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/3spk4hwl.json", "side": "b", "plies": [47, 55, 63, 95], "id": "3spk4hwl", "src": "public", "tier": "", "opp": "TUM", "elo": 1714, "split": "test", "kind": "S"}
+{"path": "data/arena/64qalet8.json", "side": "b", "plies": [7, 79], "id": "64qalet8", "src": "public", "tier": "", "opp": "Troup", "elo": 1850, "split": "test", "kind": "S"}
+{"path": "data/arena/ljs46hkm.json", "side": "b", "plies": [47, 71, 127, 135], "id": "ljs46hkm", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/2y0ve8y6.json", "side": "b", "plies": [31], "id": "2y0ve8y6", "src": "public", "tier": "", "opp": "duck", "elo": 2067, "split": "test", "kind": "S"}
+{"path": "data/arena/u6nvmp4m.json", "side": "b", "plies": [7, 15, 31], "id": "u6nvmp4m", "src": "public", "tier": "", "opp": "Preface", "elo": 1842, "split": "test", "kind": "S"}
+{"path": "data/arena/w3t1r6b3.json", "side": "b", "plies": [23], "id": "w3t1r6b3", "src": "public", "tier": "", "opp": "Instructors", "elo": 1719, "split": "test", "kind": "S"}
+{"path": "data/arena/osljxde5.json", "side": "b", "plies": [23, 95, 135], "id": "osljxde5", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/hph3cxni.json", "side": "w", "plies": [46, 62], "id": "hph3cxni", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/yeh0y3x8.json", "side": "w", "plies": [22], "id": "yeh0y3x8", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/ll4r31qa.json", "side": "b", "plies": [31], "id": "ll4r31qa", "src": "public", "tier": "", "opp": "Cranberry Lemon", "elo": 1777, "split": "test", "kind": "S"}
+{"path": "data/arena/aojcqstx.json", "side": "w", "plies": [6], "id": "aojcqstx", "src": "public", "tier": "", "opp": "TUM", "elo": 1714, "split": "test", "kind": "S"}
+{"path": "data/arena/iy9sj6zh.json", "side": "w", "plies": [86], "id": "iy9sj6zh", "src": "public", "tier": "", "opp": "Team 319", "elo": 1881, "split": "test", "kind": "S"}
+{"path": "data/arena/tmqc21ng.json", "side": "w", "plies": [38, 54], "id": "tmqc21ng", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/k0ti678y.json", "side": "b", "plies": [23, 31], "id": "k0ti678y", "src": "public", "tier": "", "opp": "Crimson Fog", "elo": 1867, "split": "test", "kind": "S"}
+{"path": "data/arena/k30cb58w.json", "side": "b", "plies": [23, 47, 87, 95], "id": "k30cb58w", "src": "public", "tier": "", "opp": "Team 319", "elo": 1881, "split": "test", "kind": "S"}
+{"path": "data/arena/dcy8yroh.json", "side": "w", "plies": [54, 78], "id": "dcy8yroh", "src": "public", "tier": "", "opp": "duck", "elo": 2067, "split": "test", "kind": "S"}
+{"path": "data/arena/mgd67nyx.json", "side": "w", "plies": [30, 46, 54], "id": "mgd67nyx", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/ztd08kjt.json", "side": "b", "plies": [15], "id": "ztd08kjt", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/x0ewfesk.json", "side": "b", "plies": [31, 39, 79, 103, 127, 135], "id": "x0ewfesk", "src": "public", "tier": "", "opp": "sillygeese", "elo": 1893, "split": "test", "kind": "S"}
+{"path": "data/arena/9e75kx5v.json", "side": "b", "plies": [15, 63], "id": "9e75kx5v", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/fe9m5f11.json", "side": "w", "plies": [22], "id": "fe9m5f11", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/y4zguabn.json", "side": "w", "plies": [46], "id": "y4zguabn", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/0f32qgqt.json", "side": "w", "plies": [14, 78, 118], "id": "0f32qgqt", "src": "public", "tier": "", "opp": "sillygeese", "elo": 1893, "split": "test", "kind": "S"}
+{"path": "data/arena/2u3msae4.json", "side": "b", "plies": [31], "id": "2u3msae4", "src": "public", "tier": "", "opp": "Strongly Invisible", "elo": 1869, "split": "test", "kind": "S"}
+{"path": "data/arena/nmojwi4s.json", "side": "w", "plies": [38, 54, 70, 86, 110, 142], "id": "nmojwi4s", "src": "public", "tier": "", "opp": "Strongly Invisible", "elo": 1869, "split": "test", "kind": "S"}
+{"path": "data/arena/l8czoev6.json", "side": "b", "plies": [15, 31, 55, 87], "id": "l8czoev6", "src": "public", "tier": "", "opp": "RATIRL", "elo": 1765, "split": "test", "kind": "S"}
+{"path": "data/arena/x7boc0ea.json", "side": "b", "plies": [15, 31, 55, 63, 71, 151], "id": "x7boc0ea", "src": "public", "tier": "", "opp": "Surprise!", "elo": 1795, "split": "test", "kind": "S"}
+{"path": "data/arena/er3419fr.json", "side": "w", "plies": [30], "id": "er3419fr", "src": "public", "tier": "", "opp": "Instructors", "elo": 1719, "split": "test", "kind": "S"}
+{"path": "data/arena/qbh9z9i5.json", "side": "b", "plies": [31, 87, 95], "id": "qbh9z9i5", "src": "public", "tier": "", "opp": "Fogitos", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/9obtm74a.json", "side": "w", "plies": [62, 94], "id": "9obtm74a", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/gsgu35pa.json", "side": "b", "plies": [39, 55], "id": "gsgu35pa", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/76nkl22p.json", "side": "b", "plies": [31, 63, 87, 111], "id": "76nkl22p", "src": "public", "tier": "", "opp": "Preface", "elo": 1842, "split": "test", "kind": "S"}
+{"path": "data/arena/6sknylot.json", "side": "b", "plies": [23, 39], "id": "6sknylot", "src": "public", "tier": "", "opp": "Knight Vision", "elo": 1973, "split": "test", "kind": "S"}
+{"path": "data/arena/k1jfnsmi.json", "side": "b", "plies": [23, 39, 47], "id": "k1jfnsmi", "src": "public", "tier": "", "opp": "Next", "elo": 2037, "split": "test", "kind": "S"}
+{"path": "data/arena/q8lfmp1h.json", "side": "b", "plies": [15, 39], "id": "q8lfmp1h", "src": "public", "tier": "", "opp": "Preface", "elo": 1842, "split": "test", "kind": "S"}
+{"path": "data/arena/eyiif631.json", "side": "b", "plies": [39, 47], "id": "eyiif631", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/092non4k.json", "side": "w", "plies": [6, 54], "id": "092non4k", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/bcjgzezu.json", "side": "b", "plies": [63, 79], "id": "bcjgzezu", "src": "public", "tier": "", "opp": "Strongly Invisible", "elo": 1869, "split": "test", "kind": "S"}
+{"path": "data/arena/39lz19f9.json", "side": "b", "plies": [7, 39], "id": "39lz19f9", "src": "public", "tier": "", "opp": "Instructors", "elo": 1719, "split": "test", "kind": "S"}
+{"path": "data/arena/3ol3rzea.json", "side": "b", "plies": [39, 55], "id": "3ol3rzea", "src": "public", "tier": "", "opp": "IAmAVirus", "elo": 1826, "split": "test", "kind": "S"}
+{"path": "data/arena/uzn7fleo.json", "side": "w", "plies": [30, 46, 86], "id": "uzn7fleo", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/4spwpni5.json", "side": "b", "plies": [23, 39], "id": "4spwpni5", "src": "public", "tier": "", "opp": "Gravel Road", "elo": 1786, "split": "test", "kind": "S"}
+{"path": "data/arena/sliqjrt3.json", "side": "w", "plies": [6, 70, 86], "id": "sliqjrt3", "src": "public", "tier": "", "opp": "duck", "elo": 2067, "split": "test", "kind": "S"}
+{"path": "data/arena/n0u0gdqc.json", "side": "b", "plies": [15, 31], "id": "n0u0gdqc", "src": "public", "tier": "", "opp": "HYPOTHERMIA", "elo": 1771, "split": "test", "kind": "S"}
+{"path": "data/arena/fxj2pl12.json", "side": "w", "plies": [14, 22], "id": "fxj2pl12", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/f0saab6f.json", "side": "b", "plies": [23, 31], "id": "f0saab6f", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/zoba5lhs.json", "side": "w", "plies": [14, 46], "id": "zoba5lhs", "src": "public", "tier": "", "opp": "Gravel Road", "elo": 1786, "split": "test", "kind": "S"}
+{"path": "data/arena/q63jnl4i.json", "side": "w", "plies": [14, 54], "id": "q63jnl4i", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/u0e0zz68.json", "side": "w", "plies": [22, 86], "id": "u0e0zz68", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/850p7cfg.json", "side": "b", "plies": [7, 71, 79], "id": "850p7cfg", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/sz6bkrft.json", "side": "w", "plies": [54, 86], "id": "sz6bkrft", "src": "public", "tier": "", "opp": "Instructors", "elo": 1719, "split": "test", "kind": "S"}
+{"path": "data/arena/3zl173rr.json", "side": "w", "plies": [30], "id": "3zl173rr", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/1b8d4p4a.json", "side": "w", "plies": [14, 30, 46], "id": "1b8d4p4a", "src": "public", "tier": "", "opp": "Decent Chess Bot", "elo": 1827, "split": "test", "kind": "S"}
+{"path": "data/arena/l3g45ccj.json", "side": "b", "plies": [31, 55], "id": "l3g45ccj", "src": "public", "tier": "", "opp": "IAmAVirus", "elo": 1826, "split": "test", "kind": "S"}
+{"path": "data/arena/54sfx55m.json", "side": "b", "plies": [15, 23, 111, 135, 143], "id": "54sfx55m", "src": "public", "tier": "", "opp": "Decent Chess Bot", "elo": 1827, "split": "test", "kind": "S"}
+{"path": "data/arena/3co1l324.json", "side": "b", "plies": [15, 23], "id": "3co1l324", "src": "public", "tier": "", "opp": "Next", "elo": 2037, "split": "test", "kind": "S"}
+{"path": "data/arena/dgl913y9.json", "side": "b", "plies": [23, 31, 71], "id": "dgl913y9", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/j1liyaaa.json", "side": "w", "plies": [94], "id": "j1liyaaa", "src": "public", "tier": "", "opp": "Team 319", "elo": 1881, "split": "test", "kind": "S"}
+{"path": "data/arena/9c1qqda5.json", "side": "w", "plies": [6, 22, 30], "id": "9c1qqda5", "src": "public", "tier": "", "opp": "Magnus Monte Carlsen", "elo": 1737, "split": "test", "kind": "S"}
+{"path": "data/arena/1wtqs35w.json", "side": "b", "plies": [15, 31, 39, 79], "id": "1wtqs35w", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/dwpdfqpn.json", "side": "b", "plies": [15, 39, 47], "id": "dwpdfqpn", "src": "public", "tier": "", "opp": "In Pawn Sight", "elo": 1773, "split": "test", "kind": "S"}
+{"path": "data/arena/lw12pgma.json", "side": "b", "plies": [39, 55, 79], "id": "lw12pgma", "src": "public", "tier": "", "opp": "duck", "elo": 2067, "split": "test", "kind": "S"}
+{"path": "data/arena/du6985lo.json", "side": "b", "plies": [23, 47, 103], "id": "du6985lo", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/ljs46hkm.json", "side": "w", "plies": [54, 70, 78, 94, 102], "id": "ljs46hkm", "src": "public", "tier": "", "opp": "Gravel Road", "elo": 1786, "split": "test", "kind": "S"}
+{"path": "data/arena/mqzsnmqv.json", "side": "b", "plies": [15, 39, 71], "id": "mqzsnmqv", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/alpypgee.json", "side": "w", "plies": [38, 46, 78], "id": "alpypgee", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/p0zfmcnk.json", "side": "b", "plies": [31, 63], "id": "p0zfmcnk", "src": "public", "tier": "", "opp": "Troup", "elo": 1850, "split": "test", "kind": "S"}
+{"path": "data/arena/dbk54oz9.json", "side": "b", "plies": [7, 15, 79], "id": "dbk54oz9", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/ol1uqpr1.json", "side": "w", "plies": [22, 38], "id": "ol1uqpr1", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/ikcuwfok.json", "side": "w", "plies": [14, 54, 62], "id": "ikcuwfok", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena-neuman/e2rcvq2r.json", "side": "w", "plies": [22], "id": "e2rcvq2r", "src": "ours", "tier": "", "opp": "Crimson Fog", "elo": 1867, "split": "test", "kind": "S"}
+{"path": "data/arena/v4vgj00g.json", "side": "b", "plies": [31], "id": "v4vgj00g", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/p8oqb76f.json", "side": "b", "plies": [23, 55], "id": "p8oqb76f", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/5xe3enai.json", "side": "w", "plies": [6, 22], "id": "5xe3enai", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/ep99d3m1.json", "side": "w", "plies": [14], "id": "ep99d3m1", "src": "public", "tier": "", "opp": "Crimson Fog", "elo": 1867, "split": "test", "kind": "S"}
+{"path": "data/arena/j60s6wyr.json", "side": "w", "plies": [22], "id": "j60s6wyr", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/gw3b9e6q.json", "side": "b", "plies": [55, 95, 119], "id": "gw3b9e6q", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/zqwjntta.json", "side": "w", "plies": [22], "id": "zqwjntta", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/f3vv26ii.json", "side": "b", "plies": [7, 55, 87, 111], "id": "f3vv26ii", "src": "public", "tier": "", "opp": "Team 319", "elo": 1881, "split": "test", "kind": "S"}
+{"path": "data/arena/aslgrpgw.json", "side": "w", "plies": [70], "id": "aslgrpgw", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/etczf6wf.json", "side": "b", "plies": [23], "id": "etczf6wf", "src": "public", "tier": "", "opp": "Decent Chess Bot", "elo": 1827, "split": "test", "kind": "S"}
+{"path": "data/arena/hmq986q1.json", "side": "w", "plies": [54, 86], "id": "hmq986q1", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/mlasvfev.json", "side": "w", "plies": [62, 78, 86], "id": "mlasvfev", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/ojzrqnej.json", "side": "w", "plies": [22, 86, 94, 134, 158], "id": "ojzrqnej", "src": "public", "tier": "", "opp": "2jesters1king", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/n1gxtdlk.json", "side": "w", "plies": [46, 78, 102, 110, 142], "id": "n1gxtdlk", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/1243pgpt.json", "side": "w", "plies": [22, 86, 94], "id": "1243pgpt", "src": "public", "tier": "", "opp": "duck", "elo": 2067, "split": "test", "kind": "S"}
+{"path": "data/arena/1zoz4uf1.json", "side": "b", "plies": [23, 39], "id": "1zoz4uf1", "src": "public", "tier": "", "opp": "Strongly Invisible", "elo": 1869, "split": "test", "kind": "S"}
+{"path": "data/arena/u8t7x2a9.json", "side": "b", "plies": [87, 95, 111], "id": "u8t7x2a9", "src": "public", "tier": "", "opp": "sillygeese", "elo": 1893, "split": "test", "kind": "S"}
+{"path": "data/arena/zyvg8l8o.json", "side": "w", "plies": [22], "id": "zyvg8l8o", "src": "public", "tier": "", "opp": "RATIRL", "elo": 1765, "split": "test", "kind": "S"}
+{"path": "data/arena/k7lljend.json", "side": "w", "plies": [62, 86], "id": "k7lljend", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/388uzpks.json", "side": "b", "plies": [55], "id": "388uzpks", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/45up25ec.json", "side": "b", "plies": [15, 71], "id": "45up25ec", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/u236r1da.json", "side": "b", "plies": [47], "id": "u236r1da", "src": "public", "tier": "", "opp": "Team 319", "elo": 1881, "split": "test", "kind": "S"}
+{"path": "data/arena/73si5hhy.json", "side": "b", "plies": [7, 39], "id": "73si5hhy", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/0mk42514.json", "side": "w", "plies": [38, 46], "id": "0mk42514", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/javhjpfp.json", "side": "w", "plies": [22, 46, 150, 158], "id": "javhjpfp", "src": "public", "tier": "", "opp": "IAmAVirus", "elo": 1826, "split": "test", "kind": "S"}
+{"path": "data/arena/e3tzy5ap.json", "side": "b", "plies": [63, 79, 95], "id": "e3tzy5ap", "src": "public", "tier": "", "opp": "Instructors", "elo": 1719, "split": "test", "kind": "S"}
+{"path": "data/arena/4y0i8jli.json", "side": "w", "plies": [30, 46], "id": "4y0i8jli", "src": "public", "tier": "", "opp": "HYPOTHERMIA", "elo": 1771, "split": "test", "kind": "S"}
+{"path": "data/arena/j7x5w0cv.json", "side": "w", "plies": [78], "id": "j7x5w0cv", "src": "public", "tier": "", "opp": "In Pawn Sight", "elo": 1773, "split": "test", "kind": "S"}
+{"path": "data/arena/cy5pg49m.json", "side": "b", "plies": [47], "id": "cy5pg49m", "src": "public", "tier": "", "opp": "In Pawn Sight", "elo": 1773, "split": "test", "kind": "S"}
+{"path": "data/arena/gymlb8v1.json", "side": "w", "plies": [38], "id": "gymlb8v1", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/fzcthhg6.json", "side": "b", "plies": [39], "id": "fzcthhg6", "src": "public", "tier": "", "opp": "Surprise!", "elo": 1795, "split": "test", "kind": "S"}
+{"path": "data/arena/zidc3pqc.json", "side": "b", "plies": [55, 71], "id": "zidc3pqc", "src": "public", "tier": "", "opp": "Next", "elo": 2037, "split": "test", "kind": "S"}
+{"path": "data/arena/4es49bph.json", "side": "w", "plies": [38, 62], "id": "4es49bph", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/dl6az7h3.json", "side": "w", "plies": [38], "id": "dl6az7h3", "src": "public", "tier": "", "opp": "Magnus Monte Carlsen", "elo": 1737, "split": "test", "kind": "S"}
+{"path": "data/arena/s6cn9svl.json", "side": "w", "plies": [22, 62], "id": "s6cn9svl", "src": "public", "tier": "", "opp": "TUM", "elo": 1714, "split": "test", "kind": "S"}
+{"path": "data/arena/lxpj5k17.json", "side": "b", "plies": [15, 31, 47], "id": "lxpj5k17", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/vkf30dnk.json", "side": "w", "plies": [14], "id": "vkf30dnk", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/qzmi7t2t.json", "side": "w", "plies": [54], "id": "qzmi7t2t", "src": "public", "tier": "", "opp": "frog", "elo": 1781, "split": "test", "kind": "S"}
+{"path": "data/arena/tbnx4sa8.json", "side": "w", "plies": [6], "id": "tbnx4sa8", "src": "public", "tier": "", "opp": "Crimson Fog", "elo": 1867, "split": "test", "kind": "S"}
+{"path": "data/arena/sp7debsz.json", "side": "w", "plies": [38, 54, 70], "id": "sp7debsz", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/2t04a7jb.json", "side": "w", "plies": [54, 150], "id": "2t04a7jb", "src": "public", "tier": "", "opp": "Surprise!", "elo": 1795, "split": "test", "kind": "S"}
+{"path": "data/arena/wwwqmcvz.json", "side": "b", "plies": [23, 31, 39], "id": "wwwqmcvz", "src": "public", "tier": "", "opp": "2jesters1king", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/flu785lj.json", "side": "b", "plies": [31], "id": "flu785lj", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/x4yfa5wb.json", "side": "w", "plies": [14, 22, 38], "id": "x4yfa5wb", "src": "public", "tier": "", "opp": "Instructors", "elo": 1719, "split": "test", "kind": "S"}
+{"path": "data/arena/uhtku4w1.json", "side": "b", "plies": [15, 23, 47, 63, 79, 95, 103], "id": "uhtku4w1", "src": "public", "tier": "", "opp": "Surprise!", "elo": 1795, "split": "test", "kind": "S"}
+{"path": "data/arena/2ofxwko6.json", "side": "w", "plies": [6, 54, 70], "id": "2ofxwko6", "src": "public", "tier": "", "opp": "RATIRL", "elo": 1765, "split": "test", "kind": "S"}
+{"path": "data/arena/xoelwbca.json", "side": "b", "plies": [15], "id": "xoelwbca", "src": "public", "tier": "", "opp": "HYPOTHERMIA", "elo": 1771, "split": "test", "kind": "S"}
+{"path": "data/arena/rqbr8ms7.json", "side": "b", "plies": [7, 31, 39, 63], "id": "rqbr8ms7", "src": "public", "tier": "", "opp": "duck", "elo": 2067, "split": "test", "kind": "S"}
+{"path": "data/arena/2emggxx5.json", "side": "b", "plies": [23, 31, 39], "id": "2emggxx5", "src": "public", "tier": "", "opp": "RATIRL", "elo": 1765, "split": "test", "kind": "S"}
+{"path": "data/arena/5ja2unoo.json", "side": "b", "plies": [7], "id": "5ja2unoo", "src": "public", "tier": "", "opp": "duck", "elo": 2067, "split": "test", "kind": "S"}
+{"path": "data/arena/r6jcdu6h.json", "side": "w", "plies": [22, 70], "id": "r6jcdu6h", "src": "public", "tier": "", "opp": "Knight Vision", "elo": 1973, "split": "test", "kind": "S"}
+{"path": "data/arena/86j1e5gb.json", "side": "b", "plies": [55], "id": "86j1e5gb", "src": "public", "tier": "", "opp": "In Pawn Sight", "elo": 1773, "split": "test", "kind": "S"}
+{"path": "data/arena/hw448v6p.json", "side": "b", "plies": [15, 31, 55], "id": "hw448v6p", "src": "public", "tier": "", "opp": "Strongly Invisible", "elo": 1869, "split": "test", "kind": "S"}
+{"path": "data/arena/99xn8wfj.json", "side": "w", "plies": [70, 110], "id": "99xn8wfj", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/14tn5l0w.json", "side": "w", "plies": [54, 70, 86, 102], "id": "14tn5l0w", "src": "public", "tier": "", "opp": "Surprise!", "elo": 1795, "split": "test", "kind": "S"}
+{"path": "data/arena/uk3fejvw.json", "side": "b", "plies": [23], "id": "uk3fejvw", "src": "public", "tier": "", "opp": "2jesters1king", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/ke9z1ckr.json", "side": "b", "plies": [15, 23, 31], "id": "ke9z1ckr", "src": "public", "tier": "", "opp": "Magnus RLsen", "elo": 2054, "split": "test", "kind": "S"}
+{"path": "data/arena/9ahssbd8.json", "side": "w", "plies": [14], "id": "9ahssbd8", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/xu2oa4d9.json", "side": "b", "plies": [7, 15, 39, 63], "id": "xu2oa4d9", "src": "public", "tier": "", "opp": "frog", "elo": 1781, "split": "test", "kind": "S"}
+{"path": "data/arena/mteuudmy.json", "side": "b", "plies": [31], "id": "mteuudmy", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/dt543vx7.json", "side": "w", "plies": [14, 70, 102, 118], "id": "dt543vx7", "src": "public", "tier": "", "opp": "Magnus RLsen", "elo": 2054, "split": "test", "kind": "S"}
+{"path": "data/arena/vpx619ew.json", "side": "w", "plies": [46], "id": "vpx619ew", "src": "public", "tier": "", "opp": "2jesters1king", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/jrzh8uys.json", "side": "w", "plies": [6, 14, 22, 46, 62, 70], "id": "jrzh8uys", "src": "public", "tier": "", "opp": "duck", "elo": 2067, "split": "test", "kind": "S"}
+{"path": "data/arena/4is9vrit.json", "side": "b", "plies": [39, 47], "id": "4is9vrit", "src": "public", "tier": "", "opp": "Preface", "elo": 1842, "split": "test", "kind": "S"}
+{"path": "data/arena/dd7y6or8.json", "side": "w", "plies": [38], "id": "dd7y6or8", "src": "public", "tier": "", "opp": "frog", "elo": 1781, "split": "test", "kind": "S"}
+{"path": "data/arena/7eou7ya1.json", "side": "w", "plies": [38], "id": "7eou7ya1", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/qv17tq1s.json", "side": "b", "plies": [15, 63], "id": "qv17tq1s", "src": "public", "tier": "", "opp": "sillygeese", "elo": 1893, "split": "test", "kind": "S"}
+{"path": "data/arena/gzrzq2n7.json", "side": "b", "plies": [71, 111], "id": "gzrzq2n7", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/92504q00.json", "side": "b", "plies": [63], "id": "92504q00", "src": "public", "tier": "", "opp": "In Pawn Sight", "elo": 1773, "split": "test", "kind": "S"}
+{"path": "data/arena/pa89a1qu.json", "side": "b", "plies": [7], "id": "pa89a1qu", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/h0z0pze8.json", "side": "w", "plies": [54, 70, 94], "id": "h0z0pze8", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/unxgff7t.json", "side": "b", "plies": [31, 39, 79, 87], "id": "unxgff7t", "src": "public", "tier": "", "opp": "Instructors", "elo": 1719, "split": "test", "kind": "S"}
+{"path": "data/arena/7zi6d1ij.json", "side": "w", "plies": [46, 70], "id": "7zi6d1ij", "src": "public", "tier": "", "opp": "Next", "elo": 2037, "split": "test", "kind": "S"}
+{"path": "data/arena/sye5ro6y.json", "side": "w", "plies": [30], "id": "sye5ro6y", "src": "public", "tier": "", "opp": "Strongly Invisible", "elo": 1869, "split": "test", "kind": "S"}
+{"path": "data/arena/p4ohyy2c.json", "side": "w", "plies": [86, 94, 102], "id": "p4ohyy2c", "src": "public", "tier": "", "opp": "Next", "elo": 2037, "split": "test", "kind": "S"}
+{"path": "data/arena/zjul4r9p.json", "side": "b", "plies": [15, 55, 111], "id": "zjul4r9p", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/wxs9y842.json", "side": "b", "plies": [47], "id": "wxs9y842", "src": "public", "tier": "", "opp": "Knight Vision", "elo": 1973, "split": "test", "kind": "S"}
+{"path": "data/arena/k1v10i12.json", "side": "w", "plies": [46], "id": "k1v10i12", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/h6lqfo5p.json", "side": "b", "plies": [15], "id": "h6lqfo5p", "src": "public", "tier": "", "opp": "frog", "elo": 1781, "split": "test", "kind": "S"}
+{"path": "data/arena/ufunv8ih.json", "side": "b", "plies": [31, 63, 79], "id": "ufunv8ih", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/ffh4rc80.json", "side": "w", "plies": [38, 46, 54, 102], "id": "ffh4rc80", "src": "public", "tier": "", "opp": "RATIRL", "elo": 1765, "split": "test", "kind": "S"}
+{"path": "data/arena/nwbfxktq.json", "side": "b", "plies": [47], "id": "nwbfxktq", "src": "public", "tier": "", "opp": "sillygeese", "elo": 1893, "split": "test", "kind": "S"}
+{"path": "data/arena/bawtwx7v.json", "side": "w", "plies": [14, 30, 70], "id": "bawtwx7v", "src": "public", "tier": "", "opp": "In Pawn Sight", "elo": 1773, "split": "test", "kind": "S"}
+{"path": "data/arena/41eyizln.json", "side": "b", "plies": [15, 47, 63], "id": "41eyizln", "src": "public", "tier": "", "opp": "Gravel Road", "elo": 1786, "split": "test", "kind": "S"}
+{"path": "data/arena/ownxxo6r.json", "side": "b", "plies": [39], "id": "ownxxo6r", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/elip5s0p.json", "side": "b", "plies": [31, 55], "id": "elip5s0p", "src": "public", "tier": "", "opp": "sillygeese", "elo": 1893, "split": "test", "kind": "S"}
+{"path": "data/arena/t88q60mr.json", "side": "w", "plies": [54], "id": "t88q60mr", "src": "public", "tier": "", "opp": "Fogitos", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/e6pyk0g2.json", "side": "b", "plies": [71, 135], "id": "e6pyk0g2", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/c0k0z9tn.json", "side": "b", "plies": [7, 55, 71, 87, 95], "id": "c0k0z9tn", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/oamdrpzx.json", "side": "b", "plies": [55], "id": "oamdrpzx", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/6wm45h6r.json", "side": "w", "plies": [14, 70], "id": "6wm45h6r", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/j0pfncji.json", "side": "b", "plies": [15, 23], "id": "j0pfncji", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/zeq8r27o.json", "side": "w", "plies": [54], "id": "zeq8r27o", "src": "public", "tier": "", "opp": "duck", "elo": 2067, "split": "test", "kind": "S"}
+{"path": "data/arena/6fa1h4ve.json", "side": "w", "plies": [30, 110], "id": "6fa1h4ve", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/3k709obr.json", "side": "w", "plies": [78, 94], "id": "3k709obr", "src": "public", "tier": "", "opp": "IAmAVirus", "elo": 1826, "split": "test", "kind": "S"}
+{"path": "data/arena/2k26pwqe.json", "side": "b", "plies": [15, 47], "id": "2k26pwqe", "src": "public", "tier": "", "opp": "Crimson Fog", "elo": 1867, "split": "test", "kind": "S"}
+{"path": "data/arena/ia5ay9qe.json", "side": "b", "plies": [7], "id": "ia5ay9qe", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/96hxb2of.json", "side": "w", "plies": [38, 54], "id": "96hxb2of", "src": "public", "tier": "", "opp": "Cranberry Lemon", "elo": 1777, "split": "test", "kind": "S"}
+{"path": "data/arena/f1f30x51.json", "side": "b", "plies": [7, 15, 23, 31, 47, 71, 79], "id": "f1f30x51", "src": "public", "tier": "", "opp": "Decent Chess Bot", "elo": 1827, "split": "test", "kind": "S"}
+{"path": "data/arena/9o7me1pi.json", "side": "w", "plies": [38, 46], "id": "9o7me1pi", "src": "public", "tier": "", "opp": "In Pawn Sight", "elo": 1773, "split": "test", "kind": "S"}
+{"path": "data/arena/ks44v1a7.json", "side": "w", "plies": [22, 30, 46, 54], "id": "ks44v1a7", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/b1o124vd.json", "side": "b", "plies": [23, 39, 63, 71, 95], "id": "b1o124vd", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/l68q4vn1.json", "side": "b", "plies": [15, 39, 55], "id": "l68q4vn1", "src": "public", "tier": "", "opp": "Crimson Fog", "elo": 1867, "split": "test", "kind": "S"}
+{"path": "data/arena/ymjx6sl7.json", "side": "w", "plies": [54, 94], "id": "ymjx6sl7", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/8dmwryz0.json", "side": "w", "plies": [14], "id": "8dmwryz0", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/wbg7tapu.json", "side": "b", "plies": [55], "id": "wbg7tapu", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/d3ei3dqn.json", "side": "b", "plies": [63, 87, 95, 111, 119], "id": "d3ei3dqn", "src": "public", "tier": "", "opp": "2jesters1king", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/r4xl2qck.json", "side": "w", "plies": [6], "id": "r4xl2qck", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/ifde4k2m.json", "side": "b", "plies": [15, 55, 63, 71], "id": "ifde4k2m", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/bq2vtqvv.json", "side": "b", "plies": [39], "id": "bq2vtqvv", "src": "public", "tier": "", "opp": "TUM", "elo": 1714, "split": "test", "kind": "S"}
+{"path": "data/arena/o0sp37lc.json", "side": "b", "plies": [63], "id": "o0sp37lc", "src": "public", "tier": "", "opp": "TUM", "elo": 1714, "split": "test", "kind": "S"}
+{"path": "data/arena/ci8tovfx.json", "side": "b", "plies": [23, 47, 55, 63], "id": "ci8tovfx", "src": "public", "tier": "", "opp": "Next", "elo": 2037, "split": "test", "kind": "S"}
+{"path": "data/arena/on2jb4od.json", "side": "w", "plies": [14, 30, 38, 78, 86], "id": "on2jb4od", "src": "public", "tier": "", "opp": "HYPOTHERMIA", "elo": 1771, "split": "test", "kind": "S"}
+{"path": "data/arena/0t5opwno.json", "side": "w", "plies": [22, 30, 78], "id": "0t5opwno", "src": "public", "tier": "", "opp": "sillygeese", "elo": 1893, "split": "test", "kind": "S"}
+{"path": "data/arena/61u0a29m.json", "side": "w", "plies": [38, 62, 70], "id": "61u0a29m", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/1imxnj0b.json", "side": "w", "plies": [54, 62, 86], "id": "1imxnj0b", "src": "public", "tier": "", "opp": "duck", "elo": 2067, "split": "test", "kind": "S"}
+{"path": "data/arena/b1sc0ufo.json", "side": "b", "plies": [79, 87], "id": "b1sc0ufo", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/59ohs4zg.json", "side": "b", "plies": [31, 55], "id": "59ohs4zg", "src": "public", "tier": "", "opp": "Strongly Invisible", "elo": 1869, "split": "test", "kind": "S"}
+{"path": "data/arena/f0lwh5tp.json", "side": "b", "plies": [47], "id": "f0lwh5tp", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/ubj1a4zs.json", "side": "b", "plies": [15, 47], "id": "ubj1a4zs", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/luz2swhh.json", "side": "b", "plies": [7], "id": "luz2swhh", "src": "public", "tier": "", "opp": "RATIRL", "elo": 1765, "split": "test", "kind": "S"}
+{"path": "data/arena/99quceda.json", "side": "b", "plies": [15, 63], "id": "99quceda", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/tj42neai.json", "side": "b", "plies": [15, 55, 87, 119], "id": "tj42neai", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/loirbm40.json", "side": "b", "plies": [15, 63, 79], "id": "loirbm40", "src": "public", "tier": "", "opp": "Crimson Fog", "elo": 1867, "split": "test", "kind": "S"}
+{"path": "data/arena/wej76zt7.json", "side": "b", "plies": [7, 15, 23, 31, 39, 103, 111, 127], "id": "wej76zt7", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/afxx5rsz.json", "side": "w", "plies": [14, 38, 46, 54, 70, 118], "id": "afxx5rsz", "src": "public", "tier": "", "opp": "Next", "elo": 2037, "split": "test", "kind": "S"}
+{"path": "data/arena/chmhrn46.json", "side": "w", "plies": [6, 30, 54, 62, 94, 102], "id": "chmhrn46", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/9dagvp89.json", "side": "w", "plies": [6], "id": "9dagvp89", "src": "public", "tier": "", "opp": "Instructors", "elo": 1719, "split": "test", "kind": "S"}
+{"path": "data/arena/8pszw62v.json", "side": "b", "plies": [15], "id": "8pszw62v", "src": "public", "tier": "", "opp": "Next", "elo": 2037, "split": "test", "kind": "S"}
+{"path": "data/arena/5najgh62.json", "side": "b", "plies": [39, 47, 63, 79], "id": "5najgh62", "src": "public", "tier": "", "opp": "Strongly Invisible", "elo": 1869, "split": "test", "kind": "S"}
+{"path": "data/arena/17m8zpko.json", "side": "b", "plies": [23], "id": "17m8zpko", "src": "public", "tier": "", "opp": "Surprise!", "elo": 1795, "split": "test", "kind": "S"}
+{"path": "data/arena/apwzsd2d.json", "side": "b", "plies": [31], "id": "apwzsd2d", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/bww29jp7.json", "side": "b", "plies": [23, 39, 55, 63], "id": "bww29jp7", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/wu6zbpkg.json", "side": "b", "plies": [47, 63], "id": "wu6zbpkg", "src": "public", "tier": "", "opp": "Knight Vision", "elo": 1973, "split": "test", "kind": "S"}
+{"path": "data/arena/4hwwsp77.json", "side": "b", "plies": [7, 31, 63, 71], "id": "4hwwsp77", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/vh9cqf9q.json", "side": "w", "plies": [6, 102], "id": "vh9cqf9q", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/xkh90m0p.json", "side": "w", "plies": [30], "id": "xkh90m0p", "src": "public", "tier": "", "opp": "In Pawn Sight", "elo": 1773, "split": "test", "kind": "S"}
+{"path": "data/arena/7vw47fht.json", "side": "w", "plies": [6, 22, 30, 38, 46, 54], "id": "7vw47fht", "src": "public", "tier": "", "opp": "Knight Vision", "elo": 1973, "split": "test", "kind": "S"}
+{"path": "data/arena/4tn8eh3m.json", "side": "b", "plies": [15], "id": "4tn8eh3m", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/15kq6c6s.json", "side": "b", "plies": [23, 63, 111], "id": "15kq6c6s", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/vnibacmb.json", "side": "b", "plies": [63], "id": "vnibacmb", "src": "public", "tier": "", "opp": "Knight Vision", "elo": 1973, "split": "test", "kind": "S"}
+{"path": "data/arena/h3nez5sr.json", "side": "b", "plies": [7, 15, 55], "id": "h3nez5sr", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/1imxnj0b.json", "side": "b", "plies": [55, 71], "id": "1imxnj0b", "src": "public", "tier": "", "opp": "frog", "elo": 1781, "split": "test", "kind": "S"}
+{"path": "data/arena/6r1u06eo.json", "side": "b", "plies": [31, 39, 55, 63, 71, 79, 95, 111, 127, 135, 151], "id": "6r1u06eo", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena-neuman/hek1tmnh.json", "side": "w", "plies": [30, 70, 86, 94, 102, 126, 134, 158], "id": "hek1tmnh", "src": "ours", "tier": "", "opp": "Lost Signal", "elo": 1603, "split": "test", "kind": "S"}
+{"path": "data/arena/1w35fd4k.json", "side": "b", "plies": [23, 47], "id": "1w35fd4k", "src": "public", "tier": "", "opp": "Strongly Invisible", "elo": 1869, "split": "test", "kind": "S"}
+{"path": "data/arena/gymlb8v1.json", "side": "b", "plies": [15, 31, 39, 55, 87], "id": "gymlb8v1", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/n6grl1oo.json", "side": "w", "plies": [54, 94], "id": "n6grl1oo", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena-neuman/emkas3aj.json", "side": "w", "plies": [6, 22], "id": "emkas3aj", "src": "ours", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/iovx4g45.json", "side": "b", "plies": [55, 79, 87], "id": "iovx4g45", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/jizxxum1.json", "side": "b", "plies": [15, 23, 55, 151, 159], "id": "jizxxum1", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/hc85c0xk.json", "side": "b", "plies": [7, 15, 31], "id": "hc85c0xk", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/hcu35ma4.json", "side": "b", "plies": [47], "id": "hcu35ma4", "src": "public", "tier": "", "opp": "Crimson Fog", "elo": 1867, "split": "test", "kind": "S"}
+{"path": "data/arena/chs9qyuj.json", "side": "b", "plies": [7, 39], "id": "chs9qyuj", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/dqrftnxj.json", "side": "b", "plies": [15, 47, 71], "id": "dqrftnxj", "src": "public", "tier": "", "opp": "HYPOTHERMIA", "elo": 1771, "split": "test", "kind": "S"}
+{"path": "data/arena/nx9f2zh3.json", "side": "b", "plies": [7], "id": "nx9f2zh3", "src": "public", "tier": "", "opp": "RATIRL", "elo": 1765, "split": "test", "kind": "S"}
+{"path": "data/arena/1xj69i10.json", "side": "b", "plies": [7, 55, 71], "id": "1xj69i10", "src": "public", "tier": "", "opp": "Instructors", "elo": 1719, "split": "test", "kind": "S"}
+{"path": "data/arena/0xdqbnd1.json", "side": "b", "plies": [39, 71, 95, 119], "id": "0xdqbnd1", "src": "public", "tier": "", "opp": "RATIRL", "elo": 1765, "split": "test", "kind": "S"}
+{"path": "data/arena/h55rbdgv.json", "side": "b", "plies": [23, 39, 47], "id": "h55rbdgv", "src": "public", "tier": "", "opp": "Knight Vision", "elo": 1973, "split": "test", "kind": "S"}
+{"path": "data/arena/n2yt16xi.json", "side": "w", "plies": [6], "id": "n2yt16xi", "src": "public", "tier": "", "opp": "IAmAVirus", "elo": 1826, "split": "test", "kind": "S"}
+{"path": "data/arena/flfeu2xc.json", "side": "b", "plies": [7, 31], "id": "flfeu2xc", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/5f8i62pj.json", "side": "w", "plies": [38], "id": "5f8i62pj", "src": "public", "tier": "", "opp": "TUM", "elo": 1714, "split": "test", "kind": "S"}
+{"path": "data/arena/8o9g2ks9.json", "side": "w", "plies": [14, 30], "id": "8o9g2ks9", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/aa3fj0gd.json", "side": "w", "plies": [14, 46], "id": "aa3fj0gd", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/ut63enud.json", "side": "w", "plies": [30], "id": "ut63enud", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/8mr4g42x.json", "side": "w", "plies": [78, 102], "id": "8mr4g42x", "src": "public", "tier": "", "opp": "RATIRL", "elo": 1765, "split": "test", "kind": "S"}
+{"path": "data/arena/vxque2k2.json", "side": "b", "plies": [79], "id": "vxque2k2", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/u2u1asly.json", "side": "w", "plies": [38, 70], "id": "u2u1asly", "src": "public", "tier": "", "opp": "Magnus RLsen", "elo": 2054, "split": "test", "kind": "S"}
+{"path": "data/arena/3ek25vfd.json", "side": "w", "plies": [70, 94, 118, 134], "id": "3ek25vfd", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/89klqbq7.json", "side": "w", "plies": [22, 38], "id": "89klqbq7", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/imlye3ve.json", "side": "w", "plies": [30, 54], "id": "imlye3ve", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/fui20bzu.json", "side": "w", "plies": [14, 22], "id": "fui20bzu", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/eumrlgt9.json", "side": "b", "plies": [15], "id": "eumrlgt9", "src": "public", "tier": "", "opp": "IAmAVirus", "elo": 1826, "split": "test", "kind": "S"}
+{"path": "data/arena/99xn8wfj.json", "side": "b", "plies": [39, 47], "id": "99xn8wfj", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/5krzoejs.json", "side": "b", "plies": [31], "id": "5krzoejs", "src": "public", "tier": "", "opp": "frog", "elo": 1781, "split": "test", "kind": "S"}
+{"path": "data/arena/8iqfp6sv.json", "side": "w", "plies": [14, 22, 54], "id": "8iqfp6sv", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/650m4870.json", "side": "b", "plies": [63, 79], "id": "650m4870", "src": "public", "tier": "", "opp": "Magnus RLsen", "elo": 2054, "split": "test", "kind": "S"}
+{"path": "data/arena/kr7i3h63.json", "side": "b", "plies": [47], "id": "kr7i3h63", "src": "public", "tier": "", "opp": "IAmAVirus", "elo": 1826, "split": "test", "kind": "S"}
+{"path": "data/arena/itpu7o1w.json", "side": "w", "plies": [62], "id": "itpu7o1w", "src": "public", "tier": "", "opp": "Magnus RLsen", "elo": 2054, "split": "test", "kind": "S"}
+{"path": "data/arena/c8cvqny4.json", "side": "b", "plies": [63], "id": "c8cvqny4", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/ix433ilx.json", "side": "w", "plies": [6], "id": "ix433ilx", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/iy9sj6zh.json", "side": "b", "plies": [55, 63], "id": "iy9sj6zh", "src": "public", "tier": "", "opp": "Next", "elo": 2037, "split": "test", "kind": "S"}
+{"path": "data/arena/wgqsmyd5.json", "side": "w", "plies": [70, 94, 110], "id": "wgqsmyd5", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/kqk9hmwy.json", "side": "b", "plies": [23, 39, 135], "id": "kqk9hmwy", "src": "public", "tier": "", "opp": "duck", "elo": 2067, "split": "test", "kind": "S"}
+{"path": "data/arena/uqbzh2f1.json", "side": "b", "plies": [31, 55], "id": "uqbzh2f1", "src": "public", "tier": "", "opp": "frog", "elo": 1781, "split": "test", "kind": "S"}
+{"path": "data/arena/b42n0sdv.json", "side": "w", "plies": [38, 78], "id": "b42n0sdv", "src": "public", "tier": "", "opp": "frog", "elo": 1781, "split": "test", "kind": "S"}
+{"path": "data/arena/nnhcyper.json", "side": "w", "plies": [22], "id": "nnhcyper", "src": "public", "tier": "", "opp": "Instructors", "elo": 1719, "split": "test", "kind": "S"}
+{"path": "data/arena/hkvyg49k.json", "side": "b", "plies": [23, 39, 47, 71], "id": "hkvyg49k", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/kemt5utp.json", "side": "b", "plies": [23, 39, 47, 71], "id": "kemt5utp", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/gazuxdz0.json", "side": "b", "plies": [23, 39], "id": "gazuxdz0", "src": "public", "tier": "", "opp": "Troup", "elo": 1850, "split": "test", "kind": "S"}
+{"path": "data/arena/77mob1kd.json", "side": "b", "plies": [39, 55, 79], "id": "77mob1kd", "src": "public", "tier": "", "opp": "Preface", "elo": 1842, "split": "test", "kind": "S"}
+{"path": "data/arena/9a3z7yay.json", "side": "b", "plies": [31, 63, 79, 87], "id": "9a3z7yay", "src": "public", "tier": "", "opp": "Next", "elo": 2037, "split": "test", "kind": "S"}
+{"path": "data/arena/bcjgzezu.json", "side": "w", "plies": [6, 62, 126], "id": "bcjgzezu", "src": "public", "tier": "", "opp": "Greek Gift", "elo": 2203, "split": "test", "kind": "S"}
+{"path": "data/arena/j74fz8eb.json", "side": "b", "plies": [23, 31, 39, 47], "id": "j74fz8eb", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/i9ld7jlx.json", "side": "b", "plies": [15, 23, 31, 87], "id": "i9ld7jlx", "src": "public", "tier": "", "opp": "Surprise!", "elo": 1795, "split": "test", "kind": "S"}
+{"path": "data/arena/c8hci1bk.json", "side": "b", "plies": [15, 31], "id": "c8hci1bk", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/2doilaud.json", "side": "w", "plies": [46, 62, 70], "id": "2doilaud", "src": "public", "tier": "", "opp": "Instructors", "elo": 1719, "split": "test", "kind": "S"}
+{"path": "data/arena/h14r5n08.json", "side": "w", "plies": [46, 70, 78], "id": "h14r5n08", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/iw8bnbe5.json", "side": "w", "plies": [30, 86], "id": "iw8bnbe5", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/d3ei3dqn.json", "side": "w", "plies": [30, 54, 62, 158], "id": "d3ei3dqn", "src": "public", "tier": "", "opp": "sillygeese", "elo": 1893, "split": "test", "kind": "S"}
+{"path": "data/arena/x3seu7k7.json", "side": "b", "plies": [23, 71], "id": "x3seu7k7", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/ds7vvkyi.json", "side": "b", "plies": [7, 15, 23, 39, 55, 87], "id": "ds7vvkyi", "src": "public", "tier": "", "opp": "Greek Gift", "elo": 2203, "split": "test", "kind": "S"}
+{"path": "data/arena/g5saz2aa.json", "side": "w", "plies": [54], "id": "g5saz2aa", "src": "public", "tier": "", "opp": "duck", "elo": 2067, "split": "test", "kind": "S"}
+{"path": "data/arena/dd8klkdy.json", "side": "b", "plies": [39], "id": "dd8klkdy", "src": "public", "tier": "", "opp": "Magnus Monte Carlsen", "elo": 1737, "split": "test", "kind": "S"}
+{"path": "data/arena/ywuiqimm.json", "side": "w", "plies": [6, 14, 22, 30], "id": "ywuiqimm", "src": "public", "tier": "", "opp": "duck", "elo": 2067, "split": "test", "kind": "S"}
+{"path": "data/arena/rp2k9lfq.json", "side": "w", "plies": [38, 54, 70, 78], "id": "rp2k9lfq", "src": "public", "tier": "", "opp": "Surprise!", "elo": 1795, "split": "test", "kind": "S"}
+{"path": "data/arena/iawgfto2.json", "side": "b", "plies": [15, 23, 31, 39, 47, 71, 95, 111, 119], "id": "iawgfto2", "src": "public", "tier": "", "opp": "frog", "elo": 1781, "split": "test", "kind": "S"}
+{"path": "data/arena/x6636ppk.json", "side": "w", "plies": [38], "id": "x6636ppk", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/lw6nqmst.json", "side": "w", "plies": [30, 78], "id": "lw6nqmst", "src": "public", "tier": "", "opp": "Gravel Road", "elo": 1786, "split": "test", "kind": "S"}
+{"path": "data/arena/syx1d7zk.json", "side": "w", "plies": [6, 14, 38], "id": "syx1d7zk", "src": "public", "tier": "", "opp": "frog", "elo": 1781, "split": "test", "kind": "S"}
+{"path": "data/arena/acpwj2es.json", "side": "w", "plies": [6, 86], "id": "acpwj2es", "src": "public", "tier": "", "opp": "TUM", "elo": 1714, "split": "test", "kind": "S"}
+{"path": "data/arena/ne225wo4.json", "side": "w", "plies": [102, 118], "id": "ne225wo4", "src": "public", "tier": "", "opp": "Team 319", "elo": 1881, "split": "test", "kind": "S"}
+{"path": "data/arena/15p29fja.json", "side": "w", "plies": [22], "id": "15p29fja", "src": "public", "tier": "", "opp": "Surprise!", "elo": 1795, "split": "test", "kind": "S"}
+{"path": "data/arena/vdwbeexb.json", "side": "w", "plies": [30, 54, 70], "id": "vdwbeexb", "src": "public", "tier": "", "opp": "IAmAVirus", "elo": 1826, "split": "test", "kind": "S"}
+{"path": "data/arena/43qvnjei.json", "side": "w", "plies": [6, 38, 62, 70, 86, 102, 118, 126], "id": "43qvnjei", "src": "public", "tier": "", "opp": "Preface", "elo": 1842, "split": "test", "kind": "S"}
+{"path": "data/arena/kqavfvqf.json", "side": "w", "plies": [14, 86, 102], "id": "kqavfvqf", "src": "public", "tier": "", "opp": "RATIRL", "elo": 1765, "split": "test", "kind": "S"}
+{"path": "data/arena/692h0m4h.json", "side": "b", "plies": [23, 39], "id": "692h0m4h", "src": "public", "tier": "", "opp": "Knight Vision", "elo": 1973, "split": "test", "kind": "S"}
+{"path": "data/arena/ry99umkw.json", "side": "w", "plies": [30, 38, 62, 86], "id": "ry99umkw", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/p84pofex.json", "side": "b", "plies": [47, 71], "id": "p84pofex", "src": "public", "tier": "", "opp": "sillygeese", "elo": 1893, "split": "test", "kind": "S"}
+{"path": "data/arena/sfpcdko0.json", "side": "w", "plies": [102], "id": "sfpcdko0", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/ob6cvvtg.json", "side": "b", "plies": [55, 71], "id": "ob6cvvtg", "src": "public", "tier": "", "opp": "Instructors", "elo": 1719, "split": "test", "kind": "S"}
+{"path": "data/arena/8h1fveeb.json", "side": "w", "plies": [14, 30, 46, 94, 118], "id": "8h1fveeb", "src": "public", "tier": "", "opp": "Cranberry Lemon", "elo": 1777, "split": "test", "kind": "S"}
+{"path": "data/arena/4rqcxlbb.json", "side": "w", "plies": [30, 70], "id": "4rqcxlbb", "src": "public", "tier": "", "opp": "Preface", "elo": 1842, "split": "test", "kind": "S"}
+{"path": "data/arena/3mbkebtc.json", "side": "b", "plies": [7, 23], "id": "3mbkebtc", "src": "public", "tier": "", "opp": "Preface", "elo": 1842, "split": "test", "kind": "S"}
+{"path": "data/arena/y7raapv2.json", "side": "w", "plies": [54, 78, 86], "id": "y7raapv2", "src": "public", "tier": "", "opp": "Strongly Invisible", "elo": 1869, "split": "test", "kind": "S"}
+{"path": "data/arena/t0p60e2m.json", "side": "b", "plies": [15], "id": "t0p60e2m", "src": "public", "tier": "", "opp": "IAmAVirus", "elo": 1826, "split": "test", "kind": "S"}
+{"path": "data/arena/yjliyx5m.json", "side": "b", "plies": [31, 79, 103, 119, 127, 135], "id": "yjliyx5m", "src": "public", "tier": "", "opp": "Knight Vision", "elo": 1973, "split": "test", "kind": "S"}
+{"path": "data/arena/ao1gy1hl.json", "side": "w", "plies": [14], "id": "ao1gy1hl", "src": "public", "tier": "", "opp": "Crimson Fog", "elo": 1867, "split": "test", "kind": "S"}
+{"path": "data/arena/zfyaks2g.json", "side": "b", "plies": [39, 47, 71, 79], "id": "zfyaks2g", "src": "public", "tier": "", "opp": "HYPOTHERMIA", "elo": 1771, "split": "test", "kind": "S"}
+{"path": "data/arena/ujfbrb4i.json", "side": "b", "plies": [31], "id": "ujfbrb4i", "src": "public", "tier": "", "opp": "duck", "elo": 2067, "split": "test", "kind": "S"}
+{"path": "data/arena/qb96wdj2.json", "side": "w", "plies": [62, 86, 94, 142], "id": "qb96wdj2", "src": "public", "tier": "", "opp": "Magnus Monte Carlsen", "elo": 1737, "split": "test", "kind": "S"}
+{"path": "data/arena/tqqu7vo9.json", "side": "w", "plies": [22, 38, 54], "id": "tqqu7vo9", "src": "public", "tier": "", "opp": "duck", "elo": 2067, "split": "test", "kind": "S"}
+{"path": "data/arena/8da2zujp.json", "side": "w", "plies": [30], "id": "8da2zujp", "src": "public", "tier": "", "opp": "IAmAVirus", "elo": 1826, "split": "test", "kind": "S"}
+{"path": "data/arena/ktf0c3uk.json", "side": "b", "plies": [15, 47], "id": "ktf0c3uk", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/ti2xby9l.json", "side": "w", "plies": [22, 30, 46, 102, 110], "id": "ti2xby9l", "src": "public", "tier": "", "opp": "2jesters1king", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/e0d212eu.json", "side": "w", "plies": [22], "id": "e0d212eu", "src": "public", "tier": "", "opp": "2jesters1king", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/u1gda0rb.json", "side": "w", "plies": [14], "id": "u1gda0rb", "src": "public", "tier": "", "opp": "Team 319", "elo": 1881, "split": "test", "kind": "S"}
+{"path": "data/arena/0ef1wzcm.json", "side": "w", "plies": [30, 38], "id": "0ef1wzcm", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/72bahmn7.json", "side": "b", "plies": [31, 63], "id": "72bahmn7", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/p3xks2ic.json", "side": "b", "plies": [31], "id": "p3xks2ic", "src": "public", "tier": "", "opp": "Crimson Fog", "elo": 1867, "split": "test", "kind": "S"}
+{"path": "data/arena/qaz5zfwk.json", "side": "b", "plies": [79, 103], "id": "qaz5zfwk", "src": "public", "tier": "", "opp": "Team 319", "elo": 1881, "split": "test", "kind": "S"}
+{"path": "data/arena/sdzgevfh.json", "side": "b", "plies": [31, 39, 71], "id": "sdzgevfh", "src": "public", "tier": "", "opp": "RATIRL", "elo": 1765, "split": "test", "kind": "S"}
+{"path": "data/arena/ftbg0u5c.json", "side": "b", "plies": [95], "id": "ftbg0u5c", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/ax6wny1g.json", "side": "b", "plies": [15, 31], "id": "ax6wny1g", "src": "public", "tier": "", "opp": "Team 319", "elo": 1881, "split": "test", "kind": "S"}
+{"path": "data/arena/oakzd6hz.json", "side": "w", "plies": [22, 30, 46], "id": "oakzd6hz", "src": "public", "tier": "", "opp": "Instructors", "elo": 1719, "split": "test", "kind": "S"}
+{"path": "data/arena/fd1pg7sa.json", "side": "b", "plies": [39, 47, 55], "id": "fd1pg7sa", "src": "public", "tier": "", "opp": "Fogitos", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/q0k7nomr.json", "side": "b", "plies": [15, 39], "id": "q0k7nomr", "src": "public", "tier": "", "opp": "Surprise!", "elo": 1795, "split": "test", "kind": "S"}
+{"path": "data/arena/i5e0eur6.json", "side": "w", "plies": [22], "id": "i5e0eur6", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/en90cx5n.json", "side": "w", "plies": [30, 38, 62], "id": "en90cx5n", "src": "public", "tier": "", "opp": "HYPOTHERMIA", "elo": 1771, "split": "test", "kind": "S"}
+{"path": "data/arena/yb7sjnlp.json", "side": "w", "plies": [30, 62], "id": "yb7sjnlp", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/12h6s0o8.json", "side": "b", "plies": [7, 31, 87], "id": "12h6s0o8", "src": "public", "tier": "", "opp": "Gravel Road", "elo": 1786, "split": "test", "kind": "S"}
+{"path": "data/arena/92504q00.json", "side": "w", "plies": [6, 38, 70], "id": "92504q00", "src": "public", "tier": "", "opp": "Knight Vision", "elo": 1973, "split": "test", "kind": "S"}
+{"path": "data/arena/7vw47fht.json", "side": "b", "plies": [23, 55], "id": "7vw47fht", "src": "public", "tier": "", "opp": "Next", "elo": 2037, "split": "test", "kind": "S"}
+{"path": "data/arena/8zkmruks.json", "side": "b", "plies": [31, 39, 63, 79], "id": "8zkmruks", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/2k0z1qhm.json", "side": "b", "plies": [47, 63, 71, 87, 95, 135], "id": "2k0z1qhm", "src": "public", "tier": "", "opp": "sillygeese", "elo": 1893, "split": "test", "kind": "S"}
+{"path": "data/arena/rierzqef.json", "side": "w", "plies": [62], "id": "rierzqef", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/9uzh151u.json", "side": "b", "plies": [15, 23], "id": "9uzh151u", "src": "public", "tier": "", "opp": "duck", "elo": 2067, "split": "test", "kind": "S"}
+{"path": "data/arena/952lke5z.json", "side": "b", "plies": [15, 23], "id": "952lke5z", "src": "public", "tier": "", "opp": "Troup", "elo": 1850, "split": "test", "kind": "S"}
+{"path": "data/arena/46691nxl.json", "side": "w", "plies": [14, 30, 38, 54], "id": "46691nxl", "src": "public", "tier": "", "opp": "Gravel Road", "elo": 1786, "split": "test", "kind": "S"}
+{"path": "data/arena/zwiiybs2.json", "side": "b", "plies": [47, 63, 79], "id": "zwiiybs2", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/635u1f0d.json", "side": "w", "plies": [22, 54, 86], "id": "635u1f0d", "src": "public", "tier": "", "opp": "Gravel Road", "elo": 1786, "split": "test", "kind": "S"}
+{"path": "data/arena/bg9sfd80.json", "side": "w", "plies": [22], "id": "bg9sfd80", "src": "public", "tier": "", "opp": "Gravel Road", "elo": 1786, "split": "test", "kind": "S"}
+{"path": "data/arena/3a7rqiwq.json", "side": "w", "plies": [22, 30, 38], "id": "3a7rqiwq", "src": "public", "tier": "", "opp": "sillygeese", "elo": 1893, "split": "test", "kind": "S"}
+{"path": "data/arena/18x28hd8.json", "side": "b", "plies": [7, 23], "id": "18x28hd8", "src": "public", "tier": "", "opp": "IAmAVirus", "elo": 1826, "split": "test", "kind": "S"}
+{"path": "data/arena/90o30avg.json", "side": "w", "plies": [6, 14, 22], "id": "90o30avg", "src": "public", "tier": "", "opp": "Troup", "elo": 1850, "split": "test", "kind": "S"}
+{"path": "data/arena/wzgc5vaq.json", "side": "b", "plies": [23, 47], "id": "wzgc5vaq", "src": "public", "tier": "", "opp": "Instructors", "elo": 1719, "split": "test", "kind": "S"}
+{"path": "data/arena/3nailla9.json", "side": "b", "plies": [31, 95], "id": "3nailla9", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/a6gc9ldx.json", "side": "b", "plies": [23], "id": "a6gc9ldx", "src": "public", "tier": "", "opp": "Magnus Monte Carlsen", "elo": 1737, "split": "test", "kind": "S"}
+{"path": "data/arena/p9jky837.json", "side": "w", "plies": [46], "id": "p9jky837", "src": "public", "tier": "", "opp": "Cranberry Lemon", "elo": 1777, "split": "test", "kind": "S"}
+{"path": "data/arena/0joz8vr4.json", "side": "b", "plies": [23, 39, 55], "id": "0joz8vr4", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/8h29l498.json", "side": "b", "plies": [39, 47], "id": "8h29l498", "src": "public", "tier": "", "opp": "In Pawn Sight", "elo": 1773, "split": "test", "kind": "S"}
+{"path": "data/arena/7bpli5xv.json", "side": "b", "plies": [15, 39], "id": "7bpli5xv", "src": "public", "tier": "", "opp": "Greek Gift", "elo": 2203, "split": "test", "kind": "S"}
+{"path": "data/arena/84focn9l.json", "side": "w", "plies": [6], "id": "84focn9l", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/gfytiwao.json", "side": "b", "plies": [39, 55, 63, 71], "id": "gfytiwao", "src": "public", "tier": "", "opp": "duck", "elo": 2067, "split": "test", "kind": "S"}
+{"path": "data/arena/utvbzgf6.json", "side": "w", "plies": [6, 14, 30], "id": "utvbzgf6", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/g5qfkw6e.json", "side": "w", "plies": [30, 62, 70, 78, 94, 102], "id": "g5qfkw6e", "src": "public", "tier": "", "opp": "Knight Vision", "elo": 1973, "split": "test", "kind": "S"}
+{"path": "data/arena/c8cvqny4.json", "side": "w", "plies": [14], "id": "c8cvqny4", "src": "public", "tier": "", "opp": "sillygeese", "elo": 1893, "split": "test", "kind": "S"}
+{"path": "data/arena-neuman/9cfsxlc8.json", "side": "b", "plies": [15], "id": "9cfsxlc8", "src": "ours", "tier": "", "opp": "Fogbreakers", "elo": 1626, "split": "test", "kind": "S"}
+{"path": "data/arena/gr6fwrr7.json", "side": "w", "plies": [6, 30, 46, 54, 118, 142], "id": "gr6fwrr7", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/y4vn93yq.json", "side": "b", "plies": [15, 39, 47, 55, 111], "id": "y4vn93yq", "src": "public", "tier": "", "opp": "2jesters1king", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/erzc9leu.json", "side": "b", "plies": [63], "id": "erzc9leu", "src": "public", "tier": "", "opp": "IAmAVirus", "elo": 1826, "split": "test", "kind": "S"}
+{"path": "data/arena/is88kidl.json", "side": "w", "plies": [38, 110], "id": "is88kidl", "src": "public", "tier": "", "opp": "Team 319", "elo": 1881, "split": "test", "kind": "S"}
+{"path": "data/arena/6pm1sudu.json", "side": "b", "plies": [47], "id": "6pm1sudu", "src": "public", "tier": "", "opp": "Surprise!", "elo": 1795, "split": "test", "kind": "S"}
+{"path": "data/arena/m5r79wib.json", "side": "b", "plies": [15], "id": "m5r79wib", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/vofhjqm6.json", "side": "w", "plies": [38, 70, 86], "id": "vofhjqm6", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/is88kidl.json", "side": "b", "plies": [7, 31, 47, 55, 95, 127, 135], "id": "is88kidl", "src": "public", "tier": "", "opp": "Strongly Invisible", "elo": 1869, "split": "test", "kind": "S"}
+{"path": "data/arena/ys40dt2d.json", "side": "b", "plies": [23, 63], "id": "ys40dt2d", "src": "public", "tier": "", "opp": "Fogitos", "elo": 1914, "split": "test", "kind": "S"}
+{"path": "data/arena/mwij02d0.json", "side": "w", "plies": [22, 46], "id": "mwij02d0", "src": "public", "tier": "", "opp": "frog", "elo": 1781, "split": "test", "kind": "S"}
+{"path": "data/arena/ow4cl61r.json", "side": "w", "plies": [14, 30, 46, 62, 86, 118], "id": "ow4cl61r", "src": "public", "tier": "", "opp": "Greek Gift", "elo": 2203, "split": "test", "kind": "S"}
+{"path": "data/arena/vnibacmb.json", "side": "w", "plies": [30], "id": "vnibacmb", "src": "public", "tier": "", "opp": "Cranberry Lemon", "elo": 1777, "split": "test", "kind": "S"}
+{"path": "data/arena/uunwvlat.json", "side": "w", "plies": [22], "id": "uunwvlat", "src": "public", "tier": "", "opp": "Greek Gift", "elo": 2203, "split": "test", "kind": "S"}
+{"path": "data/arena/dcy8yroh.json", "side": "b", "plies": [7, 15, 23, 39, 119], "id": "dcy8yroh", "src": "public", "tier": "", "opp": "Team 319", "elo": 1881, "split": "test", "kind": "S"}
+{"path": "data/arena/dzl1xg2w.json", "side": "b", "plies": [15], "id": "dzl1xg2w", "src": "public", "tier": "", "opp": "IAmAVirus", "elo": 1826, "split": "test", "kind": "S"}
+{"path": "data/arena/77xolavp.json", "side": "w", "plies": [62, 78], "id": "77xolavp", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/0qionon4.json", "side": "b", "plies": [15, 55, 63], "id": "0qionon4", "src": "public", "tier": "", "opp": "frog", "elo": 1781, "split": "test", "kind": "S"}
+{"path": "data/arena/n68chys1.json", "side": "b", "plies": [63], "id": "n68chys1", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/plexsc7q.json", "side": "w", "plies": [14, 46], "id": "plexsc7q", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/9lech9ba.json", "side": "b", "plies": [39, 47], "id": "9lech9ba", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/iwiwdcuk.json", "side": "b", "plies": [55, 63], "id": "iwiwdcuk", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/0bgtlnwg.json", "side": "b", "plies": [23, 87], "id": "0bgtlnwg", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/uxjym551.json", "side": "w", "plies": [54, 62, 78, 118, 126], "id": "uxjym551", "src": "public", "tier": "", "opp": "Knight Vision", "elo": 1973, "split": "test", "kind": "S"}
+{"path": "data/arena/zn8krq6n.json", "side": "b", "plies": [31], "id": "zn8krq6n", "src": "public", "tier": "", "opp": "Cranberry Lemon", "elo": 1777, "split": "test", "kind": "S"}
+{"path": "data/arena/uity6xua.json", "side": "w", "plies": [62], "id": "uity6xua", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/3z2ro94x.json", "side": "b", "plies": [55, 87], "id": "3z2ro94x", "src": "public", "tier": "", "opp": "Team 319", "elo": 1881, "split": "test", "kind": "S"}
+{"path": "data/arena/bz26jf92.json", "side": "w", "plies": [38, 70], "id": "bz26jf92", "src": "public", "tier": "", "opp": "In Pawn Sight", "elo": 1773, "split": "test", "kind": "S"}
+{"path": "data/arena/i7r6ijbq.json", "side": "w", "plies": [110], "id": "i7r6ijbq", "src": "public", "tier": "", "opp": "sillygeese", "elo": 1893, "split": "test", "kind": "S"}
+{"path": "data/arena/8pnj92b5.json", "side": "w", "plies": [62, 78], "id": "8pnj92b5", "src": "public", "tier": "", "opp": "Ex Republics", "elo": 1960, "split": "team", "kind": "S"}
+{"path": "data/arena/vqa1fz4q.json", "side": "w", "plies": [38, 86], "id": "vqa1fz4q", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}
+{"path": "data/arena/hnj5r4be.json", "side": "b", "plies": [15, 23], "id": "hnj5r4be", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/4rkea9ks.json", "side": "b", "plies": [31], "id": "4rkea9ks", "src": "public", "tier": "", "opp": "IAmAVirus", "elo": 1826, "split": "test", "kind": "S"}
+{"path": "data/arena/kr9taiiy.json", "side": "b", "plies": [7, 23], "id": "kr9taiiy", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/tzh21gir.json", "side": "b", "plies": [15, 23, 39], "id": "tzh21gir", "src": "public", "tier": "", "opp": "Magnus RLsen", "elo": 2054, "split": "test", "kind": "S"}
+{"path": "data/arena/ul3gmwf9.json", "side": "w", "plies": [30], "id": "ul3gmwf9", "src": "public", "tier": "", "opp": "Gravel Road", "elo": 1786, "split": "test", "kind": "S"}
+{"path": "data/arena/q24l3gs3.json", "side": "b", "plies": [39], "id": "q24l3gs3", "src": "public", "tier": "", "opp": "Foggy Fischer", "elo": 2113, "split": "team", "kind": "S"}
+{"path": "data/arena/gt1953eh.json", "side": "b", "plies": [63, 71], "id": "gt1953eh", "src": "public", "tier": "", "opp": "frog", "elo": 1781, "split": "test", "kind": "S"}
+{"path": "data/arena/na7l4bsr.json", "side": "b", "plies": [31, 47], "id": "na7l4bsr", "src": "public", "tier": "", "opp": "Farsight", "elo": 2016, "split": "team", "kind": "S"}

@@ -1,0 +1,4 @@
+# Board count x scoring rule grid (ADR 0072)
+- `list.jsonl`: 607 game-sides: 1,500 positions sampled from the ADR 0071 held-out games (test + team splits), stratified by |P| (203/296/334/333/334 in bands 1-96/97-640/641-10k/10k-100k/>100k after replay), plus every own non-book move of v16's 14 arena losses (486 positions, 18 turning moves from /mnt/project-files/v16-games/losses.tsv).
+- Data: `scripts/opp_model/gen_grid.py` on Azure (`azure_gen.py --script gen_grid.py --engine --cpus 2`, 30 shards, 12 containers, 72 min, Dec 9 12:37 ET). Output laptop `replays\board-grid\grid-out.zip` (96 MB, not committed).
+- `analyze_grid.py OUT report.txt picks.csv`: nested subsets 96 (64+32) / 192 (160+32) / 384 (320+64) / 640 (512+128), rules defined as in the 31k re-rank (soft king veto on all). `report.txt`, `picks.csv.gz` (every pick).

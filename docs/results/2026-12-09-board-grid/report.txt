@@ -1,0 +1,99 @@
+positions: 1500 sampled held-out (test + team games of ADR 0071), 486 from v16's arena losses
+regret = best true-board move minus pick, cp (SF 20k nodes, +-1500 cap); >200 = share of picks losing >200 cp
+diff = vs v16 rule at 96 boards (today's bot), 95% game-bootstrap CI; negative = better
+
+== SAMPLED HELD-OUT POSITIONS: n=1500, games=559 ==
+rule                                                   N=96 regret  >200  diff [CI]        N=192 regret  >200  diff [CI]        N=384 regret  >200  diff [CI]        N=640 regret  >200  diff [CI]
+v16 (0.7 mean / 0.3 worst n/32)                   88.2 11.5%   +0.0 [ +0.0, +0.0]    90.1 11.8%   +1.9 [ -1.2, +5.3]    88.3 11.5%   +0.1 [ -4.1, +3.8]    87.5 11.5%   -0.8 [ -4.5, +2.8]
+A (0.5 mean / 0.5 worst 10 + hang)                84.3 10.5%   -3.9 [ -9.5, +1.7]    83.3 10.5%   -4.9 [-10.4, +0.3]    82.3 10.3%   -5.9 [-11.6, -0.9]    85.5 10.2%   -2.8 [ -9.5, +4.3]
+A-scaled (worst 10% of boards + hang)             82.7 10.1%   -5.6 [-10.9, -0.3]    80.4  9.8%   -7.8 [-13.1, -2.7]    80.5  9.6%   -7.7 [-13.4, -2.1]    82.2  9.8%   -6.0 [-12.2, +0.1]
+B (prob-wt 0.5 / CVaR10 + hang)                   86.5 10.9%   -1.8 [ -8.1, +3.9]    86.8 10.9%   -1.5 [ -8.5, +5.4]    83.8 10.1%   -4.4 [-10.4, +1.6]    83.0  9.9%   -5.3 [-11.1, +0.6]
+Blend (.25 mean+.25 pmean+.5 CVaR10 + hang)       83.2 10.4%   -5.1 [-11.5, +0.7]    82.5 10.3%   -5.7 [-11.9, -0.5]    83.1 10.1%   -5.2 [-10.7, +0.1]    83.5 10.1%   -4.7 [-11.2, +1.5]
+Size switch (B if |P|<1000 else A)                82.1 10.3%   -6.1 [-11.7, -0.6]    81.4  9.9%   -6.8 [-12.8, -1.0]    80.3  9.6%   -8.0 [-14.2, -2.2]    82.3  9.5%   -5.9 [-12.5, +0.5]
+LightGBM (96-board model)                         75.5  9.2%  -12.7 [-19.3, -6.9]    76.5  9.7%  -11.7 [-18.3, -6.0]    75.5  9.5%  -12.8 [-19.7, -6.8]    77.0  9.7%  -11.2 [-18.7, -4.1]
+
+== v16 ARENA-LOSS POSITIONS (every own move): n=486, games=14 ==
+rule                                                   N=96 regret  >200  diff [CI]        N=192 regret  >200  diff [CI]        N=384 regret  >200  diff [CI]        N=640 regret  >200  diff [CI]
+v16 (0.7 mean / 0.3 worst n/32)                   89.4 12.6%   +0.0 [ +0.0, +0.0]    92.8 13.0%   +3.5 [ +0.6, +6.2]    91.3 12.8%   +1.9 [ -2.8, +6.5]    95.0 13.4%   +5.7 [ -0.7,+12.3]
+A (0.5 mean / 0.5 worst 10 + hang)                83.6 11.1%   -5.7 [-12.6, +3.5]    86.7 11.7%   -2.7 [ -9.7, +3.7]    85.1 11.7%   -4.3 [ -9.4, +0.6]    85.9 11.9%   -3.5 [ -8.8, +1.6]
+A-scaled (worst 10% of boards + hang)             83.4 10.9%   -6.0 [-12.3, +3.2]    82.6 10.9%   -6.8 [-13.0, -1.0]    84.4 11.3%   -4.9 [-10.2, +0.3]    84.1 11.1%   -5.3 [-10.8, +0.5]
+B (prob-wt 0.5 / CVaR10 + hang)                   84.8 11.5%   -4.6 [-12.6, +6.2]    86.1 11.7%   -3.2 [ -9.9, +6.4]    82.2 11.1%   -7.2 [-12.1, -1.6]    82.8 10.9%   -6.6 [-10.9, -2.3]
+Blend (.25 mean+.25 pmean+.5 CVaR10 + hang)       84.5 11.5%   -4.8 [-11.4, +4.4]    86.6 12.3%   -2.8 [ -9.4, +6.4]    82.1 11.1%   -7.3 [-12.2, -1.6]    83.5 11.1%   -5.8 [-10.5, -1.0]
+Size switch (B if |P|<1000 else A)                81.3 10.9%   -8.1 [-16.4, +2.7]    82.9 11.3%   -6.4 [-12.2, -0.1]    83.4 11.5%   -5.9 [-11.6, -0.2]    85.7 11.5%   -3.7 [ -9.2, +1.6]
+LightGBM (96-board model)                         73.3  9.7%  -16.1 [-27.1, -6.0]    76.6 11.1%  -12.8 [-23.7, -3.2]    75.0 10.7%  -14.4 [-25.4, -5.6]    76.8 10.9%  -12.5 [-23.7, -2.5]
+
+== SAMPLED, mean regret by |P| band (rows: rule, cols: N) ==
+|P| 1-96  n=203  (true board among scored boards: N=96: 99% N=192: 99% N=384: 99% N=640: 99%)
+   v16 (0.7 mean / 0.3 worst n/32)                 82.0    82.0    82.0    82.0   gain 96->640: +0.0 [+0.0,+0.0]
+   A (0.5 mean / 0.5 worst 10 + hang)              82.8    82.8    82.8    82.8   gain 96->640: +0.0 [+0.0,+0.0]
+   A-scaled (worst 10% of boards + hang)           70.6    70.6    70.6    70.6   gain 96->640: +0.0 [+0.0,+0.0]
+   B (prob-wt 0.5 / CVaR10 + hang)                 70.6    70.6    70.6    70.6   gain 96->640: +0.0 [+0.0,+0.0]
+   Blend (.25 mean+.25 pmean+.5 CVaR10 + hang)     70.6    70.6    70.6    70.6   gain 96->640: +0.0 [+0.0,+0.0]
+   Size switch (B if |P|<1000 else A)              70.6    70.6    70.6    70.6   gain 96->640: +0.0 [+0.0,+0.0]
+   LightGBM (96-board model)                       67.8    67.8    67.8    67.8   gain 96->640: +0.0 [+0.0,+0.0]
+|P| 97-640  n=296  (true board among scored boards: N=96: 80% N=192: 94% N=384: 100% N=640: 100%)
+   v16 (0.7 mean / 0.3 worst n/32)                 99.3   101.5   100.8   100.8   gain 96->640: +1.5 [-5.8,+8.7]
+   A (0.5 mean / 0.5 worst 10 + hang)              95.1   100.0    97.1   103.1   gain 96->640: +8.0 [-6.5,+27.8]
+   A-scaled (worst 10% of boards + hang)           95.1    93.3    95.9    95.9   gain 96->640: +0.8 [-12.1,+18.7]
+   B (prob-wt 0.5 / CVaR10 + hang)                 91.3   100.0    96.8    95.9   gain 96->640: +4.6 [-14.4,+26.3]
+   Blend (.25 mean+.25 pmean+.5 CVaR10 + hang)     87.8    91.0    95.8    95.9   gain 96->640: +8.1 [-9.5,+29.5]
+   Size switch (B if |P|<1000 else A)              91.3   100.0    96.8    95.9   gain 96->640: +4.6 [-14.4,+26.3]
+   LightGBM (96-board model)                       76.0    84.2    84.6    89.6   gain 96->640: +13.6 [-1.9,+34.3]
+|P| 641-10000  n=334  (true board among scored boards: N=96: 49% N=192: 63% N=384: 75% N=640: 81%)
+   v16 (0.7 mean / 0.3 worst n/32)                 88.1    92.2    89.9    86.8   gain 96->640: -1.2 [-13.1,+10.1]
+   A (0.5 mean / 0.5 worst 10 + hang)              87.0    84.8    78.2    81.9   gain 96->640: -5.1 [-16.4,+4.8]
+   A-scaled (worst 10% of boards + hang)           87.0    83.3    82.7    86.3   gain 96->640: -0.7 [-6.6,+5.8]
+   B (prob-wt 0.5 / CVaR10 + hang)                 89.6    82.6    82.3    83.5   gain 96->640: -6.0 [-18.0,+2.8]
+   Blend (.25 mean+.25 pmean+.5 CVaR10 + hang)     86.0    79.0    80.6    87.5   gain 96->640: +1.4 [-4.0,+7.6]
+   Size switch (B if |P|<1000 else A)              87.8    83.6    76.7    81.5   gain 96->640: -6.2 [-16.7,+2.5]
+   LightGBM (96-board model)                       81.3    79.2    74.9    79.3   gain 96->640: -2.0 [-12.7,+7.4]
+|P| 10001-100000  n=333  (true board among scored boards: N=96: 24% N=192: 33% N=384: 39% N=640: 45%)
+   v16 (0.7 mean / 0.3 worst n/32)                 92.1    90.0    88.8    87.8   gain 96->640: -4.4 [-9.9,+1.0]
+   A (0.5 mean / 0.5 worst 10 + hang)              76.0    73.7    77.8    82.6   gain 96->640: +6.6 [-0.1,+14.8]
+   A-scaled (worst 10% of boards + hang)           76.0    74.3    74.9    77.0   gain 96->640: +1.0 [-4.1,+7.2]
+   B (prob-wt 0.5 / CVaR10 + hang)                 83.7    84.7    80.4    77.3   gain 96->640: -6.4 [-12.3,-1.3]
+   Blend (.25 mean+.25 pmean+.5 CVaR10 + hang)     82.4    83.5    81.2    77.9   gain 96->640: -4.5 [-10.5,+0.7]
+   Size switch (B if |P|<1000 else A)              76.0    73.7    77.8    82.6   gain 96->640: +6.6 [-0.1,+14.8]
+   LightGBM (96-board model)                       73.4    72.7    70.2    67.8   gain 96->640: -5.6 [-14.2,+2.8]
+|P| 100001-1000000000000  n=334  (true board among scored boards: N=96: 7% N=192: 11% N=384: 15% N=640: 18%)
+   v16 (0.7 mean / 0.3 worst n/32)                 78.5    83.0    79.0    79.4   gain 96->640: +0.9 [-5.5,+7.4]
+   A (0.5 mean / 0.5 worst 10 + hang)              81.4    77.0    77.4    77.9   gain 96->640: -3.5 [-12.5,+4.3]
+   A-scaled (worst 10% of boards + hang)           81.4    78.3    76.4    78.3   gain 96->640: -3.1 [-12.2,+5.0]
+   B (prob-wt 0.5 / CVaR10 + hang)                 91.5    91.1    85.4    84.2   gain 96->640: -7.4 [-15.9,+1.2]
+   Blend (.25 mean+.25 pmean+.5 CVaR10 + hang)     84.7    84.9    83.8    82.2   gain 96->640: -2.5 [-11.1,+5.5]
+   Size switch (B if |P|<1000 else A)              81.4    77.0    77.4    77.9   gain 96->640: -3.5 [-12.5,+4.3]
+   LightGBM (96-board model)                       76.2    76.2    78.0    78.4   gain 96->640: +2.3 [-5.3,+10.5]
+
+== v16 TURNING MOVES: 18 moves in 14 losses (avoided = picks a different move; mean regret of the pick at those moves) ==
+v16 (0.7 mean / 0.3 worst n/32)                 5/18 ( 5/14 first)   591cp   3/18 ( 3/14 first)   659cp   5/18 ( 5/14 first)   642cp   5/18 ( 5/14 first)   647cp
+A (0.5 mean / 0.5 worst 10 + hang)              8/18 ( 7/14 first)   589cp   6/18 ( 5/14 first)   623cp   8/18 ( 7/14 first)   560cp   8/18 ( 7/14 first)   560cp
+A-scaled (worst 10% of boards + hang)           8/18 ( 7/14 first)   589cp   7/18 ( 6/14 first)   586cp   8/18 ( 7/14 first)   584cp   8/18 ( 7/14 first)   582cp
+B (prob-wt 0.5 / CVaR10 + hang)                 8/18 ( 7/14 first)   588cp   8/18 ( 7/14 first)   590cp  10/18 ( 9/14 first)   498cp   9/18 ( 8/14 first)   555cp
+Blend (.25 mean+.25 pmean+.5 CVaR10 + hang)     8/18 ( 7/14 first)   588cp   7/18 ( 6/14 first)   595cp  10/18 ( 9/14 first)   498cp   8/18 ( 7/14 first)   561cp
+Size switch (B if |P|<1000 else A)              8/18 ( 7/14 first)   589cp   8/18 ( 7/14 first)   534cp   9/18 ( 8/14 first)   527cp   8/18 ( 7/14 first)   584cp
+LightGBM (96-board model)                      11/18 ( 9/14 first)   407cp  10/18 ( 8/14 first)   430cp  12/18 (10/14 first)   417cp  11/18 ( 9/14 first)   421cp
+   per move (N=96 / N=640 pick, true-board cp of game move -> pick):
+   mzdshkgv ply  59 |P|=     707 played g3f3(-512)       v16:g3f3(-512)/e1e3(-414) A:e1e3(-414)/e1e3(-414) Blend:e1e3(-414)/e1e3(-414) LightGBM:e1e3(-414)/e1e3(-414)
+   mzdshkgv ply  63 |P|=     653 played f3f6(-1026)      v16:f3f6(-1026)/f3f6(-1026) A:b5b6(-552)/b5b6(-552) Blend:b5b6(-552)/b5b6(-552) LightGBM:a4a5(-617)/a4a5(-617)
+   j3pmhyri ply  80 |P|=     530 played c1g1(+758)       v16:c1g1(+758)/c1g1(+758) A:c1c4(+827)/c1c4(+827) Blend:c1c4(+827)/c1c4(+827) LightGBM:c1g1(+758)/c1g1(+758)
+   pf669qkl ply  19 |P|=     628 played c1g5(-500)       v16:c1d2(+519)/c1g5(-500) A:c1d2(+519)/c1d2(+519) Blend:c1d2(+519)/c1g5(-500) LightGBM:c1d2(+519)/c1d2(+519)
+   a8aerg6s ply  21 |P|=   12013 played a4c4(-720)       v16:f1d1(+493)/a1d1(+413) A:a4c4(-720)/a1d1(+413) Blend:a4c4(-720)/f1d1(+493) LightGBM:f1d1(+493)/f4g3(+187)
+   dita3qsw ply  30 |P|=    1922 played d7e5(-21)        v16:d7e5(-21)/d7e5(-21) A:d7e5(-21)/d7e5(-21) Blend:d7e5(-21)/d7e5(-21) LightGBM:d7e5(-21)/d7e5(-21)
+   dita3qsw ply  50 |P|=      10 played c1e2(-567)       v16:c1e2(-567)/c1e2(-567) A:c1e2(-567)/c1e2(-567) Blend:c1e2(-567)/c1e2(-567) LightGBM:c1e2(-567)/c1e2(-567)
+   dbxc9sss ply  61 |P|=      56 played d4e3(-948)       v16:d4e3(-948)/d4e3(-948) A:d4e3(-948)/d4e3(-948) Blend:d4e3(-948)/d4e3(-948) LightGBM:d4f2(-11)/d4f2(-11)
+   sift5ib7 ply  36 |P|=   14986 played f6h6(-538)       v16:f6h6(-538)/f6h6(-538) A:f6h6(-538)/f6h6(-538) Blend:f6h6(-538)/f6h6(-538) LightGBM:f6h6(-538)/f6h6(-538)
+   sift5ib7 ply  38 |P|=    3483 played g8f7(-1500)      v16:g8f7(-1500)/g8f7(-1500) A:g8f7(-1500)/g8f7(-1500) Blend:g8f7(-1500)/g8f7(-1500) LightGBM:g8h8(-576)/g8h8(-576)
+   0jsjcnzc ply  90 |P|=     771 played g6h5(-1500)      v16:g6h5(-1500)/g6h5(-1500) A:g6h5(-1500)/g6h5(-1500) Blend:g6h5(-1500)/g6h5(-1500) LightGBM:g6h5(-1500)/g6h5(-1500)
+   jz16a152 ply  73 |P|=     943 played h4e4(-544)       v16:h4e4(-544)/h4e4(-544) A:f2f3(+45)/h4e4(-544) Blend:f2f3(+45)/f2f3(+45) LightGBM:f2f3(+45)/f2f3(+45)
+   g7qx5akq ply  98 |P|=      82 played e4d4(-1500)      v16:e4d4(-1500)/e4d4(-1500) A:e4d4(-1500)/e4d4(-1500) Blend:e4d4(-1500)/e4d4(-1500) LightGBM:e4d4(-1500)/e4d4(-1500)
+   fbxynffx ply  22 |P|= 1000000 played f6h5(-279)       v16:d8b6(-25)/d8b6(-25) A:a4a3(+2)/d8b6(-25) Blend:b7b5(+12)/a4a3(+2) LightGBM:d8b6(-25)/d8b6(-25)
+   zhm5ncno ply  26 |P|= 1000000 played f6h5(-290)       v16:c8b7(+20)/c8b7(+20) A:c8b7(+20)/c8b7(+20) Blend:c8b7(+20)/c8b7(+20) LightGBM:c8b7(+20)/c8b7(+20)
+   wprldqfp ply  30 |P|=   38620 played c6e5(-526)       v16:c6e5(-526)/c6e5(-526) A:c6e5(-526)/c6e5(-526) Blend:c6e5(-526)/g4e6(-110) LightGBM:g4f5(-158)/g4e6(-110)
+   5mz2px5c ply  28 |P|=   45039 played f8c8(-73)        v16:a8c8(+43)/a8c8(+43) A:a8c8(+43)/a8c8(+43) Blend:a8c8(+43)/f8c8(-73) LightGBM:a8c8(+43)/a8c8(+43)
+   5mz2px5c ply  36 |P|=      14 played c8c6(-549)       v16:c8c6(-549)/c8c6(-549) A:c8c6(-549)/c8c6(-549) Blend:c8c6(-549)/c8c6(-549) LightGBM:c8c6(-549)/c8c6(-549)
+
+== TIME: Stockfish scoring seconds per move on one Azure core (sum of per-board times; sampled set) ==
+  N= 96: mean   5.0 s, median   5.0, p90   8.8; |P|>10k mean   5.5 s
+  N=192: mean   9.4 s, median   9.4, p90  17.2; |P|>10k mean  10.7 s
+  N=384: mean  17.4 s, median  17.3, p90  33.7; |P|>10k mean  21.3 s
+  N=640: mean  27.1 s, median  26.5, p90  54.4; |P|>10k mean  35.3 s
