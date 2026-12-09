@@ -132,7 +132,7 @@ class MistySfAgent(Agent):
                  om_budget: float = 0.5, om_model: int = 0, om_temp: float = 1.0,
                  om_king: int = 0, veto_soft: float = 0.0,
                  veto_margin: float = 0.0, veto_visible: bool = False,
-                 king2: int = 0, king2_top: int = 8):
+                 king2: int = 0, king2_top: int = 8, trim_model: float = 0.0):
         super().__init__(side, base, increment, seed, strict)
         # om (ADR 0058, stage 1): a linear opponent-position model, trained on arena replays, scores
         # EVERY board in P in Rust (time-boxed at om_budget s); the om_top best of its top om_pool are
@@ -159,12 +159,17 @@ class MistySfAgent(Agent):
         # v13 castled into a hidden bishop), but never let it force a move that puts a piece where a
         # VISIBLE enemy piece takes it for free or cheaper (v12's Rb2 and Bf5).
         self.veto_visible = veto_visible
-        # king2 > 0 (ADR 0065): two-move king check. On king2 boards (half model-top, half uniform) count,
+        # king2 > 0 (ADR 0063 addendum): two-move king check. On king2 boards (half model-top, half uniform) count,
         # for each of the king2_top best candidates, the boards where some enemy CHECKING reply leaves us
         # no move that saves the king; among candidates as king-safe as the chosen move (one-move check),
         # play the one with the fewest such boards. v13 lost qvrrk3t0 and ahj33tsz to Rg8 moves that let a
         # hidden queen force the king capture next turn.
         self.king2, self.king2_top = king2, king2_top
+        # trim_model > 0 (ADR 0066): when |P| passes the cap, keep the trim_model share of the cap that
+        # the opponent model ranks highest and fill the rest uniformly from the other boards, instead of
+        # a uniform trim. v13 lost the true board to the uniform trim in ahj33tsz / r65rwdjw.
+        self.trim_model = trim_model
+        self._trim_cap = None
         self._om_w = None
         self._om_mem = None
         if om:
@@ -210,6 +215,9 @@ class MistySfAgent(Agent):
         self.enum = PEnumerator(side, max_size=p_max_size, rng=random.Random(self.rng.getrandbits(64)),
                                 use_rust_state=True)
         self.sample_rng = random.Random(self.rng.getrandbits(64))
+        if self.trim_model > 0.0 and self._om_w is not None and p_max_size:
+            self._trim_cap = p_max_size
+            self.enum.max_size = None  # the agent trims (see _model_trim)
         self.book = OpeningBook(side, random.Random(self.rng.getrandbits(64))) if book else None
         self.sf_boards, self.sf_nodes, self.max_nodes = sf_boards, sf_nodes, max_nodes
         self.w_mean, self.book_hang = w_mean, book_hang
@@ -293,6 +301,8 @@ class MistySfAgent(Agent):
                         self.enum.update_own_move(self.last_move, ob)
                     else:
                         self.enum.update_opp_move(ob)
+                    if self._trim_cap is not None:
+                        self._model_trim()
                 except RuntimeError:
                     # P emptied: the true board was dropped by the |P| cap earlier (or a
                     # translation slip). Rebuild P from repaired copies of the old sample.
@@ -301,6 +311,43 @@ class MistySfAgent(Agent):
                 self._fail("observe")
             self._observe_seconds += time.perf_counter() - t0
         self._prev_view = obs
+
+    def _model_trim(self) -> None:
+        """Cap |P| at ``_trim_cap``: the opponent model's top ``trim_model`` share, the rest uniform
+        from the remaining boards. Falls back to the enumerator's uniform trim if anything fails."""
+        cap = self._trim_cap
+        size = self.enum.size
+        if size <= cap:
+            return
+        t0 = time.perf_counter()
+        try:
+            import fow_rust
+            from bot.opp_model import move_table
+            ps = self.enum._pstate
+            table = move_table(self._om_w, self.tracker.current, self._om_mem, self.side, self.ply)
+            k = int(cap * self.trim_model)
+            idx, _, scanned = ps.score_top_k(table, k, 0.0)
+            keep = list(idx)
+            taken = set(keep)
+            need = cap - len(keep)
+            rng = self.sample_rng
+            while need > 0:
+                extra = [i for i in rng.sample(range(size), min(size, need + need // 2 + 1000))
+                         if i not in taken][:need]
+                taken.update(extra)
+                keep.extend(extra)
+                need = cap - len(keep)
+            fens = ps.get_by_index(keep)
+            self.enum._pstate = fow_rust.PEnumState(list(fens))
+            self.enum.downsample_count += 1
+            self.enum.last_was_downsampled = True
+            print(f"misty_sf: model trim |P| {size} -> {len(keep)} (model {k}, scanned {scanned}) "
+                  f"in {time.perf_counter() - t0:.2f}s", file=sys.stderr, flush=True)
+        except Exception as error:
+            print(f"misty_sf: model trim failed ({error!r}); uniform trim", file=sys.stderr, flush=True)
+            self.enum.max_size = cap
+            self.enum._rust_downsample()
+            self.enum.max_size = None
 
     def _repair(self, prev: list[str], view: str, after_own: bool) -> None:
         """Reseed P with old-sample boards forced to agree with ``view``.

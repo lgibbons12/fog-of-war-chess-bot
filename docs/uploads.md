@@ -124,4 +124,12 @@ Arena Elo is unknown for every version except v11: 1282, from the leaderboard ra
   - Package check passed (beat baseline as both colours).
 - **Not yet measured:** a 60-game match vs v12 (running in the cloud), the 111-item quiz, false blocks in normal play.
 - **Zip:** sha256 `b95b6db2bf5812ec412b22f4781391732d6cb97e6d8e84f1191dcc6c9610e47a`, 82,148,488 bytes, built in the cloud with `scripts/package.sh msf_om2` from commit 135b8a0. Copy at `/mnt/project-files/opp-model-dec8/msf_om2.zip`. AJ uploaded it from the laptop.
+- **Arena:** 12-8 after 20 games (Dec 9 ~01:00 UTC). Of 8 losses, the true board had dropped out of the belief in 4 (the 1M cap trim, ADR 0066), q7i5634v was the castling bug (fixed in v14), and lv6nmh6f played moves 2-4 without Stockfish.
+
+## v14 — `msf_om2c` (Dec 9, ~02:00 UTC / 9:00 PM ET Dec 8)
+
+- **What:** v13 (`msf_om2`) plus the arena castling rule on every belief board (`FowRulesBoard`, ADR 0063). Nothing else changed: same trial weights, soft veto, model king check and board selection.
+- **Why (ADR 0065):** v13 lost q7i5634v because belief boards could not castle into check, so the castle into a hidden bishop was never scored. A stricter king veto (`msf_om4`) lost 13.5/36 to this build and was dropped.
+- **Evidence:** package check passed. No separate match vs v13 (the fix only adds a legal move to belief boards).
+- **Zip:** sha256 `925f15868a29d90d628387987a0b22e880bee29599d2e4703f8bb73292782ed2`, 82,150,412 bytes, built with `scripts/package.sh msf_om2` from 6bd8ef6 (`run.sh` runs agent `msf_om2`; the castling fix is in the shared code). Copy at `/mnt/project-files/opp-model-dec8/msf_om2c.zip`. AJ uploaded it from the laptop.
 - **Arena:** in progress.
