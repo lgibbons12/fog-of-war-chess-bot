@@ -72,3 +72,14 @@ key = 0.25 x mean + 0.25 x prob-weighted mean + 0.5 x prob-weighted CVaR 10% - 0
 - v17 is a precautionary change. It is clearly better on the broad 31.5k data and neutral on v16's own arena games, with a small risk of passivity when ahead. Watch the arena record against v16's 22-2-14, especially conversions of won positions.
 - To revert, upload v16 (`msf_om2tg_rust.zip`, sha d7b57869...) again.
 - AJ named LightGBM (ADR 0071) the main model for further experiments, such as the board-count grid in ADR 0072. It is not part of v17.
+
+## Addendum (Dec 9, ~21:35 UTC): AJ uploads the LightGBM build as v17 instead
+
+AJ reversed the blend decision and uploaded the LightGBM scorer (ADR 0071, `msf_om2tg_ms`) as v17. The evidence was the board-count grid (ADR 0072, `/mnt/project-files/board-grid/results/report.txt`):
+- **Held-out regret at 96 boards:** LightGBM 75.5 cp against v16's 88.2, a difference of -12.7 [-19.3, -6.9].
+- **More boards help no rule.** Going to 192/384/640 boards costs 2-5.4x the time, so v17 stays at 96 boards.
+- **Loss turning moves:** on v16's 14 losses, LightGBM avoids 9 of 14, against 5 for v16 and 7 for the blend (the grid thread's count, by loss).
+
+The blend zip is built and checked but not uploaded: `msf_om2tg_blend.zip`, sha 827c0fae... The decision text above stays as the record of the blend study.
+
+For context, the 199-game cloud match (ADR 0071) gave LightGBM 52.9% against v16 and 52.1% against variant A. Neither result is significant, so the arena record is the real test.
