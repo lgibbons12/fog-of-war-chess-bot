@@ -1,0 +1,137 @@
+positions 245: B 59, G 86, H 21, K 77, T 2
+sanity: offline v15 = bot v15 on 189/243 scored positions (bot may score fewer boards on its clock)
+
+variant                              B avoid   H avoid   K avoid   T avoid kingcap  G kept G worse  loss cp bad-pos loss vs v15 +/-
+v15 (eq, 0.7/0.3 worst 3, 64+32)     30/59      3/21     50/77      2/2         43   77/86        0      168          254    0/0   
+wm 1.0 (mean only)                   26/59      4/21     49/77      1/2         44   76/86        3      197          291    3/15  
+wm 0.5                               31/59      4/21     51/77      2/2         42   77/86        0      167          253    2/3   
+wm 0.3                               33/59      5/21     51/77      2/2         42   76/86        1      159          239    5/6   
+worst 1                              30/59      3/21     50/77      2/2         43   77/86        0      171          259    0/2   
+worst 6                              32/59      3/21     50/77      2/2         43   78/86        0      171          260    0/3   
+worst 10                             32/59      3/21     51/77      2/2         42   78/86        0      161          244    4/2   
+wm 0.5 worst 10                      34/59      4/21     51/77      2/2         42   78/86        0      158          240    4/2   
+prob-wt, mean only                   30/59      6/21     49/77      1/2         43   74/86        4      184          268    9/15  
+prob-wt, 0.7/CVaR10%                 32/59      5/21     51/77      2/2         41   77/86        1      156          236    7/6   
+prob-wt, 0.5/CVaR10%                 35/59      6/21     50/77      2/2         42   76/86        2      153          230    7/4   
+prob-wt, 0.5/CVaR20%                 32/59      6/21     50/77      2/2         42   76/86        2      168          252    6/9   
+prob-wt T2, 0.7/CVaR10%              34/59      3/21     50/77      2/2         42   77/86        1      160          241    5/5   
+eq + hang 0.3 (model-wt)             30/59      9/21     53/77      2/2         38   71/86        4      174          255    1/7   
+eq + hang 0.6 (model-wt)             32/59     11/21     54/77      2/2         37   71/86        4      164          240    4/7   
+eq + hang 0.3 (uniform)              33/59     13/21     51/77      2/2         36   68/86        5      160          232   11/10  
+prob-wt 0.7/CVaR10% + hang 0.3       34/59     10/21     55/77      2/2         35   72/86        4      154          226   10/11  
+eq + hang 0.03/pawn net (model-wt)   30/59      5/21     52/77      2/2         39   77/86        0      168          254    1/2   
+eq + hang 0.05/pawn net (model-wt)   30/59      6/21     52/77      2/2         39   77/86        0      168          254    1/2   
+eq + hang 0.08/pawn net (model-wt)   31/59      6/21     52/77      2/2         39   77/86        0      167          253    2/2   
+eq + hang 0.05/pawn net (uniform)    32/59      8/21     49/77      2/2         38   76/86        1      157          237    6/3   
+prob-wt 0.5/CVaR10% + hang 0.05/pawn   35/59      7/21     53/77      2/2         37   76/86        2      149          223    9/5   
+wm 0.5 worst 10 + hang 0.05/pawn     34/59      6/21     53/77      2/2         38   78/86        0      157          238    4/2   
+eq + hang 0.05/pawn net (union, = bot wide boards)   31/59      8/21     49/77      2/2         38   76/86        1      160          241    5/3   
+eq + hang 0.1/pawn net (uniform)     32/59      9/21     49/77      2/2         38   76/86        1      154          232    9/4   
+wm 0.5 worst 10 + hang 0.05/pawn (uniform)   35/59      9/21     50/77      2/2         37   78/86        0      146          220    9/2   
+prob-wt 0.5/CVaR10% + hang 0.05/pawn (uniform)   35/59      9/21     50/77      2/2         36   76/86        2      141          211   12/5   
+mix 96/0                             32/59      5/21     49/77      2/2         43   78/86        0      163          247    4/6   
+mix 80/16                            32/59      4/21     49/77      2/2         44   77/86        0      168          256    1/4   
+mix 48/48                            33/59      3/21     51/77      2/2         42   76/86        0      165          249    3/3   
+mix 32/64                            33/59      3/21     48/77      2/2         45   77/86        0      168          254    1/2   
+net 64 + 32                          35/59      4/21     47/77      2/2         46   76/86        0      170          255    1/5   
+no king veto                         31/59      4/21     49/77      2/2         48   77/86        0      167          252    1/2   
+
+blunder items (B): game move -> v15 | best two variants (true-board cp after the move)
+  cnbwa9qa ply  34 |P|=    1251: d1b3(226)          v15 d1b3(226)          A d1b3(226)          B d1b3(226)
+  cnbwa9qa ply  46 |P|=     203: c1g5(777)          v15 h5h6(672)          A h5h6(672)          B h5h6(672)
+  cnbwa9qa ply  54 |P|=    2384: a1c1(453)          v15 f3e2(709)          A f3e2(709)          B a1c1(453)
+  cnbwa9qa ply  76 |P|=   27418: e4f5(-285)         v15 g3e2(223)          A g3e2(223)          B g3e2(223)
+  cnbwa9qa ply  90 |P|=   37561: g3e4(-756)         v15 e3d4(-656)         A e3d4(-656)         B e3d4(-656)
+  vazxcfg4 ply  83 |P|=     659: f4h6(-9)           v15 f4h6(-9)           A e8e5(203)          B e8e5(203)
+  vazxcfg4 ply  91 |P|=      49: h6g7(312)          v15 h6d2(724)          A a2a1q(659)         B a2a1q(659)
+  vazxcfg4 ply 105 |P|=     128: d8d4(692)          v15 f5e6(701)          A f5e6(701)          B d8d4(692)
+  vazxcfg4 ply 107 |P|=     171: f5e6(0)            v15 d4d8(706)          A d4d8(706)          B d4d8(706)
+  337r13t5 ply  33 |P|=     132: e4d3(-86)          v15 e4d3(-86)          A e4d3(-86)          B e4d3(-86)
+  337r13t5 ply  47 |P|=      26: e5d3(-776)         v15 d7c8(-324)         A d7c8(-324)         B d7c8(-324)
+  0nnjr153 ply  45 |P|=    2478: c7a5(-803)         v15 c7d8(-132)         A c7d8(-132)         B c7d8(-132)
+  bzpn9hdh ply  55 |P|=  514721: f6e4(None)         v15 c8c7(None)         A f6d7(None)         B b8c7(None)
+  sffhzmpe ply  45 |P|=    1333: b7a6(None)         v15 b7a6(None)         A b7a6(None)         B b7c6(None)
+  wumj9jlo ply  75 |P|=    3927: a5a4(14)           v15 a5a4(14)           A a5a4(14)           B a5a4(14)
+  wumj9jlo ply  77 |P|=     120: b4h4(-682)         v15 b4h4(-682)         A b4b3(0)            B b4b3(0)
+  pv4hte4u ply   4 |P|=      15: d1d7(-1004)        v15 g1f3(132)          A g1f3(132)          B g1f3(132)
+  fnr3y7lt ply 110 |P|=     496: f4f6(0)            v15 f4g3(-88)          A f4g3(-88)          B f4g3(-88)
+  lv6nmh6f ply   7 |P|=     200: e8d8(-683)         v15 c7c6(-459)         A c7c6(-459)         B e7e6(-439)
+  obirccc5 ply  36 |P|=   25399: a4a7(-806)         v15 a4a1(-122)         A a4a1(-122)         B a4a1(-122)
+  55up7ztk ply  62 |P|=  294573: a3a4(-325)         v15 d1d3(-120)         A d1d3(-120)         B d1d3(-120)
+  55up7ztk ply  66 |P|=  310914: a1a4(-812)         v15 a1a4(-812)         A a1a4(-812)         B a1a4(-812)
+  w457ni1e ply  33 |P|=   15502: f6g5(-554)         v15 c6d5(-67)          A c6d5(-67)          B c6c5(-51)
+  6g3pqrlb ply  25 |P|=  100934: d7e5(-659)         v15 f6h5(-677)         A f6h5(-677)         B f6h5(-677)
+  qvrrk3t0 ply  45 |P|=  496302: b7b5(-40)          v15 f7f5(26)           A f7f5(26)           B f7f5(26)
+  qvrrk3t0 ply  49 |P|= 1000000: d8c8(-1205)        v15 d8g8(232)          A d8g8(232)          B d8g8(232)
+  rbs61z20 ply 102 |P|=      32: c2e4(-560)         v15 b1b2(-35)          A b1b2(-35)          B b1b2(-35)
+  fnspiqmt ply  38 |P|=     156: b1d3(138)          v15 b1d3(138)          A b1d3(138)          B b1d3(138)
+  fnspiqmt ply  40 |P|=      27: e2g3(37)           v15 e2c3(560)          A e2c3(560)          B e2c3(560)
+  fnspiqmt ply  42 |P|=     346: f3f2(-60)          v15 f3f2(-60)          A b3b1(-87)          B f3f2(-60)
+  fnspiqmt ply  48 |P|=     370: g1h2(332)          v15 g1h2(332)          A g1h2(332)          B g1h2(332)
+  fnspiqmt ply  52 |P|=   19867: d1d2(12)           v15 d1d3(17)           A d1d3(17)           B d1f3(77)
+  fnspiqmt ply  60 |P|=    2395: b1a2(846)          v15 d2f2(893)          A d2f2(893)          B d2d1(892)
+  fnspiqmt ply  64 |P|=    6777: d2g2(866)          v15 d2g2(866)          A d2g2(866)          B d2g2(866)
+  fnspiqmt ply  70 |P|=   41138: f5h5(978)          v15 f5h5(978)          A f5h5(978)          B f5h5(978)
+  fnspiqmt ply  82 |P|=     591: d6d7(848)          v15 d6d7(848)          A d6d7(848)          B d6d7(848)
+  fnspiqmt ply  84 |P|=     451: h4h5(988)          v15 d7d8q(768)         A h4h5(988)          B h4h5(988)
+  fnspiqmt ply  94 |P|=      17: h5h4(609)          v15 b7a6(646)          A h3h4(670)          B b7a6(646)
+  fnspiqmt ply  98 |P|=     386: a7a6(-914)         v15 a7a6(-914)         A a7a6(-914)         B a7a6(-914)
+  flahw63w ply  56 |P|=      18: f5d5(93)           v15 f5d5(93)           A f5d5(93)           B f5d5(93)
+  flahw63w ply  72 |P|=    5445: f1f3(37)           v15 f1f3(37)           A h5f3(11)           B f1f7(505)
+  flahw63w ply  76 |P|=     370: f7f3(-471)         v15 f7f3(-471)         A f7f3(-471)         B h3g3(-490)
+  flahw63w ply  80 |P|=      78: f3f5(-1500)        v15 f3f5(-1500)        A f3b3(-456)         B f3b3(-456)
+  2nr57fh8 ply  12 |P|=      64: a2a4(-44)          v15 e4e5(97)           A e4e5(97)           B e4e5(97)
+  2nr57fh8 ply  26 |P|=      40: d3e4(-562)         v15 d3e4(-562)         A d3e4(-562)         B d3e4(-562)
+  2nr57fh8 ply  70 |P|=     887: a6b6(-501)         v15 a6b6(-501)         A a6b6(-501)         B c2c1(-490)
+  2nr57fh8 ply  72 |P|=    1368: b6b2(-752)         v15 a5a6(-95)          A a5a6(-95)          B a5a6(-95)
+  ahj33tsz ply  31 |P|=      18: d7b5(-108)         v15 e4c3(93)           A e4c3(93)           B e4c3(93)
+  ahj33tsz ply  97 |P|=      17: g8c8(-347)         v15 g8g4(-22)          A g8g4(-22)          B g8g4(-22)
+  ahj33tsz ply 103 |P|=    1444: c8g8(-908)         v15 c8g8(-908)         A c8g8(-908)         B c8g8(-908)
+  r65rwdjw ply  25 |P|=  192127: d7e5(-577)         v15 d7e5(-577)         A d7e5(-577)         B d7e5(-577)
+  r65rwdjw ply  43 |P|=      22: c6c5(-646)         v15 c6c5(-646)         A c6c5(-646)         B c6c5(-646)
+  r65rwdjw ply  45 |P|=     107: c5d4(-623)         v15 c5d4(-623)         A c5d4(-623)         B c5d4(-623)
+  7lv0fdje ply  34 |P|=     139: h3f4(-16)          v15 h3f4(-16)          A h3f4(-16)          B h3f4(-16)
+  7lv0fdje ply  44 |P|=   67419: c1d1(55)           v15 c1d1(55)           A c1e1(107)          B c1e1(107)
+  7lv0fdje ply  46 |P|=  502140: a2a3(-5)           v15 a2a3(-5)           A a2a3(-5)           B a2a3(-5)
+  7lv0fdje ply  50 |P|=    5785: e2h5(43)           v15 e2h5(43)           A e2h5(43)           B e2h5(43)
+  7lv0fdje ply  54 |P|=    5750: c3c4(2)            v15 c3c4(2)            A c3c4(2)            B c3c4(2)
+  7lv0fdje ply  70 |P|=     380: c5a6(-342)         v15 e5f3(514)          A g1h2(554)          B e5f3(514)
+
+mean true-board loss difference vs v15 (cp, negative = better), 95% bootstrap CI over games:
+  v15 (eq, 0.7/0.3 worst 3, 64+32)                     0.0  [   0.0,    0.0]
+  wm 1.0 (mean only)                                  29.5  [   7.9,   55.5]
+  wm 0.5                                              -0.7  [ -10.4,    7.7]
+  wm 0.3                                              -9.0  [ -28.7,    8.5]
+  worst 1                                              3.0  [  -0.2,    8.1]
+  worst 6                                              3.5  [  -0.5,    9.3]
+  worst 10                                            -6.9  [ -23.5,    4.8]
+  wm 0.5 worst 10                                     -8.7  [ -25.3,    1.3]
+  prob-wt, mean only                                  16.0  [ -14.6,   45.5]
+  prob-wt, 0.7/CVaR10%                               -11.2  [ -30.2,    4.7]
+  prob-wt, 0.5/CVaR10%                               -13.9  [ -34.1,   -0.5]
+  prob-wt, 0.5/CVaR20%                                 0.8  [ -22.4,   22.4]
+  prob-wt T2, 0.7/CVaR10%                             -7.5  [ -27.9,    6.1]
+  eq + hang 0.3 (model-wt)                             6.3  [  -2.2,   14.6]
+  eq + hang 0.6 (model-wt)                            -3.4  [ -22.1,   10.7]
+  eq + hang 0.3 (uniform)                             -7.4  [ -30.1,   16.2]
+  prob-wt 0.7/CVaR10% + hang 0.3                     -13.2  [ -34.7,    4.7]
+  eq + hang 0.03/pawn net (model-wt)                   0.0  [  -7.4,    6.4]
+  eq + hang 0.05/pawn net (model-wt)                   0.1  [  -6.6,    6.2]
+  eq + hang 0.08/pawn net (model-wt)                  -0.8  [  -8.1,    5.8]
+  eq + hang 0.05/pawn net (uniform)                  -10.2  [ -24.1,    2.0]
+  prob-wt 0.5/CVaR10% + hang 0.05/pawn               -18.1  [ -38.5,   -2.5]
+  wm 0.5 worst 10 + hang 0.05/pawn                    -9.7  [ -28.9,    2.7]
+  eq + hang 0.05/pawn net (union, = bot wide boards)    -8.0  [ -21.2,    3.1]
+  eq + hang 0.1/pawn net (uniform)                   -13.5  [ -28.0,   -0.5]
+  wm 0.5 worst 10 + hang 0.05/pawn (uniform)         -21.0  [ -40.3,   -4.9]
+  prob-wt 0.5/CVaR10% + hang 0.05/pawn (uniform)     -26.1  [ -50.0,   -7.0]
+  mix 96/0                                            -4.8  [ -21.7,    7.7]
+  mix 80/16                                            0.8  [  -5.1,    7.4]
+  mix 48/48                                           -2.4  [  -9.8,    4.7]
+  mix 32/64                                            1.3  [  -4.6,    7.6]
+  net 64 + 32                                          3.7  [  -2.0,   11.3]
+  no king veto                                         0.5  [  -4.5,    5.3]
+
+avoid = picked a move other than the bad one; kingcap = pick leaves our king capturable on the true board;
+G kept = within 50 cp of the (fine) game move on the true board; G worse = >150 cp worse; loss cp = mean
+true-board loss vs the best legal move (evals capped at +-1500); vs v15 +/- = positions >100 cp better / worse.
