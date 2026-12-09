@@ -2,7 +2,7 @@
 
 - **Status:** Accepted (analysis record; the fixes it ranks need their own ADRs)
 - **Date:** 2026-12-09
-- **Step:** Misty line / opponent model (ADRs 0055, 0057, 0058, 0062, 0063)
+- **Step:** Misty line / opponent model (ADRs 0055, 0057, 0058, 0062, 0063, 0065, 0066)
 - **Decided by:** Claude Code (analysis), at AJ's request; fix order is a recommendation for AJ
 - **Source:** public arena API (`/api/games`, `/api/games/<id>`, `/api/leaderboard`), fetched through the laptop browser; `docs/results/2026-12-09-arena-review/` (README = full review, move lists, `curves.json` / `v13curves.json` / `v14curves.json`, scripts `sfcurve.py`, `turn.py`, `an.py`, `swing.py`)
 
@@ -54,7 +54,7 @@ The true board was missing from the belief in 4 of 8 losses and in none of the 1
 
 ## Decision (fix order, by losses each addresses)
 
-1. **Keep the true board in the belief:** trim the 1M cap by opponent-model score instead of the current trim, and log dropped-true-board events in replays. 4 of 8 v13 losses.
+1. **Keep the true board in the belief:** trim the 1M cap by opponent-model score instead of the current trim, and log dropped-true-board events in replays. 4 of 8 v13 losses. **Shipped:** the model-scored trim is recorded in ADR 0066 and is in the v15 candidate.
 2. **Soft hanging check for queen/rook moves** on uniform + model-top boards, the same form as the soft king veto. 3 v13 losses plus obirccc5 and bzpn9hdh in v14.
 3. **Stockfish ready before move 1:** block during the 15 s init until `readyok`; on a miss, retry on the next move, not after 6 plies. 1 v13 loss, and cheap.
 4. **Castling under arena rules:** done (`msf_om2c`, ADR 0063).
