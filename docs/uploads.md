@@ -153,7 +153,7 @@ Arena Elo is unknown for every version except v11: 1282, from the leaderboard ra
 - **Zip:** `msf_om2tg_rust.zip`, sha256 `d7b57869aef80803eef070c25fa6be7def08827c5689362d114b467944887993`, 82,158,782 bytes, runs agent `msf_om2tg`. Copy at `/mnt/project-files/opp-model-dec8/msf_om2tg_rust.zip`. AJ uploaded it from the laptop.
 - **Arena:** 22-2-14 in 38 games Dec 9 07:49-16:22 UTC (arena review thread, /mnt/project-files/v16-games/).
 
-## v17 — `msf_om2tg_blend` (arena version 17: presumed the blend; upload to be confirmed by AJ)
+## v17 — `msf_om2tg_blend` (uploaded by AJ Dec 9, before 21:35 UTC; confirmed by AJ 21:38 UTC)
 
 - **Why:** AJ wants a more cautious move key that uses the model's board probabilities and penalises hanging pieces (ADR 0070 variants A and B, blended). ADR 0073.
 - **Change vs v16 (exactly one):** the move key is 0.25 x mean + 0.25 x prob-weighted mean + 0.5 x prob-weighted CVaR 10% - 0.05 x hang share (512 uniform boards) x net pawns lost. It replaces 0.7 mean / 0.3 worst 3. Everything else is byte-identical to v16: soft king veto, repetition, book, clock, low-clock guard, 80/20 trim, Rust ports and interim weights. File diff vs the v16 zip: `bot/agents/misty_sf_agent.py` and `bot/agents/__init__.py` (new options, off unless set), new `bot/move_features.py`, and `run.sh` (agent `msf_om2tg_blend`).
@@ -164,7 +164,7 @@ Arena Elo is unknown for every version except v11: 1282, from the leaderboard ra
   - Sanity vs v16: 2-4 in 6 games (2-2 at 3+2, 0-2 at a 40 s start). No errors, no time losses, max move 4.7 s. Blend cost 0.012 s/move.
   - Package check: fresh unzip, build.sh and a game all OK.
 - **Zip:** `msf_om2tg_blend.zip`, sha256 `827c0fae381539c884ceb83d06a6775fedf55f83e78394382410e322e370e406`, 82,093,377 bytes. Built from the v16 zip plus the changed files. Copy at `/mnt/project-files/v17/msf_om2tg_blend.zip`.
-- **Arena:** not uploaded yet. Compare against v16's 22-2-14. Revert by re-uploading `msf_om2tg_rust.zip`.
+- **Arena:** uploaded (AJ confirmed); replaced by v18 (LightGBM) ~21:35 UTC, so few games. Compare against v16's 22-2-14. Revert by re-uploading `msf_om2tg_rust.zip`.
 
 ## v18 — `msf_om2tg_ms` (uploaded by AJ Dec 9, ~21:35 UTC; arena version 18)
 

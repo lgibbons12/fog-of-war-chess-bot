@@ -75,11 +75,11 @@ key = 0.25 x mean + 0.25 x prob-weighted mean + 0.5 x prob-weighted CVaR 10% - 0
 
 ## Addendum (Dec 9, ~21:35 UTC): AJ uploads the LightGBM build as v18
 
-AJ uploaded the LightGBM scorer (ADR 0071, `msf_om2tg_ms`) as arena version 18 (AJ, 21:38 UTC). Version 17 is presumed to be the blend (to be confirmed). The evidence was the board-count grid (ADR 0072, `/mnt/project-files/board-grid/results/report.txt`):
+AJ uploaded the LightGBM scorer (ADR 0071, `msf_om2tg_ms`) as arena version 18 (AJ, 21:38 UTC). Version 17 was the blend (`msf_om2tg_blend.zip`, sha 827c0fae...), confirmed by AJ at 21:38 UTC. The evidence was the board-count grid (ADR 0072, `/mnt/project-files/board-grid/results/report.txt`):
 - **Held-out regret at 96 boards:** LightGBM 75.5 cp against v16's 88.2, a difference of -12.7 [-19.3, -6.9].
 - **More boards help no rule.** Going to 192/384/640 boards costs 2-5.4x the time, so v18 stays at 96 boards.
 - **Loss turning moves:** on v16's 14 losses, LightGBM avoids 9 of 14, against 5 for v16 and 7 for the blend (the grid thread's count, by loss).
 
-The blend zip is built and checked but not uploaded: `msf_om2tg_blend.zip`, sha 827c0fae... The decision text above stays as the record of the blend study.
+The blend ran in the arena as v17 until v18 replaced it. The decision text above stays as the record of the blend study.
 
 For context, the 199-game cloud match (ADR 0071) gave LightGBM 52.9% against v16 and 52.1% against variant A. Neither result is significant, so the arena record is the real test.
