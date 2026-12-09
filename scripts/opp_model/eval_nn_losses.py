@@ -24,7 +24,12 @@ def main():
     meta = {json.loads(l)['path'].split('/')[-1][:-5] + json.loads(l)['side']: json.loads(l) for l in open(sys.argv[3])}
     rows = [r for f in sorted(glob.glob(os.path.join(sys.argv[2], '*.pkl'))) for r in pickle.load(open(f, 'rb'))]
     per = {}
+    kmax = int(os.environ.get('NN_POOL', '1000'))   # the bot reranks the linear top om_pool (1,000)
     for r in rows:
+        if len(r['pool']) > kmax:
+            r['pool'], r['lin'] = r['pool'][:kmax], r['lin'][:kmax]
+            if r['tidx'] >= kmax:
+                r['tidx'] = -1
         if r['size'] <= 96 or len(r['pool']) < 2:
             continue
         side = chess.WHITE if r['side'] == 'w' else chess.BLACK

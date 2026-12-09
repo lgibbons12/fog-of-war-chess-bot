@@ -34,7 +34,7 @@ from bot import opp_model as om  # noqa: E402
 from scripts.opp_model.train_linear import split_of, pos_weight  # noqa: E402
 
 N_TRAIN_NEG_TOP = 96
-N_TRAIN_NEG_RAND = 160
+N_TRAIN_NEG_RAND = int(os.environ.get('NN_NEG_RAND', '160'))
 N_DENSE = 6
 
 
@@ -102,8 +102,13 @@ def kings(boards: np.ndarray) -> int:
 def load_file(path: str) -> list[dict]:
     rng = np.random.default_rng(abs(hash(path)) % (2 ** 32))
     rows = pickle.load(open(path, 'rb'))
+    kmax = int(os.environ.get('NN_POOL', '1000'))
     out = []
     for r in rows:
+        if len(r['pool']) > kmax:   # pools stored at a larger size: use the linear top kmax
+            r['pool'], r['lin'] = r['pool'][:kmax], r['lin'][:kmax]
+            if r['tidx'] >= kmax:
+                r['tidx'] = -1
         if len(r['pool']) < 2:
             continue
         sp = split_of(r)
@@ -163,7 +168,8 @@ def load_uniform_file(path: str) -> list[dict]:
 def load_cached(path: str, loader=None) -> list[dict]:
     cdir = os.environ.get('NN_CACHE', os.path.expanduser('~/work/featcache'))
     os.makedirs(cdir, exist_ok=True)
-    cache = os.path.join(cdir, path.strip('/').replace('/', '__') + '.feat')
+    tag = '' if loader is load_uniform_file else f".k{os.environ.get('NN_POOL', '1000')}"
+    cache = os.path.join(cdir, path.strip('/').replace('/', '__') + tag + '.feat')
     loader = loader or load_file
     if os.path.exists(cache) and os.path.getmtime(cache) >= os.path.getmtime(path):
         return pickle.load(open(cache, 'rb'))
@@ -358,6 +364,15 @@ def main():
                wd=float(os.environ.get('NN_WD', '1e-5')), lr=float(os.environ.get('NN_LR', '2e-3')),
                dropout=float(os.environ.get('NN_DROP', '0')))
     log('config', cfg)
+    if os.environ.get('NN_EVAL_ONLY'):   # evaluate a saved model on these files (no training)
+        st = json.load(open(os.environ['NN_EVAL_ONLY']))
+        model = make_model(st['config']['hidden'])
+        model.load_state_dict({k: torch.tensor(v) for k, v in st['state'].items()})
+        model.eval()
+        rows = evaluate(model, ev)
+        log(report(rows))
+        json.dump(rows, open(out / 'eval_rows.json', 'w'))
+        return
     model = None
     pre = [d for d in os.environ.get('NN_PRETRAIN', '').split(',') if d]
     if pre:
