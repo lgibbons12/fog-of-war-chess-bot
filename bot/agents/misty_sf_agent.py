@@ -146,8 +146,14 @@ class MistySfAgent(Agent):
                  veto_margin: float = 0.0, veto_visible: bool = False,
                  king2: int = 0, king2_top: int = 8, trim_model: float = 0.0,
                  guard_clock: float = 0.0, guard_small_clock: float = 45.0, guard_small_cap: int = 200_000,
-                 worst_k: int = 0, hang_pawn: float = 0.0, move_scorer: bool = False):
+                 worst_k: int = 0, hang_pawn: float = 0.0, move_scorer: bool = False,
+                 blend: tuple | None = None):
         super().__init__(side, base, increment, seed, strict)
+        # blend (ADR 0073): (w_mean, w_prob_mean, w_cvar10, hang_pawn) replaces the 0.7/0.3 key with
+        # w_mean x mean + w_prob_mean x model-probability-weighted mean + w_cvar10 x prob-weighted CVaR 10%
+        # - hang_pawn x hang share (512 uniform boards) x net pawns lost, computed by bot/move_features.py
+        # (the same code as the offline study). Repetition penalties carry over. Errors keep the hand key.
+        self.blend = tuple(blend) if blend else None
         # om (ADR 0058, stage 1): a linear opponent-position model, trained on arena replays, scores
         # EVERY board in P in Rust (time-boxed at om_budget s); the om_top best of its top om_pool are
         # scored by Stockfish and the rest of the sf_boards come uniformly from P (safety margin).
@@ -704,6 +710,9 @@ class MistySfAgent(Agent):
             for m, v, h in zip(ms, bl, hand):
                 keys[m] = float(v) + (keys[m] - float(h))   # keep the repetition penalty already applied
             self.stats["blend"] = round(time.perf_counter() - t0, 3)
+            if not getattr(self, "_blend_said", False):
+                self._blend_said = True
+                print(f"misty_sf: blend key on ({len(ms)} moves, {self.stats['blend']} s)", file=sys.stderr, flush=True)
             return
         sc = self._ms.predict(X)
         lo, hi = float(sc.min()), float(sc.max())

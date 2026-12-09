@@ -110,7 +110,7 @@ Arena Elo is unknown for every version except v11: 1282, from the leaderboard ra
   - vs `misty_sf`: 0.400 [0.219, 0.613], 20 games.
   - None is significant. 0 errors, and the package check confirmed Stockfish was running.
 - **Zip:** sha256 `44543a9d25019a6305ea3367586435877668becc8cf95edf9dce50a4c6f0ba6a`, 82,184,837 bytes.
-- **Arena:** in progress.
+- **Arena:** 22-2-14 in 38 games Dec 9 07:49-16:22 UTC (arena review thread, /mnt/project-files/v16-games/).
 
 ## v13 — `msf_om2` (Dec 8, ~21:40 UTC / 4:40 PM ET)
 
@@ -132,7 +132,7 @@ Arena Elo is unknown for every version except v11: 1282, from the leaderboard ra
 - **Why (ADR 0065):** v13 lost q7i5634v because belief boards could not castle into check, so the castle into a hidden bishop was never scored. A stricter king veto (`msf_om4`) lost 13.5/36 to this build and was dropped.
 - **Evidence:** package check passed. No separate match vs v13 (the fix only adds a legal move to belief boards).
 - **Zip:** sha256 `925f15868a29d90d628387987a0b22e880bee29599d2e4703f8bb73292782ed2`, 82,150,412 bytes, built with `scripts/package.sh msf_om2` from 6bd8ef6 (`run.sh` runs agent `msf_om2`; the castling fix is in the shared code). Copy at `/mnt/project-files/opp-model-dec8/msf_om2c.zip`. AJ uploaded it from the laptop.
-- **Arena:** in progress.
+- **Arena:** 22-2-14 in 38 games Dec 9 07:49-16:22 UTC (arena review thread, /mnt/project-files/v16-games/).
 
 ## v15 — `msf_om2t` (uploaded Dec 9, ~03:50 UTC / 10:50 PM ET Dec 8)
 
@@ -151,4 +151,17 @@ Arena Elo is unknown for every version except v11: 1282, from the leaderboard ra
   3. **Weights:** unchanged from v15 (interim, 2,687 games). Note v15 already differed from v14 here (ADR 0066 addendum).
 - **Evidence:** package check passed; sanity vs v14 3-0-1 (4 games, max 5.4 s/move, think 56-141 s per game).
 - **Zip:** `msf_om2tg_rust.zip`, sha256 `d7b57869aef80803eef070c25fa6be7def08827c5689362d114b467944887993`, 82,158,782 bytes, runs agent `msf_om2tg`. Copy at `/mnt/project-files/opp-model-dec8/msf_om2tg_rust.zip`. AJ uploaded it from the laptop.
-- **Arena:** in progress.
+- **Arena:** 22-2-14 in 38 games Dec 9 07:49-16:22 UTC (arena review thread, /mnt/project-files/v16-games/).
+
+## v17 — `msf_om2tg_blend` (candidate, Dec 9; AJ uploads)
+
+- **Why:** AJ wants a more cautious move key that uses the model's board probabilities and penalises hanging pieces (ADR 0070 variants A and B, blended). ADR 0073.
+- **Change vs v16 (exactly one):** the move key is 0.25 x mean + 0.25 x prob-weighted mean + 0.5 x prob-weighted CVaR 10% - 0.05 x hang share (512 uniform boards) x net pawns lost. It replaces 0.7 mean / 0.3 worst 3. Everything else is byte-identical to v16: soft king veto, repetition, book, clock, low-clock guard, 80/20 trim, Rust ports and interim weights. File diff vs the v16 zip: `bot/agents/misty_sf_agent.py` and `bot/agents/__init__.py` (new options, off unless set), new `bot/move_features.py`, and `run.sh` (agent `msf_om2tg_blend`).
+- **Evidence:**
+  - 31,507 overnight positions: -6.9 cp regret vs v16 [-8.2, -5.6].
+  - v16's 38 arena games: neutral (+2.3 [-3.7, +8.5]); slightly worse in won games (+5.8 [-0.8, +13.4]).
+  - Avoids 4 of 18 turning blunders in v16's 14 losses, outright (pf669qkl Bg5, fbxynffx Nh5, zhm5ncno Nh5, jz16a152 Re4), and reduces 2 more.
+  - Sanity vs v16: 2-4 in 6 games (2-2 at 3+2, 0-2 at a 40 s start). No errors, no time losses, max move 4.7 s. Blend cost 0.012 s/move.
+  - Package check: fresh unzip, build.sh and a game all OK.
+- **Zip:** `msf_om2tg_blend.zip`, sha256 `827c0fae381539c884ceb83d06a6775fedf55f83e78394382410e322e370e406`, 82,093,377 bytes. Built from the v16 zip plus the changed files. Copy at `/mnt/project-files/v17/msf_om2tg_blend.zip`.
+- **Arena:** not uploaded yet. Compare against v16's 22-2-14. Revert by re-uploading `msf_om2tg_rust.zip`.

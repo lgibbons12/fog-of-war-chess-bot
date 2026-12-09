@@ -287,7 +287,7 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
                        spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,
                        book_king_boards=2000, p_max_size=1_000_000, om=True, om_king=2000, veto_soft=4.0,
                        trim_model=0.8, guard_clock=90.0, guard_small_clock=60.0),
-    # v17 candidate (ADR 0072): v16 + A/B blend key 0.25 mean + 0.25 prob-weighted mean + 0.5 prob-weighted
+    # v17 candidate (ADR 0073): v16 + A/B blend key 0.25 mean + 0.25 prob-weighted mean + 0.5 prob-weighted
     # CVaR 10% - 0.05 x hang share (512 uniform) x net pawns lost; soft king veto, book, guard unchanged.
     "msf_om2tg_blend": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
                        spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,

@@ -55,7 +55,7 @@ def main():
         L.append('')
     # turning moves of the losses
     L.append('Turning moves of the 14 losses (losses.tsv): true-board cp after the move (our side; -10000 = king capturable)')
-    L.append(f"  {'game':9s} {'ply':>4s} {'game move':16s} {'v16 offline':16s} {'A':16s} {'B':16s} best")
+    L.append(f"  {'game':9s} {'ply':>4s} {'game move':16s} {'v16 offline':16s} {'A':16s} {'B':16s} {'blend':16s} best")
     for gid, row in loss.items():
         tmoves = [m.strip() for m in row['turning_move'].replace('(', ',').replace(')', ',').replace(';', ',').split(',')]
         tm_set = {w for t in tmoves for w in t.split() if len(w) in (4, 5) and w[1].isdigit()}
@@ -65,7 +65,7 @@ def main():
                 return f"{d['moves'][j]}({d['y'][j]:+.0f})"
             jp = d['moves'].index(d['played'])
             jb = int(np.nanargmax(d['y']))
-            L.append(f"  {gid:9s} {d['gply']:4d} {d['played'] + '(' + format(d['y'][jp], '+.0f') + ')':16s} {pick(NAMES[0]):16s} {pick(NAMES[1]):16s} {pick(NAMES[2]):16s} {d['moves'][jb]}({d['y'][jb]:+.0f})")
+            L.append(f"  {gid:9s} {d['gply']:4d} {d['played'] + '(' + format(d['y'][jp], '+.0f') + ')':16s} {pick(NAMES[0]):16s} {pick(NAMES[1]):16s} {pick(NAMES[2]):16s} {pick(NAMES[3]):16s} {d['moves'][jb]}({d['y'][jb]:+.0f})")
     txt = '\n'.join(L); print(txt)
     if len(sys.argv) > 3:
         open(sys.argv[3], 'w').write(txt + '\n')
