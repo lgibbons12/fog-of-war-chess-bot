@@ -83,3 +83,24 @@ AJ uploaded the LightGBM scorer (ADR 0071, `msf_om2tg_ms`) as arena version 18 (
 The blend ran in the arena as v17 until v18 replaced it. The decision text above stays as the record of the blend study.
 
 For context, the 199-game cloud match (ADR 0071) gave LightGBM 52.9% against v16 and 52.1% against variant A. Neither result is significant, so the arena record is the real test.
+
+## Addendum (Dec 9, ~23:15 UTC): arena results and replay of the v17/v18 losses
+
+**Arena results.** v17 (blend) went 0-2 and v18 (LightGBM) went 1-5. There were no crashes or timeouts; the longest think was 12.8 s. AJ switched back to v16. The games are in `/mnt/project-files/v18-games/`.
+
+**Replay method.** All 8 games went through v16's belief pipeline (`gen_moves.py`): 350 positions, every own turn. At each position, the v16 key, the blend and LightGBM each picked a move, with the soft veto applied. Script and output: `docs/results/2026-12-09-weighting-31k/v18_arena.py`, `v18-arena.txt`.
+
+**Turning moves:**
+- **Caused by LightGBM (1 move):** aldkpuyq ply 63 Qxh7 (-786). On the same position the v16 key picks Qg6, which mates.
+- **Shared (3 moves):** aldkpuyq ply 57 Rh4 is bad under both keys. uqmxh1rp ply 77 Qxd8 and ys5i5j17 ply 82 Ke7 (mated) are picked by every key.
+- **Noise (3 moves):** the re-run avoids uqmxh1rp ply 101, kn6mf4f7 ply 50 and 2uvezihk ply 68 under every key. The game-time pick differed because of board sampling and Stockfish noise.
+- **v17's 3v8cngxy ply 55 Nc4:** the v16 key picks it too. The blend re-run avoids it (-493 vs -930).
+
+**Whole games (v18):**
+- Mean regret: LightGBM 101.8 cp, v16 key 99.6, blend 100.4, moves actually played 96.0.
+- LightGBM and v16 pick different moves in 92 positions. LightGBM is better by more than 50 cp in 21 and worse in 17.
+- The offline gain (about -13 cp on held-out data) does not show in these games.
+
+**Whole games (v17):** the blend gives 37.6 cp against the v16 key's 52.0, on 71 positions.
+
+**Decision.** v16 is live again. 1-5 is too few games to prove v18 is weaker. However, neither the 199-game match nor this replay shows a gain in real play, so the learned scorer stays an experiment.

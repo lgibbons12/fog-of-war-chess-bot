@@ -164,7 +164,7 @@ Arena Elo is unknown for every version except v11: 1282, from the leaderboard ra
   - Sanity vs v16: 2-4 in 6 games (2-2 at 3+2, 0-2 at a 40 s start). No errors, no time losses, max move 4.7 s. Blend cost 0.012 s/move.
   - Package check: fresh unzip, build.sh and a game all OK.
 - **Zip:** `msf_om2tg_blend.zip`, sha256 `827c0fae381539c884ceb83d06a6775fedf55f83e78394382410e322e370e406`, 82,093,377 bytes. Built from the v16 zip plus the changed files. Copy at `/mnt/project-files/v17/msf_om2tg_blend.zip`.
-- **Arena:** uploaded (AJ confirmed); replaced by v18 (LightGBM) ~21:35 UTC, so few games. Compare against v16's 22-2-14. Revert by re-uploading `msf_om2tg_rust.zip`.
+- **Arena:** 0-2 (AJ confirmed upload); replaced by v18 (LightGBM) ~21:35 UTC. Compare against v16's 22-2-14. Revert by re-uploading `msf_om2tg_rust.zip`.
 
 ## v18 — `msf_om2tg_ms` (uploaded by AJ Dec 9, ~21:35 UTC; arena version 18)
 
@@ -175,4 +175,9 @@ Arena Elo is unknown for every version except v11: 1282, from the leaderboard ra
   - 199-game cloud match: 52.9% vs v16, 52.1% vs variant A, not significant. No errors or time losses.
   - Package check: fresh unzip, build.sh and a 40-ply game vs v16 passed. The scorer ran every move; max move 4.8 s; overhead 0.03-0.2 s/move.
 - **Zip:** `msf_om2tg_ms.zip`, sha256 `27645dcd55bb47f51f1026f38d26c79c80d5efb7c9ed33189b0267858547e128`, 82,229,195 bytes. Copy at `/mnt/project-files/v17/msf_om2tg_ms.zip`.
-- **Arena:** baseline is v16's 22-2-14 (38 games). Revert with `msf_om2tg_rust.zip`.
+- **Arena:** 1-5 (6 games, no crashes/timeouts, max think 12.8 s); AJ reverted to v16 Dec 9 ~23:00 UTC. Replay of the losses: the scorer caused 1 of 7 turning moves (aldkpuyq Qxh7, where v16's key mates); see ADR 0073 addendum.
+
+## v16 restored — `msf_om2tg_rust` (re-uploaded by AJ Dec 9, ~23:00 UTC)
+
+- **Why:** v17 went 0-2 and v18 went 1-5. Neither the replay nor the 199-game match shows a real-play gain over v16 (ADR 0073 addendum).
+- **Zip:** same as v16, sha256 `d7b57869aef80803eef070c25fa6be7def08827c5689362d114b467944887993`.
