@@ -679,7 +679,7 @@ class MistySfAgent(Agent):
         mx = plin.max()
         ru = self._risk_many(uniform, ms)
         kk = hk = k2 = h2 = np.zeros(len(ms))
-        if size > SAFETY_BOARDS and table is not None:
+        if self._ms is not None and size > SAFETY_BOARDS and table is not None:
             kidx, _, _ = self.enum._pstate.score_top_k(table, min(2000, size), self.om_budget)
             kb = [_fow_board(f) for f in self.enum._pstate.get_by_index(list(kidx))]
             kb = [b for b in kb if b.turn == self.side]
@@ -695,7 +695,16 @@ class MistySfAgent(Agent):
                  kk=kk, hk=hk, k200=k2, h200=h2,
                  piece=np.array([pt(view[m.from_square]) for m in ms]),
                  took=np.array([pt(view[m.to_square]) for m in ms]))
-        X, _, _ = featurize(r)
+        X, hand, _ = featurize(r)
+        if self.blend:
+            from bot.move_features import FEATS
+            f = {k: X[:, i].astype(np.float64) for i, k in enumerate(FEATS)}
+            a, b, c, hp = self.blend
+            bl = a * f['mean'] + b * f['pmean'] + c * f['pcvar10'] - hp * f['hang_net_u'] * 9
+            for m, v, h in zip(ms, bl, hand):
+                keys[m] = float(v) + (keys[m] - float(h))   # keep the repetition penalty already applied
+            self.stats["blend"] = round(time.perf_counter() - t0, 3)
+            return
         sc = self._ms.predict(X)
         lo, hi = float(sc.min()), float(sc.max())
         span = hi - lo if hi > lo else 1.0
@@ -970,7 +979,7 @@ class MistySfAgent(Agent):
                     took = PIECE_VALUES.get(chess.Piece.from_symbol(tgt).piece_type, 0) if tgt not in "?-" else 0
                     keys[m] -= self.hang_pawn * (hang[m][1] / n_u) * max(0, moved - took)
                 self.stats["hang"] = n_u
-        if self._ms is not None and keys and len(keys) > 1:
+        if (self._ms is not None or self.blend) and keys and len(keys) > 1:
             try:
                 uniform_wide = uniform_wide or self._boards(SAFETY_BOARDS)
                 self._ms_keys(keys, moves, boards[:len(rows)], rows, raws, uniform_wide, size)
