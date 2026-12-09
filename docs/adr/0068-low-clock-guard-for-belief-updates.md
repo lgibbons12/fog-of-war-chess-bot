@@ -1,6 +1,6 @@
 # 0068. Low-clock guard: no model trim under 90 s, small belief under 60 s
 
-- **Status:** Proposed (v16 candidate `msf_om2tg`)
+- **Status:** Accepted: shipped in arena v16 (`msf_om2tg_rust.zip`, with the ADR 0069 Rust ports), Dec 9 ~07:10 UTC
 - **Date:** 2026-12-09
 - **Step:** 4 (ADR 0058)
 - **Decided by:** Claude Code (urgent fix after a loss on time; AJ decides the upload)

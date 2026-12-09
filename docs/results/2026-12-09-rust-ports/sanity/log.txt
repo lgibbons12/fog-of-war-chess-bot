@@ -1,0 +1,38 @@
+msf_om2tg vs msf_om2: 2 pairs per seed, seeds [500]
+belief downsample fired (rust): |P| 1259055 -> 1000000 (cap=1000000, total=1)
+belief downsample fired (rust): |P| 1259055 -> 1000000 (cap=1000000, total=1)
+misty_sf: model trim |P| 1259055 -> 1000000 (model 800000, scanned 1259055) in 1.80s
+misty_sf: model trim |P| 1259055 -> 1000000 (model 800000, scanned 1259055) in 2.71s
+belief downsample fired (rust): |P| 1090015 -> 1000000 (cap=1000000, total=2)
+belief downsample fired (rust): |P| 1089923 -> 1000000 (cap=1000000, total=2)
+misty_sf: model trim |P| 1086228 -> 1000000 (model 800000, scanned 1086228) in 2.16s
+misty_sf: model trim |P| 1086397 -> 1000000 (model 800000, scanned 1086397) in 1.47s
+belief downsample fired (rust): |P| 6847322 -> 1000000 (cap=1000000, total=3)
+belief downsample fired (rust): |P| 6848442 -> 1000000 (cap=1000000, total=3)
+misty_sf: model trim |P| 6838060 -> 1000000 (model 800000, scanned 6838060) in 5.69s
+misty_sf: model trim |P| 6837716 -> 1000000 (model 800000, scanned 6837716) in 5.72s
+belief downsample fired (rust): |P| 10342012 -> 1000000 (cap=1000000, total=4)
+belief downsample fired (rust): |P| 10530378 -> 1000000 (cap=1000000, total=4)
+misty_sf: model trim |P| 7577352 -> 1000000 (model 800000, scanned 7577352) in 4.76s
+misty_sf: model trim |P| 7736453 -> 1000000 (model 800000, scanned 7736453) in 5.26s
+misty_sf: model trim |P| 1103321 -> 1000000 (model 800000, scanned 1103321) in 1.34s
+belief downsample fired (rust): |P| 12052596 -> 1000000 (cap=1000000, total=5)
+misty_sf: belief repaired at ply 41 (4 boards)
+misty_sf: belief repaired at ply 42 (4 boards)
+misty_sf: model trim |P| 4140997 -> 1000000 (model 800000, scanned 4140997) in 1.84s
+misty_sf: belief repaired at ply 44 (2 boards)
+misty_sf: model trim |P| 5298177 -> 1000000 (model 800000, scanned 5298177) in 2.28s
+misty_sf: belief repaired at ply 48 (6 boards)
+misty_sf: model trim |P| 1444368 -> 1000000 (model 800000, scanned 1444368) in 0.65s
+misty_sf: model trim |P| 5231280 -> 1000000 (model 800000, scanned 5231280) in 1.37s
+misty_sf: model trim |P| 7095932 -> 1000000 (model 800000, scanned 7095932) in 1.37s
+  seed 500: 0.750  [0.301, 0.954]  W/D/L 3/0/1
+W/D/L (A): 3/0/1  (4 games)
+Score (A): 0.750  95% CI [0.301, 0.954]
+  A as white: 1.000  [0.342, 1.000]  n=2
+  A as black: 0.500  [0.095, 0.905]  n=2
+Reasons:
+      4  King capturable
+Mean plies: 87.8
+Think (A): mean 2392.687 ms/move, max 5414.373 ms
+Throughput: 0.01 games/s (405.1 s, 4 workers)
