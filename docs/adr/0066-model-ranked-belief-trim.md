@@ -1,6 +1,6 @@
 # 0066. Trim the belief at the 1M cap by opponent-model rank (with a random slice), not uniformly
 
-- **Status:** Proposed (testing; v15 candidate = v14 + this change alone)
+- **Status:** Proposed as v15 (`msf_om2t`, 80/20); see final results below
 - **Date:** 2026-12-09
 - **Step:** 4 (ADR 0058)
 - **Decided by:** AJ (idea, 80/20 split, test plan: trim alone first), Claude Code (analysis, code, tests)
@@ -85,3 +85,56 @@ true board), a sanity match vs v14, package check.
   engine answers `readyok`, retry on the next move; lv6nmh6f moves 2-4) is approved but will be added
   only after the trim result is in. The soft hanging check for queen/rook moves is on hold.
 - The trim trusts the model most where it is weakest; the random slice is the hedge.
+
+## Final split results (Dec 9, ~02:55 UTC) and choice: 80/20
+
+**Survival, all 256 game-sides** (verified, `surv-final.jsonl`, `surv-report.txt`): 364 cap events in
+83 game-sides; the true board was already gone before 12 of them (earlier events on the 80/20 path).
+On the other 352:
+
+```
+  pre-trim |P|    n  uniform   60/40   80/20   100/0  rank<=1M
+         1M-2M  109    0.732   0.994   0.993   0.991  108/109
+         2M-5M  108    0.347   0.908   0.907   0.935  101/108
+           5M+  135    0.129   0.676   0.719   0.741  100/135
+           all  352    0.382   0.846   0.861   0.878  309/352
+P(true board survives every cap in the game): uniform 0.213, 60/40 0.709, 80/20 0.728, 100/0 0.747
+true board's rank among the model's top 1M: median 37k, p75 208k, p90 463k; outside the top 1M: 43 of 352
+```
+
+**Move quality** (verified, `movequality/`): each build replays our 5 loss games that hit the cap
+(ahj33tsz, qvrrk3t0, r65rwdjw, lv6nmh6f, 337r13t5) on its own belief path, and at each of our 159 moves
+from the first cap on its choice is judged on the true board (Stockfish 100k nodes):
+
+```
+build        king captures  true board in P  mean true eval  vs v13's game move (±200cp) better/worse
+v14 uniform        4           105/159           -640              11 / 3
+60/40              5           156/159           -651               5 / 4
+80/20              5           159/159           -648              10 / 4
+100/0              5           155/159           -640              11 / 3
+```
+
+Keeping the true board did not change move quality measurably on these games: most of these
+positions were already lost (mean eval -640), and the true board is one of up to 1M boards, so it
+moves the 96-board Stockfish sample only a little. The gain shows up as fewer emptied beliefs and
+`_repair` rebuilds, not yet as better moves on this small set. Arena data is the real test.
+
+**Time:** move time unchanged (mean 2.8 s, max 7-9 s). Observe spikes on cap plies: max 28 s for v14
+vs 42-46 s for the trim builds, measured with 8 processes on 4 cores (about 2x slowdown); the trim
+itself adds 2-5 s per cap event, a few times per game at most.
+
+**Choice: 80/20 (`msf_om2t`).** 100/0 is ~2 points higher on average, but it loses the true board for
+certain whenever the model ranks it outside the top 1M (43 of 352 events), which is AJ's reason for
+the random slice. 60/40 is lower on big lists. AJ asked to ship the trim alone tonight to get arena data.
+
+**Zip:** `msf_om2t.zip`, sha256 `cd6de427243eeae5a8678716275e87371361710b4c28c4d6698fef979be21738`,
+82,151,168 bytes, `scripts/package.sh msf_om2t` from this commit's code (trial weights, same as v14).
+Package check passed (`check_package.txt`).
+
+**Sanity match `msf_om2t` vs v14 (`msf_om2`)** (verified, `sanity/`): **4-0-4** = 0.500 [0.215, 0.785],
+4 pairs, seed 300, harness local referee, 4 games at a time on a 4-core VM. No errors, no trim fallbacks.
+The trim fired 25 times in 8 games (2.2-9.6 s under that load). Our think time per game 28-127 s of
+180 s, max 6.8 s per move. Too few games to show a strength difference either way; the point is
+that nothing breaks and the clock holds.
+
+**Status:** Accepted as the v15 candidate; upload decision with AJ.

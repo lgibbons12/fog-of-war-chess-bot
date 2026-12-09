@@ -133,3 +133,11 @@ Arena Elo is unknown for every version except v11: 1282, from the leaderboard ra
 - **Evidence:** package check passed. No separate match vs v13 (the fix only adds a legal move to belief boards).
 - **Zip:** sha256 `925f15868a29d90d628387987a0b22e880bee29599d2e4703f8bb73292782ed2`, 82,150,412 bytes, built with `scripts/package.sh msf_om2` from 6bd8ef6 (`run.sh` runs agent `msf_om2`; the castling fix is in the shared code). Copy at `/mnt/project-files/opp-model-dec8/msf_om2c.zip`. AJ uploaded it from the laptop.
 - **Arena:** in progress.
+
+## v15 candidate — `msf_om2t` (prepared Dec 9, ~03:05 UTC / 10:05 PM ET Dec 8)
+
+- **What:** v14 (`msf_om2`, castling fix, trial weights) plus the model-ranked belief trim (ADR 0066). When the belief passes 1M boards, keep the 800k the linear model ranks highest plus 200k at random, instead of a uniform 1M. Nothing else changed.
+- **Why:** in 4 of v13's 8 arena losses the uniform trim dropped the true board. Over 352 cap events in 83 replayed game-sides, the true board survives the trim 86% of the time with 80/20 vs 38% with uniform, and through a whole game 73% vs 21%. 100/0 is slightly higher on average but always loses the board when the model ranks it outside the top 1M (43 of 352 events), so AJ chose a 20% random slice.
+- **Evidence:** move quality on our 5 capped loss games unchanged (king captures 5 vs 4, same mean eval); sanity 4-0-4 vs v14 (8 games, no errors, max 6.8 s/move); package check passed. Stockfish-startup fix NOT included (tested separately next).
+- **Zip:** sha256 `cd6de427243eeae5a8678716275e87371361710b4c28c4d6698fef979be21738`, 82,151,168 bytes, `scripts/package.sh msf_om2t`. Copy at `/mnt/project-files/opp-model-dec8/msf_om2t.zip`.
+- **Arena:** not uploaded yet (AJ uploads).
