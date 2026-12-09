@@ -25,3 +25,6 @@ Run every ~20 minutes from AJ's laptop while AJ was away; this file is rewritten
     - `rbs61z20`: 5 safe moves; bare king vs king + pawn.
     - `lv6nmh6f`: 3 safe moves; 2 vs 11.
   - All three were lost on material long before the end.
+- **verified (20:05 ET):** 20 games, 12-0-8.
+  - New: Apricot Squad v16 loss as Black, `0nnjr153`, 76 plies.
+  - Final move: 2 safe moves; material 7 vs 19. Lost on material earlier.

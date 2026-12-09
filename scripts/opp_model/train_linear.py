@@ -22,6 +22,8 @@ import hashlib
 import json
 import os
 import pickle
+import shutil
+import tempfile
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -134,6 +136,25 @@ class Data:
         self.nb, self.npos = nb, len(rows)
         self.nboards = np.bincount(self.bp, minlength=self.npos)
 
+    ARRAYS = ('idx', 'val', 'eb', 'bp', 'first', 'wt', 'nboards')
+
+    def save(self, d: Path) -> None:
+        """Write the arrays as .npy files, so worker processes can memory-map them instead of
+        receiving a multi-GB pickle through a pipe (that fails on Windows)."""
+        d.mkdir(parents=True, exist_ok=True)
+        for k in self.ARRAYS:
+            np.save(d / f'{k}.npy', getattr(self, k))
+        (d / 'meta.json').write_text(json.dumps(dict(nb=int(self.nb), npos=int(self.npos))))
+
+    @classmethod
+    def load(cls, d: Path) -> 'Data':
+        self = cls.__new__(cls)
+        for k in cls.ARRAYS:
+            setattr(self, k, np.load(d / f'{k}.npy', mmap_mode='r'))
+        meta = json.loads((d / 'meta.json').read_text())
+        self.nb, self.npos = meta['nb'], meta['npos']
+        return self
+
     def logits(self, w):
         return np.bincount(self.eb, weights=w[self.idx] * self.val, minlength=self.nb)
 
@@ -196,8 +217,8 @@ def wide_eval(rows: list[dict], summ: dict, k: int, label: str) -> dict:
 _FIT = {}
 
 
-def _fit_init(dtr, dva):
-    _FIT['tr'], _FIT['va'] = dtr, dva
+def _fit_init(tr_dir, va_dir):
+    _FIT['tr'], _FIT['va'] = Data.load(Path(tr_dir)), Data.load(Path(va_dir))
 
 
 def _fit_lambda(lam):
@@ -220,9 +241,15 @@ def main() -> None:
     dtr, dva = Data(parts['train']), Data(parts['val'])
     best = None
     # The regularization grid is fitted in parallel (independent fits; LAMBDA_WORKERS, default WORKERS).
-    with ProcessPoolExecutor(min(len(LAMBDAS), int(os.environ.get('LAMBDA_WORKERS', workers))),
-                             initializer=_fit_init, initargs=(dtr, dva)) as ex:
-        fits = list(ex.map(_fit_lambda, LAMBDAS))
+    tmp = Path(tempfile.mkdtemp(prefix='fow-lin-'))
+    dtr.save(tmp / 'tr')
+    dva.save(tmp / 'va')
+    try:
+        with ProcessPoolExecutor(min(len(LAMBDAS), int(os.environ.get('LAMBDA_WORKERS', workers))),
+                                 initializer=_fit_init, initargs=(str(tmp / 'tr'), str(tmp / 'va'))) as ex:
+            fits = list(ex.map(_fit_lambda, LAMBDAS))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     for lam, m, x, nit in fits:
         lines.append(f"lambda {lam:5.1f}: val gain {m['gain_nats']:.4f} nats, rank {m['rank_pct']:.3f} ({nit} it)")
         if best is None or m['gain_nats'] > best[1]['gain_nats']:
