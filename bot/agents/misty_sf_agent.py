@@ -33,6 +33,7 @@ our own belief); all randomness from ``self.rng``; every move returned is in
 """
 from __future__ import annotations
 
+import math
 import os
 import sys
 import threading
@@ -145,7 +146,7 @@ class MistySfAgent(Agent):
                  veto_margin: float = 0.0, veto_visible: bool = False,
                  king2: int = 0, king2_top: int = 8, trim_model: float = 0.0,
                  guard_clock: float = 0.0, guard_small_clock: float = 45.0, guard_small_cap: int = 200_000,
-                 worst_k: int = 0, hang_pawn: float = 0.0):
+                 worst_k: int = 0, hang_pawn: float = 0.0, move_scorer: bool = False):
         super().__init__(side, base, increment, seed, strict)
         # om (ADR 0058, stage 1): a linear opponent-position model, trained on arena replays, scores
         # EVERY board in P in Rust (time-boxed at om_budget s); the om_top best of its top om_pool are
@@ -252,6 +253,16 @@ class MistySfAgent(Agent):
         # uniform boards where the moved piece can be taken undefended or by a cheaper piece) x (its
         # value minus a visible piece it captures, in pawns). The same uniform boards feed the king check.
         self.worst_k, self.hang_pawn = worst_k, hang_pawn
+        # move_scorer (ADR 0071): LightGBM ranking trees (bot/data/move_scorer.json, NumPy) replace the
+        # w_mean key; scores are min-max scaled to [0, 1] per position so the soft king veto works as
+        # before. Any error, or missing weights, falls back to the hand key.
+        self._om_last = None
+        self._ms = None
+        if move_scorer:
+            from bot.move_scorer import TreeScorer
+            self._ms = TreeScorer.load()
+            if self._ms is None:
+                print("misty_sf: move_scorer weights missing; hand score", file=sys.stderr, flush=True)
         self.history: dict[str, int] = {}
         self.convert = convert
         self.repair_target = repair_target
@@ -634,6 +645,64 @@ class MistySfAgent(Agent):
         after.push(move)
         return self.history.get(self._placement(after), 0)
 
+    def _ms_keys(self, keys: dict, moves: list, boards: list, rows: list, raws: list, uniform: list,
+                 size: int) -> None:
+        """Replace ``keys`` by the learned scorer's scores (ADR 0071), scaled to [0, 1] per position."""
+        import numpy as np
+        from bot.move_features import featurize
+        from bot.opp_model import move_table
+        t0 = time.perf_counter()
+        ms = [m for m in moves if m in keys]
+        cols = [moves.index(m) for m in ms]
+        V = np.array([[np.nan if row[j] is None else row[j] for j in cols] for row in rows], np.float64)
+        R = np.array([[raw[j] for j in cols] for raw in raws], np.float64)
+        if self._om_w is not None and size > len(boards) and self._om_last is not None:
+            table, plin, top_n = self._om_last
+        else:
+            table = move_table(self._om_w, self.tracker.current, self._om_mem, self.side, self.ply) \
+                if self._om_w is not None else None
+            plin, top_n = None, 0
+        code = {None: 0}
+        for c, pt in enumerate('PNBRQK'):
+            code[pt] = c + 1
+            code[pt.lower()] = c + 7
+
+        def lin_of(b):
+            if table is None:
+                return 0.0
+            return sum(table[sq * 13 + code[p.symbol()]] for sq, p in b.piece_map().items())
+
+        lin = np.array([lin_of(b) for b in boards])
+        if plin is None:
+            plin = list(lin)
+        plin = np.asarray(plin, np.float64)
+        mx = plin.max()
+        ru = self._risk_many(uniform, ms)
+        kk = hk = k2 = h2 = np.zeros(len(ms))
+        if size > SAFETY_BOARDS and table is not None:
+            kidx, _, _ = self.enum._pstate.score_top_k(table, min(2000, size), self.om_budget)
+            kb = [_fow_board(f) for f in self.enum._pstate.get_by_index(list(kidx))]
+            kb = [b for b in kb if b.turn == self.side]
+            rk, rk2 = self._risk_many(kb, ms), self._risk_many(kb[:200], ms)
+            kk = np.array([rk[m][0] for m in ms]); hk = np.array([rk[m][1] for m in ms])
+            k2 = np.array([rk2[m][0] for m in ms]); h2 = np.array([rk2[m][1] for m in ms])
+        view = self.tracker.current
+        pt = lambda c: 0 if c in "?-" else chess.Piece.from_symbol(c).piece_type
+        r = dict(V=V, R=R, lin=lin, top=np.arange(len(boards)) < (top_n if size > len(boards) else 0),
+                 pool_lse=float(mx + math.log(np.exp(plin - mx).sum())), pool_min=float(plin.min()),
+                 pool_k=len(plin), size=size, ply=self.ply, nu=len(uniform),
+                 ku=np.array([ru[m][0] for m in ms]), hu=np.array([ru[m][1] for m in ms]),
+                 kk=kk, hk=hk, k200=k2, h200=h2,
+                 piece=np.array([pt(view[m.from_square]) for m in ms]),
+                 took=np.array([pt(view[m.to_square]) for m in ms]))
+        X, _, _ = featurize(r)
+        sc = self._ms.predict(X)
+        lo, hi = float(sc.min()), float(sc.max())
+        span = hi - lo if hi > lo else 1.0
+        for m, v in zip(ms, sc):
+            keys[m] = (float(v) - lo) / span
+        self.stats["ms"] = round(time.perf_counter() - t0, 3)
+
     def _risk_many(self, boards: list[chess.Board], moves) -> dict:
         """``{move: self._risk(boards, move)}`` for every move, in one Rust call (ADR 0069) when every
         board carries its FEN; otherwise the Python loop. Same numbers either way."""
@@ -901,6 +970,12 @@ class MistySfAgent(Agent):
                     took = PIECE_VALUES.get(chess.Piece.from_symbol(tgt).piece_type, 0) if tgt not in "?-" else 0
                     keys[m] -= self.hang_pawn * (hang[m][1] / n_u) * max(0, moved - took)
                 self.stats["hang"] = n_u
+        if self._ms is not None and keys and len(keys) > 1:
+            try:
+                uniform_wide = uniform_wide or self._boards(SAFETY_BOARDS)
+                self._ms_keys(keys, moves, boards[:len(rows)], rows, raws, uniform_wide, size)
+            except Exception as error:
+                print(f"misty_sf: move_scorer failed ({error!r}); hand score", file=sys.stderr, flush=True)
         pool = list(keys)
         if self.king_first and pool:
             # King safety first: keep the moves whose chance of leaving our king capturable
@@ -1112,8 +1187,9 @@ class MistySfAgent(Agent):
             picked: list[int] = []
             scanned = 0
             if self.om_top > 0:
-                idx, _, scanned = self.enum._pstate.score_top_k(table, min(self.om_pool, size), box)
+                idx, plin, scanned = self.enum._pstate.score_top_k(table, min(self.om_pool, size), box)
                 picked = list(idx[:self.om_top])
+                self._om_last = (table, [float(x) for x in plin], len(picked))   # move_scorer features (ADR 0071)
             if self.om_model > 0:
                 taken = set(picked)
                 k = min(size, self.om_model + len(picked))

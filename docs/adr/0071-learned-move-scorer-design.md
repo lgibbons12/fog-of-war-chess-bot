@@ -94,3 +94,15 @@ The scorer avoids more of the real blunders. On positions where the game move wa
 1. Move `featurize` into `bot/`.
 2. Add an agent option that replaces the 0.7/0.3 key with the tree score, keeping the soft king veto and falling back to the hand score on any error.
 3. Run a sanity match, then a head-to-head vs v16 and variant A.
+
+## Addendum (Dec 9, ~12:30 UTC): scorer wired into the agent
+
+- `msf_om2tg_ms` = v16 (`msf_om2tg`) + `move_scorer=True`. After the per-board scores are in, `_ms_keys` builds the same feature dict as `gen_moves.py`:
+  - the bot's scored boards and their values and raw cp;
+  - linear scores, with the model pool's log-sum-exp kept from `_om_boards`;
+  - king and hang counts on the 512 uniform boards and on the model's top 2,000 / top 200 (Rust `king_hang_table`);
+  - moved and captured piece types.
+- It then featurizes with `bot/move_features.py` (now shared with `train_moves.py`), scores with the NumPy trees, and min-max scales the scores to [0, 1] in each position.
+- The soft king veto, convert/repetition rules and the tiebreak then run unchanged on those keys. Any exception, or missing weights, keeps the hand key.
+- **Check** (verified, replay of a local game): the scorer ran on every scored move with no fallbacks. It adds 0.03-0.20 s a move, mostly the 2,000-board scan and king/hang table. Picks matched the game's v16-style move in 5 of 7 sampled turns.
+- **Sanity:** 2 local games vs v16, which `msf_om2tg_ms` lost 0-2 with no errors. That's too few to mean anything. The head-to-head runs next: cloud VM, 4 games in parallel, alternating colours, alternating opponents v16 / variant A.
