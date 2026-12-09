@@ -1,0 +1,8 @@
+Forced-clock replays (clock pinned at the given value at every ply), observe + select per move,
+4 replays at a time on a 4-core VM. Build with bounds 60/30 (model trim skipped under 60 s, belief cut
+to 200k before updates under 30 s):
+r65rwdjw clock 25: worst 5.88 s (observe 3.81, select 2.07, ply 19), median 0.88, p90 1.96
+ahj33tsz clock 25: worst 6.23 s (observe 4.27, select 1.96, ply 19), median 1.82, p90 2.04
+lv6nmh6f clock 25: worst 8.44 s (observe 6.36, select 2.08, ply 45), median 1.88, p90 2.61
+ahj33tsz clock 50: worst 23.72 s (observe 20.89, select 2.83, ply 21), median 1.94, p90 2.74
+  (between 30 and 60 s the 60/30 build keeps the full 1M belief; the 90/60 build cuts it to 200k there)

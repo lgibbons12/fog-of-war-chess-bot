@@ -50,3 +50,15 @@ not approved and are not included.
   expansion itself remain (bounded expansion not approved).
 - The Rust source for the shipped library is now recorded (BUILD.md); earlier libraries were built
   from dff4ecd + the score_top_k patch.
+
+## Addendum (Dec 9, ~07:40 UTC): why v16, and why the 90/60 guard bounds
+
+- **Why v16:** v15 (`msf_om2t`) lost tn0r416f vs Sausage (1617) on time: belief-update and king-check
+  spikes of 12-22 s per move drained its clock (ADR 0068). The profile above showed where the time
+  went; v16 removes the Python parts (this ADR, no decision change) and adds the low-clock guard
+  (ADR 0068, a behaviour change only when the clock is low).
+- **Bounds 90/60 vs 60/30:** AJ asked for 60/30. A forced-clock replay of the 60/30 build
+  (`lowclock.txt`) gave worst moves of 5.9-8.4 s at 25 s left, but 23.7 s at 50 s left, since between
+  30 and 60 s that build still keeps the full 1M belief. One such move at 50 s would leave ~26 s. AJ
+  chose to ship 90/60 (`msf_om2tg_rust.zip`, d7b57869...); the 60/30 zip
+  (`msf_om2tg_rust6030.zip`, a7e19da4..., package check passed) was not uploaded.
