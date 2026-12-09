@@ -1,6 +1,6 @@
 # 0066. Trim the belief at the 1M cap by opponent-model rank (with a random slice), not uniformly
 
-- **Status:** Proposed as v15 (`msf_om2t`, 80/20); see final results below
+- **Status:** Accepted: uploaded as arena v15 (`msf_om2t`, 80/20) by AJ, Dec 9 ~03:50 UTC
 - **Date:** 2026-12-09
 - **Step:** 4 (ADR 0058)
 - **Decided by:** AJ (idea, 80/20 split, test plan: trim alone first), Claude Code (analysis, code, tests)
@@ -137,4 +137,28 @@ The trim fired 25 times in 8 games (2.2-9.6 s under that load). Our think time p
 180 s, max 6.8 s per move. Too few games to show a strength difference either way; the point is
 that nothing breaks and the clock holds.
 
-**Status:** Accepted as the v15 candidate; upload decision with AJ.
+**Status:** uploaded as v15 by AJ (Dec 9 ~03:50 UTC).
+
+## Addendum (Dec 9, ~04:20 UTC): v14's two losses to Troup replayed through v15
+
+AJ asked whether v15 would have seen the hidden pieces in v14's losses to Troup (1854). Each game was
+replayed with v15 (`msf_om2t`) and v14 (`msf_om2`) on their own belief paths; at each turning move,
+the move was chosen again with a fixed seed and judged on the true board (Stockfish 200k nodes).
+Verified, `docs/results/2026-12-09-model-trim/troup/`.
+
+```
+move (1-based ply)       hidden   cap fired before?   true board in P   attacker on SF boards   attacker on 512 veto boards   replay choice (true eval)   game move (true eval)
+obirccc5 37 Ra4-a7       q c5     no (|P| 25k)        yes (both)        10/96 (both)            62/512 (both)                 d3d4 (-121) both            Ra7 (-788)
+bzpn9hdh 56 Ne4          P f3     yes, 4x (1.99-4.5M)  yes (both)        15/96 (both)            273 v15 / 280 v14             h6h5 (-466) both            Ne4 (-654)
+bzpn9hdh 58 Rxb2         N d3     yes, 4x             yes (both)        12 v15 / 17 v14         95 v15 / 76 v14               Rxb2 (-852) both            Rxb2 (-859)
+```
+
+- The trim was not the cause of these losses: the true board stayed in the belief for v14 as well
+  (in bzpn9hdh the uniform trim happened to keep it). v15 behaves the same as v14 here.
+- The hidden attacker was on 10-16% of the 96 Stockfish boards and the true board itself was never
+  among them. So the bot saw the danger only as a minority of boards and averaged it away.
+- In the replay both builds avoid Ra7 and Ne4, which they played in the arena: those choices are
+  close calls that flip with the board sample and timing. By Rxb2 the game was already lost.
+- Implication: these losses are about how a 10-25% minority of dangerous boards is weighed
+  (0.7 mean + 0.3 worst-1/32), not about belief coverage. That is the hanging-piece / risk-weighting
+  question, still on hold with AJ.
