@@ -1,0 +1,5 @@
+v16 hand (0.7/0.3)     val   89.1 cp / 12.4% >200 /  3.0% kingcap | test   85.2 cp / 11.5% >200 /  2.5% kingcap | team   87.8 cp / 12.4% >200 /  3.0% kingcap
+variant A (ADR 0070)   val   82.7 cp / 10.8% >200 /  2.9% kingcap | test   79.0 cp / 10.4% >200 /  2.7% kingcap | team   83.2 cp / 11.0% >200 /  2.8% kingcap
+oracle (true best)     val    0.0 cp /  0.0% >200 /  0.0% kingcap | test    0.0 cp /  0.0% >200 /  0.0% kingcap | team    0.0 cp /  0.0% >200 /  0.0% kingcap
+lgbm rank (207 trees)  val   72.8 cp /  9.2% >200 /  1.8% kingcap | test   71.2 cp /  8.8% >200 /  1.8% kingcap | team   71.2 cp /  9.4% >200 /  1.9% kingcap
+lgbm top features (gain): rank_hand 332508, rank_pmean 114297, d_mean 25678, d_pmean 23120, d_pcvar10 19605, handA 11666, hang_net_u 6759, d_hand 6700, d_w3 6304, q10 6143, pcvar10 5774, q50 4784, w3 3448, hu 3273, w1 3185

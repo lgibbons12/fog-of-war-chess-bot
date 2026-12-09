@@ -1,0 +1,4 @@
+v16 hand (0.7/0.3)     val   90.6 cp / 12.6% >200 /  2.9% kingcap | test   84.3 cp / 11.1% >200 /  2.6% kingcap | team   90.4 cp / 12.7% >200 /  3.2% kingcap
+variant A (ADR 0070)   val   83.8 cp / 11.1% >200 /  2.9% kingcap | test   79.9 cp / 10.3% >200 /  2.8% kingcap | team   85.4 cp / 11.4% >200 /  2.9% kingcap
+oracle (true best)     val    0.0 cp /  0.0% >200 /  0.0% kingcap | test    0.0 cp /  0.0% >200 /  0.0% kingcap | team    0.0 cp /  0.0% >200 /  0.0% kingcap
+set encoder (DeepSets) val   81.8 cp / 11.0% >200 /  2.4% kingcap | test   84.2 cp / 10.3% >200 /  2.3% kingcap | team   86.2 cp / 11.5% >200 /  2.5% kingcap

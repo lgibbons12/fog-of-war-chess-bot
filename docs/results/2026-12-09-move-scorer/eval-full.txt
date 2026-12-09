@@ -1,0 +1,13 @@
+test  lgbm - v16 hand :  -14.0 cp [ -18.1,  -10.3]  (n = 4268 positions, 391 games)
+test  lgbm - variant A:   -7.9 cp [ -11.5,   -4.4]  (n = 4268 positions, 391 games)
+team  lgbm - v16 hand :  -16.5 cp [ -21.3,  -11.7]  (n = 2727 positions, 282 games)
+team  lgbm - variant A:  -11.9 cp [ -17.5,   -6.9]  (n = 2727 positions, 282 games)
+val   lgbm - v16 hand :  -16.3 cp [ -20.3,  -12.1]  (n = 4351 positions, 380 games)
+val   lgbm - variant A:   -9.9 cp [ -13.2,   -6.8]  (n = 4351 positions, 380 games)
+
+ADR 0070 replay positions from our own games (n = 245; true labels 100k nodes):
+  B: v16 avoid  30/59  regret  325.5 | A avoid  36/59  regret  279.4 | lgbm avoid  38/59  regret  265.4
+  G: v16 avoid  18/86  regret    9.2 | A avoid  19/86  regret    8.1 | lgbm avoid  26/86  regret   16.4
+  H: v16 avoid   4/21  regret  126.9 | A avoid   9/21  regret  118.6 | lgbm avoid   9/21  regret   73.8
+  K: v16 avoid  47/77  regret  206.1 | A avoid  51/77  regret  186.0 | lgbm avoid  49/77  regret  167.5
+  T: v16 avoid   2/2   regret   83.5 | A avoid   2/2   regret  101.0 | lgbm avoid   2/2   regret   74.0

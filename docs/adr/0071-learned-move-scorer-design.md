@@ -58,3 +58,39 @@ The bot ranks moves with a hand formula: 0.7 × mean + 0.3 × worst 3 of 96 per-
 - Azure credits: about 67 CPU-hours for 50k positions, roughly 1-2 h on 32 two-vCPU containers.
 - Training and the comparison run in the cloud thread; the morning summary covers data volume, held-out ranking metrics and loss-replay results.
 - Variant A (ADR 0070, `msf_om2tg_hang`) waits; it won both of 2 local sanity games vs v16.
+
+## Results (Dec 9, 11:50 UTC): overnight data and first models
+
+**Data (verified).** Azure run1 covered 3,000 game-sides against 1,600+ opponents, 32 shards on 15 two-vCPU containers, 2:55-6:37 AM ET, with no failures. It produced **31,507 positions** (`replays\move-data\run1-part1.zip` + `part2.zip` on the laptop; not committed, ~250 MB). After dropping positions where every move lies within 30 cp: train 18,793 / val 4,351 / test 4,268 / held-out teams 2,727.
+
+**Models on the same split** (`docs/results/2026-12-09-move-scorer/`). Values are mean regret of the pick vs the true-board best (cp), the share of picks losing more than 200 cp, and the share leaving our king capturable:
+
+| scorer | test (391 games) | held-out teams (282 games) |
+|---|---|---|
+| v16 hand (0.7 mean / 0.3 worst 3) | 85.2 / 11.5% / 2.5% | 87.8 / 12.4% / 3.0% |
+| variant A (ADR 0070) | 79.0 / 10.4% / 2.7% | 83.2 / 11.0% / 2.8% |
+| **LightGBM lambdarank (207 trees)** | **71.2 / 8.8% / 1.8%** | **71.2 / 9.4% / 1.9%** |
+| MLP 64-32, part 1 data | 84.4 / 10.3% / 2.3% | 80.4 / 11.1% / 2.2% |
+| DeepSets set encoder, part 1 data | 84.2 / 10.3% / 2.3% | 86.2 / 11.5% / 2.5% |
+
+- **LightGBM vs v16** (game bootstrap, 95% CI): test -14.0 cp [-18.1, -10.3]; teams -16.5 [-21.3, -11.7]; val -16.3 [-20.3, -12.1].
+- **LightGBM vs variant A:** test -7.9 [-11.5, -4.4]; teams -11.9 [-17.5, -6.9]. All CIs exclude 0 (**verified**, `eval-full.txt`).
+- The MLP and the set encoder were trained on part 1 only (14.5k positions). They did not beat the hand score. The trees use the hand score's rank as their top feature and correct it with the probability-weighted mean and CVaR, the per-board spread and the hanging share.
+
+**Our own games** (ADR 0070 replay positions, never in training; LightGBM vs v16 vs variant A, mean regret on the true board):
+
+| kind | v16 | A | LightGBM |
+|---|---|---|---|
+| blunders B (59) | 326 | 279 | **265** |
+| hanging H (21) | 127 | 119 | **74** |
+| king K (77) | 206 | 186 | **168** |
+| good moves G (86) | **9** | **8** | 16 |
+
+The scorer avoids more of the real blunders. On positions where the game move was already fine, it gives up about 7-8 cp on average. That is small, but it is the passivity cost to watch in play.
+
+**Runtime.** `bot/move_scorer.py` walks the exported trees (`bot/data/move_scorer.json`, 400 kB) in NumPy, with predictions identical to LightGBM. It takes ~7 ms to build the features (`train_moves.featurize`) and ~19 ms to predict for a 35-move position on this VM. That is well under a second per move and easy to port to Rust.
+
+**Not done yet.** The scorer is not wired into the agent. Next:
+1. Move `featurize` into `bot/`.
+2. Add an agent option that replaces the 0.7/0.3 key with the tree score, keeping the soft king veto and falling back to the hand score on any error.
+3. Run a sanity match, then a head-to-head vs v16 and variant A.
