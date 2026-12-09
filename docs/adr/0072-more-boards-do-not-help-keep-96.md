@@ -47,3 +47,7 @@ Time (Stockfish per move, one Azure core): 5.0 / 9.4 / 17.4 / 27.1 s mean; p90 8
 ## Consequences
 
 v17 = v16 + LightGBM scorer at 96 boards. The spare clock is not worth spending on more boards; if it is spent, a better scorer or better board selection (getting the true board into the set) is the next lever, not raw count. Data for a bigger-board retrain exists (laptop `replays\board-grid\grid-out.zip`, 1,986 positions) if revisited.
+
+## Addendum (2026-12-09, 21:40 UTC): what was uploaded
+
+AJ uploaded the LightGBM build from the ADR 0071/0073 branch as arena **v18**: `msf_om2tg_ms.zip`, sha256 `27645dcd55bb47f51f1026f38d26c79c80d5efb7c9ed33189b0267858547e128` (upload record owned by that thread). Same `bot/data/move_scorer.json` and the same `msf_om2tg_ms` settings (96 boards) as evaluated here; its agent file additionally carries the unused `blend` option. A duplicate build from this branch (sha256 `4ae970aa...c274`, /mnt/project-files/v17-lgbm/) was **not** uploaded and is unused; it played one 120-ply smoke game vs v16 without errors.
