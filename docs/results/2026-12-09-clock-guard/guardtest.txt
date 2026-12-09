@@ -1,0 +1,5 @@
+ahj33tsz replay, belief updates only (observe), clock forced to the given value at every ply:
+msf_om2   (v14) clock 180: max observe 10.33 s, total 20.25 s
+msf_om2tg       clock 180: max observe 11.98 s, total 24.15 s (model trim on)
+msf_om2tg       clock  70: max observe 10.44 s, total 20.40 s (uniform trim, 1M cap)
+msf_om2tg       clock  30: max observe  2.70 s, total  8.34 s (P shrunk to 200k before each update)
