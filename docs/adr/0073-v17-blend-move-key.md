@@ -135,3 +135,9 @@ For context, the 199-game cloud match (ADR 0071) gave LightGBM 52.9% against v16
   - aldkpuyq ply 57: A plays Rh4 (-513), same as the game.
   - 3v8cngxy: A plays Nc4, same as v16.
 - **Reading:** on these games A is the only key whose average is better than v16's. The sample is small: 8 games, and one position can move the mean by several cp.
+
+## Addendum (Dec 9, ~23:35 UTC): variant A uploaded (v19)
+
+After the replay above, AJ uploaded variant A (`msf_om2tg_hang`, sha 56300eb7...) to the arena. AJ called it "v18"; our numbering is v19 (to be confirmed against the arena's version number). The record is in `docs/uploads.md`.
+
+It tests whether the ADR 0070 key (0.5 mean / 0.5 worst 10 + hanging penalty) helps in real play. Of the four keys, it is the only one that beat v16 on the v18 replay (93.7 vs 99.6 cp).

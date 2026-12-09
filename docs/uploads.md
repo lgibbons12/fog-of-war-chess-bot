@@ -181,3 +181,18 @@ Arena Elo is unknown for every version except v11: 1282, from the leaderboard ra
 
 - **Why:** v17 went 0-2 and v18 went 1-5. Neither the replay nor the 199-game match shows a real-play gain over v16 (ADR 0073 addendum).
 - **Zip:** same as v16, sha256 `d7b57869aef80803eef070c25fa6be7def08827c5689362d114b467944887993`.
+
+## v19 — `msf_om2tg_hang` = variant A (uploaded by AJ Dec 9, ~23:34 UTC; AJ called it "v18", arena number to confirm)
+
+- **What it tests:** whether a tail-heavier move key with a soft hanging-piece penalty beats v16 in real play. The key is 0.5 x mean + 0.5 x mean of the worst 10 boards - 0.05 x hang share (512 uniform boards) x net pawns lost (ADR 0070 variant A). It uses no model probabilities and no learned scorer.
+- **Change vs v16 (exactly one):** the move key; it replaces 0.7 mean / 0.3 worst 3. Everything else is byte-identical to v16: soft king veto, 96 boards, trim, guard, Rust ports, weights. File diff vs the v16 zip: `misty_sf_agent.py` and `agents/__init__.py` (options off unless set), new `bot/move_features.py` (unused by this agent), `run.sh` agent `msf_om2tg_hang`.
+- **Evidence (ADR 0070, 0073):**
+  - 245 loss positions: -21 cp [-40, -5].
+  - 31,507 overnight positions: -6.2 cp [-7.3, -4.8] vs v16.
+  - v16's 38 arena games: +3.2 [-2.1, +9.5] (neutral).
+  - Replay of the 8 v17/v18 arena games (ADR 0073 addendum): best of all keys on v18's games, 93.7 cp vs v16 99.6, LightGBM 101.8, blend 100.4. Where A and v16 differ (53 positions), A is better by >50 cp in 20 and worse in 8.
+  - Turning moves: avoids aldkpuyq Qxh7 and Qc1, kn6mf4f7 Qg4 and 2uvezihk Qd4. Misses uqmxh1rp Ke4.
+  - Earlier: 2-0 sanity vs v16; 199-game cloud match vs LightGBM 47.9% (ADR 0071).
+  - Package check: fresh unzip, build and a 40-ply game passed.
+- **Zip:** `msf_om2tg_hang.zip`, sha256 `56300eb7b5b2afa312d0f8ed9fa95aafe6a2ba095c64bce0abcc73b3930dfa14`, 82,093,376 bytes. Copy at `/mnt/project-files/v17/msf_om2tg_hang.zip`.
+- **Arena:** baseline is v16's 22-2-14. v17 blend went 0-2 and v18 LightGBM went 1-5.
