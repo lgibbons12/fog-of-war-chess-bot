@@ -18,3 +18,10 @@ Run every ~20 minutes from AJ's laptop while AJ was away; this file is rewritten
     - `qvrrk3t0`: no safe move existed; 23 vs 28.
     - `fnr3y7lt`: 4 safe moves existed; down 1 vs 12.
   - The three new losses were decided before the end, with no safe move or with us far behind, not by a single final king blunder.
+- **verified (19:45 ET):** 19 games, 12-0-7.
+  - New since 18:30: Strongly Invisible v42 0-2 (0-4 overall), Cross-Registered Players v4 2-0, Gravel Road v18 1-1, Apricot Squad v16 1-0.
+  - Final move of the new losses:
+    - `r65rwdjw`: 3 safe moves; material 0 vs 14.
+    - `rbs61z20`: 5 safe moves; bare king vs king + pawn.
+    - `lv6nmh6f`: 3 safe moves; 2 vs 11.
+  - All three were lost on material long before the end.
