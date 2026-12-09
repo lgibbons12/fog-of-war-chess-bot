@@ -106,3 +106,24 @@ The scorer avoids more of the real blunders. On positions where the game move wa
 - The soft king veto, convert/repetition rules and the tiebreak then run unchanged on those keys. Any exception, or missing weights, keeps the hand key.
 - **Check** (verified, replay of a local game): the scorer ran on every scored move with no fallbacks. It adds 0.03-0.20 s a move, mostly the 2,000-board scan and king/hang table. Picks matched the game's v16-style move in 5 of 7 sampled turns.
 - **Sanity:** 2 local games vs v16, which `msf_om2tg_ms` lost 0-2 with no errors. That's too few to mean anything. The head-to-head runs next: cloud VM, 4 games in parallel, alternating colours, alternating opponents v16 / variant A.
+
+## Addendum (Dec 9, ~16:40 UTC): cloud head-to-head, 199 games
+
+**Setup.** `msf_om2tg_ms` played `msf_om2tg` (v16) and `msf_om2tg_hang` (variant A) on the 4-core cloud VM:
+- 4 games ran in parallel, so the load average was ~10-11. Every bot was equally short of CPU.
+- Colours and opponents alternated by game index, at a 180+2 clock.
+- Scripts and raw results are in `docs/results/2026-12-09-move-scorer/h2h/` (`results.txt`, `tally.py`).
+- No game errored or fell back. No game was lost on time.
+
+| opponent | games | learned scorer score | 95% CI | Elo diff |
+|---|---|---|---|---|
+| v16 | 103 | 54.5 (52.9%) | [43.4%, 62.5%] | +20 [-46, +88] |
+| variant A | 96 | 50 (52.1%) | [42.2%, 61.9%] | +14 [-54, +84] |
+
+- As White it scored 63-66%; as Black it scored 39-42%. Colours were balanced, so this is the colour advantage seen in all our matches, not a bias.
+- The 2 earlier sanity losses vs v16 make it 54.5/105 (51.9%).
+- The score drifted over the run: about 65% after 50 games, then back to ~52%. The early lead was noise.
+
+**Decision.** In real play the scorer is **not distinguishable** from v16 or variant A. The offline gains (-14 cp regret vs v16, -8 cp vs A) did not turn into a measurable game result at 100 games each. That fits ADR 0070, where variant A's -21 cp offline gain was also small in games. A ~10-15 cp regret gain is probably worth well under 50 Elo, below what 100 games can resolve.
+- Keep v16 live. Do not upload `msf_om2tg_ms`.
+- Optional next steps: Azure 300+ games each to resolve ±35 Elo, or retrain with more data. Neither is urgent before the Dec 11 bot deadline.
