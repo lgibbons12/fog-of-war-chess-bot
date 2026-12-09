@@ -152,7 +152,17 @@ def load(dirs, cache=None):
             if ok.sum() < 2 or (y[ok].max() - y[ok].min()) < MIN_SPREAD:
                 continue
             X, hand, handA = featurize(r)
-            out.append(dict(X=X, y=y, ok=ok, hand=hand, handA=handA, split=split_of(r), w=pos_weight(r),
+            extra = {}
+            if 'set' in os.environ.get('MS_MODELS', 'mlp,lgbm'):
+                p = board_probs(r)
+                V = np.asarray(r['V'], np.float32)
+                extra['B'] = np.stack([np.nan_to_num(V, nan=0.5),
+                                       np.clip(np.asarray(r['R'], np.float32), -2000, 2000) / 1000.0,
+                                       np.broadcast_to(np.log(p + 1e-9)[:, None] / 10, V.shape),
+                                       np.broadcast_to(np.asarray(r['top'], np.float32)[:, None], V.shape),
+                                       (~np.isnan(V)).astype(np.float32)], -1).astype(np.float32)   # [nb, nm, 5]
+                extra['p'] = p.astype(np.float32)
+            out.append(dict(X=X, y=y, ok=ok, hand=hand, handA=handA, split=split_of(r), w=pos_weight(r), **extra,
                             id=r['id'], ply=r.get('gply', r['ply']), size=r['size'], played=r.get('played'),
                             moves=r['moves']))
     return out
@@ -252,6 +262,61 @@ def train_lgbm(tr, va):
     return bst, lambda d: bst.predict(d['X'])
 
 
+# ---------------- set encoder (DeepSets over the boards of each move) ----------------
+def train_set(tr, va, nf, epochs=20, lr=2e-3):
+    import torch
+    torch.manual_seed(0)
+    mu = np.concatenate([d['X'] for d in tr]).mean(0); sd = np.concatenate([d['X'] for d in tr]).std(0) + 1e-6
+
+    class Net(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.phi = torch.nn.Sequential(torch.nn.Linear(5, 32), torch.nn.ReLU(), torch.nn.Linear(32, 16), torch.nn.ReLU())
+            self.rho = torch.nn.Sequential(torch.nn.Linear(16 * 3 + nf, 64), torch.nn.ReLU(), torch.nn.Linear(64, 1))
+
+        def forward(self, B, p, X):
+            # B [nb, nm, 5], p [nb], X [nm, nf]
+            h = self.phi(B)                                   # [nb, nm, 16]
+            valid = B[..., 4:5]
+            mean = (h * valid).sum(0) / valid.sum(0).clamp(min=1)
+            pw = (h * valid * p[:, None, None]).sum(0) / (valid * p[:, None, None]).sum(0).clamp(min=1e-9)
+            mx = (h * valid - 1e3 * (1 - valid)).max(0).values
+            return self.rho(torch.cat([mean, pw, mx, X], -1)).squeeze(-1)
+
+    net = Net()
+    opt = torch.optim.AdamW(net.parameters(), lr=lr, weight_decay=1e-4)
+    T = lambda d: (torch.tensor(d['B']), torch.tensor(d['p']), torch.tensor((d['X'] - mu) / sd),
+                   torch.tensor(np.nan_to_num(d['y'], nan=-CAP)), torch.tensor(d['ok']))
+    trt = [T(d) + (d['w'],) for d in tr]; vat = [T(d) for d in va]
+    best, best_state, bad = 1e9, None, 0
+    for ep in range(epochs):
+        net.train()
+        perm = np.random.default_rng(ep).permutation(len(trt))
+        for b in range(0, len(perm), 32):
+            loss = 0.0
+            for i in perm[b:b + 32]:
+                B, p, X, y, ok, w = trt[i]
+                sc = net(B, p, X)[ok]
+                loss = loss - w * (torch.softmax(y[ok] / TAU, 0) * torch.log_softmax(sc, 0)).sum()
+            opt.zero_grad(); (loss / len(perm[b:b + 32])).backward(); opt.step()
+        net.eval()
+        with torch.no_grad():
+            m = regret(va, [net(B, p, X).numpy() for B, p, X, _, _ in vat])[0]
+        print(f'  set epoch {ep} val regret {m:.1f}', file=sys.stderr, flush=True)
+        if m < best - 0.1:
+            best, bad, best_state = m, 0, {k: v.clone() for k, v in net.state_dict().items()}
+        else:
+            bad += 1
+            if bad >= 5:
+                break
+    net.load_state_dict(best_state); net.eval()
+
+    def fn(d):
+        with torch.no_grad():
+            return net(torch.tensor(d['B']), torch.tensor(d['p']), torch.tensor((d['X'] - mu) / sd)).numpy()
+    return net, fn
+
+
 def main():
     out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
@@ -283,6 +348,11 @@ def main():
         imp = sorted(zip(bst.feature_importance('gain'), FEATS), reverse=True)[:15]
         lines.append('lgbm top features (gain): ' + ', '.join(f'{n} {g:.0f}' for g, n in imp))
         print(lines[-1])
+    if 'set' in models and by['train']:
+        import torch
+        net, fn = train_set(by['train'], by['val'] or by['test'], nf, epochs=int(os.environ.get('MS_EPOCHS', '20')))
+        torch.save(net.state_dict(), out / 'set.pt')
+        report('set encoder (DeepSets)', fn)
     (out / 'report.txt').write_text('\n'.join(lines) + '\n')
 
 
