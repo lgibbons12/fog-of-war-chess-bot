@@ -1,0 +1,6 @@
+2 base=40 v17 v16 0-1: King capturable; 43 plies; /root/work/sanity/g2.json
+0 base=180 v17 v16 1-0: King capturable; 48 plies; /root/work/sanity/g0.json
+3 base=40 v16 v17 1-0: King capturable; 72 plies; /root/work/sanity/g3.json
+1 base=180 v16 v17 0-1: King capturable; 87 plies; /root/work/sanity/g1.json
+5 base=180 v16 v17 1-0: King capturable; 70 plies; /root/work/sanity/g5.json
+4 base=180 v17 v16 0-1: King capturable; 125 plies; /root/work/sanity/g4.json

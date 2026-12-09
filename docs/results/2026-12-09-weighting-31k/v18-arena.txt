@@ -1,0 +1,21 @@
+350 positions from 8 games (every own turn after the book)
+
+[v17 games, n=71] mean regret (cp): played 59.0; offline v16 52.0, A 44.7, blend 37.6, LightGBM 28.1
+  offline blend = game move in 66%; offline v16 = game move in 68%; blend and v16 differ in 21 positions: blend better by >50 cp in 6, worse in 2
+  A and v16 differ in 13 positions: A better by >50 cp in 3, worse in 1
+
+[v18 games, n=279] mean regret (cp): played 96.0; offline v16 99.6, A 93.7, blend 100.4, LightGBM 101.8
+  offline lgbm = game move in 67%; offline v16 = game move in 59%; lgbm and v16 differ in 92 positions: lgbm better by >50 cp in 21, worse in 17
+  A and v16 differ in 53 positions: A better by >50 cp in 20, worse in 8
+
+Turning moves: true-board cp after the move (our side; -1500 cap = losing/mate, -10000 = king capturable)
+  game      ver   ply game move       v16 key         A 50/50         blend           LightGBM        best
+  aldkpuyq  v18    56 h1h4(-513)      d3g6(-791)      h1h4(-513)      h1h4(-513)      h1h4(-513)      h6h8(+1500)
+  aldkpuyq  v18    60 d3g6(+639)      d3g6(+639)      d3g6(+639)      h6c1(-705)      h6c1(-705)      h6h8(+1500)
+  aldkpuyq  v18    62 h6h7(-786)      h6g6(+1500)     f2f4(+765)      f2f4(+765)      h6h7(-786)      h6h8(+1500)
+  uqmxh1rp  v18    76 c7d8(-34)       c7d8(-34)       c7d8(-34)       c7d8(-34)       c7d8(-34)       c4c5(+936)
+  uqmxh1rp  v18   100 f3e4(-677)      h7g6(-30)       f3e4(-677)      f3e4(-677)      h7g6(-30)       h7g6(-30)
+  kn6mf4f7  v18    49 e6g4(-1036)     d7e8(+0)        d7e8(+0)        b7b5(-59)       d7e8(+0)        e6h3(+32)
+  ys5i5j17  v18    81 f6e7(-1500)     f6e7(-1500)     f6e7(-1500)     f6e7(-1500)     f6e7(-1500)     h5h4(+45)
+  2uvezihk  v17    67 d6d4(-819)      e6c7(-5)        e6c7(-5)        e6c7(-5)        e6c7(-5)        d8b8(+132)
+  3v8cngxy  v17    54 e5c4(-930)      e5c4(-930)      e5c4(-930)      d2c3(-493)      d2c3(-493)      a1a4(-471)

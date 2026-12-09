@@ -110,7 +110,7 @@ Arena Elo is unknown for every version except v11: 1282, from the leaderboard ra
   - vs `misty_sf`: 0.400 [0.219, 0.613], 20 games.
   - None is significant. 0 errors, and the package check confirmed Stockfish was running.
 - **Zip:** sha256 `44543a9d25019a6305ea3367586435877668becc8cf95edf9dce50a4c6f0ba6a`, 82,184,837 bytes.
-- **Arena:** in progress.
+- **Arena:** 22-2-14 in 38 games Dec 9 07:49-16:22 UTC (arena review thread, /mnt/project-files/v16-games/).
 
 ## v13 — `msf_om2` (Dec 8, ~21:40 UTC / 4:40 PM ET)
 
@@ -132,7 +132,7 @@ Arena Elo is unknown for every version except v11: 1282, from the leaderboard ra
 - **Why (ADR 0065):** v13 lost q7i5634v because belief boards could not castle into check, so the castle into a hidden bishop was never scored. A stricter king veto (`msf_om4`) lost 13.5/36 to this build and was dropped.
 - **Evidence:** package check passed. No separate match vs v13 (the fix only adds a legal move to belief boards).
 - **Zip:** sha256 `925f15868a29d90d628387987a0b22e880bee29599d2e4703f8bb73292782ed2`, 82,150,412 bytes, built with `scripts/package.sh msf_om2` from 6bd8ef6 (`run.sh` runs agent `msf_om2`; the castling fix is in the shared code). Copy at `/mnt/project-files/opp-model-dec8/msf_om2c.zip`. AJ uploaded it from the laptop.
-- **Arena:** in progress.
+- **Arena:** 22-2-14 in 38 games Dec 9 07:49-16:22 UTC (arena review thread, /mnt/project-files/v16-games/).
 
 ## v15 — `msf_om2t` (uploaded Dec 9, ~03:50 UTC / 10:50 PM ET Dec 8)
 
@@ -151,4 +151,48 @@ Arena Elo is unknown for every version except v11: 1282, from the leaderboard ra
   3. **Weights:** unchanged from v15 (interim, 2,687 games). Note v15 already differed from v14 here (ADR 0066 addendum).
 - **Evidence:** package check passed; sanity vs v14 3-0-1 (4 games, max 5.4 s/move, think 56-141 s per game).
 - **Zip:** `msf_om2tg_rust.zip`, sha256 `d7b57869aef80803eef070c25fa6be7def08827c5689362d114b467944887993`, 82,158,782 bytes, runs agent `msf_om2tg`. Copy at `/mnt/project-files/opp-model-dec8/msf_om2tg_rust.zip`. AJ uploaded it from the laptop.
-- **Arena:** in progress.
+- **Arena:** 22-2-14 in 38 games Dec 9 07:49-16:22 UTC (arena review thread, /mnt/project-files/v16-games/).
+
+## v17 — `msf_om2tg_blend` (uploaded by AJ Dec 9, before 21:35 UTC; confirmed by AJ 21:38 UTC)
+
+- **Why:** AJ wants a more cautious move key that uses the model's board probabilities and penalises hanging pieces (ADR 0070 variants A and B, blended). ADR 0073.
+- **Change vs v16 (exactly one):** the move key is 0.25 x mean + 0.25 x prob-weighted mean + 0.5 x prob-weighted CVaR 10% - 0.05 x hang share (512 uniform boards) x net pawns lost. It replaces 0.7 mean / 0.3 worst 3. Everything else is byte-identical to v16: soft king veto, repetition, book, clock, low-clock guard, 80/20 trim, Rust ports and interim weights. File diff vs the v16 zip: `bot/agents/misty_sf_agent.py` and `bot/agents/__init__.py` (new options, off unless set), new `bot/move_features.py`, and `run.sh` (agent `msf_om2tg_blend`).
+- **Evidence:**
+  - 31,507 overnight positions: -6.9 cp regret vs v16 [-8.2, -5.6].
+  - v16's 38 arena games: neutral (+2.3 [-3.7, +8.5]); slightly worse in won games (+5.8 [-0.8, +13.4]).
+  - Avoids 4 of 18 turning blunders in v16's 14 losses, outright (pf669qkl Bg5, fbxynffx Nh5, zhm5ncno Nh5, jz16a152 Re4), and reduces 2 more.
+  - Sanity vs v16: 2-4 in 6 games (2-2 at 3+2, 0-2 at a 40 s start). No errors, no time losses, max move 4.7 s. Blend cost 0.012 s/move.
+  - Package check: fresh unzip, build.sh and a game all OK.
+- **Zip:** `msf_om2tg_blend.zip`, sha256 `827c0fae381539c884ceb83d06a6775fedf55f83e78394382410e322e370e406`, 82,093,377 bytes. Built from the v16 zip plus the changed files. Copy at `/mnt/project-files/v17/msf_om2tg_blend.zip`.
+- **Arena:** 0-2 (AJ confirmed upload); replaced by v18 (LightGBM) ~21:35 UTC. Compare against v16's 22-2-14. Revert by re-uploading `msf_om2tg_rust.zip`.
+
+## v18 — `msf_om2tg_ms` (uploaded by AJ Dec 9, ~21:35 UTC; arena version 18)
+
+- **Why:** the board-count grid (ADR 0072) showed the LightGBM move scorer best at every board count. At 96 boards its held-out regret was -12.7 cp vs v16 [-19.3, -6.9], and it avoided 9/14 of v16's loss turning moves (v16 5, blend 7). AJ chose it over the blend (ADR 0073 addendum).
+- **Change vs v16 (exactly one):** the LightGBM lambdarank scorer (207 trees, NumPy walker, `bot/move_scorer.py` + `bot/data/move_scorer.json`, features `bot/move_features.py`) replaces the 0.7 mean / 0.3 worst 3 key. Scores are min-max scaled per position. It uses the same 96 boards, the soft king veto is unchanged, and any scorer error falls back to v16's key. The rest is byte-identical to the v16 zip. Added files: move_scorer.py, move_scorer.json, move_features.py. Changed: misty_sf_agent.py, agents/__init__.py, run.sh (agent `msf_om2tg_ms`).
+- **Evidence:**
+  - Offline -14 cp vs v16 on 31.5k positions (ADR 0071).
+  - 199-game cloud match: 52.9% vs v16, 52.1% vs variant A, not significant. No errors or time losses.
+  - Package check: fresh unzip, build.sh and a 40-ply game vs v16 passed. The scorer ran every move; max move 4.8 s; overhead 0.03-0.2 s/move.
+- **Zip:** `msf_om2tg_ms.zip`, sha256 `27645dcd55bb47f51f1026f38d26c79c80d5efb7c9ed33189b0267858547e128`, 82,229,195 bytes. Copy at `/mnt/project-files/v17/msf_om2tg_ms.zip`.
+- **Arena:** 1-5 (6 games, no crashes/timeouts, max think 12.8 s); AJ reverted to v16 Dec 9 ~23:00 UTC. Replay of the losses: the scorer caused 1 of 7 turning moves (aldkpuyq Qxh7, where v16's key mates); see ADR 0073 addendum.
+
+## v16 restored — `msf_om2tg_rust` (re-uploaded by AJ Dec 9, ~23:00 UTC)
+
+- **Why:** v17 went 0-2 and v18 went 1-5. Neither the replay nor the 199-game match shows a real-play gain over v16 (ADR 0073 addendum).
+- **Zip:** same as v16, sha256 `d7b57869aef80803eef070c25fa6be7def08827c5689362d114b467944887993`.
+
+## v19 — `msf_om2tg_hang` = variant A (uploaded by AJ Dec 9, ~23:34 UTC; AJ called it "v18", arena number to confirm)
+
+- **What it tests:** whether a tail-heavier move key with a soft hanging-piece penalty beats v16 in real play. The key is 0.5 x mean + 0.5 x mean of the worst 10 boards - 0.05 x hang share (512 uniform boards) x net pawns lost (ADR 0070 variant A). It uses no model probabilities and no learned scorer.
+- **Change vs v16 (exactly one):** the move key; it replaces 0.7 mean / 0.3 worst 3. Everything else is byte-identical to v16: soft king veto, 96 boards, trim, guard, Rust ports, weights. File diff vs the v16 zip: `misty_sf_agent.py` and `agents/__init__.py` (options off unless set), new `bot/move_features.py` (unused by this agent), `run.sh` agent `msf_om2tg_hang`.
+- **Evidence (ADR 0070, 0073):**
+  - 245 loss positions: -21 cp [-40, -5].
+  - 31,507 overnight positions: -6.2 cp [-7.3, -4.8] vs v16.
+  - v16's 38 arena games: +3.2 [-2.1, +9.5] (neutral).
+  - Replay of the 8 v17/v18 arena games (ADR 0073 addendum): best of all keys on v18's games, 93.7 cp vs v16 99.6, LightGBM 101.8, blend 100.4. Where A and v16 differ (53 positions), A is better by >50 cp in 20 and worse in 8.
+  - Turning moves: avoids aldkpuyq Qxh7 and Qc1, kn6mf4f7 Qg4 and 2uvezihk Qd4. Misses uqmxh1rp Ke4.
+  - Earlier: 2-0 sanity vs v16; 199-game cloud match vs LightGBM 47.9% (ADR 0071).
+  - Package check: fresh unzip, build and a 40-ply game passed.
+- **Zip:** `msf_om2tg_hang.zip`, sha256 `56300eb7b5b2afa312d0f8ed9fa95aafe6a2ba095c64bce0abcc73b3930dfa14`, 82,093,376 bytes. Copy at `/mnt/project-files/v17/msf_om2tg_hang.zip`.
+- **Arena:** baseline is v16's 22-2-14. v17 blend went 0-2 and v18 LightGBM went 1-5.
