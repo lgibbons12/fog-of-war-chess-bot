@@ -131,7 +131,8 @@ class MistySfAgent(Agent):
                  tilt: float = 0.0, om: bool = False, om_top: int = 64, om_pool: int = 1000,
                  om_budget: float = 0.5, om_model: int = 0, om_temp: float = 1.0,
                  om_king: int = 0, veto_soft: float = 0.0,
-                 veto_margin: float = 0.0, veto_visible: bool = False):
+                 veto_margin: float = 0.0, veto_visible: bool = False,
+                 king2: int = 0, king2_top: int = 8):
         super().__init__(side, base, increment, seed, strict)
         # om (ADR 0058, stage 1): a linear opponent-position model, trained on arena replays, scores
         # EVERY board in P in Rust (time-boxed at om_budget s); the om_top best of its top om_pool are
@@ -158,6 +159,12 @@ class MistySfAgent(Agent):
         # v13 castled into a hidden bishop), but never let it force a move that puts a piece where a
         # VISIBLE enemy piece takes it for free or cheaper (v12's Rb2 and Bf5).
         self.veto_visible = veto_visible
+        # king2 > 0 (ADR 0065): two-move king check. On king2 boards (half model-top, half uniform) count,
+        # for each of the king2_top best candidates, the boards where some enemy CHECKING reply leaves us
+        # no move that saves the king; among candidates as king-safe as the chosen move (one-move check),
+        # play the one with the fewest such boards. v13 lost qvrrk3t0 and ahj33tsz to Rg8 moves that let a
+        # hidden queen force the king capture next turn.
+        self.king2, self.king2_top = king2, king2_top
         self._om_w = None
         self._om_mem = None
         if om:
@@ -829,6 +836,35 @@ class MistySfAgent(Agent):
                 best = max((m for m in safe if risk2[m] == low2),
                            key=lambda m: (round(keys[m], 3), rawmean.get(m, 0.0)))
                 self.stats["veto2"] = (len(wider), low2)
+        if self.king2 > 0 and best is not None and len(pool) > 1 and time.perf_counter() < self._hard + 1.0:
+            t0 = time.perf_counter()
+            half = self.king2 // 2
+            k2b = self._boards(half)
+            if self._om_w is not None and self.om_king > 0:
+                saved = self.om_king
+                self.om_king = half
+                k2b = self._om_king_boards(k2b)
+                self.om_king = saved
+            ranked = sorted(pool, key=lambda m: (round(keys[m], 3), rawmean.get(m, 0.0)), reverse=True)
+            cands = [best] + [m for m in ranked if m != best][:self.king2_top - 1]
+            if self.veto_visible:
+                cands = [best] + [m for m in cands[1:] if not self._visible_hang(boards[0], m)]
+            base = self._risk(k2b, best)[0]
+            bad = {}
+            for m in cands:
+                if m is not best and self._risk(k2b, m)[0] > base:
+                    continue
+                bad[m] = sum(1 for b in k2b if self._king2_bad(b, m))
+                if time.perf_counter() > t0 + 2.0:
+                    break
+            if bad and bad.get(best, 0) > 0:
+                low2 = min(bad.values())
+                if bad[best] > low2:
+                    pick = max((m for m in bad if bad[m] == low2),
+                               key=lambda m: (round(keys[m], 3), rawmean.get(m, 0.0)))
+                    self.stats["king2"] = (best.uci(), pick.uci(), bad[best], low2, len(k2b))
+                    best = pick
+            self.stats["king2_t"] = round(time.perf_counter() - t0, 2)
         best_key = keys.get(best)
         self.last_keys, self.last_rawmean = keys, rawmean
         self.stats.update({"boards": len(rows), "nodes": nodes, "evals": len(cache),
@@ -987,6 +1023,39 @@ class MistySfAgent(Agent):
         extra = [b for b in extra if b.turn == self.side]
         self.stats["om_king"] = (len(extra), round(time.perf_counter() - t0, 3))
         return uniform + extra
+
+    def _king2_bad(self, board: chess.Board, move: chess.Move) -> bool:
+        """True when, after ``move`` on ``board``, the enemy has a checking reply after which every one
+        of our moves leaves our king capturable (and none captures the enemy king)."""
+        if not board.is_pseudo_legal(move):
+            return False
+        after = board.copy(stack=False)
+        after.push(move)
+        king = after.king(self.side)
+        if king is None or after.is_attacked_by(not self.side, king) or after.king(not self.side) is None:
+            return False  # the one-move check already counts it / we already won
+        for reply in list(after.generate_pseudo_legal_moves()):
+            if after.piece_type_at(reply.to_square) == chess.KING:
+                continue
+            nxt = after.copy(stack=False)
+            nxt.push(reply)
+            k = nxt.king(self.side)
+            if k is None or not nxt.is_attacked_by(not self.side, k):
+                continue
+            escaped = False
+            for ours in nxt.generate_pseudo_legal_moves():
+                if nxt.piece_type_at(ours.to_square) == chess.KING:
+                    escaped = True
+                    break
+                t = nxt.copy(stack=False)
+                t.push(ours)
+                kk = t.king(self.side)
+                if kk is not None and not t.is_attacked_by(not self.side, kk):
+                    escaped = True
+                    break
+            if not escaped:
+                return True
+        return False
 
     def _visible_hang(self, board: chess.Board, move: chess.Move) -> bool:
         """True when ``move`` puts the moved piece (not the king) on a square that a visible enemy
