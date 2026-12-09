@@ -165,3 +165,12 @@ The final king step decided only 3 of 8 losses, and the king check could not hav
 4. **Castling bug** (1 game): already fixed in `msf_om2c`, the v14 candidate.
 5. **One-move king horizon** (2 games): the two-move check helps one of the two in replay. It is worth testing with the soft veto rather than the hard one.
 6. **Visible blunders / endgame trades** (ahj33tsz Bb5, rbs61z20 Bxe4 into a lost pawn ending): when material is low or the belief is near-exact, search the known board deeper before trades.
+
+## v14 (`msf_om2c`) to Dec 9 03:45 UTC: 6-2
+
+Wins: Mu1tip13 (1421) 2-0, 441A (1102) 2-0, TA Baseline S (1441) 2-0. Losses: Troup (1854, #15) 0-2. No crashes or engine-less starts (every fast early move was a book move).
+
+- **obirccc5 (W):** level until ply 37, when Ra4-a7 put the rook on an unseen queen's diagonal (Qc5xa7; -0.7 → -6.0).
+- **bzpn9hdh (B):** level to ply 32, -1.2 by ply 50. Then Ne4 into an unseen f3 pawn (ply 56) and Rxb2 into an unseen Nd3 (ply 58) gave -6.4. It spent 10.8-13.5 s on moves 20-23 and fell to 28 s on the clock, the lowest of any v11-v14 game.
+
+See ADR 0067 for the ranked fixes.
