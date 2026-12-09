@@ -73,11 +73,11 @@ key = 0.25 x mean + 0.25 x prob-weighted mean + 0.5 x prob-weighted CVaR 10% - 0
 - To revert, upload v16 (`msf_om2tg_rust.zip`, sha d7b57869...) again.
 - AJ named LightGBM (ADR 0071) the main model for further experiments, such as the board-count grid in ADR 0072. It is not part of v17.
 
-## Addendum (Dec 9, ~21:35 UTC): AJ uploads the LightGBM build as v17 instead
+## Addendum (Dec 9, ~21:35 UTC): AJ uploads the LightGBM build as v18
 
-AJ reversed the blend decision and uploaded the LightGBM scorer (ADR 0071, `msf_om2tg_ms`) as v17. The evidence was the board-count grid (ADR 0072, `/mnt/project-files/board-grid/results/report.txt`):
+AJ uploaded the LightGBM scorer (ADR 0071, `msf_om2tg_ms`) as arena version 18 (AJ, 21:38 UTC). Version 17 is presumed to be the blend (to be confirmed). The evidence was the board-count grid (ADR 0072, `/mnt/project-files/board-grid/results/report.txt`):
 - **Held-out regret at 96 boards:** LightGBM 75.5 cp against v16's 88.2, a difference of -12.7 [-19.3, -6.9].
-- **More boards help no rule.** Going to 192/384/640 boards costs 2-5.4x the time, so v17 stays at 96 boards.
+- **More boards help no rule.** Going to 192/384/640 boards costs 2-5.4x the time, so v18 stays at 96 boards.
 - **Loss turning moves:** on v16's 14 losses, LightGBM avoids 9 of 14, against 5 for v16 and 7 for the blend (the grid thread's count, by loss).
 
 The blend zip is built and checked but not uploaded: `msf_om2tg_blend.zip`, sha 827c0fae... The decision text above stays as the record of the blend study.
