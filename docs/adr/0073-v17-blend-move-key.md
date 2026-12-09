@@ -104,3 +104,34 @@ For context, the 199-game cloud match (ADR 0071) gave LightGBM 52.9% against v16
 **Whole games (v17):** the blend gives 37.6 cp against the v16 key's 52.0, on 71 positions.
 
 **Decision.** v16 is live again. 1-5 is too few games to prove v18 is weaker. However, neither the 199-game match nor this replay shows a gain in real play, so the learned scorer stays an experiment.
+
+**Variant A on the same 8 games** (AJ, 23:16 UTC). A = 0.5 mean + 0.5 worst 10 + hanging penalty, `msf_om2tg_hang`, ADR 0070. Same replay, A column added in `v18-arena.txt`.
+
+- **Mean regret, v18 games (279 positions):**
+
+  | key | cp lost |
+  |---|---|
+  | A | **93.7** |
+  | v16 key | 99.6 |
+  | blend | 100.4 |
+  | LightGBM | 101.8 |
+
+  A and v16 pick different moves in 53 positions. A is better by more than 50 cp in 20 and worse in 8.
+- **Mean regret, v17 games (71 positions):**
+
+  | key | cp lost |
+  |---|---|
+  | LightGBM | 28.1 |
+  | blend | 37.6 |
+  | A | 44.7 |
+  | v16 key | 52.0 |
+
+- **Turning moves where A beats the game move:**
+  - aldkpuyq ply 61: A keeps Bxg6 (+639), where the blend and LightGBM play Qc1 (-705).
+  - aldkpuyq ply 63: A plays f4 (+765) instead of Qxh7 (-786).
+  - kn6mf4f7 and 2uvezihk: A avoids the blunder.
+- **Turning moves where A is no better:**
+  - uqmxh1rp ply 101: A plays Ke4 (-677), where v16 and LightGBM play Kg6 (-30).
+  - aldkpuyq ply 57: A plays Rh4 (-513), same as the game.
+  - 3v8cngxy: A plays Nc4, same as v16.
+- **Reading:** on these games A is the only key whose average is better than v16's. The sample is small: 8 games, and one position can move the mean by several cp.

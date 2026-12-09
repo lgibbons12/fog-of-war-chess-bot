@@ -21,7 +21,7 @@ def lgbm(d):
     return (s - lo) / (hi - lo if hi > lo else 1)
 
 
-KEYS = {'v16': V16, 'blend': BL, 'lgbm': lgbm}
+KEYS = {'v16': V16, 'A': rr.V['A: wm 0.5 worst 10 + hang 0.05'], 'blend': BL, 'lgbm': lgbm}
 ver = {json.loads(l)['id']: json.loads(l)['version'] for l in open(sys.argv[3])}
 pos = []
 for f in sorted(glob.glob(os.path.join(sys.argv[1], '*.pkl'))):
@@ -48,18 +48,20 @@ for v in ('v17', 'v18'):
     diff = [d for d in P if d['pick'][own] != d['pick']['v16']]
     better = sum(d['y'][d['pick'][own]] > d['y'][d['pick']['v16']] + 50 for d in diff)
     worse = sum(d['y'][d['pick'][own]] < d['y'][d['pick']['v16']] - 50 for d in diff)
-    L.append(f'[{v} games, n={len(P)}] mean regret (cp): played {rp:.1f}; offline v16 {reg["v16"]:.1f}, blend {reg["blend"]:.1f}, LightGBM {reg["lgbm"]:.1f}')
+    L.append(f'[{v} games, n={len(P)}] mean regret (cp): played {rp:.1f}; offline v16 {reg["v16"]:.1f}, A {reg["A"]:.1f}, blend {reg["blend"]:.1f}, LightGBM {reg["lgbm"]:.1f}')
     L.append(f'  offline {own} = game move in {agree:.0%}; offline v16 = game move in {agree16:.0%}; {own} and v16 differ in {len(diff)} positions: {own} better by >50 cp in {better}, worse in {worse}')
+    dA = [d for d in P if d['pick']['A'] != d['pick']['v16']]
+    L.append(f'  A and v16 differ in {len(dA)} positions: A better by >50 cp in {sum(d["y"][d["pick"]["A"]] > d["y"][d["pick"]["v16"]] + 50 for d in dA)}, worse in {sum(d["y"][d["pick"]["A"]] < d["y"][d["pick"]["v16"]] - 50 for d in dA)}')
     L.append('')
 loss = list(csv.DictReader(open(sys.argv[2]), delimiter='\t'))
 L.append('Turning moves: true-board cp after the move (our side; -1500 cap = losing/mate, -10000 = king capturable)')
-L.append(f"  {'game':9s} {'ver':4s} {'ply':>4s} {'game move':15s} {'v16 key':15s} {'blend':15s} {'LightGBM':15s} best")
+L.append(f"  {'game':9s} {'ver':4s} {'ply':>4s} {'game move':15s} {'v16 key':15s} {'A 50/50':15s} {'blend':15s} {'LightGBM':15s} best")
 for row in loss:
     tms = {w.strip(',') for w in row['turning_move'].split() if len(w.strip(',')) in (4, 5) and w[1].isdigit()}
     for d in [d for d in pos if d['id'] == row['id'] and d['played'] in tms]:
         c = lambda j: f"{d['moves'][j]}({d['y'][j]:+.0f})"
         jp = d['moves'].index(d['played']); jb = int(np.nanargmax(d['y']))
-        L.append(f"  {row['id']:9s} {row['ver']:4s} {d['gply']:4d} {c(jp):15s} {c(d['pick']['v16']):15s} {c(d['pick']['blend']):15s} {c(d['pick']['lgbm']):15s} {c(jb)}")
+        L.append(f"  {row['id']:9s} {row['ver']:4s} {d['gply']:4d} {c(jp):15s} {c(d['pick']['v16']):15s} {c(d['pick']['A']):15s} {c(d['pick']['blend']):15s} {c(d['pick']['lgbm']):15s} {c(jb)}")
 txt = '\n'.join(L); print(txt)
 if len(sys.argv) > 4:
     open(sys.argv[4], 'w').write(txt + '\n')
