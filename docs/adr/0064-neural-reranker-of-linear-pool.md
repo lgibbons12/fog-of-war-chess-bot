@@ -69,3 +69,21 @@ Asked for by the coordinator on AJ's standing permissions: regenerate the pools 
 - **Bigger pool: the true board gets into the pool, but not into the 64** (`pool-size-r8.md`, `eval_r7k1_*.md`; **verified**). The true board is in the linear top 1,000 / 2,000 / 3,000 / 5,000 in 0.689 / 0.748 / 0.785 / 0.823 of positions (10k–100k lists: 0.42 / 0.53 / 0.62 / 0.71). But the same net picking the 64 from the top 5,000 instead of the top 1,000 gives 0.394 vs 0.393 for the 64 (top 96 0.449 vs 0.444; n = 1,423, same positions). A net trained on 5,000-board pools (r7k5) did not do better (0.389 at pool 1,000). Boards the linear model ranks 1,000–5,000 rarely beat the top 1,000 under the net either.
 - **Time per move** (`scripts/opp_model/time_pool.py`, |P| = 1M, cnbwa9qa ply 108, 4-core VM with load ~6): scan 0.22–0.28 s at every k; boards from FENs + net: k = 1,000 +0.09 s, 2,000 +0.20 s, 3,000 +0.29 s, 5,000 +0.48 s. **Decision: keep the net on the top 1,000.** A bigger pool costs 0.2–0.5 s a move for no gain at 64 boards.
 - **Where the remaining gap is:** on lists over 10k boards the true board is often not even in the top 5,000. More data for the linear model or new inputs (ADR 0058 lists hidden threats and an opponent move model) would have to fix that; reranking can't.
+
+## Addendum 3 (Dec 9): the net on v14 settings, replayed
+
+v14 (ADR 0063 addendum) = `msf_om2` + castling fix with the 1,182-game trial linear weights. Branch `claude/nn-rerank-v14` puts this ADR on top of `6bd8ef6`; **`msf_om3` = v14 settings + `om_nn`** (`msf_om5` = `msf_om4` + net and `msf_om6` from ADR 0065 kept). Harness `docs/results/2026-12-08-opp-model-nn/replay-v14/v14diag.py` (from `msf-om4/replay-nn/nndiag.py`), 137 positions from 93 games (`msf-om4/replay/g_m.jsonl`: 27 turning moves T, 80 king items K, 30 hanging-piece items H). Both variants pick with the same seed; only the 64 model boards differ. Moves judged on the true board (king capturable, Stockfish 200k nodes). "better/worse" = more than 50 cp vs plain v14. **Verified** (`score.txt`):
+
+| weights | kind | v14 avoided | v14+net avoided | net better / worse | true board in 96 |
+|---|---|---|---|---|---|
+| (a) trial linear + r6 net (v14 as shipped) | T (27) | 14 | **17** | 6 / 1 | 10 → 14 |
+| | K (80) | **49** | 45 | 3 / 5 | 28 → 34 |
+| | H (30) | 7 | 9 | 2 / 3 | 16 → 16 |
+| (b) 2,687 linear + r8 net | T (27) | 14 | 15 | 4 / 3 | 11 → 12 |
+| | K (80) | **51** | 49 | 0 / 5 | 30 → 30 |
+| | H (30) | 7 | 9 | 4 / 3 | 16 → 16 |
+
+- **No clear gain.** The net puts the true board in the 96 more often (a: +4 on T, +6 on K) and avoids more turning-move blunders under (a), but does worse on king items in both runs (king captures 48 → 50 and 48 → 49). Totals avoided: (a) 70 → 71, (b) 72 → 73. Differences are a few positions each and within noise.
+- The king items are the ones v14 was built for (`om_king` 2,000 model boards); the net only changes the 64 Stockfish boards, not the king check, so the K losses come from scoring different boards, not from the veto.
+- Time is the same (net overhead about 0.1 s, under the run-to-run noise here).
+- **Decision: don't put the net in v14.** It stays as `msf_om3` for a later match if there is time. Better uses of time before Dec 11: the king check (where most bad moves still are) and pass-2 data for the linear model, which also feeds the net.

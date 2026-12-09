@@ -1,0 +1,21 @@
+# (a) trial 1,182-game linear (v14's weights) + r6 net
+== kind T n=27
+v14              avoided_bad= 14 kingcap=  0 better_vs_bc=  0 worse_vs_bc=  0 true_in96= 10 mean_t=2.42
+v14nn            avoided_bad= 17 kingcap=  0 better_vs_bc=  6 worse_vs_bc=  1 true_in96= 14 mean_t=2.45
+== kind K n=80
+v14              avoided_bad= 49 kingcap= 48 better_vs_bc=  0 worse_vs_bc=  0 true_in96= 28 mean_t=1.16
+v14nn            avoided_bad= 45 kingcap= 50 better_vs_bc=  3 worse_vs_bc=  5 true_in96= 34 mean_t=1.10
+== kind H n=30
+v14              avoided_bad=  7 kingcap=  0 better_vs_bc=  0 worse_vs_bc=  0 true_in96= 16 mean_t=2.47
+v14nn            avoided_bad=  9 kingcap=  0 better_vs_bc=  2 worse_vs_bc=  3 true_in96= 16 mean_t=2.44
+
+# (b) 2,687-game linear + r8 net
+== kind T n=27
+v14              avoided_bad= 14 kingcap=  0 better_vs_bc=  0 worse_vs_bc=  0 true_in96= 11 mean_t=2.57
+v14nn            avoided_bad= 15 kingcap=  0 better_vs_bc=  4 worse_vs_bc=  3 true_in96= 12 mean_t=2.37
+== kind K n=80
+v14              avoided_bad= 51 kingcap= 48 better_vs_bc=  0 worse_vs_bc=  0 true_in96= 30 mean_t=1.27
+v14nn            avoided_bad= 49 kingcap= 49 better_vs_bc=  0 worse_vs_bc=  5 true_in96= 30 mean_t=1.23
+== kind H n=30
+v14              avoided_bad=  7 kingcap=  0 better_vs_bc=  0 worse_vs_bc=  0 true_in96= 16 mean_t=2.68
+v14nn            avoided_bad=  9 kingcap=  0 better_vs_bc=  4 worse_vs_bc=  3 true_in96= 16 mean_t=2.51

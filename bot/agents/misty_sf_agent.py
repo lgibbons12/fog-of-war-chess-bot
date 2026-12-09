@@ -147,7 +147,7 @@ class MistySfAgent(Agent):
         # on the om_king boards the opponent model rates most likely, on top of their uniform boards,
         # so the boards where a hidden piece is near our king are covered more often.
         self.om_king = om_king
-        # om_nn (ADR 0063): a small neural net (bot/opp_nn.py, NumPy) reorders the linear model's top
+        # om_nn (ADR 0064): a small neural net (bot/opp_nn.py, NumPy) reorders the linear model's top
         # om_pool boards before the om_top best are taken. Off if the weights are missing.
         self._om_nn = None
         if om and om_nn:
