@@ -272,11 +272,26 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     "msf_om4": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
                        spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,
                        book_king_boards=2000, p_max_size=1_000_000, om=True, om_king=2000, veto_visible=True),
-    # msf_om4 + two-move king check on 256 boards (ADR 0065).
+    # msf_om4 + two-move king check on 256 boards (ADR 0063 addendum).
     "msf_om6": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
                        spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,
                        book_king_boards=2000, p_max_size=1_000_000, om=True, om_king=2000, veto_visible=True,
                        king2=256),
+    # v14 + model-ranked belief trim, 80/20 by score / random (ADR 0066).
+    "msf_om2t": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
+                       spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,
+                       book_king_boards=2000, p_max_size=1_000_000, om=True, om_king=2000, veto_soft=4.0,
+                       trim_model=0.8),
+    # v14 + model-ranked belief trim, 60/40 by score / random (ADR 0066).
+    "msf_om2t6": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
+                       spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,
+                       book_king_boards=2000, p_max_size=1_000_000, om=True, om_king=2000, veto_soft=4.0,
+                       trim_model=0.6),
+    # v14 + model-ranked belief trim, 100/0 by score / random (ADR 0066).
+    "msf_om2t10": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
+                       spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,
+                       book_king_boards=2000, p_max_size=1_000_000, om=True, om_king=2000, veto_soft=4.0,
+                       trim_model=1.0),
     # Board-selection experiment (ADR 0061): 96 Stockfish boards = top / model-sampled / uniform.
     "om_t64_u32": partial(MistySfAgent, tiebreak=True, convert=True, sf_boards=96, sf_nodes=500,
                        spend=0.9, worst_frac=1 / 32, max_nodes=4000, wide_veto=True,

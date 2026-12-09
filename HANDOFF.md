@@ -1,25 +1,29 @@
-# Handoff (Dec 7, 2026 night)
+# Handoff (Dec 9, 2026, ~03:00 UTC / 10 PM ET Dec 8)
+
+Deadlines: bot Thu Dec 11 11:59 pm, report Sun Dec 13 11:59 pm. Upload history: `docs/uploads.md`.
+
+## Arena
+- **v14 live** = `msf_om2c` (ADR 0065): v13 + the arena castling rule on belief boards. Uploaded by AJ Dec 9 ~02:00 UTC.
+- v13 = `msf_om2` (ADR 0062): soft king veto, model king check on 2,000 boards, 64 model + 32 uniform Stockfish boards. 12-8 in 20 games.
+- Arena reviews of v11/v12/v13: `docs/results/2026-12-09-arena-review/`.
+
+## Where v13 loses (ADR 0066)
+- True board dropped from the belief at the 1M cap in 4 of 8 losses (uniform trim keeps it with odds 1M/size).
+- q7i5634v: castling bug, fixed in v14.
+- lv6nmh6f: moves 2-4 played without Stockfish (engine not ready yet).
+- Several losses decided by pieces lost to visible attackers well before the end.
+
+## Linear opponent model
+- Trial weights in the bot; interim refit on 2,687 games is +1-3 points (near ceiling).
+- On v13's own games: true board in model top 96 = 0.80 / 0.47 / 0.21 / ~0.15 by |P| band (97-1k / 1k-10k / 10k-100k / 100k+); uniform 96 = 0.38 / 0.04 / 0.004 / 0. `docs/results/2026-12-09-linear-on-v13/`.
+- Full retrain on all ~9,000 game-sides running on AJ's laptop (Dec 8 8:05 PM ET); swap in with an ADR addendum only if better.
+
+## Next (in order, one change at a time)
+1. **v15 candidate = v14 + model-ranked trim alone** (ADR 0066): splits 60/40, 80/20, 100/0 (`msf_om2t6`, `msf_om2t`, `msf_om2t10`). Survival per cap event measured; still to do: move quality on loss replays, sanity match vs v14, package check, then AJ decides the upload.
+2. Stockfish startup fix (approved by AJ): block in the 15 s init until `readyok`, retry on the next move. Added only after the trim result.
+3. On hold: soft hanging check for queen/rook moves; two-move king check (no gain); NN reranker (ADR 0064, no clear gain, parked).
 
 ## Branches
-- `hybrid-refill-dec7` (8f4fa91): **v7, live on the arena** (`hybrid_all` / `hybrid_all_diag`), plus the deep search (`hybrid_all_deep`).
-- `hidden-danger` (b90f0f7): hidden-danger penalty and king lookahead: `hybrid_all_hd`, `hybrid_all_deep_hd`.
-- `opening-book-dec7` (f5e2e91, same as `v8-opening-book`): opening book: `hybrid_all_book`, `hybrid_all_deep_book`.
-- `history-rebuild-dec7` (49ff7bd): reach limits and joint move budget for particle rebuilds (no belief gain offline).
-- `v8-candidates` (this branch): hidden-danger + opening book merged on 8f4fa91, plus new agents
-  `hybrid_all_deep_hd_book` (deep + checks + book), `hybrid_all_deep_hd_half` (checks at half strength:
-  hidden_danger 0.35, king_look 300) and `hybrid_all_deep_hd_half_book`. All construct; opening-book tests pass. Full suite NOT run.
-- `claude/project-thread-patp32`: the Azure script alone.
-
-## Azure matches (scripts/azure_match.py)
-Fans a harness match out to Azure Container Instances (15 machines x 2 vCPU on Azure for Students), pools results with the
-harness scoring, deletes everything at the end. Needs `az login`; no keys in files. `--cleanup` deletes leftovers.
-Fixed pair counts (no SPRT across shards). Dry run verified; Python 3.14.8.
-
-    python scripts/azure_match.py hybrid_all_deep_book hybrid_all --pairs 30 --shards 15 --ref origin/v8-candidates
-
-Queued vs `hybrid_all` (v7): `hybrid_all_deep_book`, `hybrid_all_deep_hd_book`, `hybrid_all_deep_hd_half`, `hybrid_all_deep`.
-Results land in `replays/azure/<time>-A-vs-B/report.txt` on AJ's laptop.
-
-## Next steps
-1. Pick v8 from the Azure table.  2. Tune check strength.  3. Opening-book match.  4. Package and upload via the Submit page.
-See docs/results/2026-12-07-handoff/ for SUMMARY, INDEX and TEST-LOG.
+- `claude/project-thread-j2lbq5`: this line (ADRs 0061-0066, all msf_om* agents). Never push to main.
+- `claude/nn-rerank-dec8`, `claude/nn-rerank-om4`: NN reranker (ADR 0064).
+- Older history: `claude/project-thread-dxybhe` (v1-v12), `docs/HANDOFF-opp-model.md`.
