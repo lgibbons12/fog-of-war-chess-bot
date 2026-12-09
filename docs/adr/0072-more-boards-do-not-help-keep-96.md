@@ -51,3 +51,7 @@ v17 = v16 + LightGBM scorer at 96 boards. The spare clock is not worth spending 
 ## Addendum (2026-12-09, 21:40 UTC): what was uploaded
 
 AJ uploaded the LightGBM build from the ADR 0071/0073 branch as arena **v18**: `msf_om2tg_ms.zip`, sha256 `27645dcd55bb47f51f1026f38d26c79c80d5efb7c9ed33189b0267858547e128` (upload record owned by that thread). Same `bot/data/move_scorer.json` and the same `msf_om2tg_ms` settings (96 boards) as evaluated here; its agent file additionally carries the unused `blend` option. A duplicate build from this branch (sha256 `4ae970aa...c274`, /mnt/project-files/v17-lgbm/) was **not** uploaded and is unused; it played one 120-ply smoke game vs v16 without errors.
+
+## Addendum 2 (2026-12-09, 23:40 UTC): arena outcome
+
+v18 (LightGBM) scored 1-5 in the arena and v16 was restored; ADR 0073 replays its losses (LightGBM caused 1 of 7 turning moves) and v19 = variant A (msf_om2tg_hang) was uploaded. The offline regret edge measured here did not show up in games; together with the 199-game cloud match (+20 Elo, n.s., ADR 0071) this says a ~13 cp offline gain is not enough evidence to ship on its own. The board-count result (no gain above 96 boards) is unaffected.
