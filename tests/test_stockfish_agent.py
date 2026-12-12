@@ -5,6 +5,8 @@ The real engine is covered by ``test_stockfish_engine_real`` only when a binary 
 from __future__ import annotations
 
 import os
+from queue import Queue
+from time import perf_counter
 import unittest
 from unittest import mock
 
@@ -12,7 +14,7 @@ import chess
 
 from bot.agents import stockfish_agent
 from bot.agents.stockfish_agent import StockfishAgent
-from bot.stockfish_engine import find_binary, win_probability
+from bot.stockfish_engine import EngineDeadline, Stockfish, find_binary, win_probability
 from referee import FowBoard
 
 
@@ -135,6 +137,17 @@ class TestPick(unittest.TestCase):
 
 @unittest.skipIf(find_binary() is None or os.environ.get("FOW_RUN_STOCKFISH") != "1",
                  "needs a Stockfish binary and FOW_RUN_STOCKFISH=1")
+class TestEngineDeadline(unittest.TestCase):
+    def test_expired_search_discards_engine_with_outstanding_response(self):
+        engine = Stockfish.__new__(Stockfish)
+        engine.lines = Queue()
+        engine.proc = mock.Mock()
+        engine._send = mock.Mock()
+        with self.assertRaises(EngineDeadline):
+            engine.evaluate(chess.STARTING_FEN, 64, deadline=perf_counter() - 1)
+        engine.proc.kill.assert_called_once()
+
+
 class TestRealEngine(unittest.TestCase):
     def test_mate_and_material(self):
         from bot.stockfish_engine import Stockfish

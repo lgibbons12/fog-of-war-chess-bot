@@ -61,6 +61,31 @@ class DeepSearchTest(unittest.TestCase):
         self.assertEqual(len(board.move_stack), stack)
         self.assertIn(result.move, roots)
 
+    def test_tt_key_includes_history_ply_and_halfmove(self):
+        board = FowBoard()
+        searcher = ds.BoardSearcher(time.perf_counter() + 60)
+        initial = (*searcher._history_key(board), 3)
+
+        board.push_uci("g1f3")
+        board.push_uci("g8f6")
+        board.push_uci("f3g1")
+        board.push_uci("f6g8")
+        repeated = (*searcher._history_key(board), 3)
+
+        self.assertNotEqual(initial, repeated)
+
+    def test_repetition_and_50_move_draw_detection(self):
+        board = FowBoard()
+        searcher = ds.BoardSearcher(time.perf_counter() + 60)
+        for uci in ("g1f3", "g8f6", "f3g1", "f6g8",
+                    "g1f3", "g8f6", "f3g1", "f6g8"):
+            board.push_uci(uci)
+        self.assertTrue(searcher._drawn(board))
+
+        clock = FowBoard()
+        clock.halfmove_clock = 100
+        self.assertTrue(searcher._drawn(clock))
+
     def test_past_deadline_falls_back_to_first_root(self):
         board = FowBoard()
         roots = fow_moves(board)

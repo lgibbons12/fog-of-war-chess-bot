@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import unittest
+import time
+from types import SimpleNamespace
 
 import chess
 
@@ -58,3 +60,31 @@ class MistyAgentTests(unittest.TestCase):
         self.assertIn(agent.choose_move(0.0), fow_moves(board))
         self.assertTrue(agent.last_decision["belief_depleted"])
         self.assertEqual(agent.last_decision["search_expansions"], 0)
+
+    def test_risk_aware_roots_avoid_known_unrecapturable_material_loss(self):
+        board = FowBoard("8/8/1R4p1/P4pk1/8/r1p5/2K2P2/8 w - - 3 37")
+        agent = MistyAgent(chess.WHITE, 180, 2, 0, use_profile=False)
+        rook_hang, king_move = map(chess.Move.from_uci, ("b6b2", "c2d1"))
+
+        roots, king_risk, pruned = agent._risk_aware_roots(
+            [rook_hang, king_move], [board], [board], [1.0], observation(board, chess.WHITE),
+            time.perf_counter() + 1)
+
+        self.assertIn(king_move, roots)
+        self.assertNotIn(rook_hang, roots)
+        self.assertEqual(king_risk, 0)
+        self.assertEqual(pruned, 1)
+
+    def test_risk_aware_roots_use_posterior_king_capture_probability(self):
+        rook_on_e_file = FowBoard("4r2k/8/8/8/8/8/8/4K3 w - - 0 1")
+        rook_on_f_file = FowBoard("5r1k/8/8/8/8/8/8/4K3 w - - 0 1")
+        first, second = map(chess.Move.from_uci, ("e1e2", "e1f2"))
+        agent = MistyAgent(chess.WHITE, 180, 2, 0, use_profile=False)
+        agent.belief = SimpleNamespace(weights=(0.2, 0.8))
+
+        roots, king_risk, _ = agent._risk_aware_roots(
+            [first, second], [rook_on_e_file, rook_on_f_file], [rook_on_e_file, rook_on_f_file],
+            [0.2, 0.8], observation(rook_on_e_file, chess.WHITE), time.perf_counter() + 1)
+
+        self.assertEqual(roots, [first])
+        self.assertAlmostEqual(king_risk, 0.2)

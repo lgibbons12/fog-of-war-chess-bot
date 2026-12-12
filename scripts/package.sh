@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build an arena ZIP with bot/ (as a package), referee.py, and a
-# root run.sh that starts the arena agent (default misty; override with
+# root run.sh that starts the arena agent (default V16 tree; override with
 # `scripts/package.sh <registry name> [output.zip]`). harness/, tests/, replays and
 # virtualenvs are never included. Needs only a Python 3 (stdlib zipfile).
 set -euo pipefail
@@ -12,7 +12,7 @@ elif [ -x .venv/Scripts/python.exe ]; then PYTHON=.venv/Scripts/python.exe
 else PYTHON=python3
 fi
 
-AGENT="${1:-misty}"
+AGENT="${1:-msf_om2tg_hidden_tree}"
 OUTPUT="${2:-dist/bot.zip}"
 "$PYTHON" - "$AGENT" "$OUTPUT" <<'EOF'
 import sys

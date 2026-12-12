@@ -48,7 +48,7 @@ from typing import Sequence
 import chess
 
 from bot.opponent_model import FEATURES, V2_WEIGHTS, features
-from referee import FowBoard, position_key
+from referee import FowBoard, outcome, position_key
 
 VALUES = (0, 100, 320, 330, 500, 900, 0)  # by piece type; Misty's material scale
 KING_VALUE = 20000
@@ -159,12 +159,38 @@ class BoardSearcher:
         self.nodes = 0
         self.tt: dict = {}
         self.prior_cache: dict = {}
+        self.repetition_cache: dict[tuple, int] = {}
         self.reply_model = [float(V2_WEIGHTS.get(name, 0.0)) for name in FEATURES]
 
     def _tick(self) -> None:
         self.nodes += 1
         if self.nodes % CHECK_EVERY == 0 and time.perf_counter() >= self.deadline:
             raise Timeout
+
+    def _history_key(self, board: chess.Board) -> tuple:
+        """Key the exact position plus complete move history and halfmove clock."""
+        return (board._transposition_key(), board.halfmove_clock,
+                tuple(move.uci() for move in board.move_stack))
+
+    def _repetition_count(self, board: FowBoard) -> int:
+        key = self._history_key(board)
+        cached = self.repetition_cache.get(key)
+        if cached is not None:
+            return cached
+        history = board.copy(stack=True)
+        moves = list(history.move_stack)
+        while history.move_stack:
+            history.pop()
+        counts: Counter = Counter({position_key(history): 1})
+        for move in moves:
+            history.push(move)
+            counts[position_key(history)] += 1
+        count = counts[position_key(history)]
+        self.repetition_cache[key] = count
+        return count
+
+    def _drawn(self, board: FowBoard) -> bool:
+        return board.halfmove_clock >= 100 or self._repetition_count(board) >= 3
 
     def _ordered(self, board: chess.Board, moves: list[chess.Move], first: chess.Move | None) -> list[chess.Move]:
         keyed = []
@@ -186,6 +212,8 @@ class BoardSearcher:
         enemy_king = board.king(not turn)
         if enemy_king is None or board.is_attacked_by(turn, enemy_king):
             return WIN - ply
+        if self._drawn(board):
+            return 0
         own_king = board.king(turn)
         in_danger = own_king is not None and board.is_attacked_by(not turn, own_king)
         if in_danger and qdepth == 0:
@@ -223,7 +251,9 @@ class BoardSearcher:
         enemy_king = board.king(not turn)
         if enemy_king is None or board.is_attacked_by(turn, enemy_king):
             return WIN - ply
-        key = board._transposition_key()
+        if self._drawn(board):
+            return 0
+        key = (*self._history_key(board), ply)
         entry = self.tt.get(key)
         first = None
         if entry is not None:
@@ -352,7 +382,7 @@ class DeepResult:
 
 
 def _repetition_draws(boards: Sequence[FowBoard], roots: Sequence[chess.Move], deadline: float) -> list[list[bool]]:
-    """True where playing the root repeats a position for the third time on that board's history."""
+    """True where playing the root is an exact referee draw, not a king-capture terminal."""
     result = []
     for board in boards:
         history = board.copy()
@@ -366,7 +396,10 @@ def _repetition_draws(boards: Sequence[FowBoard], roots: Sequence[chess.Move], d
                 raise Timeout
             child = board.copy(stack=False)
             child.push(move)
-            row.append(counts[position_key(child)] >= 2)
+            counts[position_key(child)] += 1
+            terminal = outcome(child, counts)
+            row.append(terminal is not None and terminal[0] == "1/2-1/2")
+            counts[position_key(child)] -= 1
         result.append(row)
     return result
 

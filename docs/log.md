@@ -562,3 +562,108 @@ The follow-up tested two observation-only filters on the same choices and on 12 
 Branch `hybrid-refill-dec7`: β 10 Part B merged with PR 3 (Misty), then `HybridMistyAgent` (`bot/agents/hybrid_misty_agent.py`), which adds β 10's particle tracker to Misty: a worst-case king guard, a top-3 rerank by the move prior, and a refill of Misty's board list from particles when it runs low. Also the arena-loss fix switches (`fix_*`), a rewind tracker (`hrr_rewind`, `hrr_cautious`, untested), and stderr diagnostics (`bot/diag.py`, `scripts/parse_diag.py`) for `hybrid_rerank_refill_diag` (arena v6) and `particle_ev100_prior10_diag` (arena v5).
 
 **Verified** `hybrid_rerank_refill` scored 0.787 [0.726, 0.839] over 200 games against `particle_ev100_prior10`, and `fix_all_refill` 0.740 over 50 games against Misty. Without the refill, the best hybrid (`hybrid_rerank`) scored 0.560 against Misty over 400 games. See [hybrid design](results/2026-12-07-hybrid-design/README.md), [misty fixes](results/2026-12-07-misty-fixes/README.md) and [arena loss analysis](results/2026-12-07-arena-loss-analysis/README.md). No ADR yet.
+
+## v16 unchanged-view safety
+
+Added an experimental second safety pass after an unchanged opponent
+observation. See [ADR 0072](adr/0072-v16-unchanged-view-safety.md) and
+[replay and match results](results/2026-12-09-v16-hidden-safety/README.md).
+
+## Fog-aware endgame search
+
+Implemented a bounded endgame experiment with a shared move for branches
+that produce the same observations. See [ADR 0073](adr/0073-fog-endgame-search.md)
+and the [fit and evaluation](results/2026-12-09-v16-endgame/README.md).
+
+## V16 opponent-belief tree
+
+Registered `msf_om2tg_hidden_tree` for a three-ply rerank of V16's close moves.
+[ADR 0074](adr/0074-v16-opponent-belief-tree.md) records the history beam,
+opponent reply model, and safety gates.
+
+**Verified** the corrected reply weights in a referee smoke game. The tree
+and the preceding unchanged-view safety agent split a local color-swapped
+pair at 180+2, with Black winning both games. Thirty targeted tests passed
+with the native extension loaded. [Results](results/2026-12-09-v16-opponent-tree/README.md).
+
+## V16 fourth-ply experiment
+
+The tree deepens the baseline and strongest challenger under a separate
+650 ms cap. Both opening benchmarks completed. [Timing and tests](results/2026-12-09-v16-four-ply/README.md).
+
+## V16 five-ply head-to-head
+
+The five-ply and four-ply configurations split a local color-swapped pair.
+Neither deepened in those games. A short opening-book-disabled pair
+exercised the fifth ply on four turns and played the same moves in both
+games. [Match results and diagnostics](results/2026-12-09-v16-five-vs-four/README.md).
+
+## V16 wider four-ply search
+
+The default tree now deepens up to four roots and five third-ply
+continuations per observation group. [ADR 0077](adr/0077-v16-wider-four-ply-tree.md).
+
+## V16 adaptive ply budget
+
+The tree screens legal roots at two plies before spending the remaining
+move-by-board budget on its best candidates. [ADR 0078](adr/0078-v16-adaptive-ply-budget.md).
+
+## V16 priority queue and Stockfish leaves
+
+The adaptive tree now promotes likely moves through a priority queue and
+scores leaves with Stockfish. [ADR 0079](adr/0079-v16-priority-stockfish-tree.md).
+
+## V16 opening search and post-opening budget
+
+The new budget configuration completed the full two-ply root screen on all
+six opening turns and lost both color-swapped games against the prior V16.
+[Results and diagnostics](results/2026-12-09-v16-opening-budget/README.md).
+
+## V16 opening-budget loss review
+
+The queen losses exposed different failure modes. The White replay lost
+the actual board from its reconstructed belief before the override. The
+Black replay included the losing reply at 15.2% and had only one move
+scored at the final depth. [Replay audit](results/2026-12-09-v16-opening-loss-review/README.md).
+
+The broader V16 belief showed a severe exchange loss for the White queen
+move in 1,492 of 2,048 sampled boards. For Black, the losing recapture
+occurred in just one of 18 boards. [Broad-belief follow-up](results/2026-12-09-v16-opening-loss-review/README.md#broader-v16-belief-at-the-two-queen-loss-decisions).
+
+## V16 material minimax tree
+
+Tree leaves now use piece material only. Opponent information sets minimize
+our value over common legal actions, and our information sets maximize it.
+[ADR 0082](adr/0082-material-minimax-tree.md).
+2026-12-09: Bounded opponent-belief minimax tree work to one shared three-second deadline or 3000 plies, including opening analysis.
+
+2026-12-09: Added a transactional belief preflight for the opponent tree: recover with wider beams before search, preserve the last committed state on timeout, validate common legal actions, and log explicit skip reasons.
+
+2026-12-09: Ran simultaneous full games of `msf_om2tg_hidden_tree` against prior `msf_om2tg_hidden`; the tree split the pair (White loss, Black win), both by king capturability at 85 plies, with no protocol failures. Diagnostics showed no tree-driven move changes.
+
+2026-12-09: Promoted `msf_om2tg_hidden_tree` to the root launcher, `bot/run.sh`, and package-script defaults; prior V16 registry names remain available for controls.
+
+2026-12-09: Fixed `scripts/check_package.sh` to resolve `PYTHON=python3` with `command -v`; the generated tree package now passes a local protocol handshake and prints `ready`.
+
+### Dec 10 — Observation-conditioned opponent tree prior
+
+Replayed 62 NeuMan v21 games at the three configured tree widths and trained a separate candidate on 197 earlier public games. See the [results](results/2026-12-10-tree-priors/README.md) and [ADR 0087](adr/0087-observation-conditioned-tree-prior.md).
+
+### Dec 10 — Expanded opponent move-policy training
+
+Refit the observation-conditioned policy on a larger, matchup-balanced corpus of earlier arena games and compared it with the original trained weights on the same v21 holdout. See the [expanded training run](results/2026-12-10-tree-prior-expanded/README.md).
+
+### Dec 10 — True-state retention validation
+
+Compared board-unique and board-mass pruning against top-history trimming
+on 40 development and 22 validation replays. At width 432,
+`expanded-unique` reached 0.5966 top-six versus 0.5597 for `expanded-top`,
+and `expanded-mass` reached 0.5852. Registered
+`msf_om2tg_hidden_tree_observation_unique` as a non-default candidate;
+the held-out result does not yet establish live match strength. See
+[true-state ranking](results/2026-12-10-true-state-ranking/README.md).
+
+Wider-beam held-out reruns at widths 864 and 1296 gave
+`expanded-unique` 59.94% and 60.23% true-board top-six coverage,
+versus 55.97% and 57.10% for `expanded-top`. The 864-width interval
+was positive over the control; the 1296-width interval included zero.

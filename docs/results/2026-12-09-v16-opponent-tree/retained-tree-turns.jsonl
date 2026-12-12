@@ -1,0 +1,2 @@
+{"variant_side": "white", "ply": 16, "worlds": 6, "predictions": 0, "scores": {}, "baseline": "h2h3", "move": "h2h3", "replies": {}, "seconds": 0.0397420420194976, "actual_reply": "a5a4"}
+{"variant_side": "black", "ply": 17, "worlds": 6, "predictions": 5, "scores": {}, "baseline": "a5a4", "move": "a5a4", "replies": {}, "seconds": 0.3227210000040941, "actual_reply": "f1e1"}

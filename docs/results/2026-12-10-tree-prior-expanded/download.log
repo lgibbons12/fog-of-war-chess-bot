@@ -1,0 +1,54 @@
+curl: (56) The requested URL returned error: 503
+Traceback (most recent call last):
+  File "/Users/jjdetweiler/Desktop/6.7980/v16-hidden-test/replays/observation-policy-expanded/download.py", line 98, in <module>
+    main()
+  File "/Users/jjdetweiler/Desktop/6.7980/v16-hidden-test/replays/observation-policy-expanded/download.py", line 73, in main
+    order = sample(args.before, args.pool_size)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jjdetweiler/Desktop/6.7980/v16-hidden-test/replays/observation-policy-expanded/download.py", line 33, in sample
+    page = get("/api/games?" + urlencode(query))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jjdetweiler/Desktop/6.7980/v16-hidden-test/replays/observation-policy-expanded/download.py", line 21, in get
+    return json.loads(subprocess.check_output([
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['curl', '-fsS', '--retry', '2', '--retry-delay', '2', '--max-time', '25', 'https://6s890.lids.mit.edu/api/games?sort=played&order=desc&limit=100&colors=fixed&cursor=g1.played.desc.351671.351372.04b1e59bda17e4b4']' returned non-zero exit status 56.
+Scanning games near 2026-12-10T14:58:33.451479206+00:00
+Scanning games near 2026-12-10T14:23:53.539572993+00:00
+Scanning games near 2026-12-10T13:45:58.591858562+00:00
+Scanning games near 2026-12-10T13:07:41.987570348+00:00
+Scanning games near 2026-12-10T12:30:17.295709472+00:00
+Scanning games near 2026-12-10T11:49:43.023666388+00:00
+Scanning games near 2026-12-10T11:06:45.045824186+00:00
+Scanning games near 2026-12-10T10:31:05.079439738+00:00
+Scanning games near 2026-12-10T09:53:49.410676936+00:00
+Scanning games near 2026-12-10T09:11:47.003714132+00:00
+Scanning games near 2026-12-10T08:35:21.960569574+00:00
+Scanning games near 2026-12-10T07:55:33.807554576+00:00
+Scanning games near 2026-12-10T07:18:04.337438549+00:00
+Scanning games near 2026-12-10T06:39:01.163494729+00:00
+Scanning games near 2026-12-10T06:00:41.685450850+00:00
+Scanning games near 2026-12-10T05:21:05.008422570+00:00
+Scanning games near 2026-12-10T04:43:39.893111048+00:00
+Scanning games near 2026-12-10T04:09:05.862927568+00:00
+Found 1835 eligible listings across 730 matchups
+25/420 replays cached
+50/420 replays cached
+75/420 replays cached
+100/420 replays cached
+125/420 replays cached
+150/420 replays cached
+175/420 replays cached
+200/420 replays cached
+225/420 replays cached
+250/420 replays cached
+275/420 replays cached
+300/420 replays cached
+325/420 replays cached
+350/420 replays cached
+375/420 replays cached
+400/420 replays cached

@@ -1,0 +1,1 @@
+{"id": "jz16a152", "ply": 62, "seed": 1099168166, "split": "train", "belief": 1249, "baseline": "a4a5", "baseline_value": -330, "variants": {"narrow": {"move": "a4a5", "value": -330, "seconds": 0.025287500000558794, "completed": 4}}}

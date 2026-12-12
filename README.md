@@ -231,7 +231,7 @@ losses.
 
 ## Misty experiment
 
-`bash scripts/package.sh misty` builds `dist/bot.zip` with the Misty-derived agent and a pooled profile fitted offline to public arena replays. `misty_core` uses the same clock management and search with scouting disabled. `misty_fixed` runs the core with a 0.20-second move budget for comparison.
+`bash scripts/package.sh` now builds `dist/bot.zip` with the V16 opponent-tree agent (`msf_om2tg_hidden_tree`) by default. Pass an explicit registry name, such as `misty` or `msf_om2tg_hidden`, to package a comparison variant.
 
 For a local game with a known opponent, run `python3 -u -m bot.protocol --agent misty --opponent-team TEAM_ID --opponent-version VERSION`. Unseen versions use the pooled profile. Add `--scout-profile PATH` to select another fitted profile. Arena games use the bundled pooled profile because the protocol supplies only color and time control.
 

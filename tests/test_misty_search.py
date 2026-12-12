@@ -12,6 +12,15 @@ from referee import FowBoard, fow_moves, observation
 
 
 class MistySearchTest(unittest.TestCase):
+    def test_world_weights_are_accepted_by_search(self):
+        board = FowBoard()
+        roots = fow_moves(board)
+        result = search([board], roots, board.turn, random.Random(0),
+                        deadline=time.perf_counter() + 5, max_expansions=0,
+                        world_weights=[1.0])
+        self.assertIn(result.move, roots)
+        self.assertEqual(result.worlds, 1)
+
     def test_expired_deadline_returns_ranked_legal_fallback(self):
         board = FowBoard()
         roots = list(reversed(fow_moves(board)))

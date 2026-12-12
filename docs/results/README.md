@@ -45,3 +45,19 @@ Replays and large binaries do not go here (`replays/` is gitignored). Keep each 
 - [2026-12-08-opp-model-trial1182](2026-12-08-opp-model-trial1182/README.md): trial refit on 1,182 games vs the 422-side model, survival by list size, preliminary board mixes (ADR 0061)
 - [2026-12-08-opp-model-interim2687](2026-12-08-opp-model-interim2687/README.md): interim retrain on 2,687 games vs the trial and 422 models; deployed (ADR 0061 addendum)
 - [2026-12-08-opp-model-boardselect](2026-12-08-opp-model-boardselect/README.md): quiz items: rebuilt 111-item strong-team quiz, items from our v11/v12 arena losses (ADR 0061)
+- [2026-12-09-v16-hidden-safety](2026-12-09-v16-hidden-safety/README.md). v16 unchanged-view safety replays and local comparison (ADR 0072)
+- [2026-12-09-v16-endgame](2026-12-09-v16-endgame/README.md). Fog-aware endgame search, fit and held-out comparison (ADR 0073)
+- [2026-12-09-v16-opponent-tree](2026-12-09-v16-opponent-tree/README.md). Reply logging verification and color-swapped head-to-head against V16's unchanged-view safety agent (ADR 0074)
+- [2026-12-09-v16-four-ply](2026-12-09-v16-four-ply/README.md). Opening timings for the four-ply comparison (ADR 0075)
+- [2026-12-09-v16-five-ply](2026-12-09-v16-five-ply/README.md). Opening timing for shared four- and five-ply deepening (ADR 0076)
+- [2026-12-09-v16-five-vs-four](2026-12-09-v16-five-vs-four/README.md). Color-swapped head-to-head for the five- and four-ply configurations (ADR 0076)
+- [2026-12-09-v16-adaptive-plies](2026-12-09-v16-adaptive-plies/README.md). Referee smoke test for two-ply coverage and the shared 1,000-ply cap (ADR 0078)
+- [2026-12-09-v16-priority-stockfish](2026-12-09-v16-priority-stockfish/README.md). Local referee smoke test for queued search with Stockfish leaves (ADR 0079)
+- [2026-12-09-v16-opening-budget](2026-12-09-v16-opening-budget/README.md). Color-swapped analysis-budget variant against the prior V16 bot (ADR 0080)
+- [2026-12-09-v16-opening-loss-review](2026-12-09-v16-opening-loss-review/README.md). Tactical and belief audit of the two opening-budget losses
+- [2026-12-09-v16-preflight-match](2026-12-09-v16-preflight-match/README.md). Simultaneous color-swapped full games after transactional tree preflight
+- [2026-12-10-tree-priors](2026-12-10-tree-priors/README.md). Fixed-width replay comparison and chronological holdout for an observation-conditioned opponent policy (ADR 0087).
+- [2026-12-10-tree-prior-expanded](2026-12-10-tree-prior-expanded/README.md). Larger chronological training sample for the observation-conditioned tree prior.
+- [2026-12-10-true-state-ranking](2026-12-10-true-state-ranking/README.md). Fixed-width true-board ranking methods and held-out validation for unique-board and board-mass beam pruning.
+| [2026-12-08-misty-mixed](2026-12-08-misty-mixed/README.md) | Misty evaluation | Subprocess comparison with the repository mixed-bot and weighted-belief regression review |
+| [2026-12-08-hybrid-v13](2026-12-08-hybrid-v13/README.md) | Hybrid evaluation | Isolated `hybrid_all_deep` source review and color-swapped smoke match |

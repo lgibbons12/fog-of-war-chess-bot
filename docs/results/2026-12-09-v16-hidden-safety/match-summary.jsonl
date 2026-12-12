@@ -1,0 +1,2 @@
+{"variant_side": "white", "result": "1-0", "reason": "King capturable", "plies": 68, "white_clock": 188.402434, "black_clock": 157.613838, "seed": 500, "base": 180, "increment": 2, "warnings": [], "replay": "replays/v16-hidden-safety/hidden-white.json"}
+{"variant_side": "black", "result": "0-1", "reason": "King capturable", "plies": 109, "white_clock": 212.014739, "black_clock": 193.115031, "seed": 500, "base": 180, "increment": 2, "warnings": [], "replay": "replays/v16-hidden-safety/hidden-black.json"}

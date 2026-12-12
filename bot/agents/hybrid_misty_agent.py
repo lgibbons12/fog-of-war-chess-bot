@@ -525,9 +525,9 @@ class HybridMistyAgent(MistyAgent):
         self._own_count = count
         return lost
 
-    def _run_search(self, boards, roots: list[chess.Move], deadline: float):
+    def _run_search(self, boards, roots: list[chess.Move], deadline: float, *, world_weights=None):
         if not self.deep:
-            return super()._run_search(boards, roots, deadline)
+            return super()._run_search(boards, roots, deadline, world_weights=world_weights)
         helper = self.helper if (self.helper is not None and self.helper.alive) else None
         try:
             r = deep_search.search(boards, roots, self.side, deadline=deadline, helper=helper)
@@ -535,7 +535,7 @@ class HybridMistyAgent(MistyAgent):
             self._component_failed("deep")  # re-raises in strict mode; else Misty's search from now on
             self.deep = False
             self.close()
-            return super()._run_search(boards, roots, deadline)
+            return super()._run_search(boards, roots, deadline, world_weights=world_weights)
         self.stats.update(deep_depth=r.depth, deep_nodes=r.nodes, deep_pruned=r.pruned,
                           deep_parallel=r.parallel, deep_timed_out=r.timed_out,
                           deep_depth_seconds=[round(t, 3) for t in r.seconds_by_depth])

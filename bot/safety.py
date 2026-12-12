@@ -153,6 +153,56 @@ def king_safety(cells: list[str], side: chess.Color, tracker=None) -> SafetyRepo
     return SafetyReport(bool(known), frozenset(possible), king_square)
 
 
+def king_capture_after_move(board: chess.Board, move: chess.Move, side: chess.Color) -> bool:
+    """Whether the opponent can capture our king immediately after ``move``."""
+    after = board.copy(stack=False)
+    after.push(move)
+    king = after.king(side)
+    return king is None or after.is_attacked_by(after.turn, king)
+
+
+def immediate_capture_loss(board: chess.Board, move: chess.Move, side: chess.Color) -> int:
+    """Worst net material loss if the moved piece is captured on the next ply."""
+    after = board.copy(stack=False)
+    after.push(move)
+    moved = after.piece_at(move.to_square)
+    if moved is None or moved.color != side:
+        return 0
+
+    moved_value = VALUES[moved.symbol().lower()]
+    worst_loss = 0
+    for reply in after.generate_pseudo_legal_moves():
+        captured_square = reply.to_square
+        if after.is_en_passant(reply):
+            captured_square += -8 if after.turn else 8
+        if captured_square != move.to_square:
+            continue
+        captured = after.piece_at(captured_square)
+        if captured is None or captured.color != side:
+            continue
+
+        response = after.copy(stack=False)
+        response.push(reply)
+        enemy_king = response.king(not side)
+        if enemy_king is None or response.is_attacked_by(response.turn, enemy_king):
+            continue
+        attacker = response.piece_at(reply.to_square)
+        if attacker is None:
+            continue
+        attacker_value = VALUES[attacker.symbol().lower()]
+        can_recapture = any(
+            candidate.to_square == reply.to_square
+            and response.piece_at(candidate.to_square) is not None
+            and response.piece_at(candidate.to_square).color != side
+            and response.piece_at(candidate.from_square) is not None
+            and response.piece_at(candidate.from_square).color == side
+            for candidate in response.generate_pseudo_legal_moves()
+        )
+        loss = moved_value - attacker_value if can_recapture else moved_value
+        worst_loss = max(worst_loss, loss)
+    return worst_loss
+
+
 def material_score(obs: str, cells: list[str], move: chess.Move, side: chess.Color) -> int:
     """Integer material gain of ``move`` judged from visible pieces only.
 

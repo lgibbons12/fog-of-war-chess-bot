@@ -133,6 +133,13 @@ class SearchHelper:
                     proc.wait(timeout=1.0)
         except Exception:
             pass
+        finally:
+            for stream in (getattr(proc, "stdin", None), getattr(proc, "stdout", None)):
+                if stream is not None:
+                    try:
+                        stream.close()
+                    except Exception:
+                        pass
 
     def __del__(self) -> None:
         self.close()

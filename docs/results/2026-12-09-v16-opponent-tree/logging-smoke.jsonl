@@ -1,0 +1,2 @@
+{"ply": 1, "worlds": 6, "predictions": 7, "scores": {"d7d5": 0.0, "g8f6": 0.0, "c7c6": 0.0, "c7c5": 0.0}, "baseline": "d7d5", "move": "d7d5", "replies": {"h3g1": 0.167, "f3g1": 0.167, "c3b5": 0.167}, "seconds": 0.16861212503863499}
+{"ply": 5, "worlds": 6, "predictions": 16, "scores": {"g7g6": -0.19737532022490406, "c7c6": -0.19737532022490406, "h7h6": -0.19737532022490406}, "baseline": "g7g6", "move": "g7g6", "replies": {"c2c4": 0.833, "d1f3": 0.167}, "seconds": 0.650064209010452}

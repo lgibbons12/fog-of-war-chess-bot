@@ -27,6 +27,7 @@ class _World:
     board: FowBoard
     repetitions: Counter
     prior: float = 0.0
+    probability: float = 1.0
 
 
 def _view_masks(view: str) -> tuple[int, ...]:
@@ -76,6 +77,47 @@ def _can_match(board: FowBoard, move: chess.Move, view: str, changes: int) -> bo
     return not (changes & ~moved) or board.is_castling(move) or board.is_en_passant(move)
 
 
+def opponent_move_probabilities(board: FowBoard, moves: Sequence[chess.Move],
+                                *, temperature: float = 1.0,
+                                k: int = 8) -> tuple[list[chess.Move], list[float]]:
+    """Rank opponent moves by fitted log-priors and a material EV softmax.
+
+    Board value is from the side to move: positive means a materially favorable
+    child.  The existing fitted feature model supplies move logits; softmax over
+    that logit plus the child value keeps probabilities finite and reproducible.
+    """
+    if k < 1:
+        raise ValueError("k must be positive")
+    if not moves:
+        return [], []
+    if not math.isfinite(temperature) or temperature <= 0:
+        raise ValueError("temperature must be finite and positive")
+
+    piece_values = {chess.PAWN: 1.0, chess.KNIGHT: 3.0, chess.BISHOP: 3.0,
+                    chess.ROOK: 5.0, chess.QUEEN: 9.0, chess.KING: 0.0}
+    mover = board.turn
+    logits = []
+    for move in moves:
+        child = board.copy(stack=False)
+        child.push(move)
+        score = sum(piece_values[piece] * (child.pieces_mask(piece, mover).bit_count()
+                                           - child.pieces_mask(piece, not mover).bit_count())
+                    for piece in piece_values)
+        feature_score = sum(weight * value
+                            for weight, value in zip(_MOVE_WEIGHTS, features(board, move)))
+        logits.append(feature_score + 0.35 * score / temperature)
+
+    maximum = max(logits)
+    exps = [math.exp(logit - maximum) for logit in logits]
+    total = sum(exps)
+    ranked = sorted(zip(moves, [value / total for value in exps]),
+                    key=lambda item: (-item[1], item[0].uci()))
+    top = ranked[:min(k, len(ranked))]
+    top_total = sum(probability for _, probability in top)
+    renormalized = [(move, probability / top_total) for move, probability in top]
+    return [move for move, _ in renormalized], [probability for _, probability in renormalized]
+
+
 class MistyBelief:
     """Track unique playable worlds consistent with successive referee views.
 
@@ -85,13 +127,20 @@ class MistyBelief:
     """
 
     def __init__(self, side: chess.Color, rng: random.Random, *, max_boards: int = 256,
-                 start: FowBoard | None = None, coverage: bool = False):
+                 start: FowBoard | None = None, coverage: bool = False,
+                 opponent_move_limit: int = 8, move_temperature: float = 1.0):
         if max_boards < 1:
             raise ValueError("max_boards must be positive")
+        if opponent_move_limit < 1:
+            raise ValueError("opponent_move_limit must be positive")
+        if not math.isfinite(move_temperature) or move_temperature <= 0:
+            raise ValueError("move_temperature must be finite and positive")
         self.side = side
         self.rng = rng
         self.max_boards = max_boards
         self.coverage = coverage
+        self.opponent_move_limit = opponent_move_limit
+        self.move_temperature = move_temperature
         self._reserve: list[_World] = []
         board = FowBoard() if start is None else start.copy(stack=False)
         self._worlds = [_World(board, Counter({position_key(board): 1}))]
@@ -105,8 +154,16 @@ class MistyBelief:
 
     @property
     def boards(self) -> tuple[FowBoard, ...]:
-        """The retained worlds have equal weight. Callers copy them before pushing."""
+        """The retained worlds. Callers copy them before pushing."""
         return tuple(world.board for world in self._worlds)
+
+    @property
+    def weights(self) -> tuple[float, ...]:
+        """Retained board probabilities, normalized to sum to one."""
+        total = sum(world.probability for world in self._worlds)
+        if not total:
+            return tuple(1.0 / len(self._worlds) for _ in self._worlds) if self._worlds else ()
+        return tuple(world.probability / total for world in self._worlds)
 
     @property
     def depleted(self) -> bool:
@@ -148,9 +205,9 @@ class MistyBelief:
         return not self.depleted
 
     def _advance(self, view: str, own_move: chess.Move | None, deadline: float) -> list[_World]:
-        """Filter successors by the referee view, then reservoir-sample unique states."""
+        """Filter successors by the referee view, then prune by posterior probability."""
         masks = _view_masks(view)
-        worlds: list[_World] = []
+        candidates: dict[tuple, tuple[FowBoard, Counter, float, float]] = {}
         seen: set[tuple] = set()
         for world in self._worlds:
             if time.perf_counter() >= deadline:
@@ -158,8 +215,16 @@ class MistyBelief:
                 break
             board = world.board
             moves = fow_moves(board)
-            if board.turn == self.side:
+            our_turn = board.turn == self.side
+            if our_turn:
                 moves = [own_move] if own_move in moves else []
+            elif self.opponent_move_limit:
+                moves, move_probabilities = opponent_move_probabilities(
+                    board, moves, temperature=self.move_temperature,
+                    k=self.opponent_move_limit)
+            else:
+                move_probabilities = [1.0 / len(moves)] * len(moves) if moves else []
+            move_weights = {} if our_turn else dict(zip(moves, move_probabilities))
             rights = board.clean_castling_rights()
             for move in moves:
                 if time.perf_counter() >= deadline:
@@ -179,18 +244,27 @@ class MistyBelief:
                     if identity in seen or outcome(board, repetitions) is not None:
                         continue
                     seen.add(identity)
-                    if len(worlds) < self.max_boards:
-                        worlds.append(_World(board.copy(stack=not reset), repetitions))
+                    move_probability = 1.0 if our_turn else move_weights[move]
+                    probability = world.probability * move_probability
+                    previous = candidates.get(identity)
+                    if previous is None:
+                        candidates[identity] = (
+                            board.copy(stack=not reset), repetitions, world.prior, probability)
                     else:
-                        self.last_cap_hit = True
-                        slot = self.rng.randrange(len(seen))
-                        if slot < self.max_boards:
-                            worlds[slot] = _World(board.copy(stack=not reset), repetitions)
+                        # Distinct hidden move paths can converge to the same
+                        # referee state. Their posterior mass must be pooled.
+                        candidates[identity] = (
+                            previous[0], previous[1], previous[2], previous[3] + probability)
                 finally:
                     board.pop()
             if self.last_deadline_hit:
                 break
         self.last_candidates = len(seen)
+        ranked = sorted(candidates.values(),
+                        key=lambda candidate: (-candidate[3], candidate[0].fen(en_passant="fen")))
+        worlds = [_World(child, repetitions, prior, probability)
+                  for child, repetitions, prior, probability in ranked[:self.max_boards]]
+        self.last_cap_hit = len(ranked) > self.max_boards
         return worlds
 
     def _advance_coverage(self, view: str, own_move: chess.Move | None,
@@ -199,7 +273,7 @@ class MistyBelief:
         masks = _view_masks(view)
         seen: set[tuple] = set()
         heap: list[tuple[float, int, _World]] = []
-        limit = 2 * self.max_boards
+        limit = max(16, 2 * self.max_boards)
         active_found = False
         for index, world in enumerate(self._worlds + self._reserve):
             if time.perf_counter() >= deadline:
@@ -210,13 +284,18 @@ class MistyBelief:
             our_turn = board.turn == self.side
             if our_turn:
                 moves = [own_move] if own_move in moves else []
+            else:
+                moves, move_probabilities = opponent_move_probabilities(
+                    board, moves, temperature=self.move_temperature,
+                    k=len(moves))
+            move_weights = dict(zip(moves, move_probabilities)) if not our_turn else {}
             rights = board.clean_castling_rights()
             changes = _changed_visible_pieces(board, masks)
             for move in moves:
                 if time.perf_counter() >= deadline:
                     self.last_deadline_hit = True
                     break
-                if not _can_match(board, move, view, changes):
+                if not our_turn and not _can_match(board, move, view, changes):
                     continue
                 board.push(move)
                 try:
@@ -242,8 +321,11 @@ class MistyBelief:
                 if not our_turn:
                     score = sum(w * x for w, x in zip(_MOVE_WEIGHTS, features(board, move)) if x)
                     prior = 0.85 * prior + score
-                rank = 1.4 * prior - math.log(-math.log(max(self.rng.random(), 1e-15)))
-                entry = (rank, len(seen), _World(child, repetitions, prior))
+                move_probability = 1.0 if our_turn else move_weights[move]
+                probability = world.probability * move_probability
+                rank = (1.4 * prior + 0.01 * math.log(max(probability, 1e-300))
+                        - math.log(-math.log(max(self.rng.random(), 1e-15))))
+                entry = (rank, len(seen), _World(child, repetitions, prior, probability))
                 if len(heap) < limit:
                     heapq.heappush(heap, entry)
                 elif rank > heap[0][0]:
@@ -254,5 +336,11 @@ class MistyBelief:
         self.last_candidates = len(seen)
         self.last_cap_hit = len(seen) > self.max_boards
         self.reserve_recoveries += bool(worlds) and not active_found
-        self._reserve = worlds[self.max_boards:]
-        return worlds[:self.max_boards]
+        if len(worlds) > self.max_boards and self.max_boards == 1:
+            active_index = 1
+            active = worlds[active_index:active_index + self.max_boards]
+            self._reserve = [world for index, world in enumerate(worlds) if index != active_index]
+        else:
+            active = worlds[:self.max_boards]
+            self._reserve = worlds[self.max_boards:]
+        return active

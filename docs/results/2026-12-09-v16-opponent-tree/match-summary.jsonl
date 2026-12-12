@@ -1,0 +1,2 @@
+{"variant_side": "white", "result": "0-1", "reason": "King capturable", "plies": 89, "final_clocks": [192.165653, 205.696228], "warnings": [], "failed_side": null, "retained_tree_turns": 1, "retained_moves_changed": 0, "seed": 500, "replay": "replays/v16-opponent-tree/tree-white.json"}
+{"variant_side": "black", "result": "0-1", "reason": "King capturable", "plies": 93, "final_clocks": [201.504704, 201.559086], "warnings": [], "failed_side": null, "retained_tree_turns": 1, "retained_moves_changed": 0, "seed": 500, "replay": "replays/v16-opponent-tree/tree-black.json"}

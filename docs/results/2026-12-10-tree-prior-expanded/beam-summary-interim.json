@@ -1,0 +1,263 @@
+[
+  {
+    "width": 48,
+    "ply": 10,
+    "games": 62,
+    "truth": {
+      "original": 58,
+      "expanded": 59,
+      "paired_difference_ci95": [
+        0.0,
+        0.04838709677419355
+      ]
+    },
+    "top6": {
+      "original": 44,
+      "expanded": 48,
+      "paired_difference_ci95": [
+        0.016129032258064516,
+        0.12903225806451613
+      ]
+    },
+    "nonempty": {
+      "original": 61,
+      "expanded": 61,
+      "paired_difference_ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "width": 48,
+    "ply": 20,
+    "games": 62,
+    "truth": {
+      "original": 35,
+      "expanded": 37,
+      "paired_difference_ci95": [
+        0.0,
+        0.08064516129032258
+      ]
+    },
+    "top6": {
+      "original": 28,
+      "expanded": 26,
+      "paired_difference_ci95": [
+        -0.0967741935483871,
+        0.03225806451612903
+      ]
+    },
+    "nonempty": {
+      "original": 55,
+      "expanded": 55,
+      "paired_difference_ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "width": 48,
+    "ply": 30,
+    "games": 61,
+    "truth": {
+      "original": 22,
+      "expanded": 20,
+      "paired_difference_ci95": [
+        -0.09836065573770492,
+        0.03278688524590164
+      ]
+    },
+    "top6": {
+      "original": 14,
+      "expanded": 15,
+      "paired_difference_ci95": [
+        -0.04918032786885246,
+        0.09836065573770492
+      ]
+    },
+    "nonempty": {
+      "original": 38,
+      "expanded": 39,
+      "paired_difference_ci95": [
+        -0.06557377049180328,
+        0.09836065573770492
+      ]
+    }
+  },
+  {
+    "width": 144,
+    "ply": 10,
+    "games": 62,
+    "truth": {
+      "original": 60,
+      "expanded": 61,
+      "paired_difference_ci95": [
+        0.0,
+        0.04838709677419355
+      ]
+    },
+    "top6": {
+      "original": 45,
+      "expanded": 48,
+      "paired_difference_ci95": [
+        0.0,
+        0.11290322580645161
+      ]
+    },
+    "nonempty": {
+      "original": 62,
+      "expanded": 62,
+      "paired_difference_ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "width": 144,
+    "ply": 20,
+    "games": 62,
+    "truth": {
+      "original": 39,
+      "expanded": 38,
+      "paired_difference_ci95": [
+        -0.04838709677419355,
+        0.0
+      ]
+    },
+    "top6": {
+      "original": 27,
+      "expanded": 25,
+      "paired_difference_ci95": [
+        -0.0967741935483871,
+        0.03225806451612903
+      ]
+    },
+    "nonempty": {
+      "original": 59,
+      "expanded": 58,
+      "paired_difference_ci95": [
+        -0.04838709677419355,
+        0.0
+      ]
+    }
+  },
+  {
+    "width": 144,
+    "ply": 30,
+    "games": 61,
+    "truth": {
+      "original": 27,
+      "expanded": 27,
+      "paired_difference_ci95": [
+        -0.06557377049180328,
+        0.06557377049180328
+      ]
+    },
+    "top6": {
+      "original": 16,
+      "expanded": 17,
+      "paired_difference_ci95": [
+        -0.04918032786885246,
+        0.08196721311475409
+      ]
+    },
+    "nonempty": {
+      "original": 49,
+      "expanded": 46,
+      "paired_difference_ci95": [
+        -0.11475409836065574,
+        0.0
+      ]
+    }
+  },
+  {
+    "width": 432,
+    "ply": 10,
+    "games": 62,
+    "truth": {
+      "original": 61,
+      "expanded": 61,
+      "paired_difference_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "top6": {
+      "original": 45,
+      "expanded": 48,
+      "paired_difference_ci95": [
+        0.0,
+        0.11290322580645161
+      ]
+    },
+    "nonempty": {
+      "original": 62,
+      "expanded": 62,
+      "paired_difference_ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "width": 432,
+    "ply": 20,
+    "games": 62,
+    "truth": {
+      "original": 41,
+      "expanded": 43,
+      "paired_difference_ci95": [
+        0.0,
+        0.08064516129032258
+      ]
+    },
+    "top6": {
+      "original": 26,
+      "expanded": 25,
+      "paired_difference_ci95": [
+        -0.08064516129032258,
+        0.03225806451612903
+      ]
+    },
+    "nonempty": {
+      "original": 60,
+      "expanded": 60,
+      "paired_difference_ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "width": 432,
+    "ply": 30,
+    "games": 61,
+    "truth": {
+      "original": 31,
+      "expanded": 33,
+      "paired_difference_ci95": [
+        -0.03278688524590164,
+        0.09836065573770492
+      ]
+    },
+    "top6": {
+      "original": 19,
+      "expanded": 21,
+      "paired_difference_ci95": [
+        -0.01639344262295082,
+        0.09836065573770492
+      ]
+    },
+    "nonempty": {
+      "original": 51,
+      "expanded": 51,
+      "paired_difference_ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+]

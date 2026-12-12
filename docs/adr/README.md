@@ -87,3 +87,20 @@ Numbering note (Dec 7): PR 3 (Misty) uses 0025 to 0027, so our second 0025 becam
 | [0067](0067-arena-loss-patterns-v11-to-v14.md) | Rank the next fixes by where arena games are lost (v11-v14 arena review) | Accepted | Misty line / opp model | Claude Code (asked for by AJ) |
 | [0068](0068-low-clock-guard-for-belief-updates.md) | Low-clock guard: no model trim under 90 s left, belief cut to 200k before updates under 60 s (v15 lost tn0r416f on time) | Proposed | Step 4 (ADR 0058) | Claude Code |
 | [0069](0069-rust-king-check-and-trim.md) | King-safety check and belief trim moved into Rust: same decisions, ~2.5 s per big move and ~1.5 s per trim saved | Proposed | Step 4 (ADR 0058) | AJ (approved ports), Claude Code |
+| [0072](0072-v16-unchanged-view-safety.md) | Target hidden rook and queen attacks after unchanged views | Proposed | Step 4 | Claude Code |
+| [0073](0073-fog-endgame-search.md) | Four-ply search in sparse endings with shared observation-based replies | Proposed | Step 4 | Claude Code |
+| [0074](0074-v16-opponent-belief-tree.md) | Predict replies from a weighted posterior conditioned on the opponent's private history | Proposed | V16 experiment | Claude Code |
+| [0075](0075-v16-four-ply-tree.md) | Deepen the baseline and strongest challenger to four plies under an extra 650 ms cap | Proposed | V16 experiment | Claude Code |
+| [0076](0076-v16-five-ply-tree.md) | Share one second across four- and five-ply passes | Proposed | V16 experiment | Claude Code |
+| [0077](0077-v16-wider-four-ply-tree.md) | Spend the one-second deepening budget on more four-ply roots and continuations | Proposed | V16 experiment | Claude Code |
+| [0078](0078-v16-adaptive-ply-budget.md) | Screen legal roots at two plies and share a 1,000-ply cap across deeper comparisons | Proposed | V16 experiment | Claude Code |
+| [0079](0079-v16-priority-stockfish-tree.md) | Prioritize likely moves in a deepening queue and use Stockfish leaf values | Proposed | V16 experiment | Claude Code |
+| [0080](0080-v16-opening-budget.md) | Search opening roots broadly and raise the later analysis budget | Proposed | V16 experiment | Claude Code |
+| [0081](0081-v16-opening-variety.md) | Sample among near-tied safe opening moves | Proposed | V16 experiment | Claude Code |
+| [0082](0082-material-minimax-tree.md) | Use material-only information-set minimax in the V16 tree | Proposed | V16 experiment | Claude Code |
+| [0088](0088-v16-unique-board-beam-retention.md) | Unique-board beam retention for the expanded tree prior | Proposed | V16 experiment | Claude Code |
+| [0083](0083-three-second-3000-ply-tree-cap.md) | Cap minimax tree work at one shared three-second deadline or 3000 plies | Proposed | V16 experiment | Claude Code |
+| [0084](0084-tree-belief-preflight.md) | Require a validated transactional belief preflight before tree search | Proposed | V16 experiment | Claude Code |
+| [0085](0085-promote-tree-agent-default.md) | Promote the V16 opponent-tree agent to the project launcher and package default | Proposed | V16 deployment | Claude Code |
+| [0086](0086-check-package-python-resolution.md) | Resolve package-check interpreters by command name | Proposed | Packaging | Claude Code |
+| [0087](0087-observation-conditioned-tree-prior.md) | Evaluate an observation-conditioned opponent tree prior | Proposed | V16 experiment | Claude Code |

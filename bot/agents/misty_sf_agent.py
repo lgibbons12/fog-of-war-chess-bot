@@ -541,6 +541,9 @@ class MistySfAgent(Agent):
     # -- move choice ----------------------------------------------------------
     def _select(self, remaining: float) -> chess.Move:
         started = time.perf_counter()
+        observed = getattr(self, "_observe_seconds", 0.0)
+        analysis_left = max(0.01, min(float(self.max_move_s), float(self.max_move_s) - observed))
+        self._hard_move_deadline = started + analysis_left
         moves = self.tracker.legal_moves()
         if not moves:
             raise NoLegalMoves()
@@ -571,6 +574,9 @@ class MistySfAgent(Agent):
         if self.tm and not self.failed:
             soft, hard = self._tm_budget(remaining, moves)
             budget, deadline, self._hard = soft, started + soft, started + hard
+        budget = min(budget, max(0.01, self._hard_move_deadline - started))
+        deadline = min(deadline, self._hard_move_deadline)
+        self._hard = min(self._hard, self._hard_move_deadline)
         if move is None and not self.failed:
             try:
                 move, how = self._belief_move(view, moves, remaining, deadline)

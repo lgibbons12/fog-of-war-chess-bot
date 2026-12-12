@@ -25,6 +25,7 @@ import queue
 import subprocess
 import sys
 import threading
+from time import perf_counter
 
 BIN_DIR = Path(__file__).resolve().parent / "engine_bin"
 BINARY_NAMES = {
@@ -36,6 +37,10 @@ MATE_CP = 10000
 
 class EngineError(Exception):
     """The engine died, hung, or answered something unexpected."""
+
+
+class EngineDeadline(EngineError):
+    """A time-bounded evaluation could not finish."""
 
 
 def find_binary() -> Path | None:
@@ -94,10 +99,18 @@ class Stockfish:
         except (OSError, ValueError) as error:
             raise EngineError(f"write failed: {error}") from error
 
-    def _next(self) -> str:
+    def _next(self, deadline: float | None = None) -> str:
         try:
-            line = self.lines.get(timeout=self.timeout)
+            if deadline is None:
+                line = self.lines.get(timeout=self.timeout)
+            else:
+                remaining = deadline - perf_counter()
+                if remaining <= 0:
+                    raise EngineDeadline("evaluation deadline reached")
+                line = self.lines.get(timeout=min(remaining, self.timeout))
         except queue.Empty as error:
+            if deadline is not None and perf_counter() >= deadline:
+                raise EngineDeadline("evaluation deadline reached") from error
             raise EngineError("engine timed out") from error
         if line is None:
             raise EngineError("engine exited")
@@ -109,23 +122,27 @@ class Stockfish:
             if line.startswith(prefix):
                 return line
 
-    def evaluate(self, fen: str, nodes: int) -> float:
+    def evaluate(self, fen: str, nodes: int, *, deadline: float | None = None) -> float:
         """Search ``fen`` for ``nodes`` nodes; return the side-to-move score in centipawns.
 
         Mate scores become +-(MATE_CP - plies). A position with no legal move returns
         ``score mate 0`` (checkmated, -MATE_CP) or ``score cp 0`` (stalemate) from Stockfish.
         """
         try:
-            return self._evaluate(fen, nodes)
+            return self._evaluate(fen, nodes, deadline)
+        except EngineDeadline:
+            # An unfinished UCI response cannot be reused by the next caller.
+            self.proc.kill()
+            raise
         except EngineError as error:
             raise EngineError(f"{error} (fen {fen})") from error
 
-    def _evaluate(self, fen: str, nodes: int) -> float:
+    def _evaluate(self, fen: str, nodes: int, deadline: float | None = None) -> float:
         self._send(f"position fen {fen}")
         self._send(f"go nodes {nodes}")
         score: float | None = None
         while True:
-            line = self._next()
+            line = self._next(deadline)
             if line.startswith("bestmove"):
                 break
             if line.startswith("info") and " score " in line:

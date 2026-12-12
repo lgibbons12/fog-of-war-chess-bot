@@ -1,0 +1,18 @@
+[
+  {
+    "white": "misty_clock",
+    "black": "hybrid_all_deep",
+    "seed": 71,
+    "result": "0-1",
+    "reason": "King capturable",
+    "plies": 53
+  },
+  {
+    "white": "hybrid_all_deep",
+    "black": "misty_clock",
+    "seed": 71,
+    "result": "1-0",
+    "reason": "King capturable",
+    "plies": 50
+  }
+]

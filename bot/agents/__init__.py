@@ -6,6 +6,7 @@ Safety variants are sort-key variants of one class, not separate classes.
 from __future__ import annotations
 
 from functools import partial
+from pathlib import Path
 from typing import Callable
 
 from bot.agent import Agent
@@ -14,8 +15,11 @@ from bot.agents.hunter_agent import HunterAgent
 from bot.agents.hybrid_misty_agent import HybridMistyAgent
 from bot.agents.misty_agent import MistyAgent
 from bot.agents.hybrid_agent import HybridAgent
+from bot.agents.hidden_safety_agent import HiddenSafetyAgent
+from bot.agents.fog_endgame_agent import FogEndgameAgent
 from bot.agents.misty_sf_agent import MistySfAgent
 from bot.agents.obscuro_agent import ObscuroAgent
+from bot.agents.opponent_tree_agent import OpeningTreeAgent, OpponentTreeAgent
 from bot.agents.particle_agent import ParticleAgent
 from bot.agents.random_agent import RandomAgent
 from bot.agents.stockfish_agent import StockfishAgent
@@ -360,3 +364,26 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     "misty_clock_arena": partial(MistyAgent, use_profile=False, clock_target=0.40,
                                  coverage_priority=True, depth_priority=True),
 }
+
+# Experimental v16 variant. Keep all baseline options and add the hidden-threat pass.
+REGISTRY["msf_om2tg_hidden"] = partial(HiddenSafetyAgent, **REGISTRY["msf_om2tg"].keywords)
+
+REGISTRY["msf_om2tg_endgame"] = partial(FogEndgameAgent, **REGISTRY["msf_om2tg"].keywords)
+
+REGISTRY["msf_om2tg_hidden_tree"] = partial(OpponentTreeAgent, **REGISTRY["msf_om2tg"].keywords)
+REGISTRY["msf_om2tg_hidden_tree_observation"] = partial(
+    OpponentTreeAgent, use_observation_policy=True, **REGISTRY["msf_om2tg"].keywords,
+)
+REGISTRY["msf_om2tg_hidden_tree_observation_expanded"] = partial(
+    OpponentTreeAgent,
+    observation_policy_path=Path(__file__).resolve().parents[1] / "data" / "observation_policy_expanded.json.gz",
+    **REGISTRY["msf_om2tg"].keywords,
+)
+REGISTRY["msf_om2tg_hidden_tree_observation_unique"] = partial(
+    OpponentTreeAgent,
+    observation_policy_path=Path(__file__).resolve().parents[1] / "data" / "observation_policy_expanded.json.gz",
+    belief_retention="unique",
+    **REGISTRY["msf_om2tg"].keywords,
+)
+
+REGISTRY["msf_om2tg_hidden_tree_opening"] = partial(OpeningTreeAgent, **REGISTRY["msf_om2tg_hidden"].keywords)

@@ -1,0 +1,140 @@
+[
+  {
+    "fold": "validation",
+    "width": 48,
+    "config": "expanded-mass",
+    "games": 22,
+    "top6": 0.23882372596362428,
+    "top1": 0.13671686503271513,
+    "coverage": 0.3212741546354983,
+    "exact_history": 0.15758929070692773,
+    "reciprocal_rank": 0.18161047857673135,
+    "board_mass": 0.09299709143345043,
+    "duplicate_fraction": 0.0,
+    "top6_delta_ci95": [
+      0.0028187079680998223,
+      0.06389180164561317
+    ],
+    "first_loss_games": 22,
+    "median_first_loss_ply": 22.0,
+    "pruning_first_losses": 22,
+    "games_with_regain": 3,
+    "empty_games": 19,
+    "median_game_seconds": 0.8469979584915563
+  },
+  {
+    "fold": "validation",
+    "width": 48,
+    "config": "expanded-top",
+    "games": 22,
+    "top6": 0.2121863795091514,
+    "top1": 0.12526166900294522,
+    "coverage": 0.2572958769650297,
+    "exact_history": 0.24239351539920173,
+    "reciprocal_rank": 0.159703213980891,
+    "board_mass": 0.08666233747932016,
+    "duplicate_fraction": 0.34505770541261355,
+    "top6_delta_ci95": [
+      0.0,
+      0.0
+    ],
+    "first_loss_games": 22,
+    "median_first_loss_ply": 19.5,
+    "pruning_first_losses": 22,
+    "games_with_regain": 5,
+    "empty_games": 21,
+    "median_game_seconds": 0.7328707085107453
+  },
+  {
+    "fold": "validation",
+    "width": 48,
+    "config": "expanded-unique",
+    "games": 22,
+    "top6": 0.24028513875076177,
+    "top1": 0.13845951012286425,
+    "coverage": 0.2937737325700816,
+    "exact_history": 0.16287195607023824,
+    "reciprocal_rank": 0.17979327650248147,
+    "board_mass": 0.0897970372406606,
+    "duplicate_fraction": 0.0,
+    "top6_delta_ci95": [
+      0.00044137967536383044,
+      0.07326200990373975
+    ],
+    "first_loss_games": 22,
+    "median_first_loss_ply": 20.5,
+    "pruning_first_losses": 22,
+    "games_with_regain": 4,
+    "empty_games": 19,
+    "median_game_seconds": 0.7914245419960935
+  },
+  {
+    "fold": "validation",
+    "width": 432,
+    "config": "expanded-mass",
+    "games": 22,
+    "top6": 0.3115131915750159,
+    "top1": 0.17067132807026414,
+    "coverage": 0.49767466891556644,
+    "exact_history": 0.15542968560614617,
+    "reciprocal_rank": 0.2327276680279386,
+    "board_mass": 0.1127279117423657,
+    "duplicate_fraction": 0.0,
+    "top6_delta_ci95": [
+      0.008333665323514485,
+      0.06571929072175385
+    ],
+    "first_loss_games": 21,
+    "median_first_loss_ply": 25,
+    "pruning_first_losses": 21,
+    "games_with_regain": 8,
+    "empty_games": 14,
+    "median_game_seconds": 8.427043812000193
+  },
+  {
+    "fold": "validation",
+    "width": 432,
+    "config": "expanded-top",
+    "games": 22,
+    "top6": 0.2787944160328675,
+    "top1": 0.16787346265684785,
+    "coverage": 0.4096853999120751,
+    "exact_history": 0.2716206852830178,
+    "reciprocal_rank": 0.2147254522274097,
+    "board_mass": 0.11052118838089024,
+    "duplicate_fraction": 0.5367365808853118,
+    "top6_delta_ci95": [
+      0.0,
+      0.0
+    ],
+    "first_loss_games": 22,
+    "median_first_loss_ply": 27.0,
+    "pruning_first_losses": 22,
+    "games_with_regain": 5,
+    "empty_games": 17,
+    "median_game_seconds": 9.554391292011132
+  },
+  {
+    "fold": "validation",
+    "width": 432,
+    "config": "expanded-unique",
+    "games": 22,
+    "top6": 0.31880381504087774,
+    "top1": 0.1728808375076146,
+    "coverage": 0.500859061729598,
+    "exact_history": 0.17878992971599367,
+    "reciprocal_rank": 0.23429964352361135,
+    "board_mass": 0.11433470139931018,
+    "duplicate_fraction": 0.0,
+    "top6_delta_ci95": [
+      0.008309655171938317,
+      0.08750670355919561
+    ],
+    "first_loss_games": 20,
+    "median_first_loss_ply": 27.0,
+    "pruning_first_losses": 20,
+    "games_with_regain": 7,
+    "empty_games": 15,
+    "median_game_seconds": 8.56111622901517
+  }
+]

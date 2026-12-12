@@ -1,0 +1,377 @@
+{
+  "teams": {
+    "441A": {
+      "version": 2,
+      "games": [
+        "bu9gvrlo",
+        "982mxb97",
+        "v6csgc3v",
+        "oc98bh8k",
+        "ct3szhm8",
+        "197l5vtv",
+        "8pbk205l",
+        "2t8kahib",
+        "cymwkir0",
+        "wrca6ef9",
+        "3e02l302",
+        "sbiwimuv",
+        "l0jm0csv"
+      ],
+      "moves": 189,
+      "metrics": {
+        "hidden_threat_unanswered": {
+          "early": {
+            "opportunities": 2,
+            "events": 0,
+            "event_games": 0
+          },
+          "late": {
+            "opportunities": 3,
+            "events": 1,
+            "event_games": 1
+          }
+        },
+        "walk_into_hidden_attack": {
+          "early": {
+            "opportunities": 81,
+            "events": 0,
+            "event_games": 0
+          },
+          "late": {
+            "opportunities": 94,
+            "events": 0,
+            "event_games": 0
+          }
+        },
+        "visible_exposure": {
+          "early": {
+            "opportunities": 8,
+            "events": 0,
+            "event_games": 0
+          },
+          "late": {
+            "opportunities": 22,
+            "events": 1,
+            "event_games": 1
+          }
+        },
+        "pass_free_piece": {
+          "early": {
+            "opportunities": 28,
+            "events": 15,
+            "event_games": 6
+          },
+          "late": {
+            "opportunities": 25,
+            "events": 9,
+            "event_games": 3
+          }
+        }
+      }
+    },
+    "In Pawn Sight": {
+      "version": 14,
+      "games": [
+        "1dm0zy54",
+        "iflpl9g8",
+        "z6nb8buo",
+        "5g322enj",
+        "6wwo1hj7",
+        "bpj41kf9",
+        "t5k2scyf",
+        "1gmlfood",
+        "lrnvnk31",
+        "sfggk0gp",
+        "q4gq23ym",
+        "8gt7unem"
+      ],
+      "moves": 161,
+      "metrics": {
+        "hidden_threat_unanswered": {
+          "early": {
+            "opportunities": 0,
+            "events": 0,
+            "event_games": 0
+          },
+          "late": {
+            "opportunities": 0,
+            "events": 0,
+            "event_games": 0
+          }
+        },
+        "walk_into_hidden_attack": {
+          "early": {
+            "opportunities": 72,
+            "events": 0,
+            "event_games": 0
+          },
+          "late": {
+            "opportunities": 85,
+            "events": 0,
+            "event_games": 0
+          }
+        },
+        "visible_exposure": {
+          "early": {
+            "opportunities": 5,
+            "events": 0,
+            "event_games": 0
+          },
+          "late": {
+            "opportunities": 4,
+            "events": 0,
+            "event_games": 0
+          }
+        },
+        "pass_free_piece": {
+          "early": {
+            "opportunities": 20,
+            "events": 6,
+            "event_games": 4
+          },
+          "late": {
+            "opportunities": 22,
+            "events": 2,
+            "event_games": 2
+          }
+        }
+      }
+    },
+    "Knight Vision": {
+      "version": 37,
+      "games": [
+        "6u51bc4w",
+        "us8ydznr",
+        "qkxgixbr",
+        "b31hpfk4",
+        "4c6zmwyb",
+        "w1zt0ru8",
+        "762wuuxi",
+        "cvg1eyuy",
+        "rdpemraa",
+        "rrlvm4xe"
+      ],
+      "moves": 162,
+      "metrics": {
+        "hidden_threat_unanswered": {
+          "early": {
+            "opportunities": 0,
+            "events": 0,
+            "event_games": 0
+          },
+          "late": {
+            "opportunities": 5,
+            "events": 0,
+            "event_games": 0
+          }
+        },
+        "walk_into_hidden_attack": {
+          "early": {
+            "opportunities": 54,
+            "events": 1,
+            "event_games": 1
+          },
+          "late": {
+            "opportunities": 101,
+            "events": 0,
+            "event_games": 0
+          }
+        },
+        "visible_exposure": {
+          "early": {
+            "opportunities": 7,
+            "events": 0,
+            "event_games": 0
+          },
+          "late": {
+            "opportunities": 24,
+            "events": 0,
+            "event_games": 0
+          }
+        },
+        "pass_free_piece": {
+          "early": {
+            "opportunities": 11,
+            "events": 2,
+            "event_games": 2
+          },
+          "late": {
+            "opportunities": 6,
+            "events": 2,
+            "event_games": 1
+          }
+        }
+      }
+    },
+    "Troup": {
+      "version": 8,
+      "games": [
+        "46mebk6f",
+        "axgivla5",
+        "t2tjnov9",
+        "4tdxbxlr",
+        "d2s9duwv",
+        "rnve254j",
+        "vluhzy47",
+        "gakcsy9e",
+        "cdcqjcln",
+        "28jidaze",
+        "wrca6ef9",
+        "3e02l302",
+        "hnovpohq",
+        "l7xt0lp7",
+        "wsi63rl6",
+        "4nwilqor",
+        "1j99sjwj",
+        "c5xgbxey",
+        "za874f6k",
+        "aqc7qlu5",
+        "9436lmjz",
+        "szgfrice",
+        "vljljmkc",
+        "ykopnq9m",
+        "4w26ffpn",
+        "vggbthuh",
+        "3rrhgjhi",
+        "eszkwej2",
+        "3id3ssja",
+        "0dyn2zpx"
+      ],
+      "moves": 653,
+      "metrics": {
+        "hidden_threat_unanswered": {
+          "early": {
+            "opportunities": 7,
+            "events": 1,
+            "event_games": 1
+          },
+          "late": {
+            "opportunities": 2,
+            "events": 1,
+            "event_games": 1
+          }
+        },
+        "walk_into_hidden_attack": {
+          "early": {
+            "opportunities": 317,
+            "events": 0,
+            "event_games": 0
+          },
+          "late": {
+            "opportunities": 313,
+            "events": 0,
+            "event_games": 0
+          }
+        },
+        "visible_exposure": {
+          "early": {
+            "opportunities": 22,
+            "events": 0,
+            "event_games": 0
+          },
+          "late": {
+            "opportunities": 26,
+            "events": 0,
+            "event_games": 0
+          }
+        },
+        "pass_free_piece": {
+          "early": {
+            "opportunities": 41,
+            "events": 14,
+            "event_games": 6
+          },
+          "late": {
+            "opportunities": 22,
+            "events": 2,
+            "event_games": 2
+          }
+        }
+      }
+    },
+    "smusebots": {
+      "version": 12,
+      "games": [
+        "x2gr14sl",
+        "n3j85hru",
+        "lgwggtnb",
+        "5zlma00j",
+        "2cbt08jq",
+        "av0s10ta",
+        "m26gmsrx",
+        "etay776s",
+        "88k0czgm",
+        "etrqiche",
+        "bfrhjx0m",
+        "7aftgbky",
+        "4sldos1u",
+        "r5yyxutx",
+        "za874f6k",
+        "aqc7qlu5",
+        "9436lmjz",
+        "szgfrice",
+        "kr4hou35",
+        "c37wc61m",
+        "g0tdje5c",
+        "fq4p6cwo",
+        "h24xvmzi",
+        "bka3ltj5",
+        "rytuelgw",
+        "lmhujqdw",
+        "njmzfz3u"
+      ],
+      "moves": 537,
+      "metrics": {
+        "hidden_threat_unanswered": {
+          "early": {
+            "opportunities": 2,
+            "events": 0,
+            "event_games": 0
+          },
+          "late": {
+            "opportunities": 1,
+            "events": 0,
+            "event_games": 0
+          }
+        },
+        "walk_into_hidden_attack": {
+          "early": {
+            "opportunities": 225,
+            "events": 0,
+            "event_games": 0
+          },
+          "late": {
+            "opportunities": 302,
+            "events": 0,
+            "event_games": 0
+          }
+        },
+        "visible_exposure": {
+          "early": {
+            "opportunities": 22,
+            "events": 0,
+            "event_games": 0
+          },
+          "late": {
+            "opportunities": 34,
+            "events": 0,
+            "event_games": 0
+          }
+        },
+        "pass_free_piece": {
+          "early": {
+            "opportunities": 25,
+            "events": 6,
+            "event_games": 4
+          },
+          "late": {
+            "opportunities": 32,
+            "events": 4,
+            "event_games": 2
+          }
+        }
+      }
+    }
+  },
+  "skipped": {}
+}

@@ -3,14 +3,45 @@ from __future__ import annotations
 
 import random
 import unittest
+from collections import Counter
 
 import chess
 
-from bot.misty_belief import MistyBelief
-from referee import FowBoard, observation, position_key
+from bot.misty_belief import MistyBelief, _World, opponent_move_probabilities
+from referee import FowBoard, fow_moves, observation, position_key
 
 
 class MistyBeliefTests(unittest.TestCase):
+    def test_opponent_move_probabilities_are_top_k_and_normalized(self):
+        board = FowBoard()
+        moves = list(fow_moves(board))
+        top_moves, probabilities = opponent_move_probabilities(
+            board, moves, temperature=1.0, k=3)
+        self.assertEqual(len(top_moves), 3)
+        self.assertEqual(len(probabilities), 3)
+        self.assertAlmostEqual(sum(probabilities), 1.0)
+        self.assertTrue(all(probability > 0 for probability in probabilities))
+
+    def test_belief_world_weights_sum_to_one_and_respect_k(self):
+        board = FowBoard()
+        belief = MistyBelief(chess.BLACK, random.Random(0),
+                             opponent_move_limit=3)
+        belief.update(observation(board, chess.BLACK), None, deadline=float("inf"))
+        board.push_uci("g1f3")
+        belief.update(observation(board, chess.BLACK), None, deadline=float("inf"))
+        self.assertGreater(len(belief.boards), 0)
+        self.assertAlmostEqual(sum(belief.weights), 1.0)
+        self.assertTrue(all(weight > 0 for weight in belief.weights))
+
+    def test_converged_paths_pool_probability_mass(self):
+        board = FowBoard()
+        belief = MistyBelief(chess.BLACK, random.Random(0), max_boards=256)
+        belief._worlds = [_World(board.copy(), Counter({position_key(board): 1}), probability=0.25),
+                          _World(board.copy(), Counter({position_key(board): 1}), probability=0.75)]
+        belief._observed = True
+        belief.update(observation(board, chess.BLACK), None, deadline=float("inf"))
+        self.assertAlmostEqual(sum(belief.weights), 1.0)
+        self.assertEqual(len(belief.boards), len(set(b.fen(en_passant="fen") for b in belief.boards)))
     def test_en_passant_and_castling_match_the_referee(self):
         for coverage in (False, True):
             with self.subTest(coverage=coverage):

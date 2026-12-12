@@ -368,6 +368,7 @@ def _tactical_branch(trees: Sequence[tuple[_Node, Counter[PositionKey]]],
 def search(boards: Sequence[FowBoard], roots: Sequence[chess.Move], side: chess.Color,
            rng: random.Random, *, deadline: float, max_expansions: int,
            opponent_profile: OpponentProfile | None = None,
+           world_weights: Sequence[float] | None = None,
            depth_priority: bool = False) -> SearchResult:
     """Choose a root move by shared-information-set PCFR+, returning the last complete pass.
 
@@ -393,7 +394,8 @@ def search(boards: Sequence[FowBoard], roots: Sequence[chess.Move], side: chess.
     trees: list[tuple[_Node, Counter[PositionKey]]] = []
     try:
         root_set = set(roots)
-        for board in boards:
+        filtered_weights = []
+        for board_index, board in enumerate(boards):
             solver.check_time()
             if board.turn != side or not root_set.issubset(fow_moves(board)):
                 continue
@@ -401,6 +403,14 @@ def search(boards: Sequence[FowBoard], roots: Sequence[chess.Move], side: chess.
             if world is not None and (not trees or world[0].parent_histories[side]
                                      == trees[0][0].parent_histories[side]):
                 trees.append(world)
+                if world_weights is not None and board_index < len(world_weights):
+                    filtered_weights.append(world_weights[board_index])
+        if world_weights is not None:
+            weight_total = sum(filtered_weights)
+            weights = ([weight / weight_total for weight in filtered_weights]
+                       if weight_total else [1.0 / len(filtered_weights)] * len(filtered_weights))
+        else:
+            weights = [1.0 / len(trees)] * len(trees) if trees else []
         for node, repetitions in trees:
             solver.expand(node, repetitions, roots)
             solver.nodes += 1
@@ -408,8 +418,10 @@ def search(boards: Sequence[FowBoard], roots: Sequence[chess.Move], side: chess.
             worlds = len(trees)
             depth = 1
             values = [[node.children[i][2].value for node, _ in trees] for i in range(len(roots))]
-            losses = [row.count(-1.0) / worlds for row in values]
-            means = [sum(row) / worlds for row in values]
+            losses = [sum(weight * (value == -1.0) for weight, value in zip(weights, row))
+                      for row in values]
+            means = [sum(weight * value for weight, value in zip(weights, row))
+                     for row in values]
             best = max(range(len(roots)), key=lambda i: means[i] - SAMPLED_LOSS_PENALTY * losses[i])
             selected = roots[best]
             root_means = tuple(means)

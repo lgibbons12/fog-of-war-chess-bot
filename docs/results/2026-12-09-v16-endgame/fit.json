@@ -1,0 +1,73 @@
+{
+  "selected": "narrow",
+  "train": {
+    "narrow": {
+      "n": 9,
+      "losses": 1,
+      "baseline_losses": 0,
+      "changed": 5,
+      "better": 2,
+      "worse": 1,
+      "clipped_mean_delta": -53.33,
+      "seconds_median": 0.108,
+      "seconds_max": 0.249
+    },
+    "balanced": {
+      "n": 9,
+      "losses": 1,
+      "baseline_losses": 0,
+      "changed": 4,
+      "better": 2,
+      "worse": 1,
+      "clipped_mean_delta": -53.33,
+      "seconds_median": 0.407,
+      "seconds_max": 0.734
+    },
+    "wide": {
+      "n": 9,
+      "losses": 1,
+      "baseline_losses": 0,
+      "changed": 4,
+      "better": 2,
+      "worse": 2,
+      "clipped_mean_delta": -64.44,
+      "seconds_median": 0.636,
+      "seconds_max": 1.637
+    }
+  },
+  "holdout": {
+    "narrow": {
+      "n": 11,
+      "losses": 1,
+      "baseline_losses": 0,
+      "changed": 3,
+      "better": 1,
+      "worse": 1,
+      "clipped_mean_delta": -15.45,
+      "seconds_median": 0.103,
+      "seconds_max": 0.257
+    },
+    "stockfish_deeper": {
+      "n": 11,
+      "losses": 0,
+      "baseline_losses": 0,
+      "changed": 2,
+      "better": 1,
+      "worse": 0,
+      "clipped_mean_delta": 7.27,
+      "seconds_median": 1.351,
+      "seconds_max": 5.56
+    }
+  },
+  "holdout_post_fit_guard": {
+    "n": 11,
+    "losses": 0,
+    "baseline_losses": 0,
+    "changed": 2,
+    "better": 1,
+    "worse": 0,
+    "clipped_mean_delta": 66.36,
+    "seconds_median": 0.099,
+    "seconds_max": 0.21
+  }
+}
