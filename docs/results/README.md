@@ -25,6 +25,7 @@ Replays and large binaries do not go here (`replays/` is gitignored). Keep each 
 | [2026-12-06-misty-tuning](2026-12-06-misty-tuning/README.md) | Misty experiment | Equal-clock belief and depth comparisons, paired matches, and separate candidate ZIP checks |
 | [2026-12-06-arena-field](2026-12-06-arena-field/README.md) | Misty evaluation | 822 official NeuMan games, paired local matches and 336 decisions from three arena matchups |
 | [2026-12-06-misty-defense](2026-12-06-misty-defense/README.md) | Misty evaluation | Two hidden-attacker filters on frozen choices and 12 additional arena games |
+| [2026-12-06-misty-middlegame](2026-12-06-misty-middlegame/README.md) | Misty evaluation | Middlegame scouting results |
 | [2026-12-07-arena-loss-analysis](2026-12-07-arena-loss-analysis/README.md) | Misty evaluation | Every NeuMan v3 (Misty) arena loss: 34 of 39 decided after the board list emptied |
 | [2026-12-07-hybrid-design](2026-12-07-hybrid-design/README.md) | Hybrid | Misty + particle tracker: guard, pre-filter, top-3 rerank, board refill (`hybrid_rerank_refill`, arena v6) |
 | [2026-12-07-misty-fixes](2026-12-07-misty-fixes/README.md) | Hybrid | Arena-loss fixes as switches (`fix_*`), without and with the refill |
@@ -38,6 +39,8 @@ Replays and large binaries do not go here (`replays/` is gitignored). Keep each 
 | [2026-12-07-stockfish-belief](2026-12-07-stockfish-belief/README.md) | Stockfish | sf_all / sf_top8: Stockfish scores v7's candidates on sampled particle boards (ADR 0040) |
 | [2026-12-08-misty-sf](2026-12-08-misty-sf/README.md) | Obscuro / Track B | `misty_sf` and the `msf_*` ablation: interim round-robin (176 games), sources for the mate-fix and arena numbers (ADR 0050) |
 | [2026-12-08-obscuro-vs-v7](2026-12-08-obscuro-vs-v7/README.md) | Obscuro | Upstream Misty (`obscuro`) vs v7 `hybrid_all`: 16.5/17 in the first games (partial), timing outliers (ADR 0042) |
+| [2026-12-08-misty-mixed](2026-12-08-misty-mixed/README.md) | Misty evaluation | Subprocess comparison with the repository mixed-bot and weighted-belief regression review |
+| [2026-12-08-hybrid-v13](2026-12-08-hybrid-v13/README.md) | Hybrid evaluation | Isolated `hybrid_all_deep` source review and color-swapped smoke match |
 - [2026-12-08-msf-cd-book](2026-12-08-msf-cd-book/README.md): book king check replays + quick match vs msf_cd (ADR 0055)
 - [2026-12-08-overnight-variants](2026-12-08-overnight-variants/README.md): v11 loss review, strong-team quiz, msf_cd variants, Azure wave 1 (ADRs 0056, 0057)
 - [2026-12-08-opp-model-stage1](2026-12-08-opp-model-stage1/README.md): learned opponent-position model stage 1 (linear, Rust full-list scan), quiz and match vs msf_cd_bc (ADR 0058)
@@ -59,5 +62,3 @@ Replays and large binaries do not go here (`replays/` is gitignored). Keep each 
 - [2026-12-10-tree-priors](2026-12-10-tree-priors/README.md). Fixed-width replay comparison and chronological holdout for an observation-conditioned opponent policy (ADR 0087).
 - [2026-12-10-tree-prior-expanded](2026-12-10-tree-prior-expanded/README.md). Larger chronological training sample for the observation-conditioned tree prior.
 - [2026-12-10-true-state-ranking](2026-12-10-true-state-ranking/README.md). Fixed-width true-board ranking methods and held-out validation for unique-board and board-mass beam pruning.
-| [2026-12-08-misty-mixed](2026-12-08-misty-mixed/README.md) | Misty evaluation | Subprocess comparison with the repository mixed-bot and weighted-belief regression review |
-| [2026-12-08-hybrid-v13](2026-12-08-hybrid-v13/README.md) | Hybrid evaluation | Isolated `hybrid_all_deep` source review and color-swapped smoke match |

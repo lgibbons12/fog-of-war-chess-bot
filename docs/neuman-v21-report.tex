@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+
+\title{NeuMan in Fog of War Chess\\[0.35em]\large Belief Tracking, Move Evaluation, and Search}
+\author{AJ Sachwitz \and Liam Gibbons \and JJ Detweiler}
+\date{MIT 6.7980 \enspace Fall 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We built NeuMan, a Fog of War Chess bot that tracks possible positions, uses Stockfish to score candidate moves on sampled boards, and can rerank close moves with a bounded search over information sets. Adding Stockfish to the v7 pipeline scored 88\% over 100 local games against v7. Keeping high-ranked boards at the belief cap raised true-position survival from 38\% to 86\% in replays, with no clear gain in the corresponding small head-to-head. Our v21 arena snapshot contained 28 wins, one draw, and 33 losses. Follow-up experiments on those games improved early belief reconstruction, while late threat coverage and timed search availability remained limited. Across the ablations, better position coverage, better replay scores, and stronger live play were distinct outcomes.
+\end{abstract}
+
+\section{Problem and design}
+
+The course referee shows a player their own pieces and the destinations of their fog-legal moves. Both players get observations before every ply, so a player sees the result of their own move before observing the result of the hidden opponent move. There is no orthodox check restriction. The referee awards an immediate win when the next player can capture the other king. Castling through or into attack can be legal. The observation omits explicit castling and en passant state, which the bot must track. The arena gives each bot 180 seconds plus two seconds per move, two CPU cores, and 4 GiB of RAM. The bot and its subprocesses are paused off-turn \cite{referee}.
+
+This is an extensive-form game with imperfect information. A player's information is their observation and action history $h_t$. A behavioral strategy can condition on $h_t$, which usually admits many different hidden positions. Let $s$ be a full rules state, $O$ the referee's observation function for our side, and $T$ the state transition. After our known move $a_t$ and resulting observation $\tilde{o}_t$, the belief under a specified opponent model updates as
+\begin{equation}
+  \tilde b_t(\tilde s) \propto \mathbf{1}\{O(\tilde s)=\tilde o_t\}
+  \sum_{s:\,T(s,a_t)=\tilde s} b_t(s).
+  \label{eq:own-update}
+\end{equation}
+After the opponent moves, we sum over their possible actions $u$ and condition on the next observation $o_{t+1}$:
+\begin{equation}
+  b_{t+1}(s') \propto \mathbf{1}\{O(s')=o_{t+1}\}
+  \sum_{\tilde s} \tilde b_t(\tilde s)
+  \sum_{u:\,T(\tilde s,u)=s'} \hat\pi(u\mid\tilde s).
+  \label{eq:opp-update}
+\end{equation}
+The sums are normalized when the retained mass is positive. Here $\hat\pi$ is an approximate opponent policy. When the policy uses past views or moves, the hypothesis must carry that history as well. We can check observation consistency exactly for a given hypothesis using the referee. A finite particle set or beam can still prune a consistent true position.
+
+Our initial plan considered an explicit mean--variance objective and a learned mixture of experts for position value, information, and risk. The implementation instead tested those concerns separately. We measured tactical risk across candidate worlds, evaluated the underlying positions, and used an information-set search to account for future observations. Per-board Stockfish search treats the board as fully known. It can therefore favor plans that require different future moves in positions the player will be unable to distinguish, a problem known as strategy fusion. A belief and search over observations addresses that issue within the retained hypotheses. Our design shares the general separation of belief and search found in Ataraxos, which learns its policy and belief models by self-play \cite{ataraxos}.
+
+\section{The v21 bot}
+
+\paragraph{Baseline and safety.} The baseline maintains a capped board list with an observation-consistent enumerator adapted from Misty \cite{misty}. On engine-scored turns it samples up to 96 boards using model-ranked and uniform samples, with a nominal split of 64 and 32. Stockfish 19 is an orthodox chess engine with neural-network evaluation. Its search gives a positional signal on a supplied board \cite{stockfish}. The bot combines the mean and lower-tail evaluations across boards and checks immediate king losses using the fog rules. It verifies book moves for king safety and retains fallback paths for clock pressure and unavailable engine scores. When an opponent move leaves the view unchanged, an extra pass can look for hidden rook and queen attacks on the baseline move.
+
+\paragraph{Tree reranker.} A separate beam tracks candidate histories with a capture-weighted opponent prior. Preflight advances it to the current observation before the tree can use it. It can reconstruct from the event history at widths 48, 144, and 432. A timeout preserves the last committed belief and skips the tree for that turn. The tree uses up to six retained histories. It searches common legal actions within each acting player's information set, with exact terminal outcomes and material scores for other leaves. The opponent minimizes our value over shared actions and our side maximizes it. The search stops when it reaches three seconds or 3{,}000 simulated plies. A challenger has to pass both the comparison against the baseline and the final safety checks to override it. The baseline remains available when preflight or tree search cannot make a usable comparison \cite{v21notes}.
+
+\section{Evaluation}
+
+We measure match score as $(W+D/2)/N$. Local head-to-heads generally use color-swapped games. Small matches and protocol smoke tests check that an implementation runs and reaches its intended code paths. Public arena records describe performance against the actual field, whose opponents and conditions can change between versions. We use them to diagnose failures and report outcomes by version.
+
+In replay ablations, a candidate receives recorded views and its own recorded moves. The evaluator uses the true state to measure coverage or the safety of the candidate's choice. On selected loss positions, an alternative can avoid the immediate losing move even if the ensuing game result is unknown. Unless otherwise indicated, bracketed ranges are the 95\% intervals reported by the original experiment. Bundled versions identify the effect of switching the full configuration, while a matched replay can isolate one component more closely \cite{projectlog,uploads}.
+
+\section{Ablation studies leading to v21}
+
+\subsection{Safety ordering, particles, and opponent priors}
+
+Giving possible king exposure priority over material made the early safety agent overly cautious. With obvious losses ruled out, moving exposure behind material as a tie-break scored 65.9\% against removing the tie-break entirely. A piecewise tracker increased the frequency of finding a move flagged safe from 42\% to 66\%, with a head-to-head score of 51.2\% [48.4, 54.1] against the coarse tracker. Better safety estimates changed relatively few decisions once they were used only to break ties. The next agent instead combined 64 full-board particles with a material score penalized by estimated king-loss risk. It scored 61.7\% [58.9, 64.4] against the safety baseline. Increasing to 256 particles added about three points against the same opponent, with observed worst-case move time rising from 1.46 to 5.3 seconds \cite{projectlog,particles}.
+
+The particle bot went 0--30 in its first rated arena games. Replay diagnosis estimated that the actual attacker had zero particle weight in 11--15 losses. A fitted feature model improved held-out opponent-move log loss from 3.318 under a uniform policy to 2.851. As the particle transition prior, the starter fit scored 50.4\% [47.5, 53.2] over 1{,}200 games against v1. In a separate ablation the fitted features were applied to scoring \emph{our} moves, keeping the uniform particle transition. That variant scored 68.8\% [66.1, 71.3] against v1 on 1{,}200 fresh-seed games. The two tests show that the point at which a model enters the pipeline can matter as much as its standalone predictive score \cite{projectlog,hybrid}.
+
+\subsection{Belief recovery and Stockfish}
+
+Misty's initial board list went empty before 34 of 39 early losses. The v6 hybrid refilled it from the particle tracker and used particle risk to rerank close moves. It scored 78.7\% [72.6, 83.9] against the particle-prior agent in 200 games. On 150 arena replays, a separate history-constrained particle rebuild raised true-board coverage immediately after rebuilding from 1\% to 11\%. A 50-game live comparison of that rebuild alone split 25--25. The recovery experiments exposed a failure mode that a small local match could easily miss \cite{hybrid,uploads}.
+
+With v7's belief and filtered moves as the control, replacing its final evaluation with Stockfish on up to 16 sampled boards scored 88.0\% [80.2, 93.0] over 100 local games. All three v9 arena losses still came from unseen checks. The next bundle, v10, paired engine scoring with Misty's Rust belief enumeration, opening book, and known-board search and went 11--1--2 in its first 14 arena games. The v7 comparison isolates the evaluator change more closely than the arena version comparison \cite{uploads}.
+
+\subsection{Which boards to keep and how to score them}
+
+V13 combined a soft king veto, king checks over 2{,}000 model-ranked boards, and the 64/32 Stockfish sample. On 27 v11/v12 replay positions where the recorded move lost at least 200 centipawns, v13 departed from that move 16 times versus seven for v12. V14 fixed belief-board castling so the evaluator could assess fog-legal castles into attack. A neural board reranker improved retrieval on public samples and yielded mixed move choices on team replays. V15 tested what to do when the board list exceeded one million. Across 352 cap events in 83 replayed game-sides, the 80\% model-ranked and 20\% uniform policy retained the real board in 86\% of cap events versus 38\% for uniform pruning. The v14/v15 match split 4--4 and the uploaded v15 also changed model weights \cite{uploads,neural}.
+
+After a v15 timeout, the v16 Rust safety implementation matched the Python reference on 2.02 million board-move checks and reduced the measured safety-check time from 18.8 to 0.14 seconds per replayed game. The low-clock ablation switched to uniform trimming below 90 seconds and lowered the belief cap to 200{,}000 below 60 seconds. These changes targeted separate problems: the cost of an otherwise equivalent safety calculation and the size of the live belief when the clock is low \cite{uploads}.
+
+V17--v19 varied the final scoring rule on the v16 baseline. The candidates used a blend of mean and tail values, a LightGBM ranker, or a penalty for hanging pieces. At 96 boards, LightGBM cut Stockfish regret on the true board by 12.7 centipawns [6.9, 19.3] on 1{,}500 held-out positions. Its cloud head-to-head scored 52.9\% against v16, with no statistically clear edge. The blend went 0--2 and LightGBM went 1--5 in short arena runs. Raising the board count from 96 to 640 in the same grid increased scoring time 5.4-fold without a clear overall improvement in regret. The 96-board configuration therefore remained the practical comparison point \cite{uploads,grid}.
+
+\subsection{Hidden safety, depth, and opening budget}
+
+The unchanged-view pass used the same initial belief and baseline scores as the control. It avoided four of ten immediate king losses in selected v16 loss replays, and it changed none of 17 decisions sampled from wins. The narrower fog-aware endgame experiment had mixed results on 11 held-out decisions and two short continuations. A deeper four-versus-five-ply test split its color-swapped pair, but neither game reached the added depth. With the opening book disabled, the fifth ply completed on four turns and changed no moves. Wider root screening and Stockfish tree leaves were also exercised in short tests \cite{v21notes}.
+
+Increasing the opening budget let the tree complete the two-ply screen on all six opening turns in the local pair. It lost both games. In one game the tree overrode the baseline after pruning the actual position and gave up a queen to a hidden pawn. In the other, the losing recapture was represented, but only one root had a score at the final depth. These cases motivated comparing roots at a common completed depth over a validated belief. The final tree configuration split its local color-swapped pair with zero tree-driven move changes. That pair confirmed protocol execution and left the strength effect of the tree unresolved \cite{v21notes}.
+
+\section{The v21 arena snapshot and follow-up ablations}
+
+The saved arena snapshot contains 62 completed v21 games, with a record of 28 wins, one draw, and 33 losses. All losses ended by king capturability. In 27, at least one move would have kept the king safe on the actual board for the next ply. The audit measures immediate survival, with the eventual result after an alternative unknown \cite{v21notes}.
+
+\paragraph{Opponent prior.} We replayed the same 62 games at fixed widths and disabled deadlines. Only the weighting of opponent moves changed. An observation-conditioned policy fitted on 197 earlier games raised held-out top-1 accuracy from 14.8\% for capture weighting to 28.1\% on 2{,}643 opponent decisions. Table~\ref{tab:priors} shows the true board among the six highest-ranked histories at ply 20. At width 432, the observation prior represented an actual fatal attacker in three of 33 losses, up from zero for capture weighting. Early coverage therefore improved more than coverage of the final threat \cite{v21notes}.
+
+\begin{table}[tbp]
+  \centering
+  \small
+  \caption{Games out of 62 with the true board in the top six at ply 20. Replays used fixed widths and disabled deadlines.}
+  \label{tab:priors}
+  \begin{tabular}{rccc}
+    \toprule
+    Beam width & Capture prior & Fitted full-board features & Observation policy \\
+    \midrule
+    48  & 0 & 12 & 28 \\
+    144 & 0 & 15 & 27 \\
+    432 & 1 & 15 & 26 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Training scale and unique-board pruning.} Expanding the training set from 197 to 649 games and giving the optimizer more iterations reduced held-out negative log likelihood from 2.6554 to 2.5589. In timed full-game preflight across 16 replays, the expanded model moved the true board into the top six on 221 of 558 attempted turns, up from 215, and timed out on 221 attempts versus 209. Keeping the expanded weights fixed, replacing top-history pruning with one representative history per rules position raised mean top-six coverage through ply 32 from 55.97\% to 59.66\% at width 432 on 22 held-out replays. In a separate timed check through ply 40 on those games, it reached the top six on 209 of 440 attempts versus 196 for ordinary pruning, with 78 versus 88 timeouts. The learned priors and unique-board pruning were evaluated after v21. These measurements quantify reconstruction and preflight availability \cite{v21notes}.
+
+\section{Conclusion}
+
+Stockfish improved the local move-selection baseline substantially. As the evaluator improved, the experiments made two other constraints visible. The correct board had to survive reconstruction and pruning, and the search had to finish a comparable evaluation of competing moves within the clock. The 62-game v21 snapshot and the matched replay studies show where those constraints mattered. A lower replay loss or a higher-ranked true board can support a diagnosis, while a sufficiently sized live match is needed to measure a playing-strength effect.
+
+\clearpage
+\section*{Detailed AI statement}
+
+We used Claude Code and OpenAI Codex as research and coding assistants. The disclosure follows the ICLR 2027 author policy \cite{iclr}. Team members directed the experimental priorities and decided which variants to deploy. For example, Liam chose the chronological replay split after reviewing options from Claude Code, and AJ proposed model-ranked trimming and directed the initial comparison \cite{projectlog,uploads}.
+
+\paragraph{Modeling, mathematical formulation, hypotheses, and design.} The assistants helped develop and specify candidate belief models, opponent priors, and information-set search. They helped formalize the observation-conditioned belief updates and identify assumptions about observations, pruning, and opponent information. They proposed hypotheses about hidden threats and suggested controls, holdouts, timing measurements, and replay comparisons. Equations~\ref{eq:own-update}--\ref{eq:opp-update} define the model used to reason about filtering. The report contains no formal proofs.
+
+\paragraph{Implementation, synthetic data, and data preparation.} AI assistance was substantial in implementation, including code for belief tracking, opponent-model fitting, search, clock safeguards, and experiment tooling. Claude Code helped implement the simulator that generated synthetic game outcomes to evaluate match stopping rules. We separately ran referee-controlled bot matches. The opponent-policy fits and v21 holdout used completed public arena games. AI-assisted code checked and deduplicated replays, reformatted them into training and evaluation records, and split them by game ID.
+
+\paragraph{Qualitative analysis, interpretation, and writing.} The assistants helped inspect failed games, trace missing hidden attackers, classify failure modes, and interpret disagreements between replay and match metrics. The planning draft attributed its Stockfish overview to a chat assistant. Codex helped write and organize the ablation study, prepare the earlier chart from logged counts, and integrate the report and this disclosure into LaTeX. The authors are responsible for the final claims, code, figures, and citations.
+
+\paragraph{Verification.} The project checked the local harness against the official referee frame by frame, with zero discrepancies in a 600-game equivalence sweep. Regression tests covered legal moves, belief updates, and the protocol, and package checks exercised the extracted launcher. The Rust safety check was compared directly with the Python implementation across 2.02 million board-move checks. During report preparation Codex recomputed the v21 outcome counts, checked all 5{,}351 saved frames against the referee, and verified that the 197- and 649-game training manifests were disjoint from the 62-game holdout. A focused opening check reproduced the known-move update and the weights of all 13 compatible hidden replies by explicit referee enumeration \cite{projectlog,referee,v21notes}.
+
+\paragraph{Open items for author review.} Confirm whether AI assisted with natural-language translation or additional mathematical claims, proof steps, or proof writing elsewhere in the submission. Add any contributor-specific tool use and manual checks absent from the project records. Confirm who reviewed the final claims, citations, and disclosure before submission.
+
+\clearpage
+\appendix
+\section{Additional controls and experiment records}
+
+The early particle-size and move-prior comparisons used repeated seeds. The later tree-depth matches were designed as execution and timing checks. In the fifth-ply comparison, both the depth limit and deepening allowance changed. Wider opening search also bypassed early shortcuts and changed budget allocation, so the two losses apply to that configuration as a whole. The true-state ranking follow-up selected pruning variants on 40 development games and measured them on 22 distinct validation games from the same v21 snapshot. Fixed-width ranking replays are deadline-free. Timed preflight tests apply production deadlines to reconstruction, with tree search outside the timing measurement.
+
+\begin{description}
+  \item[Early designs and local matches.] The project log and particle ablation records contain match commands, seeds, and saved summaries \cite{projectlog,particles}. The hybrid consolidation also indexes rewind, rebuild, refill, larger particle sets, and arena-loss quizzes \cite{hybrid}.
+  \item[Arena and move scoring.] The version history records changes and upload decisions through v19 \cite{uploads}. The score aggregation grid gives the sample, Stockfish budget, and paired comparisons across board counts \cite{grid}.
+  \item[Tree and v21 follow-ups.] In the experimental checkout, look under \path{docs/results/} for the December 9 hidden-safety, opening-budget, opening-loss-review, and preflight-match records. The December 10 tree-priors, tree-prior-expanded, and true-state-ranking records include game IDs, run commands, and raw metrics. The arena replay cache is \path{replays/neuman-v21/}.
+\end{description}
+
+\begin{thebibliography}{10}
+\small
+\bibitem{referee} MIT 6.7980 Fog of War Chess starter. \href{https://github.com/lgibbons12/fog-of-war-chess-bot/blob/af4d856fea61ecca770418059a32a910e3769f8e/referee.py}{Course referee implementation and rules functions}.
+\bibitem{stockfish} The Stockfish developers. \href{https://github.com/official-stockfish/Stockfish}{Stockfish}, UCI chess engine and NNUE evaluation.
+\bibitem{misty} Brian Liou. \href{https://github.com/brianhliou/misty/tree/db06fc7b1e2fd37956af3ecdd1ec0fc59aa11334}{Misty}, source revision \texttt{db06fc7}.
+\bibitem{ataraxos} Samuel Sokota et al. \href{https://doi.org/10.1038/s41586-026-11036-y}{Scalable decision-making for games of imperfect information}. \emph{Nature}, 2026.
+\bibitem{projectlog} Team NeuMan. \href{https://github.com/lgibbons12/fog-of-war-chess-bot/blob/af4d856fea61ecca770418059a32a910e3769f8e/docs/log.md}{Project log and verification records}, 2026.
+\bibitem{particles} Team NeuMan. \href{https://github.com/lgibbons12/fog-of-war-chess-bot/blob/af4d856fea61ecca770418059a32a910e3769f8e/docs/results/2026-11-27-step3-ablations/README.md}{Step 3 particle ablations}, November 2026.
+\bibitem{hybrid} Team NeuMan. \href{https://github.com/lgibbons12/fog-of-war-chess-bot/blob/af4d856fea61ecca770418059a32a910e3769f8e/docs/results/2026-12-07-consolidation/SUMMARY.md}{Hybrid and recovery experiment consolidation}, December 2026.
+\bibitem{uploads} Team NeuMan. \href{https://github.com/lgibbons12/fog-of-war-chess-bot/blob/b996926eb83acba000b03ab53cdc7485b8d9ecc9/docs/uploads.md}{Arena upload history}, December 2026.
+\bibitem{neural} Team NeuMan. \href{https://github.com/lgibbons12/fog-of-war-chess-bot/blob/fbeb6e3c0f4233c6526f8ac37e5cd6b5d5f07108/docs/adr/0064-neural-reranker-of-linear-pool.md}{Neural reranking of the linear board pool}, ADR 0064, December 2026.
+\bibitem{grid} Team NeuMan. \href{https://github.com/lgibbons12/fog-of-war-chess-bot/blob/b996926eb83acba000b03ab53cdc7485b8d9ecc9/docs/adr/0072-more-boards-do-not-help-keep-96.md}{Board-count and scoring-rule grid}, ADR 0072, December 2026.
+\bibitem{v21notes} Team NeuMan. \emph{Opponent tree experiments, v21 arena replay audit, and opponent-prior ablations}, December 9--10, 2026. Project records. See Appendix~A for the experiment directories.
+\bibitem{iclr} International Conference on Learning Representations. \href{https://iclr.cc/Conferences/2027/AIPolicyForAuthors}{ICLR 2027 AI Policy for Authors}.
+\end{thebibliography}
+
+\end{document}
