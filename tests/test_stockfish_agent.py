@@ -135,8 +135,6 @@ class TestPick(unittest.TestCase):
         self.assertEqual(len(picks[0]), 5)
 
 
-@unittest.skipIf(find_binary() is None or os.environ.get("FOW_RUN_STOCKFISH") != "1",
-                 "needs a Stockfish binary and FOW_RUN_STOCKFISH=1")
 class TestEngineDeadline(unittest.TestCase):
     def test_expired_search_discards_engine_with_outstanding_response(self):
         engine = Stockfish.__new__(Stockfish)
@@ -148,6 +146,8 @@ class TestEngineDeadline(unittest.TestCase):
         engine.proc.kill.assert_called_once()
 
 
+@unittest.skipIf(find_binary() is None or os.environ.get("FOW_RUN_STOCKFISH") != "1",
+                 "needs a Stockfish binary and FOW_RUN_STOCKFISH=1")
 class TestRealEngine(unittest.TestCase):
     def test_mate_and_material(self):
         from bot.stockfish_engine import Stockfish
