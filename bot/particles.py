@@ -125,7 +125,7 @@ class ParticleTracker:
 
     def __init__(self, side: chess.Color, n: int, model: OpponentModel, rng: random.Random,
                  strict: bool = True, start: FowBoard | None = None, *, trigger: str = "above_n",
-                 recovery: str = "supports", diversity: bool = False):
+                 recovery: str = "supports", diversity: bool = False, rebuild_prior=None):
         if n < 1:
             raise ValueError("n must be positive")
         if trigger not in self.TRIGGERS or recovery not in self.RECOVERIES:
@@ -133,6 +133,8 @@ class ParticleTracker:
         self.side = side
         self.n = n
         self.model = model
+        # Optional bot.rebuild_prior.RebuildPrior: learned (square, type) weights for full rebuilds.
+        self.rebuild_prior = rebuild_prior
         self.rng = rng
         self.strict = strict
         self.trigger = trigger
@@ -155,6 +157,8 @@ class ParticleTracker:
         self.resamples = 0
         self.dropped = 0
         self.last_update_seconds = 0.0
+        self.last_raw = 1                   # diagnostics: boards right after the last advance
+        self.last_recovery_boards = -1      # diagnostics: boards the last recovery produced
 
     # ----- public queries -------------------------------------------------
 
@@ -217,6 +221,7 @@ class ParticleTracker:
         else:
             self._filter(obs)
         self._history.append((obs, ply, our_last_move))
+        self.last_raw = len(self._particles)
         if not self._particles:
             if had_particles:
                 self.depletions += 1
@@ -261,6 +266,7 @@ class ParticleTracker:
                 self._particles = self._systematic(self._particles, cap)
             prev_obs = obs
         self.reexpansions += 1
+        self.last_recovery_boards = len(self._particles)
         return True
 
     def _apply_our_move(self, move: chess.Move | None) -> None:
@@ -484,10 +490,15 @@ class ParticleTracker:
         turn = chess.WHITE if ply % 2 == 0 else chess.BLACK
         back = 0 if enemy == chess.WHITE else 7
         found: dict[tuple, Particle] = {}
+        tables = (self.rebuild_prior.tables(hyps, visible_enemy, enemy, ply)
+                  if self.rebuild_prior is not None else None)
         for _ in range(20 * self.n):
             if len(found) >= self.n:
                 break
-            board = self._draw(base, hyps, visible_enemy, enemy)
+            if tables is not None:
+                board = self.rebuild_prior.draw(self.rng, base, tables, visible_enemy, enemy)
+            else:
+                board = self._draw(base, hyps, visible_enemy, enemy)
             if board is None:
                 continue
             rights = our_rights & (chess.BB_RANK_1 if self.side == chess.WHITE else chess.BB_RANK_8)
@@ -507,6 +518,7 @@ class ParticleTracker:
             if key not in found:
                 found[key] = Particle(board, 1.0)
         self._particles = list(found.values())
+        self.last_recovery_boards = len(self._particles)
         self._normalize()
         if self._particles:
             self.regenerations += 1

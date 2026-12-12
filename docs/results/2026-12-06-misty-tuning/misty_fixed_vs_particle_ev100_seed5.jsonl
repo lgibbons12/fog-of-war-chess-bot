@@ -1,0 +1,16 @@
+{"pair": 0, "a_color": "white", "result": "1-0", "reason": "King capturable", "plies": 22, "a_think_total": 2.2135413760552183, "a_think_max": 0.2016682910034433}
+{"pair": 0, "a_color": "black", "result": "0-1", "reason": "King capturable", "plies": 35, "a_think_total": 2.0130945438868366, "a_think_max": 0.2018928340403363}
+{"pair": 1, "a_color": "white", "result": "0-1", "reason": "King capturable", "plies": 27, "a_think_total": 1.4120015019434504, "a_think_max": 0.20129137497860938}
+{"pair": 1, "a_color": "black", "result": "0-1", "reason": "King capturable", "plies": 9, "a_think_total": 0.8039455420803279, "a_think_max": 0.2011940840166062}
+{"pair": 2, "a_color": "white", "result": "0-1", "reason": "King capturable", "plies": 49, "a_think_total": 3.463530250126496, "a_think_max": 0.2018948330078274}
+{"pair": 2, "a_color": "black", "result": "0-1", "reason": "King capturable", "plies": 85, "a_think_total": 8.255168833071366, "a_think_max": 0.20265691704116762}
+{"pair": 3, "a_color": "white", "result": "0-1", "reason": "King capturable", "plies": 61, "a_think_total": 3.0187208759598434, "a_think_max": 0.20160195895005018}
+{"pair": 3, "a_color": "black", "result": "0-1", "reason": "King capturable", "plies": 93, "a_think_total": 2.4181258749449626, "a_think_max": 0.20237041701329872}
+{"pair": 4, "a_color": "white", "result": "1-0", "reason": "King capturable", "plies": 66, "a_think_total": 4.027561417839024, "a_think_max": 0.2017383340280503}
+{"pair": 4, "a_color": "black", "result": "0-1", "reason": "King capturable", "plies": 53, "a_think_total": 5.029825250909198, "a_think_max": 0.20177808299195021}
+{"pair": 5, "a_color": "white", "result": "1/2-1/2", "reason": "Threefold repetition", "plies": 75, "a_think_total": 3.8238928730715998, "a_think_max": 0.20279016700806096}
+{"pair": 5, "a_color": "black", "result": "0-1", "reason": "King capturable", "plies": 75, "a_think_total": 2.8208702529082075, "a_think_max": 0.2021687920205295}
+{"pair": 6, "a_color": "white", "result": "1/2-1/2", "reason": "Threefold repetition", "plies": 100, "a_think_total": 1.6163305394584313, "a_think_max": 0.20161300001200289}
+{"pair": 6, "a_color": "black", "result": "0-1", "reason": "King capturable", "plies": 47, "a_think_total": 4.629761750111356, "a_think_max": 0.202010250010062}
+{"pair": 7, "a_color": "white", "result": "1-0", "reason": "King capturable", "plies": 60, "a_think_total": 5.030293081945274, "a_think_max": 0.20149674999993294}
+{"pair": 7, "a_color": "black", "result": "1-0", "reason": "King capturable", "plies": 74, "a_think_total": 2.8174244972178712, "a_think_max": 0.20135637500789016}

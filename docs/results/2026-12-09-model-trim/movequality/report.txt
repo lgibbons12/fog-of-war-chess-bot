@@ -1,0 +1,7 @@
+errors 0 []
+positions judged by all 4: 159 games ['337r13t5', 'ahj33tsz', 'lv6nmh6f', 'qvrrk3t0', 'r65rwdjw']
+msf_om2     kingcap  4  trueInP 105/159  mean true eval    -640  vs game move: better 11 worse 3  move s mean 2.8 max 8.8  observe max 28.1
+msf_om2t6   kingcap  5  trueInP 156/159  mean true eval    -651  vs game move: better 5 worse 4  move s mean 2.7 max 8.4  observe max 45.7
+msf_om2t    kingcap  5  trueInP 159/159  mean true eval    -648  vs game move: better 10 worse 4  move s mean 2.8 max 8.6  observe max 44.1
+msf_om2t10  kingcap  5  trueInP 155/159  mean true eval    -640  vs game move: better 11 worse 3  move s mean 2.8 max 7.3  observe max 41.7
+game moves (actual v13) kingcap 5 mean -671

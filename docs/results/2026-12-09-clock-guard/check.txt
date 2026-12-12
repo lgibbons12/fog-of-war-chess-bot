@@ -1,0 +1,5 @@
+1-0: King capturable; 36 plies; /tmp/tmp.JD1XNmA2cv/white.json
+  bot as white: 1-0 King capturable
+0-1: King capturable; 31 plies; /tmp/tmp.JD1XNmA2cv/black.json
+  bot as black: 0-1 King capturable
+exit 0

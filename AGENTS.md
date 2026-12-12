@@ -18,6 +18,8 @@ Context for coding agents working in this repo. Read this file in full before ch
 4. Opponent model fit to arena replays (`docs/step-4-opponent-model.md`, approved; ADRs 0020–0022). v1 went 0–30 on the arena, so this replaces the planned Stockfish step.
 5. Stockfish integration and decision experiments (deferred).
 
+Since Dec 7 the arena line is the Misty hybrid (ADR 0036): Misty's search, our worst-case king check, a particle refill of Misty's board list, and the fixes listed in `docs/results/2026-12-07-consolidation/SUMMARY.md`. It is experimental and not covered by an approved step spec.
+
 Design principle: **possibility (worst case) decides king safety; probability (particles) ranks moves among the safe ones.**
 
 ## Game rules that matter for code (verified from `referee.py` and the official Rules page)
@@ -81,7 +83,7 @@ referee.py    # copied from the repo root
 bot/          # the bot/ package as-is (bot/run.sh is for running from inside the repo)
 ```
 
-**Arena agent: `particle_ev100`** (registry name; ADR 0019, previously `safety_v2`). Build the zip with `scripts/package.sh [agent]` (default `particle_ev100`). Before uploading, run `scripts/check_package.sh`, which needs Linux/macOS or WSL. It unzips the build and plays one referee game in each color against `baseline.py`.
+**Arena agent: `hybrid_all_diag`** (registry name; arena v7 since Dec 7, ADR 0036; previously `hybrid_rerank_refill_diag`, `particle_ev100_prior10`, `misty`, `particle_ev100`). Build the zip with `scripts/package.sh hybrid_all_diag` (the script's default is `misty`). Before uploading, run `scripts/check_package.sh`, which needs Linux/macOS or WSL. It unzips the build and plays one referee game in each color against `baseline.py`.
 
 ## Commands
 

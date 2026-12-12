@@ -1,0 +1,1 @@
+0-1: King capturable; 109 plies; replays/misty-clock/short-clock.json

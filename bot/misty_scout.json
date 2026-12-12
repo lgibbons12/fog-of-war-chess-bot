@@ -1,0 +1,495 @@
+{
+  "pooled": {
+    "capture_positions": 2060,
+    "capture_take": 0.3933074684772066,
+    "positions": 752,
+    "reply_safety": 0.9946949602122016
+  },
+  "schema_version": 1,
+  "teams": {
+    "0729dbf4b76c841d7582c2dddea32faa": {
+      "name": "Farsight",
+      "versions": {
+        "53": {
+          "capture_positions": 79,
+          "capture_take": 0.3246541674121647,
+          "positions": 46,
+          "reply_safety": 0.998181129215612
+        }
+      }
+    },
+    "0736099c585ec3d0a411dea86b2c0d6e": {
+      "name": "Magnus RLsen",
+      "versions": {
+        "13": {
+          "capture_positions": 25,
+          "capture_take": 0.37631386211128487,
+          "positions": 2,
+          "reply_safety": 0.9951030401958784
+        }
+      }
+    },
+    "222e01e78d543a40ce20e69ee9dfff42": {
+      "name": "Odin",
+      "versions": {
+        "6": {
+          "capture_positions": 12,
+          "capture_take": 0.4010938678736933,
+          "positions": 6,
+          "reply_safety": 0.9957559681697613
+        }
+      }
+    },
+    "27c10c7be3a55b95616f6d947829a720": {
+      "name": "Women in STEM",
+      "versions": {
+        "14": {
+          "capture_positions": 18,
+          "capture_take": 0.46284236293935616,
+          "positions": 4,
+          "reply_safety": 0.9954528230390299
+        }
+      }
+    },
+    "29f0dc0e577d0edd35d7ff69294cb3cf": {
+      "name": "Bit Gambit",
+      "versions": {
+        "10": {
+          "capture_positions": 2,
+          "capture_take": 0.4399761247481907,
+          "positions": 1,
+          "reply_safety": 0.9949071618037135
+        }
+      }
+    },
+    "31f523b6aaac47adbfb957d0b0123408": {
+      "name": "Crimson Fog",
+      "versions": {
+        "8": {
+          "capture_positions": 7,
+          "capture_take": 0.49804449172428894,
+          "positions": 2,
+          "reply_safety": 0.9951030401958784
+        }
+      }
+    },
+    "4380015e62e24736aab6607e59877d01": {
+      "name": "TA Baseline P",
+      "versions": {
+        "5": {
+          "capture_positions": 50,
+          "capture_take": 0.41134296274936427,
+          "positions": 6,
+          "reply_safety": 0.9957559681697613
+        }
+      }
+    },
+    "46fcfa5cd0604ff0a5e92b2bc238c45d": {
+      "name": "Cranberry Lemon",
+      "versions": {
+        "15": {
+          "capture_positions": 41,
+          "capture_take": 0.3144519883608147,
+          "positions": 21,
+          "reply_safety": 0.9971706454465075
+        }
+      }
+    },
+    "4c181de5ace742458d7a6f91d657e912": {
+      "name": "Ex Republics",
+      "versions": {
+        "43": {
+          "capture_positions": 2,
+          "capture_take": 0.3630530478251138,
+          "positions": 0,
+          "reply_safety": 0.9946949602122016
+        }
+      }
+    },
+    "532b36bf63033c2f1183c9cc99580783": {
+      "name": "lastMinutefoggies",
+      "versions": {
+        "5": {
+          "capture_positions": 23,
+          "capture_take": 0.477433600924531,
+          "positions": 12,
+          "reply_safety": 0.9964633068081343
+        }
+      }
+    },
+    "5e98df9f4a0d4fc6b85fbcd99a6c83a2": {
+      "name": "fog remover",
+      "versions": {
+        "8": {
+          "capture_positions": 15,
+          "capture_take": 0.421522544703922,
+          "positions": 17,
+          "reply_safety": 0.9968946108559229
+        }
+      }
+    },
+    "654526692f0574c29efd59bb00925c18": {
+      "name": "441A",
+      "versions": {
+        "2": {
+          "capture_positions": 19,
+          "capture_take": 0.33579951728960367,
+          "positions": 17,
+          "reply_safety": 0.9725043669534839
+        }
+      }
+    },
+    "6570c870403e49508fbe4a45f9de2d31": {
+      "name": "Team 319",
+      "versions": {
+        "7": {
+          "capture_positions": 49,
+          "capture_take": 0.37588190744456107,
+          "positions": 16,
+          "reply_safety": 0.9968169761273209
+        }
+      }
+    },
+    "6a94236ecb6a417e846ae6a977a668fe": {
+      "name": "Trojan Horse",
+      "versions": {
+        "21": {
+          "capture_positions": 64,
+          "capture_take": 0.35726567322105635,
+          "positions": 18,
+          "reply_safety": 0.9731590248831627
+        }
+      }
+    },
+    "75814f23d30709679a32eceed90af935": {
+      "name": "ADARSH",
+      "versions": {
+        "16": {
+          "capture_positions": 9,
+          "capture_take": 0.49816300737736235,
+          "positions": 4,
+          "reply_safety": 0.9954528230390299
+        }
+      }
+    },
+    "79502f6c89e5f89f6ef695a151cfa1fa": {
+      "name": "frog",
+      "versions": {
+        "15": {
+          "capture_positions": 119,
+          "capture_take": 0.2688068478563144,
+          "positions": 57,
+          "reply_safety": 0.9984281363591708
+        }
+      }
+    },
+    "7dc3edba21131fbbf01ed960fc49e2aa": {
+      "name": "baby there's no plane",
+      "versions": {
+        "11": {
+          "capture_positions": 56,
+          "capture_take": 0.39299224054316195,
+          "positions": 11,
+          "reply_safety": 0.996362258431224
+        }
+      }
+    },
+    "88969c2256f1425bb1e4cc0758a4a223": {
+      "name": "Apricot Squad",
+      "versions": {
+        "14": {
+          "capture_positions": 28,
+          "capture_take": 0.35460344698948,
+          "positions": 6,
+          "reply_safety": 0.9957559681697613
+        }
+      }
+    },
+    "89c1176fe658467aba8ea529f9a3adc0": {
+      "name": "IGM",
+      "versions": {
+        "3": {
+          "capture_positions": 31,
+          "capture_take": 0.37162507715369014,
+          "positions": 9,
+          "reply_safety": 0.9961417892452376
+        }
+      }
+    },
+    "89eb01bf83fa4a14b9c2a487a9aa1b10": {
+      "name": "Resting Bishop Faces",
+      "versions": {
+        "19": {
+          "capture_positions": 43,
+          "capture_take": 0.5737220782604919,
+          "positions": 14,
+          "reply_safety": 0.9966494485550746
+        }
+      }
+    },
+    "8b0249be172f48dfadbb0f7b697fc1b7": {
+      "name": "Fogbreakers",
+      "versions": {
+        "27": {
+          "capture_positions": 19,
+          "capture_take": 0.33579951728960367,
+          "positions": 0,
+          "reply_safety": 0.9946949602122016
+        }
+      }
+    },
+    "8d775e234808489c815a4a9f6bbabfe4": {
+      "name": "duck",
+      "versions": {
+        "26": {
+          "capture_positions": 22,
+          "capture_take": 0.5095517226837599,
+          "positions": 4,
+          "reply_safety": 0.9954528230390299
+        }
+      }
+    },
+    "a005bf624e1d4c928751024f6be0f39d": {
+      "name": "Preface",
+      "versions": {
+        "13": {
+          "capture_positions": 22,
+          "capture_take": 0.42259520094462955,
+          "positions": 0,
+          "reply_safety": 0.9946949602122016
+        }
+      }
+    },
+    "a060b08a6bc04b158bf46f629e47ad88": {
+      "name": "sillygeese",
+      "versions": {
+        "32": {
+          "capture_positions": 96,
+          "capture_take": 0.40366149369544135,
+          "positions": 23,
+          "reply_safety": 0.9972910435126136
+        }
+      }
+    },
+    "a2c35173659545c99752376a70418438": {
+      "name": "IAmAVirus",
+      "versions": {
+        "41": {
+          "capture_positions": 24,
+          "capture_take": 0.42582040090526996,
+          "positions": 2,
+          "reply_safety": 0.9951030401958784
+        }
+      }
+    },
+    "a2efcbf39ccaa8c7edbe6afd5aac46fc": {
+      "name": "Troup",
+      "versions": {
+        "8": {
+          "capture_positions": 285,
+          "capture_take": 0.4415513891373882,
+          "positions": 117,
+          "reply_safety": 0.9920048159226442
+        }
+      }
+    },
+    "afc51e1cc33bf20d08d8de3142fd653c": {
+      "name": "Beyond Visibility",
+      "versions": {
+        "26": {
+          "capture_positions": 90,
+          "capture_take": 0.2845559582759032,
+          "positions": 21,
+          "reply_safety": 0.9971706454465075
+        }
+      }
+    },
+    "b995966bef144efba4e3fd956dc1b64b": {
+      "name": "Lost Signal",
+      "versions": {
+        "67": {
+          "capture_positions": 12,
+          "capture_take": 0.45664942342924886,
+          "positions": 8,
+          "reply_safety": 0.9960212201591512
+        }
+      }
+    },
+    "baseline": {
+      "name": "baseline.py",
+      "versions": {
+        "1": {
+          "capture_positions": 0,
+          "capture_take": 0.3933074684772066,
+          "positions": 1,
+          "reply_safety": 0.9949071618037135
+        }
+      }
+    },
+    "bcabd873eb2df93768a3e2afa44c0c05": {
+      "name": "TUM",
+      "versions": {
+        "13": {
+          "capture_positions": 55,
+          "capture_take": 0.38530859801839185,
+          "positions": 30,
+          "reply_safety": 0.9976422045387563
+        }
+      }
+    },
+    "be376c75a2334ec0b6e93a46d7e2a78a": {
+      "name": "Fogitos",
+      "versions": {
+        "12": {
+          "capture_positions": 119,
+          "capture_take": 0.2827928618423284,
+          "positions": 24,
+          "reply_safety": 0.9973474801061007
+        }
+      }
+    },
+    "c1cfe8e1ef186f35f02fcb2e3730f6b1": {
+      "name": "smusebots",
+      "versions": {
+        "12": {
+          "capture_positions": 301,
+          "capture_take": 0.44442885921062447,
+          "positions": 136,
+          "reply_safety": 0.9992042440318303
+        }
+      }
+    },
+    "c6196c2d9d944a55a054c0217b230642": {
+      "name": "minseok and friends",
+      "versions": {
+        "5": {
+          "capture_positions": 37,
+          "capture_take": 0.3514652334992288,
+          "positions": 9,
+          "reply_safety": 0.9961417892452376
+        }
+      }
+    },
+    "d0335ee36a454199b847210e1e94d5ee": {
+      "name": "Mist Opportunities",
+      "versions": {
+        "2": {
+          "capture_positions": 41,
+          "capture_take": 0.4375289114377378,
+          "positions": 13,
+          "reply_safety": 0.9965588931106172
+        }
+      }
+    },
+    "db107815c3b14827a79ec9e3d12f4726": {
+      "name": "Decent Chess Bot",
+      "versions": {
+        "7": {
+          "capture_positions": 19,
+          "capture_take": 0.359055331243092,
+          "positions": 9,
+          "reply_safety": 0.9961417892452376
+        }
+      }
+    },
+    "dc80b193f365cb27bb6aed2e74605669": {
+      "name": "Next",
+      "versions": {
+        "20": {
+          "capture_positions": 0,
+          "capture_take": 0.3933074684772066,
+          "positions": 0,
+          "reply_safety": 0.9946949602122016
+        }
+      }
+    },
+    "ded6c6b3f1694f5f98451fbe47fe8bab": {
+      "name": "TA Baseline S",
+      "versions": {
+        "3": {
+          "capture_positions": 8,
+          "capture_take": 0.45123060135790494,
+          "positions": 1,
+          "reply_safety": 0.9949071618037135
+        }
+      }
+    },
+    "e0a90ba3dc6b981155187460ef43e4e3": {
+      "name": "Tiger",
+      "versions": {
+        "12": {
+          "capture_positions": 34,
+          "capture_take": 0.3179203317836717,
+          "positions": 7,
+          "reply_safety": 0.9958928724223496
+        }
+      }
+    },
+    "e2f593ca1fea4710b07a8120dd6b3477": {
+      "name": "HYPOTHERMIA",
+      "versions": {
+        "21": {
+          "capture_positions": 52,
+          "capture_take": 0.4136760426770126,
+          "positions": 23,
+          "reply_safety": 0.9972910435126136
+        }
+      }
+    },
+    "e327f0b7b0e84e809295723528250360": {
+      "name": "Surprise!",
+      "versions": {
+        "16": {
+          "capture_positions": 30,
+          "capture_take": 0.32295146747135106,
+          "positions": 4,
+          "reply_safety": 0.9954528230390299
+        }
+      }
+    },
+    "e8915d7524054718ab675bc9ba14da0a": {
+      "name": "Magnus Monte Carlsen",
+      "versions": {
+        "5": {
+          "capture_positions": 45,
+          "capture_take": 0.3976721629485936,
+          "positions": 11,
+          "reply_safety": 0.996362258431224
+        }
+      }
+    },
+    "ee71698b5a9d47d8d4215cc02646710f": {
+      "name": "bigbacknobigbrain",
+      "versions": {
+        "7": {
+          "capture_positions": 3,
+          "capture_take": 0.46071774975751695,
+          "positions": 0,
+          "reply_safety": 0.9946949602122016
+        }
+      }
+    },
+    "instructors": {
+      "name": "Instructors",
+      "versions": {
+        "4": {
+          "capture_positions": 25,
+          "capture_take": 0.43753835190720325,
+          "positions": 20,
+          "reply_safety": 0.9971063419339281
+        }
+      }
+    },
+    "strongly-invisible": {
+      "name": "Strongly Invisible",
+      "versions": {
+        "42": {
+          "capture_positions": 29,
+          "capture_take": 0.4233845140274143,
+          "positions": 20,
+          "reply_safety": 0.9971063419339281
+        }
+      }
+    }
+  }
+}

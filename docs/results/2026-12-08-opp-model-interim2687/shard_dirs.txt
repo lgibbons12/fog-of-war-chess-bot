@@ -1,0 +1,16 @@
+C:\Users\AJSac\Desktop\fog-of-war-chess-bot\replays\opp-model\azure-1700\shard000
+C:\Users\AJSac\Desktop\fog-of-war-chess-bot\replays\opp-model\azure-1700\shard001
+C:\Users\AJSac\Desktop\fog-of-war-chess-bot\replays\opp-model\azure-1700\shard002
+C:\Users\AJSac\Desktop\fog-of-war-chess-bot\replays\opp-model\azure-1700\shard003
+C:\Users\AJSac\Desktop\fog-of-war-chess-bot\replays\opp-model\azure-1700\shard004
+C:\Users\AJSac\Desktop\fog-of-war-chess-bot\replays\opp-model\azure-1700\shard007
+C:\Users\AJSac\Desktop\fog-of-war-chess-bot\replays\opp-model\azure-1700\shard008
+C:\Users\AJSac\Desktop\fog-of-war-chess-bot\replays\opp-model\azure-1700\shard009
+C:\Users\AJSac\Desktop\fog-of-war-chess-bot\replays\opp-model\azure-1700\shard010
+C:\Users\AJSac\Desktop\fog-of-war-chess-bot\replays\opp-model\azure-1700\shard011
+C:\Users\AJSac\Desktop\fog-of-war-chess-bot\replays\opp-model\azure-1700\shard012
+C:\Users\AJSac\Desktop\fog-of-war-chess-bot\replays\opp-model\azure-1700b\shard000
+C:\Users\AJSac\Desktop\fog-of-war-chess-bot\replays\opp-model\azure-1700b\shard001
+C:\Users\AJSac\Desktop\fog-of-war-chess-bot\replays\opp-model\azure-1700b\shard002
+C:\Users\AJSac\Desktop\fog-of-war-chess-bot\replays\opp-model\azure-1700b\shard003
+C:\Users\AJSac\Desktop\fog-of-war-chess-bot\replays\opp-model\azure-1700b\shard006

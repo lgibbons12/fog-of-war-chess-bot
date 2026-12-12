@@ -1,0 +1,14 @@
+sf_top8 vs hybrid_all_diag: 100 pairs per seed, seeds [7]
+    10 pairs, score 0.900, LLR +3.50
+    20 pairs, score 0.800, LLR +5.59
+  seed 7: 0.800  [0.652, 0.895]  W/D/L 32/0/8
+  seed 7: stopped after 20 of 100 pairs: SPRT accepts H1: A scores about 0.60 or more (LLR 5.59 >= 2.94)
+W/D/L (A): 32/0/8  (40 games)
+Score (A): 0.800  95% CI [0.652, 0.895]
+  A as white: 0.800  [0.584, 0.919]  n=20
+  A as black: 0.800  [0.584, 0.919]  n=20
+Reasons:
+     40  King capturable
+Mean plies: 78.8
+Think (A): mean 2157.152 ms/move, max 7084.132 ms
+Throughput: 0.01 games/s (3064.8 s, 4 workers)

@@ -1,0 +1,115 @@
+4970a4971,5010
+> /// ADR 0058: sum of `table[sq * 13 + code]` over the 64 squares of a packed board.
+> #[inline]
+> fn score_packed(p: &PackedPos, table: &[f32]) -> f32 {
+>     let mut sum = 0.0f32;
+>     for (w, word) in p.board.iter().enumerate() {
+>         let mut b = *word;
+>         for s in 0..16 {
+>             sum += table[(w * 16 + s) * 13 + (b & 0xF) as usize];
+>             b >>= 4;
+>         }
+>     }
+>     sum
+> }
+> 
+> /// Higher score first, then lower index (a total order, so results are deterministic).
+> #[inline]
+> fn cmp_scored(a: &(f32, usize), b: &(f32, usize)) -> std::cmp::Ordering {
+>     b.0.total_cmp(&a.0).then(a.1.cmp(&b.1))
+> }
+> 
+> /// A step in [1, n) coprime to n, so `j * step mod n` visits every index once.
+> fn coprime_step(n: usize) -> usize {
+>     fn gcd(mut a: usize, mut b: usize) -> usize {
+>         while b != 0 {
+>             let t = a % b;
+>             a = b;
+>             b = t;
+>         }
+>         a
+>     }
+>     if n <= 2 {
+>         return 1;
+>     }
+>     let mut s = (0x9E37_79B1usize % n).max(1);
+>     while gcd(s, n) != 1 {
+>         s = s % (n - 1) + 1;
+>     }
+>     s
+> }
+> 
+5126a5167,5214
+>     /// ADR 0058 (our team, not upstream Misty): score every board in the belief list with a
+>     /// per-move lookup table and return the best `k` as (indices, scores, boards_scanned), best
+>     /// first, ties by lower index. `table` has 64 x 13 entries, `table[sq * 13 + code]`, with the
+>     /// packed piece code (0 empty, 1-6 white P..K, 7-12 black P..K); a board's score is the sum over
+>     /// its 64 squares. Boards are visited in a fixed scattered order (index * step mod n, step
+>     /// coprime to n), in chunks scored in parallel; with `budget_s > 0` the scan stops after the
+>     /// first chunk that ends past the budget, so a partial scan is still spread over the list.
+>     /// Read-only: the belief is not changed. Deterministic for a given list and table.
+>     #[pyo3(signature = (table, k, budget_s=0.0))]
+>     fn score_top_k(&self, table: Vec<f32>, k: usize, budget_s: f64) -> PyResult<(Vec<usize>, Vec<f32>, usize)> {
+>         if table.len() != 64 * 13 {
+>             return Err(pyo3::exceptions::PyValueError::new_err("table must have 832 entries"));
+>         }
+>         let n = self.store.len();
+>         if n == 0 || k == 0 {
+>             return Ok((Vec::new(), Vec::new(), 0));
+>         }
+>         let started = std::time::Instant::now();
+>         let step = coprime_step(n);
+>         const CHUNK: usize = 1 << 15;
+>         let keep = k.max(1);
+>         let mut best: Vec<(f32, usize)> = Vec::with_capacity(keep * 2 + CHUNK);
+>         let mut done = 0usize;
+>         while done < n {
+>             let hi = (done + CHUNK).min(n);
+>             let part: Vec<(f32, usize)> = (done..hi)
+>                 .into_par_iter()
+>                 .map(|j| {
+>                     let i = ((j as u128 * step as u128) % n as u128) as usize;
+>                     let p = self.store.get(i).expect("in range");
+>                     (score_packed(&p, &table), i)
+>                 })
+>                 .collect();
+>             best.extend(part);
+>             if best.len() > keep * 2 {
+>                 best.select_nth_unstable_by(keep - 1, cmp_scored);
+>                 best.truncate(keep);
+>             }
+>             done = hi;
+>             if budget_s > 0.0 && started.elapsed().as_secs_f64() > budget_s {
+>                 break;
+>             }
+>         }
+>         best.sort_unstable_by(cmp_scored);
+>         best.truncate(keep);
+>         Ok((best.iter().map(|x| x.1).collect(), best.iter().map(|x| x.0).collect(), done))
+>     }
+> 
+5310a5399,5418
+>     /// ADR 0069 (our team): keep only the worlds at `indices`, then the canonical order.
+>     /// Same result as `PEnumState(get_by_index(indices))` (the FEN round trip of a packed
+>     /// world is exact), without building and parsing a FEN string per world.
+>     fn retain_indices(&mut self, indices: Vec<usize>) -> PyResult<usize> {
+>         let mut kept: Vec<PackedPos> = Vec::with_capacity(indices.len());
+>         for &i in &indices {
+>             match self.store.get(i) {
+>                 Some(p) => kept.push(p),
+>                 None => return Err(pyo3::exceptions::PyIndexError::new_err("retain_indices: index out of range")),
+>             }
+>         }
+>         self.store = Store::Full(kept);
+>         self.last_raw = 0;
+>         self.last_pre_cap = 0;
+>         self.last_downsampled = false;
+>         self.bottomk_cap = None;
+>         self.canonicalize_order();
+>         Ok(self.store.len())
+>     }
+> 
+5392a5501
+> mod risk;
+5405a5515
+>     m.add_function(wrap_pyfunction!(risk::king_hang_table, m)?)?;

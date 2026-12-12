@@ -1,0 +1,3 @@
+1/2-1/2 Move limit reached
+ply=1 {'shallow_scored': 20, 'shallow_candidates': 20, 'depth': 3, 'plies': 1000, 'stockfish_leaves': 781, 'baseline': 'd7d5', 'move': 'd7d5'}
+ply=5 {'shallow_scored': 31, 'shallow_candidates': 31, 'depth': 3, 'plies': 1000, 'stockfish_leaves': 721, 'baseline': 'g7g6', 'move': 'c8g4'}

@@ -1,0 +1,2 @@
+{"pair": 0, "a_color": "white", "result": "0-1", "reason": "King capturable", "plies": 75, "a_think_total": 106.44846007799788, "a_think_max": 5.707748384999832}
+{"pair": 0, "a_color": "black", "result": "0-1", "reason": "King capturable", "plies": 87, "a_think_total": 103.90015184499771, "a_think_max": 6.050186020000183}

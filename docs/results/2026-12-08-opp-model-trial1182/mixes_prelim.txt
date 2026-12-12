@@ -1,0 +1,19 @@
+﻿test positions with 4,000-board samples: 10266
+
+survival: chance the true board is among the 96 Stockfish boards
+       list size     n         A 64top+32unif                B 96top                C 96wtd          D 32top+64wtd         E 32top+64unif              U0 96unif
+     97-1000      2358                  0.753                  0.808                  0.610                  0.664                  0.672                  0.301
+   1000-10000     2113                  0.431                  0.486                  0.303                  0.378                  0.349                  0.039
+  10000-100000    1630                  0.224                  0.255                  0.127                  0.188                  0.168                  0.004
+ 100000-400000     674                  0.106                  0.122                  0.042                  0.091                  0.079                  0.001
+ 400000-2000000    791                  0.111                  0.111                  0.020                  0.114                  0.111                  0.000
+     |P| > 1,000  5208                  0.276                  0.310                  0.171                  0.241                  0.222                  0.017
+
+spread on the sample, |P| > 4,000 (n = 3819)
+                   mix  mean sq differing  king squares  king cover
+        A 64top+32unif                8.2          14.5       0.958
+               B 96top                7.3           9.1       0.878
+               C 96wtd                8.1          13.9       0.971
+         D 32top+64wtd                8.0          13.2       0.957
+        E 32top+64unif                8.8          16.3       0.970
+             U0 96unif                8.9          16.9       0.948

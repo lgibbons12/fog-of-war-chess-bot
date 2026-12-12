@@ -1,0 +1,16 @@
+misty_sf: model trim |P| 1296405 -> 1000000 (model 800000, scanned 1296405) in 0.32s
+misty_sf: model trim |P| 3206981 -> 1000000 (model 800000, scanned 3206981) in 0.41s
+misty_sf: model trim |P| 4519145 -> 1000000 (model 800000, scanned 4519145) in 0.51s
+misty_sf: model trim |P| 1329641 -> 1000000 (model 800000, scanned 1329641) in 0.31s
+misty_sf: model trim |P| 3225044 -> 1000000 (model 800000, scanned 3225044) in 0.41s
+misty_sf: model trim |P| 5322182 -> 1000000 (model 800000, scanned 5322182) in 0.59s
+misty_sf: model trim |P| 5097664 -> 1000000 (model 800000, scanned 5097664) in 0.56s
+misty_sf: model trim |P| 7803709 -> 1000000 (model 800000, scanned 7803709) in 0.77s
+belief downsample fired (rust): |P| 1785499 -> 1000000 (cap=1000000, total=5)
+misty_sf: model trim |P| 1184522 -> 1000000 (model 800000, scanned 1184522) in 0.36s
+misty_sf: model trim |P| 1552474 -> 1000000 (model 800000, scanned 1552474) in 0.31s
+misty_sf: model trim |P| 1171139 -> 1000000 (model 800000, scanned 1171139) in 0.37s
+misty_sf: model trim |P| 6763580 -> 1000000 (model 800000, scanned 6763580) in 0.69s
+misty_sf: model trim |P| 9165375 -> 1000000 (model 800000, scanned 9165375) in 0.92s
+misty_sf: model trim |P| 2701113 -> 1000000 (model 800000, scanned 2701113) in 0.43s
+misty_sf: model trim |P| 1121383 -> 1000000 (model 800000, scanned 1121383) in 0.49s

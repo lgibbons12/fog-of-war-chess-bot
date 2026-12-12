@@ -1,0 +1,12 @@
+== kind T n=18
+bc               avoided_bad=  7 kingcap=  0 better_vs_bc=  0 worse_vs_bc=  0 true_in96=  6 mean_t=2.04
+om2              avoided_bad= 10 kingcap=  0 better_vs_bc=  5 worse_vs_bc=  1 true_in96=  6 mean_t=2.13
+om1_vis          avoided_bad= 10 kingcap=  0 better_vs_bc=  4 worse_vs_bc=  0 true_in96=  6 mean_t=2.00
+== kind K n=68
+bc               avoided_bad= 46 kingcap= 31 better_vs_bc=  0 worse_vs_bc=  0 true_in96= 17 mean_t=1.08
+om2              avoided_bad= 48 kingcap= 38 better_vs_bc=  3 worse_vs_bc=  9 true_in96= 26 mean_t=1.18
+om1_vis          avoided_bad= 46 kingcap= 32 better_vs_bc=  2 worse_vs_bc=  8 true_in96= 26 mean_t=1.10
+== kind H n=5
+bc               avoided_bad=  1 kingcap=  0 better_vs_bc=  0 worse_vs_bc=  0 true_in96=  4 mean_t=1.24
+om2              avoided_bad=  0 kingcap=  0 better_vs_bc=  0 worse_vs_bc=  0 true_in96=  4 mean_t=1.35
+om1_vis          avoided_bad=  0 kingcap=  0 better_vs_bc=  0 worse_vs_bc=  1 true_in96=  4 mean_t=1.28

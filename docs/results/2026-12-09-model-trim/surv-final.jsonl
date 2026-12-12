@@ -1,0 +1,620 @@
+{"id": "lpp8g1ws", "side": "w", "done": true, "plies": 86}
+{"id": "pt2csaqg", "side": "w", "done": true, "plies": 48}
+{"id": "ahj33tsz", "side": "b", "ply": 19, "size": 3490714, "inP": true, "rank": 1976, "meas_s": 2.7, "s0": 0.28647434307136016, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "ahj33tsz", "side": "b", "ply": 21, "size": 8930643, "inP": true, "rank": 396, "meas_s": 5.09, "s0": 0.11197402023572099, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "ahj33tsz", "side": "b", "done": true, "plies": 106}
+{"id": "r65rwdjw", "side": "b", "ply": 13, "size": 1259055, "inP": true, "rank": 178, "meas_s": 1.47, "s0": 0.7942464785096759, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "r65rwdjw", "side": "b", "ply": 17, "size": 3627658, "inP": true, "rank": 218, "meas_s": 2.41, "s0": 0.2756599436881867, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "r65rwdjw", "side": "b", "ply": 19, "size": 9553315, "inP": true, "rank": 7727, "meas_s": 4.77, "s0": 0.10467570680962576, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "r65rwdjw", "side": "b", "done": true, "plies": 100}
+{"id": "lv6nmh6f", "side": "b", "ply": 43, "size": 1652304, "inP": true, "rank": 461700, "meas_s": 2.05, "s0": 0.6052155051370692, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "lv6nmh6f", "side": "b", "ply": 45, "size": 9321415, "inP": true, "rank": null, "meas_s": 9.76, "s0": 0.10727984967947463, "s60": 0.04586411723327006, "s80": 0.023470280463983976, "s100": 0.0}
+{"id": "lv6nmh6f", "side": "b", "ply": 59, "size": 2249716, "inP": true, "rank": 756322, "meas_s": 1.61, "s0": 0.4445005502916813, "s60": 0.24246597596192315, "s80": 1.0, "s100": 1.0}
+{"id": "lv6nmh6f", "side": "b", "ply": 65, "size": 1000447, "inP": true, "rank": 504373, "meas_s": 1.93, "s0": 0.9995531997197253, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "lv6nmh6f", "side": "b", "done": true, "plies": 110}
+{"id": "1uxj5o3u", "side": "w", "ply": 26, "size": 1293834, "inP": true, "rank": 6400, "meas_s": 1.55, "s0": 0.7728966776263415, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "1uxj5o3u", "side": "w", "ply": 28, "size": 3587288, "inP": true, "rank": 43552, "meas_s": 2.63, "s0": 0.2787621177892603, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "1uxj5o3u", "side": "w", "done": true, "plies": 115}
+{"id": "4apl9vp3", "side": "w", "done": true, "plies": 78}
+{"id": "7cnog5ww", "side": "w", "ply": 18, "size": 2852257, "inP": true, "rank": 595, "meas_s": 1.98, "s0": 0.35059954274807636, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "7cnog5ww", "side": "w", "ply": 20, "size": 2696673, "inP": true, "rank": 4504, "meas_s": 1.76, "s0": 0.3708273120248543, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "7cnog5ww", "side": "w", "done": true, "plies": 86}
+{"id": "c3wnji9y", "side": "w", "done": true, "plies": 84}
+{"id": "fxxw41tx", "side": "w", "done": true, "plies": 76}
+{"id": "kc4pr3kf", "side": "w", "done": true, "plies": 44}
+{"id": "o0boffhh", "side": "w", "done": true, "plies": 24}
+{"id": "0kp9y0e8", "side": "w", "ply": 14, "size": 1244715, "inP": true, "rank": 267, "meas_s": 1.36, "s0": 0.8033967615076544, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "0kp9y0e8", "side": "w", "ply": 16, "size": 5580586, "inP": true, "rank": 25714, "meas_s": 3.59, "s0": 0.17919265109434743, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "0kp9y0e8", "side": "w", "ply": 18, "size": 9419048, "inP": true, "rank": 9950, "meas_s": 3.99, "s0": 0.10616784201545634, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "0kp9y0e8", "side": "w", "ply": 20, "size": 10748308, "inP": true, "rank": 239440, "meas_s": 4.67, "s0": 0.09303789954660771, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "0kp9y0e8", "side": "w", "ply": 22, "size": 4907919, "inP": true, "rank": 929149, "meas_s": 3.33, "s0": 0.2037523439160263, "s60": 0.09285225650714417, "s80": 0.04868645170462222, "s100": 1.0}
+{"id": "0kp9y0e8", "side": "w", "ply": 24, "size": 8811299, "inP": true, "rank": null, "meas_s": 10.99, "s0": 0.11349064422850706, "s60": 0.04871336435319187, "s80": 0.024964740424742605, "s100": 0.0}
+{"id": "0kp9y0e8", "side": "w", "ply": 28, "size": 4123001, "inP": true, "rank": null, "meas_s": 5.63, "s0": 0.24254177964060644, "s60": 0.11353956470633986, "s80": 0.06018656028090271, "s100": 0.0}
+{"id": "0kp9y0e8", "side": "w", "ply": 30, "size": 9584544, "inP": true, "rank": null, "meas_s": 12.84, "s0": 0.10433464544583446, "s60": 0.044520901672917404, "s80": 0.022767260315390305, "s100": 0.0}
+{"id": "0kp9y0e8", "side": "w", "done": true, "plies": 83}
+{"id": "4j627oej", "side": "w", "done": true, "plies": 9}
+{"id": "6n9n412q", "side": "w", "done": true, "plies": 94}
+{"id": "g64i6vfl", "side": "w", "done": true, "plies": 41}
+{"id": "kc6mr5lq", "side": "w", "done": true, "plies": 80}
+{"id": "o15ib91r", "side": "w", "ply": 24, "size": 2364921, "inP": true, "rank": 305, "meas_s": 2.41, "s0": 0.42284710567498873, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "o15ib91r", "side": "w", "ply": 34, "size": 3002445, "inP": true, "rank": 42433, "meas_s": 2.22, "s0": 0.33306188789469915, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "o15ib91r", "side": "w", "ply": 36, "size": 5442939, "inP": true, "rank": 26093, "meas_s": 3.07, "s0": 0.18372427102343053, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "o15ib91r", "side": "w", "ply": 66, "size": 1486953, "inP": true, "rank": 838, "meas_s": 1.3, "s0": 0.6725162126845973, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "o15ib91r", "side": "w", "done": true, "plies": 125}
+{"id": "t30q5i2s", "side": "w", "done": true, "plies": 77}
+{"id": "xs489ysg", "side": "w", "ply": 30, "size": 3630879, "inP": true, "rank": 364, "meas_s": 2.41, "s0": 0.2754154021657015, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xs489ysg", "side": "w", "ply": 34, "size": 5481397, "inP": true, "rank": 533, "meas_s": 3.91, "s0": 0.18243524415399942, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xs489ysg", "side": "w", "ply": 36, "size": 9037191, "inP": true, "rank": 32949, "meas_s": 4.32, "s0": 0.11065385250793083, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xs489ysg", "side": "w", "ply": 38, "size": 9794095, "inP": true, "rank": 115568, "meas_s": 4.81, "s0": 0.10210233819459583, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xs489ysg", "side": "w", "ply": 40, "size": 10158301, "inP": true, "rank": 6650, "meas_s": 4.42, "s0": 0.09844165869863475, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xs489ysg", "side": "w", "ply": 42, "size": 10355807, "inP": true, "rank": 126246, "meas_s": 4.26, "s0": 0.09656417891913203, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xs489ysg", "side": "w", "ply": 44, "size": 10459070, "inP": true, "rank": null, "meas_s": 10.48, "s0": 0.09561079522366711, "s60": 0.040571778068316786, "s80": 0.020705927175183533, "s100": 0.0}
+{"id": "xs489ysg", "side": "w", "ply": 46, "size": 5794874, "inP": true, "rank": 248055, "meas_s": 2.78, "s0": 0.17256630601459153, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xs489ysg", "side": "w", "ply": 48, "size": 9592064, "inP": true, "rank": 272713, "meas_s": 3.5, "s0": 0.10425284902185807, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xs489ysg", "side": "w", "ply": 50, "size": 3433735, "inP": true, "rank": 36192, "meas_s": 1.88, "s0": 0.2912280650661743, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xs489ysg", "side": "w", "ply": 58, "size": 1200870, "inP": true, "rank": 1534, "meas_s": 1.37, "s0": 0.832729604370165, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xs489ysg", "side": "w", "done": true, "plies": 98}
+{"id": "1tyyzgs8", "side": "w", "done": true, "plies": 87}
+{"id": "3z1ms4j9", "side": "w", "ply": 60, "size": 2035298, "inP": true, "rank": 308569, "meas_s": 1.61, "s0": 0.4913285425524911, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "3z1ms4j9", "side": "w", "ply": 64, "size": 5076472, "inP": true, "rank": null, "meas_s": 4.91, "s0": 0.19698719898386124, "s60": 0.08935608220044713, "s80": 0.04676752238761297, "s100": 0.0}
+{"id": "3z1ms4j9", "side": "w", "ply": 66, "size": 7323957, "inP": true, "rank": null, "meas_s": 7.5, "s0": 0.13653821288137, "s60": 0.05948878019297268, "s80": 0.030656241296501494, "s100": 0.0}
+{"id": "3z1ms4j9", "side": "w", "ply": 68, "size": 7874716, "inP": true, "rank": null, "meas_s": 6.49, "s0": 0.12698870664034106, "s60": 0.05498496436149535, "s80": 0.02826968601990525, "s100": 0.0}
+{"id": "3z1ms4j9", "side": "w", "ply": 70, "size": 8119544, "inP": true, "rank": null, "meas_s": 8.24, "s0": 0.12315962571297108, "s60": 0.05319471499867545, "s80": 0.027324106529040607, "s100": 0.0}
+{"id": "3z1ms4j9", "side": "w", "ply": 72, "size": 8226965, "inP": false, "rank": null, "meas_s": 7.81}
+{"id": "3z1ms4j9", "side": "w", "ply": 74, "size": 8307154, "inP": false, "rank": null, "meas_s": 9.38}
+{"id": "3z1ms4j9", "side": "w", "ply": 76, "size": 8373145, "inP": false, "rank": null, "meas_s": 24.69}
+{"id": "3z1ms4j9", "side": "w", "ply": 78, "size": 8511313, "inP": false, "rank": null, "meas_s": 29.3}
+{"id": "3z1ms4j9", "side": "w", "ply": 80, "size": 8595030, "inP": false, "rank": null, "meas_s": 20.51}
+{"id": "3z1ms4j9", "side": "w", "done": true, "plies": 103}
+{"id": "6wwo1hj7", "side": "w", "done": true, "plies": 30}
+{"id": "b2wpk1b1", "side": "w", "done": true, "plies": 84}
+{"id": "gwrejkk2", "side": "w", "done": true, "plies": 104}
+{"id": "kgzyvw9v", "side": "w", "ply": 44, "size": 1605283, "inP": true, "rank": 22068, "meas_s": 4.0, "s0": 0.6229431196866845, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "kgzyvw9v", "side": "w", "ply": 46, "size": 2009688, "inP": true, "rank": 127583, "meas_s": 4.06, "s0": 0.49758967561133866, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "kgzyvw9v", "side": "w", "ply": 48, "size": 5209503, "inP": true, "rank": 51812, "meas_s": 5.13, "s0": 0.19195689108922676, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "kgzyvw9v", "side": "w", "ply": 50, "size": 6565612, "inP": true, "rank": 39009, "meas_s": 5.6, "s0": 0.15230872613246108, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "kgzyvw9v", "side": "w", "ply": 52, "size": 3538838, "inP": true, "rank": 14906, "meas_s": 4.24, "s0": 0.28257863174296194, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "kgzyvw9v", "side": "w", "ply": 66, "size": 1526357, "inP": true, "rank": 311, "meas_s": 5.57, "s0": 0.6551547246155388, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "kgzyvw9v", "side": "w", "ply": 68, "size": 2012428, "inP": true, "rank": 1261, "meas_s": 6.41, "s0": 0.49691218766584444, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "kgzyvw9v", "side": "w", "ply": 70, "size": 2301968, "inP": true, "rank": 631, "meas_s": 7.12, "s0": 0.4344109040612207, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "kgzyvw9v", "side": "w", "ply": 72, "size": 2644064, "inP": true, "rank": 86, "meas_s": 4.2, "s0": 0.3782056712696818, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "kgzyvw9v", "side": "w", "done": true, "plies": 93}
+{"id": "r4qwjjmg", "side": "w", "done": true, "plies": 30}
+{"id": "wc7rjomn", "side": "w", "done": true, "plies": 40}
+{"id": "1udw8s32", "side": "w", "done": true, "plies": 71}
+{"id": "41bh2w13", "side": "w", "done": true, "plies": 102}
+{"id": "7wkza2w3", "side": "w", "ply": 18, "size": 1065967, "inP": true, "rank": 248, "meas_s": 2.67, "s0": 0.9381153450341333, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "7wkza2w3", "side": "w", "ply": 36, "size": 1122048, "inP": true, "rank": 1935, "meas_s": 3.59, "s0": 0.8912274697695642, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "7wkza2w3", "side": "w", "done": true, "plies": 43}
+{"id": "dikt136t", "side": "w", "done": true, "plies": 46}
+{"id": "fm9b4pkb", "side": "w", "ply": 62, "size": 1739219, "inP": true, "rank": 46321, "meas_s": 6.54, "s0": 0.5749707196161036, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "fm9b4pkb", "side": "w", "ply": 64, "size": 3606515, "inP": true, "rank": 56580, "meas_s": 3.36, "s0": 0.27727598526555414, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "fm9b4pkb", "side": "w", "ply": 66, "size": 4443721, "inP": true, "rank": 146537, "meas_s": 6.96, "s0": 0.22503663033750318, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "fm9b4pkb", "side": "w", "ply": 68, "size": 1994473, "inP": true, "rank": 37163, "meas_s": 5.73, "s0": 0.5013855790476983, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "fm9b4pkb", "side": "w", "ply": 70, "size": 3601214, "inP": true, "rank": 187043, "meas_s": 5.5, "s0": 0.27768413651618595, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "fm9b4pkb", "side": "w", "done": true, "plies": 83}
+{"id": "gz199f36", "side": "w", "done": true, "plies": 47}
+{"id": "lu0ib98x", "side": "w", "ply": 22, "size": 1092692, "inP": true, "rank": 1342, "meas_s": 2.41, "s0": 0.915170972241034, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "lu0ib98x", "side": "w", "done": true, "plies": 35}
+{"id": "oli2vut1", "side": "w", "done": true, "plies": 92}
+{"id": "whl3mrnl", "side": "w", "done": true, "plies": 39}
+{"id": "cnbwa9qa", "side": "w", "ply": 108, "size": 1456342, "inP": true, "rank": 113119, "meas_s": 2.94, "s0": 0.6866518990731573, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "cnbwa9qa", "side": "w", "done": true, "plies": 109}
+{"id": "55up7ztk", "side": "w", "ply": 60, "size": 1222384, "inP": true, "rank": 214551, "meas_s": 2.5, "s0": 0.8180735349939136, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "55up7ztk", "side": "w", "ply": 92, "size": 1060320, "inP": true, "rank": 314599, "meas_s": 2.37, "s0": 0.9431115135053568, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "55up7ztk", "side": "w", "done": true, "plies": 99}
+{"id": "pv4hte4u", "side": "w", "ply": 36, "size": 10956654, "inP": true, "rank": 523554, "meas_s": 5.41, "s0": 0.09126873952577128, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "pv4hte4u", "side": "w", "ply": 38, "size": 2825302, "inP": true, "rank": 879902, "meas_s": 2.54, "s0": 0.35394446328215534, "s60": 0.17975088325090258, "s80": 0.09875070483315575, "s100": 1.0}
+{"id": "pv4hte4u", "side": "w", "ply": 40, "size": 18461918, "inP": false, "rank": null, "meas_s": 18.64}
+{"id": "pv4hte4u", "side": "w", "ply": 42, "size": 20024610, "inP": false, "rank": null, "meas_s": 18.47}
+{"id": "pv4hte4u", "side": "w", "ply": 46, "size": 10664609, "inP": true, "rank": null, "meas_s": 9.13, "s0": 0.09376808845031262, "s60": 0.03974322301045177, "s80": 0.020274498462128605, "s100": 0.0}
+{"id": "pv4hte4u", "side": "w", "ply": 48, "size": 10635197, "inP": false, "rank": null, "meas_s": 11.39}
+{"id": "pv4hte4u", "side": "w", "done": true, "plies": 67}
+{"id": "0wk82o7r", "side": "w", "done": true, "plies": 81}
+{"id": "2nr57fh8", "side": "w", "done": true, "plies": 83}
+{"id": "14o68367", "side": "w", "ply": 30, "size": 1052209, "inP": true, "rank": 15, "meas_s": 1.32, "s0": 0.9503815306654857, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "14o68367", "side": "w", "done": true, "plies": 80}
+{"id": "p3l3ss2e", "side": "w", "done": true, "plies": 110}
+{"id": "uvmz4qmi", "side": "w", "done": true, "plies": 78}
+{"id": "50n121dl", "side": "w", "done": true, "plies": 40}
+{"id": "f4dfxvfz", "side": "w", "done": true, "plies": 41}
+{"id": "l81ojo56", "side": "w", "done": true, "plies": 64}
+{"id": "rpf18ewk", "side": "w", "done": true, "plies": 15}
+{"id": "vu492zfx", "side": "w", "done": true, "plies": 61}
+{"id": "ypwrrcu0", "side": "w", "done": true, "plies": 30}
+{"id": "7l7fcwnd", "side": "w", "done": true, "plies": 50}
+{"id": "cc79qx56", "side": "w", "done": true, "plies": 87}
+{"id": "f8tol85j", "side": "w", "done": true, "plies": 165}
+{"id": "msn4o75v", "side": "w", "done": true, "plies": 70}
+{"id": "rz6h0xm1", "side": "w", "ply": 20, "size": 2501577, "inP": true, "rank": 375, "meas_s": 2.04, "s0": 0.399747839063119, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "rz6h0xm1", "side": "w", "ply": 22, "size": 5694903, "inP": true, "rank": 654, "meas_s": 3.26, "s0": 0.17559561593937598, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "rz6h0xm1", "side": "w", "ply": 60, "size": 1256168, "inP": true, "rank": 130, "meas_s": 1.34, "s0": 0.7960718629992166, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "rz6h0xm1", "side": "w", "ply": 62, "size": 2938594, "inP": true, "rank": 20, "meas_s": 2.13, "s0": 0.34029879595480017, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "rz6h0xm1", "side": "w", "ply": 64, "size": 4171569, "inP": true, "rank": 45, "meas_s": 1.79, "s0": 0.2397179574399944, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "rz6h0xm1", "side": "w", "ply": 66, "size": 4643903, "inP": true, "rank": 70, "meas_s": 1.59, "s0": 0.21533610844154152, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "rz6h0xm1", "side": "w", "ply": 68, "size": 1013153, "inP": true, "rank": 637, "meas_s": 1.07, "s0": 0.987017755462403, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "rz6h0xm1", "side": "w", "done": true, "plies": 75}
+{"id": "97w20dpg", "side": "w", "done": true, "plies": 17}
+{"id": "ef7568g6", "side": "w", "done": true, "plies": 76}
+{"id": "lrcg1dcx", "side": "w", "ply": 24, "size": 1184321, "inP": true, "rank": 395, "meas_s": 1.41, "s0": 0.8443656745088536, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "lrcg1dcx", "side": "w", "done": true, "plies": 37}
+{"id": "oamdrpzx", "side": "w", "ply": 38, "size": 4580634, "inP": true, "rank": 4278, "meas_s": 2.32, "s0": 0.21831039109433323, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "oamdrpzx", "side": "w", "done": true, "plies": 48}
+{"id": "zcg4h3fp", "side": "w", "done": true, "plies": 30}
+{"id": "6ygalo2c", "side": "w", "done": true, "plies": 169}
+{"id": "kw5i0614", "side": "w", "ply": 44, "size": 1193813, "inP": true, "rank": 172883, "meas_s": 1.12, "s0": 0.8376521280971141, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "kw5i0614", "side": "w", "done": true, "plies": 97}
+{"id": "r90hskq0", "side": "w", "done": true, "plies": 26}
+{"id": "hm7y33gn", "side": "b", "done": true, "plies": 117}
+{"id": "ur14t3lw", "side": "b", "done": true, "plies": 55}
+{"id": "qvrrk3t0", "side": "b", "ply": 41, "size": 1319587, "inP": true, "rank": 208272, "meas_s": 1.54, "s0": 0.7578128611451916, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "qvrrk3t0", "side": "b", "ply": 49, "size": 1734141, "inP": true, "rank": 174585, "meas_s": 1.49, "s0": 0.576654378161868, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "qvrrk3t0", "side": "b", "done": true, "plies": 54}
+{"id": "rbs61z20", "side": "w", "done": true, "plies": 127}
+{"id": "ziwhsvim", "side": "w", "done": true, "plies": 116}
+{"id": "1uxj5o3u", "side": "b", "done": true, "plies": 115}
+{"id": "4apl9vp3", "side": "b", "ply": 15, "size": 1955199, "inP": true, "rank": 682, "meas_s": 2.09, "s0": 0.5114568900659217, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "4apl9vp3", "side": "b", "ply": 41, "size": 2811101, "inP": true, "rank": 175340, "meas_s": 1.98, "s0": 0.3557325048086141, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "4apl9vp3", "side": "b", "ply": 43, "size": 5023029, "inP": true, "rank": 173245, "meas_s": 2.71, "s0": 0.1990830632273873, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "4apl9vp3", "side": "b", "ply": 45, "size": 10761234, "inP": true, "rank": 791716, "meas_s": 5.27, "s0": 0.09292614583048747, "s60": 0.03936529756130013, "s80": 1.0, "s100": 1.0}
+{"id": "4apl9vp3", "side": "b", "ply": 49, "size": 1562215, "inP": true, "rank": 477202, "meas_s": 1.66, "s0": 0.6401167572965308, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "4apl9vp3", "side": "b", "ply": 51, "size": 10536205, "inP": true, "rank": 617728, "meas_s": 5.39, "s0": 0.09491083364456178, "s60": 0.04025681837280934, "s80": 1.0, "s100": 1.0}
+{"id": "4apl9vp3", "side": "b", "ply": 53, "size": 11636560, "inP": true, "rank": null, "meas_s": 11.58, "s0": 0.08593604982915913, "s60": 0.03624317722188798, "s80": 0.01845604140059207, "s100": 0.0}
+{"id": "4apl9vp3", "side": "b", "ply": 59, "size": 1274247, "inP": true, "rank": 131698, "meas_s": 1.49, "s0": 0.7847772056751948, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "4apl9vp3", "side": "b", "ply": 63, "size": 1634832, "inP": true, "rank": 96636, "meas_s": 1.89, "s0": 0.6116836470047076, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "4apl9vp3", "side": "b", "ply": 65, "size": 7778552, "inP": true, "rank": 430117, "meas_s": 3.55, "s0": 0.1285586314779409, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "4apl9vp3", "side": "b", "ply": 67, "size": 8297290, "inP": true, "rank": 74919, "meas_s": 4.09, "s0": 0.12052127863434929, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "4apl9vp3", "side": "b", "done": true, "plies": 78}
+{"id": "7cnog5ww", "side": "b", "done": true, "plies": 86}
+{"id": "c3wnji9y", "side": "b", "done": true, "plies": 84}
+{"id": "fxxw41tx", "side": "b", "ply": 35, "size": 2414161, "inP": true, "rank": 9209, "meas_s": 1.42, "s0": 0.41422258084692776, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "fxxw41tx", "side": "b", "done": true, "plies": 76}
+{"id": "kc4pr3kf", "side": "b", "ply": 17, "size": 2145661, "inP": true, "rank": 8955, "meas_s": 1.97, "s0": 0.46605684681783377, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "kc4pr3kf", "side": "b", "done": true, "plies": 44}
+{"id": "o0boffhh", "side": "b", "done": true, "plies": 24}
+{"id": "0kp9y0e8", "side": "b", "done": true, "plies": 83}
+{"id": "4j627oej", "side": "b", "done": true, "plies": 9}
+{"id": "6n9n412q", "side": "b", "done": true, "plies": 94}
+{"id": "g64i6vfl", "side": "b", "done": true, "plies": 41}
+{"id": "kc6mr5lq", "side": "b", "done": true, "plies": 80}
+{"id": "o15ib91r", "side": "b", "ply": 19, "size": 1402382, "inP": true, "rank": 78975, "meas_s": 2.04, "s0": 0.7130724724076607, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "o15ib91r", "side": "b", "ply": 21, "size": 8250699, "inP": true, "rank": 112076, "meas_s": 3.69, "s0": 0.12120185210974246, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "o15ib91r", "side": "b", "ply": 23, "size": 12639721, "inP": true, "rank": 516966, "meas_s": 5.24, "s0": 0.07911567035379974, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "o15ib91r", "side": "b", "ply": 25, "size": 14037379, "inP": true, "rank": null, "meas_s": 14.47, "s0": 0.07123837006894236, "s60": 0.029767709908308754, "s80": 0.015108731116635703, "s100": 0.0}
+{"id": "o15ib91r", "side": "b", "ply": 27, "size": 7006870, "inP": true, "rank": null, "meas_s": 7.69, "s0": 0.1427170762408893, "s60": 0.06243298209578156, "s80": 0.032222360062318045, "s100": 0.0}
+{"id": "o15ib91r", "side": "b", "ply": 35, "size": 6852551, "inP": true, "rank": null, "meas_s": 7.52, "s0": 0.14593105545657375, "s60": 0.06397388841770343, "s80": 0.03304391817598894, "s100": 0.0}
+{"id": "o15ib91r", "side": "b", "ply": 57, "size": 1021654, "inP": true, "rank": 21135, "meas_s": 1.49, "s0": 0.9788049574513485, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "o15ib91r", "side": "b", "ply": 59, "size": 2646331, "inP": true, "rank": 248100, "meas_s": 2.26, "s0": 0.3778816784446088, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "o15ib91r", "side": "b", "ply": 67, "size": 4170098, "inP": true, "rank": 529401, "meas_s": 2.8, "s0": 0.2398025178305162, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "o15ib91r", "side": "b", "done": true, "plies": 125}
+{"id": "t30q5i2s", "side": "b", "done": true, "plies": 77}
+{"id": "xs489ysg", "side": "b", "ply": 25, "size": 2245581, "inP": true, "rank": 881, "meas_s": 2.13, "s0": 0.4453190510607277, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xs489ysg", "side": "b", "ply": 29, "size": 3356428, "inP": true, "rank": 1388, "meas_s": 2.45, "s0": 0.2979357817298628, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xs489ysg", "side": "b", "ply": 31, "size": 8954132, "inP": true, "rank": 143, "meas_s": 3.81, "s0": 0.11168028347136272, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xs489ysg", "side": "b", "ply": 33, "size": 6929635, "inP": true, "rank": 451, "meas_s": 3.05, "s0": 0.14430774492451623, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xs489ysg", "side": "b", "ply": 35, "size": 10307253, "inP": true, "rank": 5014, "meas_s": 3.93, "s0": 0.0970190602675611, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xs489ysg", "side": "b", "ply": 37, "size": 10901276, "inP": true, "rank": 16363, "meas_s": 5.39, "s0": 0.09173238068644442, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xs489ysg", "side": "b", "ply": 39, "size": 5550485, "inP": true, "rank": 4700, "meas_s": 2.78, "s0": 0.18016443608081095, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xs489ysg", "side": "b", "ply": 41, "size": 10254447, "inP": true, "rank": 199461, "meas_s": 4.13, "s0": 0.09751866677939824, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xs489ysg", "side": "b", "ply": 43, "size": 10731568, "inP": true, "rank": 481002, "meas_s": 5.25, "s0": 0.09318302786694359, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xs489ysg", "side": "b", "ply": 45, "size": 10942231, "inP": true, "rank": null, "meas_s": 12.42, "s0": 0.09138904122934345, "s60": 0.03867637456560388, "s80": 0.01971952719278431, "s100": 0.0}
+{"id": "xs489ysg", "side": "b", "ply": 47, "size": 11093159, "inP": true, "rank": null, "meas_s": 10.5, "s0": 0.09014564742108176, "s60": 0.03812007423122055, "s80": 0.019430380896671276, "s100": 0.0}
+{"id": "xs489ysg", "side": "b", "ply": 49, "size": 11218096, "inP": true, "rank": null, "meas_s": 11.6, "s0": 0.08914168678891676, "s60": 0.037671537345301834, "s80": 0.01919736581425243, "s100": 0.0}
+{"id": "xs489ysg", "side": "b", "ply": 51, "size": 1040831, "inP": false, "rank": null, "meas_s": 2.96}
+{"id": "xs489ysg", "side": "b", "ply": 53, "size": 10381202, "inP": true, "rank": 604148, "meas_s": 5.82, "s0": 0.09632795893962953, "s60": 0.040894769374970476, "s80": 1.0, "s100": 1.0}
+{"id": "xs489ysg", "side": "b", "ply": 55, "size": 9918220, "inP": true, "rank": null, "meas_s": 11.07, "s0": 0.10082454311358288, "s60": 0.04292665337371301, "s80": 0.021934105560076418, "s100": 0.0}
+{"id": "xs489ysg", "side": "b", "ply": 57, "size": 9613643, "inP": true, "rank": null, "meas_s": 14.0, "s0": 0.10401884072458276, "s60": 0.04437717358009408, "s80": 0.02269209224834725, "s100": 0.0}
+{"id": "xs489ysg", "side": "b", "ply": 59, "size": 9528082, "inP": true, "rank": null, "meas_s": 34.87, "s0": 0.10495291707187239, "s60": 0.04480245589142214, "s80": 0.02291454182029912, "s100": 0.0}
+{"id": "xs489ysg", "side": "b", "done": true, "plies": 98}
+{"id": "1tyyzgs8", "side": "b", "done": true, "plies": 87}
+{"id": "3z1ms4j9", "side": "b", "done": true, "plies": 103}
+{"id": "6wwo1hj7", "side": "b", "done": true, "plies": 30}
+{"id": "b2wpk1b1", "side": "b", "ply": 37, "size": 1871269, "inP": true, "rank": 328100, "meas_s": 5.32, "s0": 0.5343967115363959, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "b2wpk1b1", "side": "b", "done": true, "plies": 84}
+{"id": "gwrejkk2", "side": "b", "done": true, "plies": 104}
+{"id": "kgzyvw9v", "side": "b", "ply": 43, "size": 2941957, "inP": true, "rank": 29202, "meas_s": 6.48, "s0": 0.3399097947386723, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "kgzyvw9v", "side": "b", "done": true, "plies": 93}
+{"id": "r4qwjjmg", "side": "b", "done": true, "plies": 30}
+{"id": "wc7rjomn", "side": "b", "done": true, "plies": 40}
+{"id": "1udw8s32", "side": "b", "done": true, "plies": 71}
+{"id": "41bh2w13", "side": "b", "ply": 53, "size": 1249617, "inP": true, "rank": 103939, "meas_s": 2.64, "s0": 0.8002451951277871, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "41bh2w13", "side": "b", "ply": 55, "size": 2850294, "inP": true, "rank": null, "meas_s": 7.58, "s0": 0.35084100096340937, "s60": 0.17775455118308986, "s80": 0.0975469859444548, "s100": 0.0}
+{"id": "41bh2w13", "side": "b", "done": true, "plies": 102}
+{"id": "7wkza2w3", "side": "b", "done": true, "plies": 43}
+{"id": "dikt136t", "side": "b", "done": true, "plies": 46}
+{"id": "fm9b4pkb", "side": "b", "done": true, "plies": 83}
+{"id": "gz199f36", "side": "b", "done": true, "plies": 47}
+{"id": "lu0ib98x", "side": "b", "done": true, "plies": 35}
+{"id": "oli2vut1", "side": "b", "ply": 89, "size": 1272801, "inP": true, "rank": 554865, "meas_s": 4.68, "s0": 0.7856687730446472, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "oli2vut1", "side": "b", "done": true, "plies": 92}
+{"id": "whl3mrnl", "side": "b", "done": true, "plies": 39}
+{"id": "cnbwa9qa", "side": "b", "done": true, "plies": 109}
+{"id": "55up7ztk", "side": "b", "ply": 15, "size": 3227607, "inP": true, "rank": 10, "meas_s": 7.37, "s0": 0.30982706382778324, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "55up7ztk", "side": "b", "ply": 17, "size": 3999314, "inP": true, "rank": 495, "meas_s": 9.31, "s0": 0.25004288235432376, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "55up7ztk", "side": "b", "ply": 19, "size": 9763978, "inP": true, "rank": 3525, "meas_s": 11.41, "s0": 0.10241727295985305, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "55up7ztk", "side": "b", "ply": 21, "size": 7570577, "inP": true, "rank": 1442, "meas_s": 8.78, "s0": 0.1320903281216214, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "55up7ztk", "side": "b", "done": true, "plies": 99}
+{"id": "pv4hte4u", "side": "b", "done": true, "plies": 67}
+{"id": "0wk82o7r", "side": "b", "done": true, "plies": 81}
+{"id": "2nr57fh8", "side": "b", "done": true, "plies": 83}
+{"id": "14o68367", "side": "b", "ply": 25, "size": 2042970, "inP": true, "rank": 955, "meas_s": 5.41, "s0": 0.4894834481172019, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "14o68367", "side": "b", "ply": 27, "size": 5749382, "inP": true, "rank": 20737, "meas_s": 7.38, "s0": 0.17393173735890222, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "14o68367", "side": "b", "done": true, "plies": 80}
+{"id": "p3l3ss2e", "side": "b", "ply": 91, "size": 2075169, "inP": true, "rank": 876157, "meas_s": 6.93, "s0": 0.481888463060117, "s60": 0.27115537270644924, "s80": 0.15684195585055785, "s100": 1.0}
+{"id": "p3l3ss2e", "side": "b", "ply": 93, "size": 3500899, "inP": true, "rank": null, "meas_s": 12.84, "s0": 0.2856409168045122, "s60": 0.13788828911313356, "s80": 0.07404941836033113, "s100": 0.0}
+{"id": "p3l3ss2e", "side": "b", "ply": 97, "size": 1238173, "inP": true, "rank": 349113, "meas_s": 2.97, "s0": 0.8076415815883564, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "p3l3ss2e", "side": "b", "done": true, "plies": 110}
+{"id": "uvmz4qmi", "side": "b", "ply": 17, "size": 1113344, "inP": true, "rank": 39, "meas_s": 2.65, "s0": 0.8981949873534146, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "uvmz4qmi", "side": "b", "ply": 23, "size": 1156251, "inP": true, "rank": 1257, "meas_s": 1.69, "s0": 0.8648641168742773, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "uvmz4qmi", "side": "b", "done": true, "plies": 78}
+{"id": "50n121dl", "side": "b", "ply": 23, "size": 4952827, "inP": true, "rank": 466552, "meas_s": 2.76, "s0": 0.20190489189305422, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "50n121dl", "side": "b", "done": true, "plies": 40}
+{"id": "f4dfxvfz", "side": "b", "done": true, "plies": 41}
+{"id": "l81ojo56", "side": "b", "done": true, "plies": 64}
+{"id": "rpf18ewk", "side": "b", "done": true, "plies": 15}
+{"id": "vu492zfx", "side": "b", "done": true, "plies": 61}
+{"id": "ypwrrcu0", "side": "b", "done": true, "plies": 30}
+{"id": "7l7fcwnd", "side": "b", "ply": 17, "size": 1258162, "inP": true, "rank": 6111, "meas_s": 1.45, "s0": 0.7948102072706058, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "7l7fcwnd", "side": "b", "ply": 19, "size": 6750273, "inP": true, "rank": 7650, "meas_s": 3.26, "s0": 0.1481421566209248, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "7l7fcwnd", "side": "b", "ply": 23, "size": 6025146, "inP": true, "rank": 47796, "meas_s": 3.73, "s0": 0.16597108186258058, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "7l7fcwnd", "side": "b", "ply": 27, "size": 7767360, "inP": true, "rank": 307280, "meas_s": 3.56, "s0": 0.1287438717917027, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "7l7fcwnd", "side": "b", "ply": 29, "size": 10245649, "inP": true, "rank": 739179, "meas_s": 5.54, "s0": 0.097602406641102, "s60": 0.04146947499333637, "s80": 1.0, "s100": 1.0}
+{"id": "7l7fcwnd", "side": "b", "done": true, "plies": 50}
+{"id": "cc79qx56", "side": "b", "ply": 17, "size": 1519761, "inP": true, "rank": 11, "meas_s": 1.62, "s0": 0.6579981984009328, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "cc79qx56", "side": "b", "ply": 19, "size": 6053310, "inP": true, "rank": 7, "meas_s": 2.55, "s0": 0.16519887466526578, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "cc79qx56", "side": "b", "ply": 25, "size": 3651345, "inP": true, "rank": 219, "meas_s": 2.47, "s0": 0.2738716829004107, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "cc79qx56", "side": "b", "done": true, "plies": 87}
+{"id": "f8tol85j", "side": "b", "done": true, "plies": 165}
+{"id": "msn4o75v", "side": "b", "ply": 47, "size": 2062685, "inP": true, "rank": 56557, "meas_s": 1.86, "s0": 0.4848049993091529, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "msn4o75v", "side": "b", "done": true, "plies": 70}
+{"id": "rz6h0xm1", "side": "b", "ply": 17, "size": 3697477, "inP": true, "rank": 116454, "meas_s": 1.82, "s0": 0.2704546911312768, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "rz6h0xm1", "side": "b", "ply": 19, "size": 2826066, "inP": true, "rank": 12969, "meas_s": 2.41, "s0": 0.3538487777709367, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "rz6h0xm1", "side": "b", "ply": 21, "size": 8768223, "inP": true, "rank": 208451, "meas_s": 4.13, "s0": 0.11404819425783308, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "rz6h0xm1", "side": "b", "ply": 23, "size": 9800736, "inP": true, "rank": 333716, "meas_s": 4.48, "s0": 0.10203315342847721, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "rz6h0xm1", "side": "b", "ply": 31, "size": 1206874, "inP": true, "rank": 14279, "meas_s": 1.83, "s0": 0.8285869113097142, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "rz6h0xm1", "side": "b", "done": true, "plies": 75}
+{"id": "97w20dpg", "side": "b", "done": true, "plies": 17}
+{"id": "ef7568g6", "side": "b", "ply": 13, "size": 1267367, "inP": true, "rank": 6890, "meas_s": 1.76, "s0": 0.7890374295685464, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "ef7568g6", "side": "b", "ply": 15, "size": 6963905, "inP": true, "rank": 23791, "meas_s": 2.12, "s0": 0.1435975935915266, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "ef7568g6", "side": "b", "ply": 17, "size": 10985401, "inP": true, "rank": 894344, "meas_s": 3.76, "s0": 0.09102990414278005, "s60": 0.03851560474169462, "s80": 0.01963594756848552, "s100": 1.0}
+{"id": "ef7568g6", "side": "b", "ply": 19, "size": 6124427, "inP": true, "rank": null, "meas_s": 6.18, "s0": 0.1632805811874319, "s60": 0.07240569926980663, "s80": 0.03756272740709939, "s100": 0.0}
+{"id": "ef7568g6", "side": "b", "ply": 21, "size": 1788714, "inP": true, "rank": 137117, "meas_s": 1.67, "s0": 0.5590608671928547, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "ef7568g6", "side": "b", "ply": 55, "size": 1538897, "inP": true, "rank": 10838, "meas_s": 0.96, "s0": 0.6498160695615106, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "ef7568g6", "side": "b", "done": true, "plies": 76}
+{"id": "lrcg1dcx", "side": "b", "done": true, "plies": 37}
+{"id": "oamdrpzx", "side": "b", "done": true, "plies": 48}
+{"id": "zcg4h3fp", "side": "b", "done": true, "plies": 30}
+{"id": "6ygalo2c", "side": "b", "done": true, "plies": 169}
+{"id": "kw5i0614", "side": "b", "ply": 41, "size": 1401713, "inP": true, "rank": 3643, "meas_s": 1.13, "s0": 0.7134128027634759, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "kw5i0614", "side": "b", "ply": 43, "size": 3549088, "inP": true, "rank": 475, "meas_s": 1.11, "s0": 0.2817625260348574, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "kw5i0614", "side": "b", "done": true, "plies": 97}
+{"id": "r90hskq0", "side": "b", "ply": 19, "size": 3949028, "inP": true, "rank": 213292, "meas_s": 1.61, "s0": 0.2532268700044669, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "r90hskq0", "side": "b", "ply": 21, "size": 11402411, "inP": true, "rank": null, "meas_s": 7.81, "s0": 0.08770075030622909, "s60": 0.037028770706835724, "s80": 0.01886363394137428, "s100": 0.0}
+{"id": "r90hskq0", "side": "b", "done": true, "plies": 26}
+{"id": "q7i5634v", "side": "b", "done": true, "plies": 22}
+{"id": "p2qjl4pu", "side": "w", "done": true, "plies": 66}
+{"id": "fnr3y7lt", "side": "w", "done": true, "plies": 141}
+{"id": "4yf2yhfd", "side": "w", "done": true, "plies": 62}
+{"id": "gxnkxlc3", "side": "w", "done": true, "plies": 40}
+{"id": "38zxxtcq", "side": "w", "done": true, "plies": 37}
+{"id": "6hukh8gq", "side": "w", "ply": 38, "size": 6952101, "inP": true, "rank": 39287, "meas_s": 3.05, "s0": 0.14384140851808683, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "6hukh8gq", "side": "w", "ply": 40, "size": 6573373, "inP": true, "rank": 302579, "meas_s": 3.45, "s0": 0.1521288994249984, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "6hukh8gq", "side": "w", "ply": 42, "size": 13229032, "inP": true, "rank": null, "meas_s": 15.54, "s0": 0.0755913206650343, "s60": 0.0316730530099219, "s80": 0.016091357717962267, "s100": 0.0}
+{"id": "6hukh8gq", "side": "w", "done": true, "plies": 43}
+{"id": "a7l3obv2", "side": "w", "ply": 32, "size": 1235286, "inP": true, "rank": 109965, "meas_s": 1.51, "s0": 0.8095291292866591, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "a7l3obv2", "side": "w", "ply": 34, "size": 2600674, "inP": true, "rank": 380651, "meas_s": 2.06, "s0": 0.38451570631305576, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "a7l3obv2", "side": "w", "done": true, "plies": 104}
+{"id": "drq7t31o", "side": "w", "done": true, "plies": 84}
+{"id": "ghb6wy0a", "side": "w", "ply": 32, "size": 2249349, "inP": true, "rank": null, "meas_s": 4.0, "s0": 0.44457307425392856, "s60": 0.24251992755929763, "s80": 0.13799298857625045, "s100": 0.0}
+{"id": "ghb6wy0a", "side": "w", "ply": 34, "size": 8104204, "inP": true, "rank": null, "meas_s": 9.79, "s0": 0.12339274776400001, "s60": 0.05330345497004079, "s80": 0.02738149153555952, "s100": 0.0}
+{"id": "ghb6wy0a", "side": "w", "ply": 36, "size": 4517194, "inP": false, "rank": null, "meas_s": 7.07}
+{"id": "ghb6wy0a", "side": "w", "ply": 44, "size": 1652488, "inP": true, "rank": null, "meas_s": 2.89, "s0": 0.6051481160528851, "s60": 0.3800518390708493, "s80": 0.23460740796351384, "s100": 0.0}
+{"id": "ghb6wy0a", "side": "w", "done": true, "plies": 59}
+{"id": "lydg736c", "side": "w", "done": true, "plies": 36}
+{"id": "opl7u5rs", "side": "w", "done": true, "plies": 90}
+{"id": "3qrbgmf0", "side": "w", "ply": 112, "size": 1304540, "inP": true, "rank": 9705, "meas_s": 1.02, "s0": 0.766553727750778, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "3qrbgmf0", "side": "w", "ply": 118, "size": 1211754, "inP": true, "rank": 4924, "meas_s": 1.47, "s0": 0.8252500094903751, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "3qrbgmf0", "side": "w", "ply": 120, "size": 2001408, "inP": true, "rank": 39482, "meas_s": 1.53, "s0": 0.4996482476336659, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "3qrbgmf0", "side": "w", "ply": 122, "size": 2531409, "inP": true, "rank": 113329, "meas_s": 1.58, "s0": 0.3950369142244497, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "3qrbgmf0", "side": "w", "ply": 124, "size": 3112769, "inP": true, "rank": 199029, "meas_s": 1.63, "s0": 0.3212573756677736, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "3qrbgmf0", "side": "w", "ply": 154, "size": 1067391, "inP": true, "rank": 155079, "meas_s": 0.91, "s0": 0.9368638109183982, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "3qrbgmf0", "side": "w", "ply": 156, "size": 1229366, "inP": true, "rank": 147313, "meas_s": 0.83, "s0": 0.8134274089246002, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "3qrbgmf0", "side": "w", "ply": 158, "size": 1539035, "inP": true, "rank": 25054, "meas_s": 1.41, "s0": 0.6497578027790141, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "3qrbgmf0", "side": "w", "ply": 160, "size": 1668279, "inP": true, "rank": 143768, "meas_s": 1.09, "s0": 0.5994201209749688, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "3qrbgmf0", "side": "w", "ply": 162, "size": 1961674, "inP": true, "rank": 101056, "meas_s": 1.27, "s0": 0.5097686975511732, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "3qrbgmf0", "side": "w", "ply": 164, "size": 2018332, "inP": true, "rank": 58916, "meas_s": 1.2, "s0": 0.49545862623195785, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "3qrbgmf0", "side": "w", "ply": 166, "size": 2261786, "inP": true, "rank": 385928, "meas_s": 1.11, "s0": 0.4421284772299413, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "3qrbgmf0", "side": "w", "ply": 168, "size": 2264487, "inP": true, "rank": 211843, "meas_s": 1.23, "s0": 0.44160112202013085, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "3qrbgmf0", "side": "w", "ply": 170, "size": 2477965, "inP": true, "rank": 366935, "meas_s": 2.72, "s0": 0.4035569509658127, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "3qrbgmf0", "side": "w", "ply": 172, "size": 2454473, "inP": true, "rank": 462967, "meas_s": 1.19, "s0": 0.4074194338255096, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "3qrbgmf0", "side": "w", "ply": 174, "size": 2647875, "inP": true, "rank": 259169, "meas_s": 1.37, "s0": 0.37766133220034936, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "3qrbgmf0", "side": "w", "ply": 176, "size": 2607201, "inP": true, "rank": 518907, "meas_s": 2.2, "s0": 0.38355309007629257, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "3qrbgmf0", "side": "w", "done": true, "plies": 177}
+{"id": "50n8jya9", "side": "w", "done": true, "plies": 116}
+{"id": "ah29mnzm", "side": "w", "done": true, "plies": 32}
+{"id": "hljbvurj", "side": "w", "done": true, "plies": 83}
+{"id": "lei88i27", "side": "w", "done": true, "plies": 54}
+{"id": "pyhbgip7", "side": "w", "done": true, "plies": 33}
+{"id": "vx0pvigw", "side": "w", "ply": 64, "size": 1339300, "inP": true, "rank": 14798, "meas_s": 1.93, "s0": 0.7466587023071753, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "vx0pvigw", "side": "w", "ply": 66, "size": 1126874, "inP": true, "rank": 13846, "meas_s": 1.12, "s0": 0.8874106599318113, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "vx0pvigw", "side": "w", "ply": 126, "size": 1309004, "inP": true, "rank": 3596, "meas_s": 0.87, "s0": 0.7639396059905088, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "vx0pvigw", "side": "w", "ply": 130, "size": 1805263, "inP": true, "rank": 61170, "meas_s": 1.28, "s0": 0.5539359085075138, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "vx0pvigw", "side": "w", "ply": 132, "size": 1417888, "inP": true, "rank": 79952, "meas_s": 1.43, "s0": 0.7052743235008689, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "vx0pvigw", "side": "w", "ply": 134, "size": 1363336, "inP": true, "rank": 55937, "meas_s": 1.27, "s0": 0.7334948978094908, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "vx0pvigw", "side": "w", "ply": 136, "size": 1449641, "inP": true, "rank": 147391, "meas_s": 1.31, "s0": 0.689825963807591, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "vx0pvigw", "side": "w", "ply": 138, "size": 1343160, "inP": true, "rank": 143849, "meas_s": 0.94, "s0": 0.7445129396348908, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "vx0pvigw", "side": "w", "done": true, "plies": 183}
+{"id": "z3mnfsxm", "side": "w", "done": true, "plies": 32}
+{"id": "2q3sljh4", "side": "w", "done": true, "plies": 40}
+{"id": "4uwyer3d", "side": "w", "ply": 20, "size": 2355638, "inP": true, "rank": 3353, "meas_s": 2.08, "s0": 0.4245134439162554, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "4uwyer3d", "side": "w", "done": true, "plies": 72}
+{"id": "7mo6zlaj", "side": "w", "ply": 34, "size": 1083409, "inP": true, "rank": 86050, "meas_s": 2.02, "s0": 0.9230124542070446, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "7mo6zlaj", "side": "w", "ply": 36, "size": 1893441, "inP": true, "rank": 277032, "meas_s": 1.86, "s0": 0.5281389808290832, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "7mo6zlaj", "side": "w", "ply": 38, "size": 1351351, "inP": true, "rank": 238845, "meas_s": 1.78, "s0": 0.74000019240005, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "7mo6zlaj", "side": "w", "ply": 42, "size": 1274152, "inP": true, "rank": 414279, "meas_s": 1.78, "s0": 0.784835718187469, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "7mo6zlaj", "side": "w", "done": true, "plies": 89}
+{"id": "flahw63w", "side": "w", "done": true, "plies": 91}
+{"id": "il0df5gd", "side": "w", "ply": 20, "size": 1240609, "inP": true, "rank": 4351, "meas_s": 1.45, "s0": 0.806055735529889, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "il0df5gd", "side": "w", "ply": 26, "size": 2686617, "inP": true, "rank": 79546, "meas_s": 2.08, "s0": 0.37221531762808024, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "il0df5gd", "side": "w", "ply": 28, "size": 7175477, "inP": true, "rank": 74913, "meas_s": 3.88, "s0": 0.13936355729382172, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "il0df5gd", "side": "w", "ply": 30, "size": 10061122, "inP": true, "rank": 555972, "meas_s": 4.22, "s0": 0.09939249320304436, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "il0df5gd", "side": "w", "ply": 32, "size": 6610110, "inP": true, "rank": null, "meas_s": 9.71, "s0": 0.15128341283276678, "s60": 0.0665545222965969, "s80": 0.03442275619566583, "s100": 0.0}
+{"id": "il0df5gd", "side": "w", "done": true, "plies": 85}
+{"id": "ouqvfmmm", "side": "w", "done": true, "plies": 98}
+{"id": "tpknwrfl", "side": "w", "ply": 36, "size": 6783650, "inP": true, "rank": 2560, "meas_s": 2.74, "s0": 0.1474132657197821, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "tpknwrfl", "side": "w", "ply": 38, "size": 11904945, "inP": true, "rank": 3900, "meas_s": 5.29, "s0": 0.08399870809986942, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "tpknwrfl", "side": "w", "ply": 56, "size": 1499202, "inP": true, "rank": 4453, "meas_s": 1.49, "s0": 0.6670215221164326, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "tpknwrfl", "side": "w", "done": true, "plies": 115}
+{"id": "y3tm833z", "side": "w", "ply": 38, "size": 2760195, "inP": true, "rank": 318956, "meas_s": 1.9, "s0": 0.3622932437744435, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "y3tm833z", "side": "w", "done": true, "plies": 51}
+{"id": "337r13t5", "side": "w", "done": true, "plies": 76}
+{"id": "62pd2j4u", "side": "w", "done": true, "plies": 38}
+{"id": "a4hyjzv3", "side": "w", "done": true, "plies": 84}
+{"id": "eqyambu3", "side": "w", "ply": 76, "size": 2632543, "inP": true, "rank": 1908, "meas_s": 1.8, "s0": 0.3798608417792226, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "eqyambu3", "side": "w", "ply": 78, "size": 10214141, "inP": true, "rank": 19402, "meas_s": 3.63, "s0": 0.09790348498224177, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "eqyambu3", "side": "w", "ply": 86, "size": 2429786, "inP": true, "rank": 111448, "meas_s": 1.79, "s0": 0.4115588780246491, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "eqyambu3", "side": "w", "done": true, "plies": 87}
+{"id": "gf5gq6xw", "side": "w", "ply": 52, "size": 1617287, "inP": true, "rank": 5360, "meas_s": 1.46, "s0": 0.6183194448480697, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "gf5gq6xw", "side": "w", "ply": 54, "size": 2056714, "inP": true, "rank": 29850, "meas_s": 6.05, "s0": 0.48621247290580993, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "gf5gq6xw", "side": "w", "ply": 56, "size": 6908594, "inP": true, "rank": 30662, "meas_s": 4.04, "s0": 0.14474725248002704, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "gf5gq6xw", "side": "w", "ply": 58, "size": 8382022, "inP": true, "rank": 26243, "meas_s": 20.55, "s0": 0.1193029557784506, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "gf5gq6xw", "side": "w", "ply": 60, "size": 1434930, "inP": true, "rank": 43724, "meas_s": 2.87, "s0": 0.6968981065278446, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "gf5gq6xw", "side": "w", "ply": 62, "size": 7754338, "inP": true, "rank": 383814, "meas_s": 11.19, "s0": 0.12896007370326132, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "gf5gq6xw", "side": "w", "ply": 64, "size": 8412924, "inP": true, "rank": 986248, "meas_s": 5.23, "s0": 0.11886473715916131, "s60": 0.05119722142439886, "s80": 0.026271114751703812, "s100": 1.0}
+{"id": "gf5gq6xw", "side": "w", "ply": 66, "size": 8624752, "inP": true, "rank": 657897, "meas_s": 10.87, "s0": 0.11594536283478064, "s60": 0.0498457771654501, "s80": 1.0, "s100": 1.0}
+{"id": "gf5gq6xw", "side": "w", "ply": 68, "size": 8790456, "inP": true, "rank": null, "meas_s": 20.98, "s0": 0.11375974124664295, "s60": 0.04883732969202203, "s80": 0.0250298606237241, "s100": 0.0}
+{"id": "gf5gq6xw", "side": "w", "done": true, "plies": 181}
+{"id": "jaqiye0z", "side": "w", "ply": 32, "size": 1761008, "inP": true, "rank": 1645, "meas_s": 3.43, "s0": 0.5678565912250256, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "jaqiye0z", "side": "w", "ply": 34, "size": 1889222, "inP": true, "rank": 521, "meas_s": 3.73, "s0": 0.5293184178460764, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "jaqiye0z", "side": "w", "done": true, "plies": 265}
+{"id": "nvo85m9u", "side": "w", "done": true, "plies": 94}
+{"id": "ski6ia62", "side": "w", "done": true, "plies": 62}
+{"id": "yjl6m0sn", "side": "w", "done": true, "plies": 41}
+{"id": "wumj9jlo", "side": "w", "ply": 18, "size": 4033638, "inP": true, "rank": 1810, "meas_s": 8.25, "s0": 0.2479151574831455, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "wumj9jlo", "side": "w", "ply": 20, "size": 9554855, "inP": true, "rank": 9188, "meas_s": 12.05, "s0": 0.10465883574371354, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "wumj9jlo", "side": "w", "done": true, "plies": 102}
+{"id": "vazxcfg4", "side": "w", "done": true, "plies": 140}
+{"id": "w457ni1e", "side": "w", "done": true, "plies": 54}
+{"id": "6g3pqrlb", "side": "w", "done": true, "plies": 56}
+{"id": "1z7bley4", "side": "w", "done": true, "plies": 20}
+{"id": "6mr5p0jf", "side": "w", "done": true, "plies": 22}
+{"id": "peq856bl", "side": "w", "done": true, "plies": 48}
+{"id": "0ek73u7w", "side": "w", "done": true, "plies": 15}
+{"id": "8lxgmjr3", "side": "w", "done": true, "plies": 88}
+{"id": "hdy22y3t", "side": "w", "done": true, "plies": 23}
+{"id": "piosjjva", "side": "w", "done": true, "plies": 59}
+{"id": "slxjzkjs", "side": "w", "done": true, "plies": 56}
+{"id": "xef6b0gs", "side": "w", "ply": 28, "size": 1630261, "inP": true, "rank": 5412, "meas_s": 3.26, "s0": 0.6133987134575384, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xef6b0gs", "side": "w", "ply": 30, "size": 5164637, "inP": true, "rank": 2614, "meas_s": 5.3, "s0": 0.1936244502759826, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xef6b0gs", "side": "w", "ply": 32, "size": 2390136, "inP": true, "rank": 869, "meas_s": 7.01, "s0": 0.4183862340887715, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xef6b0gs", "side": "w", "ply": 34, "size": 6489453, "inP": true, "rank": 4400, "meas_s": 8.64, "s0": 0.15409619269913813, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xef6b0gs", "side": "w", "done": true, "plies": 45}
+{"id": "294zbiqp", "side": "w", "done": true, "plies": 48}
+{"id": "8u7funxz", "side": "w", "done": true, "plies": 23}
+{"id": "ecglmhyq", "side": "w", "done": true, "plies": 20}
+{"id": "gtrkxktb", "side": "w", "done": true, "plies": 35}
+{"id": "otbb4nm1", "side": "w", "done": true, "plies": 43}
+{"id": "54xn1z3y", "side": "w", "done": true, "plies": 69}
+{"id": "d5q0dgqe", "side": "w", "done": true, "plies": 50}
+{"id": "g8in8ziu", "side": "w", "done": true, "plies": 64}
+{"id": "npxnx9wx", "side": "w", "done": true, "plies": 45}
+{"id": "sfbfd0r1", "side": "w", "ply": 46, "size": 1300132, "inP": true, "rank": 8273, "meas_s": 4.95, "s0": 0.7691526706519031, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "w", "ply": 48, "size": 1629811, "inP": true, "rank": 13283, "meas_s": 3.82, "s0": 0.6135680762984175, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "w", "ply": 52, "size": 3495422, "inP": true, "rank": 88283, "meas_s": 6.69, "s0": 0.2860884894584974, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "w", "ply": 54, "size": 3101795, "inP": true, "rank": 50512, "meas_s": 3.89, "s0": 0.32239396865363446, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "w", "ply": 56, "size": 4722577, "inP": true, "rank": 24868, "meas_s": 3.93, "s0": 0.21174879731976842, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "w", "ply": 58, "size": 5614764, "inP": true, "rank": 100064, "meas_s": 3.04, "s0": 0.1781018756977141, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "w", "ply": 60, "size": 5649156, "inP": true, "rank": 37956, "meas_s": 2.59, "s0": 0.1770175934245753, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "w", "ply": 62, "size": 6556081, "inP": true, "rank": 142659, "meas_s": 2.99, "s0": 0.15253014720226915, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "w", "ply": 64, "size": 5730146, "inP": true, "rank": 319212, "meas_s": 3.19, "s0": 0.17451562316213234, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "w", "ply": 66, "size": 1423733, "inP": true, "rank": 387248, "meas_s": 2.79, "s0": 0.7023788870525584, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "w", "ply": 68, "size": 3814701, "inP": true, "rank": null, "meas_s": 4.9, "s0": 0.2621437433759553, "s60": 0.12442836829926018, "s80": 0.06634157085561719, "s100": 0.0}
+{"id": "sfbfd0r1", "side": "w", "ply": 70, "size": 1268780, "inP": true, "rank": 160572, "meas_s": 1.3, "s0": 0.7881587036365643, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "w", "ply": 78, "size": 1131661, "inP": true, "rank": 17756, "meas_s": 1.46, "s0": 0.8836568548355028, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "w", "ply": 80, "size": 1657550, "inP": true, "rank": 10985, "meas_s": 2.65, "s0": 0.6033000512805043, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "w", "ply": 82, "size": 2216442, "inP": true, "rank": 25216, "meas_s": 1.53, "s0": 0.45117354751443983, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "w", "ply": 84, "size": 2654960, "inP": true, "rank": 14570, "meas_s": 1.64, "s0": 0.37665350890408894, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "w", "done": true, "plies": 122}
+{"id": "4xxf8eex", "side": "w", "done": true, "plies": 48}
+{"id": "bzuho3tm", "side": "w", "ply": 18, "size": 1647351, "inP": true, "rank": 46897, "meas_s": 1.49, "s0": 0.6070351734390546, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "bzuho3tm", "side": "w", "ply": 20, "size": 6999199, "inP": true, "rank": 58422, "meas_s": 3.84, "s0": 0.14287349166668928, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "bzuho3tm", "side": "w", "ply": 22, "size": 1492451, "inP": true, "rank": 4365, "meas_s": 1.88, "s0": 0.6700387483408166, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "bzuho3tm", "side": "w", "done": true, "plies": 49}
+{"id": "ouyfuy69", "side": "w", "done": true, "plies": 61}
+{"id": "unv6qslx", "side": "w", "ply": 32, "size": 5483473, "inP": true, "rank": 4859, "meas_s": 3.03, "s0": 0.18236617559710788, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "unv6qslx", "side": "w", "ply": 34, "size": 3420468, "inP": true, "rank": 672, "meas_s": 2.36, "s0": 0.29235765398185276, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "unv6qslx", "side": "w", "ply": 36, "size": 9284351, "inP": true, "rank": 6239, "meas_s": 3.71, "s0": 0.10770812090150404, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "unv6qslx", "side": "w", "ply": 38, "size": 5079536, "inP": true, "rank": 1475, "meas_s": 3.38, "s0": 0.1968683753791685, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "unv6qslx", "side": "w", "ply": 40, "size": 1196029, "inP": true, "rank": 869, "meas_s": 1.84, "s0": 0.8361001280069296, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "unv6qslx", "side": "w", "ply": 42, "size": 1391005, "inP": true, "rank": 1128, "meas_s": 2.24, "s0": 0.7189046768343752, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "unv6qslx", "side": "w", "ply": 46, "size": 4014817, "inP": true, "rank": 2996, "meas_s": 2.3, "s0": 0.24907735520697458, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "unv6qslx", "side": "w", "done": true, "plies": 74}
+{"id": "y1x8rfwq", "side": "w", "done": true, "plies": 50}
+{"id": "4l36aydy", "side": "b", "ply": 19, "size": 1267052, "inP": true, "rank": 42244, "meas_s": 1.74, "s0": 0.7892335910444086, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "4l36aydy", "side": "b", "ply": 27, "size": 1615593, "inP": true, "rank": 1070, "meas_s": 1.55, "s0": 0.6189677722050047, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "4l36aydy", "side": "b", "ply": 29, "size": 1778494, "inP": true, "rank": 738, "meas_s": 1.73, "s0": 0.5622734740741324, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "4l36aydy", "side": "b", "done": true, "plies": 107}
+{"id": "k9nfp1rl", "side": "w", "done": true, "plies": 66}
+{"id": "okjv9nkn", "side": "b", "done": true, "plies": 109}
+{"id": "0nnjr153", "side": "b", "done": true, "plies": 76}
+{"id": "38zxxtcq", "side": "b", "done": true, "plies": 37}
+{"id": "6hukh8gq", "side": "b", "done": true, "plies": 43}
+{"id": "a7l3obv2", "side": "b", "ply": 21, "size": 1139009, "inP": true, "rank": 67650, "meas_s": 1.3, "s0": 0.877956188230295, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "a7l3obv2", "side": "b", "ply": 23, "size": 3435942, "inP": true, "rank": 453053, "meas_s": 1.89, "s0": 0.2910410012741775, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "a7l3obv2", "side": "b", "ply": 31, "size": 1277524, "inP": true, "rank": 208297, "meas_s": 2.42, "s0": 0.7827641594208797, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "a7l3obv2", "side": "b", "ply": 49, "size": 2611589, "inP": true, "rank": 2644, "meas_s": 1.67, "s0": 0.3829086429755984, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "a7l3obv2", "side": "b", "ply": 51, "size": 4863703, "inP": true, "rank": 274254, "meas_s": 2.52, "s0": 0.2056046596595228, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "a7l3obv2", "side": "b", "ply": 53, "size": 6021878, "inP": true, "rank": null, "meas_s": 7.76, "s0": 0.16606115235147573, "s60": 0.07377517531748225, "s80": 0.038300396907013146, "s100": 0.0}
+{"id": "a7l3obv2", "side": "b", "done": true, "plies": 104}
+{"id": "drq7t31o", "side": "b", "done": true, "plies": 84}
+{"id": "ghb6wy0a", "side": "b", "done": true, "plies": 59}
+{"id": "lydg736c", "side": "b", "done": true, "plies": 36}
+{"id": "opl7u5rs", "side": "b", "done": true, "plies": 90}
+{"id": "3qrbgmf0", "side": "b", "ply": 59, "size": 1568710, "inP": true, "rank": 18348, "meas_s": 1.55, "s0": 0.6374664533278936, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "3qrbgmf0", "side": "b", "ply": 69, "size": 2876538, "inP": true, "rank": 227756, "meas_s": 2.16, "s0": 0.347640114609993, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "3qrbgmf0", "side": "b", "ply": 71, "size": 5908741, "inP": true, "rank": 280853, "meas_s": 2.91, "s0": 0.16924079088929436, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "3qrbgmf0", "side": "b", "done": true, "plies": 177}
+{"id": "50n8jya9", "side": "b", "ply": 113, "size": 1556984, "inP": true, "rank": 111561, "meas_s": 1.61, "s0": 0.6422673579176151, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "50n8jya9", "side": "b", "ply": 115, "size": 2685292, "inP": true, "rank": 34693, "meas_s": 1.52, "s0": 0.37239897932887744, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "50n8jya9", "side": "b", "done": true, "plies": 116}
+{"id": "ah29mnzm", "side": "b", "done": true, "plies": 32}
+{"id": "hljbvurj", "side": "b", "ply": 13, "size": 1259055, "inP": true, "rank": 2778, "meas_s": 1.26, "s0": 0.7942464785096759, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "hljbvurj", "side": "b", "ply": 15, "size": 1086009, "inP": true, "rank": 18530, "meas_s": 1.52, "s0": 0.9208026821140525, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "hljbvurj", "side": "b", "done": true, "plies": 83}
+{"id": "lei88i27", "side": "b", "done": true, "plies": 54}
+{"id": "pyhbgip7", "side": "b", "done": true, "plies": 33}
+{"id": "vx0pvigw", "side": "b", "done": true, "plies": 183}
+{"id": "z3mnfsxm", "side": "b", "ply": 25, "size": 1441980, "inP": true, "rank": 8217, "meas_s": 2.23, "s0": 0.6934908944645557, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "z3mnfsxm", "side": "b", "ply": 27, "size": 6305841, "inP": true, "rank": 216564, "meas_s": 3.45, "s0": 0.15858312951436612, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "z3mnfsxm", "side": "b", "ply": 29, "size": 5890160, "inP": true, "rank": 678272, "meas_s": 3.38, "s0": 0.16977467505127194, "s60": 0.07561207978586659, "s80": 1.0, "s100": 1.0}
+{"id": "z3mnfsxm", "side": "b", "done": true, "plies": 32}
+{"id": "2q3sljh4", "side": "b", "done": true, "plies": 40}
+{"id": "4uwyer3d", "side": "b", "ply": 17, "size": 1912316, "inP": true, "rank": 35240, "meas_s": 1.55, "s0": 0.5229261272718526, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "4uwyer3d", "side": "b", "ply": 19, "size": 3008668, "inP": true, "rank": 22762, "meas_s": 2.72, "s0": 0.33237299695413386, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "4uwyer3d", "side": "b", "ply": 21, "size": 10280120, "inP": true, "rank": 395903, "meas_s": 4.9, "s0": 0.0972751290840963, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "4uwyer3d", "side": "b", "done": true, "plies": 72}
+{"id": "7mo6zlaj", "side": "b", "ply": 33, "size": 3144268, "inP": true, "rank": 319006, "meas_s": 2.33, "s0": 0.3180390475621035, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "7mo6zlaj", "side": "b", "ply": 37, "size": 3322524, "inP": true, "rank": 355799, "meas_s": 2.18, "s0": 0.30097600498897825, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "7mo6zlaj", "side": "b", "ply": 39, "size": 1212040, "inP": true, "rank": 393854, "meas_s": 1.88, "s0": 0.8250552787036731, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "7mo6zlaj", "side": "b", "ply": 41, "size": 3908494, "inP": true, "rank": 539414, "meas_s": 3.18, "s0": 0.255853021649771, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "7mo6zlaj", "side": "b", "ply": 43, "size": 6532450, "inP": true, "rank": 930048, "meas_s": 4.37, "s0": 0.15308192179044616, "s60": 0.06742576844305473, "s80": 0.034889096285183475, "s100": 1.0}
+{"id": "7mo6zlaj", "side": "b", "done": true, "plies": 89}
+{"id": "flahw63w", "side": "b", "done": true, "plies": 91}
+{"id": "il0df5gd", "side": "b", "done": true, "plies": 85}
+{"id": "ouqvfmmm", "side": "b", "done": true, "plies": 98}
+{"id": "tpknwrfl", "side": "b", "ply": 25, "size": 5816756, "inP": true, "rank": 1443, "meas_s": 2.6, "s0": 0.1719171304417789, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "tpknwrfl", "side": "b", "ply": 27, "size": 10097567, "inP": true, "rank": 25129, "meas_s": 5.22, "s0": 0.09903375733976313, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "tpknwrfl", "side": "b", "ply": 29, "size": 6583316, "inP": true, "rank": 21980, "meas_s": 3.52, "s0": 0.15189913411417588, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "tpknwrfl", "side": "b", "ply": 31, "size": 10798509, "inP": true, "rank": 153143, "meas_s": 4.44, "s0": 0.09260537727940034, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "tpknwrfl", "side": "b", "ply": 37, "size": 4022610, "inP": true, "rank": 2681, "meas_s": 2.13, "s0": 0.24859481779242829, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "tpknwrfl", "side": "b", "ply": 41, "size": 1325003, "inP": true, "rank": 179, "meas_s": 1.34, "s0": 0.7547152723427796, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "tpknwrfl", "side": "b", "ply": 49, "size": 3509782, "inP": true, "rank": 8681, "meas_s": 1.9, "s0": 0.2849179806609071, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "tpknwrfl", "side": "b", "ply": 51, "size": 6728142, "inP": true, "rank": 5851, "meas_s": 3.65, "s0": 0.14862944331436526, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "tpknwrfl", "side": "b", "ply": 53, "size": 2012984, "inP": true, "rank": 35165, "meas_s": 1.98, "s0": 0.49677493710829296, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "tpknwrfl", "side": "b", "ply": 55, "size": 5090042, "inP": true, "rank": 172116, "meas_s": 2.84, "s0": 0.19646203312271293, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "tpknwrfl", "side": "b", "ply": 67, "size": 1424817, "inP": true, "rank": 4269, "meas_s": 1.55, "s0": 0.7018445175766431, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "tpknwrfl", "side": "b", "done": true, "plies": 115}
+{"id": "y3tm833z", "side": "b", "done": true, "plies": 51}
+{"id": "337r13t5", "side": "b", "ply": 17, "size": 1738132, "inP": true, "rank": 11, "meas_s": 1.77, "s0": 0.5753302971235786, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "337r13t5", "side": "b", "done": true, "plies": 76}
+{"id": "62pd2j4u", "side": "b", "done": true, "plies": 38}
+{"id": "a4hyjzv3", "side": "b", "ply": 29, "size": 1925513, "inP": true, "rank": 1770, "meas_s": 1.76, "s0": 0.5193421181783764, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "a4hyjzv3", "side": "b", "done": true, "plies": 84}
+{"id": "eqyambu3", "side": "b", "done": true, "plies": 87}
+{"id": "gf5gq6xw", "side": "b", "ply": 51, "size": 2303403, "inP": true, "rank": 66783, "meas_s": 1.91, "s0": 0.43414026985290893, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "gf5gq6xw", "side": "b", "ply": 55, "size": 2056858, "inP": true, "rank": 99355, "meas_s": 1.19, "s0": 0.4861784333191693, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "gf5gq6xw", "side": "b", "ply": 57, "size": 2867948, "inP": true, "rank": 33554, "meas_s": 2.0, "s0": 0.34868135684468476, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "gf5gq6xw", "side": "b", "ply": 59, "size": 1589276, "inP": true, "rank": 38772, "meas_s": 1.37, "s0": 0.6292173291486186, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "gf5gq6xw", "side": "b", "ply": 63, "size": 2664823, "inP": true, "rank": 133819, "meas_s": 1.78, "s0": 0.37525944499878605, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "gf5gq6xw", "side": "b", "ply": 65, "size": 3629589, "inP": true, "rank": 12438, "meas_s": 2.17, "s0": 0.2755132881436438, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "gf5gq6xw", "side": "b", "ply": 67, "size": 2875182, "inP": true, "rank": 200146, "meas_s": 1.61, "s0": 0.34780406944673414, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "gf5gq6xw", "side": "b", "ply": 75, "size": 1723177, "inP": true, "rank": 40280, "meas_s": 1.91, "s0": 0.5803234374646365, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "gf5gq6xw", "side": "b", "done": true, "plies": 181}
+{"id": "jaqiye0z", "side": "b", "ply": 13, "size": 1259055, "inP": true, "rank": 1164, "meas_s": 1.66, "s0": 0.7942464785096759, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "jaqiye0z", "side": "b", "ply": 15, "size": 5799414, "inP": true, "rank": 19334, "meas_s": 2.51, "s0": 0.17243121460202704, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "jaqiye0z", "side": "b", "ply": 19, "size": 2559574, "inP": true, "rank": 31264, "meas_s": 3.11, "s0": 0.39069001326001906, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "jaqiye0z", "side": "b", "ply": 21, "size": 8180100, "inP": true, "rank": 208697, "meas_s": 3.56, "s0": 0.12224789428002103, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "jaqiye0z", "side": "b", "ply": 23, "size": 5465306, "inP": true, "rank": 27045, "meas_s": 2.74, "s0": 0.18297237153784252, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "jaqiye0z", "side": "b", "ply": 25, "size": 8695032, "inP": true, "rank": 172515, "meas_s": 3.56, "s0": 0.1150082023849941, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "jaqiye0z", "side": "b", "ply": 27, "size": 5670964, "inP": true, "rank": 60988, "meas_s": 2.8, "s0": 0.17633686265686047, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "jaqiye0z", "side": "b", "ply": 29, "size": 11579649, "inP": true, "rank": 746678, "meas_s": 9.21, "s0": 0.08635840343692629, "s60": 0.036431037094173044, "s80": 1.0, "s100": 1.0}
+{"id": "jaqiye0z", "side": "b", "ply": 31, "size": 11858159, "inP": true, "rank": 473343, "meas_s": 15.92, "s0": 0.08433012240770257, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "jaqiye0z", "side": "b", "ply": 33, "size": 7214435, "inP": true, "rank": 251411, "meas_s": 11.79, "s0": 0.1386109930992517, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "jaqiye0z", "side": "b", "ply": 35, "size": 12487420, "inP": true, "rank": null, "meas_s": 30.99, "s0": 0.08008059310890481, "s60": 0.03364901719633024, "s80": 0.017112416598359603, "s100": 0.0}
+{"id": "jaqiye0z", "side": "b", "done": true, "plies": 265}
+{"id": "nvo85m9u", "side": "b", "ply": 81, "size": 1235578, "inP": true, "rank": 381001, "meas_s": 3.16, "s0": 0.8093378159857169, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "nvo85m9u", "side": "b", "ply": 87, "size": 3922446, "inP": true, "rank": null, "meas_s": 9.43, "s0": 0.2549429616111987, "s60": 0.12039322836247753, "s80": 0.06405234870354844, "s100": 0.0}
+{"id": "nvo85m9u", "side": "b", "ply": 91, "size": 2509583, "inP": true, "rank": null, "meas_s": 6.99, "s0": 0.39847257492579446, "s60": 0.20946981618499955, "s80": 0.11698759288083703, "s100": 0.0}
+{"id": "nvo85m9u", "side": "b", "ply": 93, "size": 12129575, "inP": true, "rank": null, "meas_s": 31.45, "s0": 0.08244311940030875, "s60": 0.034693386356392145, "s80": 0.017652912840949463, "s100": 0.0}
+{"id": "nvo85m9u", "side": "b", "done": true, "plies": 94}
+{"id": "ski6ia62", "side": "b", "done": true, "plies": 62}
+{"id": "yjl6m0sn", "side": "b", "done": true, "plies": 41}
+{"id": "wumj9jlo", "side": "b", "ply": 19, "size": 1908532, "inP": true, "rank": 352, "meas_s": 5.54, "s0": 0.5239629201920638, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "wumj9jlo", "side": "b", "done": true, "plies": 102}
+{"id": "vazxcfg4", "side": "b", "ply": 13, "size": 1259055, "inP": true, "rank": 0, "meas_s": 3.64, "s0": 0.7942464785096759, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "vazxcfg4", "side": "b", "ply": 37, "size": 2289593, "inP": true, "rank": 2059, "meas_s": 4.41, "s0": 0.4367588475331642, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "vazxcfg4", "side": "b", "done": true, "plies": 140}
+{"id": "w457ni1e", "side": "b", "done": true, "plies": 54}
+{"id": "6g3pqrlb", "side": "b", "ply": 13, "size": 1259055, "inP": true, "rank": 0, "meas_s": 3.49, "s0": 0.7942464785096759, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "6g3pqrlb", "side": "b", "ply": 17, "size": 1043963, "inP": true, "rank": 60, "meas_s": 5.92, "s0": 0.9578883542807551, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "6g3pqrlb", "side": "b", "ply": 19, "size": 6377747, "inP": true, "rank": 62, "meas_s": 9.81, "s0": 0.156795181746783, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "6g3pqrlb", "side": "b", "ply": 21, "size": 1501855, "inP": true, "rank": 28, "meas_s": 7.01, "s0": 0.665843240525883, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "6g3pqrlb", "side": "b", "done": true, "plies": 56}
+{"id": "1z7bley4", "side": "b", "done": true, "plies": 20}
+{"id": "6mr5p0jf", "side": "b", "done": true, "plies": 22}
+{"id": "peq856bl", "side": "b", "done": true, "plies": 48}
+{"id": "0ek73u7w", "side": "b", "done": true, "plies": 15}
+{"id": "8lxgmjr3", "side": "b", "done": true, "plies": 88}
+{"id": "hdy22y3t", "side": "b", "done": true, "plies": 23}
+{"id": "piosjjva", "side": "b", "done": true, "plies": 59}
+{"id": "slxjzkjs", "side": "b", "done": true, "plies": 56}
+{"id": "xef6b0gs", "side": "b", "ply": 19, "size": 3640862, "inP": true, "rank": 3183, "meas_s": 5.82, "s0": 0.27466023156054803, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xef6b0gs", "side": "b", "ply": 29, "size": 3783907, "inP": true, "rank": 19633, "meas_s": 6.88, "s0": 0.26427710829045215, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xef6b0gs", "side": "b", "ply": 31, "size": 11108159, "inP": true, "rank": 215991, "meas_s": 7.92, "s0": 0.09002391845489428, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xef6b0gs", "side": "b", "ply": 33, "size": 12623063, "inP": true, "rank": 226493, "meas_s": 3.91, "s0": 0.07922007519094217, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "xef6b0gs", "side": "b", "ply": 35, "size": 12987005, "inP": true, "rank": 989675, "meas_s": 5.74, "s0": 0.07700004735502912, "s60": 0.03229190591268834, "s80": 0.016410922946203763, "s100": 1.0}
+{"id": "xef6b0gs", "side": "b", "done": true, "plies": 45}
+{"id": "294zbiqp", "side": "b", "ply": 41, "size": 1560520, "inP": true, "rank": 430066, "meas_s": 1.5, "s0": 0.6408120370133032, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "294zbiqp", "side": "b", "done": true, "plies": 48}
+{"id": "8u7funxz", "side": "b", "done": true, "plies": 23}
+{"id": "ecglmhyq", "side": "b", "done": true, "plies": 20}
+{"id": "gtrkxktb", "side": "b", "done": true, "plies": 35}
+{"id": "otbb4nm1", "side": "b", "done": true, "plies": 43}
+{"id": "54xn1z3y", "side": "b", "done": true, "plies": 69}
+{"id": "d5q0dgqe", "side": "b", "done": true, "plies": 50}
+{"id": "g8in8ziu", "side": "b", "ply": 13, "size": 2190846, "inP": true, "rank": 20748, "meas_s": 1.78, "s0": 0.4564446793613061, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "g8in8ziu", "side": "b", "ply": 15, "size": 10326439, "inP": true, "rank": 22021, "meas_s": 4.65, "s0": 0.0968388037734983, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "g8in8ziu", "side": "b", "done": true, "plies": 64}
+{"id": "npxnx9wx", "side": "b", "done": true, "plies": 45}
+{"id": "sfbfd0r1", "side": "b", "ply": 41, "size": 2275360, "inP": true, "rank": 25757, "meas_s": 2.2, "s0": 0.43949089374868155, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "b", "ply": 43, "size": 6811521, "inP": true, "rank": 80309, "meas_s": 3.41, "s0": 0.1468100883782051, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "b", "ply": 45, "size": 8956756, "inP": true, "rank": 21716, "meas_s": 3.82, "s0": 0.11164756525688542, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "b", "ply": 49, "size": 5903909, "inP": true, "rank": 84590, "meas_s": 3.5, "s0": 0.1693793044574366, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "b", "ply": 51, "size": 1311724, "inP": true, "rank": 109569, "meas_s": 1.46, "s0": 0.7623554955158249, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "b", "ply": 53, "size": 4292503, "inP": true, "rank": 979129, "meas_s": 3.53, "s0": 0.23296431010065688, "s60": 0.10832760325448619, "s80": 0.057265519886453925, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "b", "ply": 55, "size": 9684735, "inP": true, "rank": null, "meas_s": 9.12, "s0": 0.10325527750630245, "s60": 0.04402990290856035, "s80": 0.022510519447119133, "s100": 0.0}
+{"id": "sfbfd0r1", "side": "b", "ply": 57, "size": 8004365, "inP": true, "rank": null, "meas_s": 7.88, "s0": 0.12493183406803662, "s60": 0.054022188263274436, "s80": 0.027760947703232692, "s100": 0.0}
+{"id": "sfbfd0r1", "side": "b", "ply": 59, "size": 9909742, "inP": true, "rank": null, "meas_s": 9.33, "s0": 0.10091080070500322, "s60": 0.04296574491538004, "s80": 0.021954518580218848, "s100": 0.0}
+{"id": "sfbfd0r1", "side": "b", "ply": 61, "size": 5092162, "inP": true, "rank": null, "meas_s": 3.82, "s0": 0.19638024084858258, "s60": 0.0890439837209789, "s80": 0.04659656368981413, "s100": 0.0}
+{"id": "sfbfd0r1", "side": "b", "ply": 63, "size": 9076737, "inP": true, "rank": null, "meas_s": 6.65, "s0": 0.11017175004629967, "s60": 0.047187968672379475, "s80": 0.024164112016607512, "s100": 0.0}
+{"id": "sfbfd0r1", "side": "b", "ply": 65, "size": 6833038, "inP": false, "rank": null, "meas_s": 5.17}
+{"id": "sfbfd0r1", "side": "b", "ply": 67, "size": 7635733, "inP": true, "rank": null, "meas_s": 4.78, "s0": 0.13096319632967784, "s60": 0.056852640655920286, "s80": 0.029258018123294167, "s100": 0.0}
+{"id": "sfbfd0r1", "side": "b", "ply": 69, "size": 3047299, "inP": true, "rank": 573616, "meas_s": 1.74, "s0": 0.32815946187098805, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "b", "ply": 71, "size": 7949156, "inP": true, "rank": null, "meas_s": 3.82, "s0": 0.12579951884200033, "s60": 0.054428018673164644, "s80": 0.027975330234785756, "s100": 0.0}
+{"id": "sfbfd0r1", "side": "b", "ply": 75, "size": 4511901, "inP": false, "rank": null, "meas_s": 3.04}
+{"id": "sfbfd0r1", "side": "b", "ply": 77, "size": 1098770, "inP": true, "rank": 184118, "meas_s": 0.84, "s0": 0.9101085759531112, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "b", "ply": 79, "size": 4052080, "inP": true, "rank": 192593, "meas_s": 1.35, "s0": 0.24678683540305227, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "b", "ply": 81, "size": 5613206, "inP": true, "rank": 404584, "meas_s": 1.42, "s0": 0.17815130960809206, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "b", "ply": 83, "size": 4638440, "inP": true, "rank": 543825, "meas_s": 1.82, "s0": 0.215589724131389, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "b", "ply": 85, "size": 6414984, "inP": true, "rank": 400323, "meas_s": 3.43, "s0": 0.1558850341637641, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "sfbfd0r1", "side": "b", "done": true, "plies": 122}
+{"id": "4xxf8eex", "side": "b", "done": true, "plies": 48}
+{"id": "bzuho3tm", "side": "b", "done": true, "plies": 49}
+{"id": "ouyfuy69", "side": "b", "done": true, "plies": 61}
+{"id": "unv6qslx", "side": "b", "ply": 35, "size": 2594088, "inP": true, "rank": 6991, "meas_s": 1.25, "s0": 0.38549193396677367, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "unv6qslx", "side": "b", "ply": 37, "size": 8302057, "inP": true, "rank": 63772, "meas_s": 4.25, "s0": 0.12045207591323452, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "unv6qslx", "side": "b", "ply": 39, "size": 9738771, "inP": true, "rank": 50794, "meas_s": 3.22, "s0": 0.10268236104945891, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "unv6qslx", "side": "b", "ply": 41, "size": 10262570, "inP": true, "rank": 32470, "meas_s": 4.53, "s0": 0.09744147908369931, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "unv6qslx", "side": "b", "ply": 43, "size": 5055884, "inP": true, "rank": 64362, "meas_s": 2.63, "s0": 0.19778934801510478, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "unv6qslx", "side": "b", "ply": 45, "size": 3190182, "inP": true, "rank": 4238, "meas_s": 1.84, "s0": 0.3134617398004252, "s60": 1.0, "s80": 1.0, "s100": 1.0}
+{"id": "unv6qslx", "side": "b", "done": true, "plies": 74}

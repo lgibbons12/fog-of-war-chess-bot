@@ -1,0 +1,12 @@
+misty_combined vs misty_fixed: 12 pairs per seed, seeds [4]
+  seed 4: 0.479  [0.296, 0.668]  W/D/L 10/3/11
+W/D/L (A): 10/3/11  (24 games)
+Score (A): 0.479  95% CI [0.296, 0.668]
+  A as white: 0.583  [0.320, 0.807]  n=12
+  A as black: 0.375  [0.165, 0.646]  n=12
+Reasons:
+     21  King capturable
+      3  Threefold repetition
+Mean plies: 42.5
+Think (A): mean 158.582 ms/move, max 207.390 ms
+Throughput: 0.80 games/s (29.9 s, 6 workers)

@@ -5,7 +5,8 @@ import unittest
 
 import chess
 
-from bot.safety import apply_move, attackers_of, king_safety
+from bot.safety import (apply_move, attackers_of, immediate_capture_loss, king_capture_after_move,
+                        king_safety)
 from referee import FowBoard, observation
 
 
@@ -156,6 +157,16 @@ class AttackersOfTests(unittest.TestCase):
         self.assertTrue(report.known_loss)
         self.assertEqual(names(report.exposed), {"a1"})
         self.assertEqual(report.king_square, chess.D4)
+
+    def test_king_capture_after_move_checks_opponent_reply(self):
+        board = FowBoard("4r3/7k/8/8/8/8/8/R3K3 w - - 0 1")
+        losing, safe = map(chess.Move.from_uci, ("a1a8", "e1d1"))
+        self.assertTrue(king_capture_after_move(board, losing, chess.WHITE))
+        self.assertFalse(king_capture_after_move(board, safe, chess.WHITE))
+
+    def test_immediate_capture_loss_accounts_for_recapture(self):
+        board = FowBoard("8/8/1R4p1/P4pk1/8/r1p5/2K2P2/8 w - - 3 37")
+        self.assertEqual(immediate_capture_loss(board, chess.Move.from_uci("b6b2"), chess.WHITE), 4)
 
 
 if __name__ == "__main__":

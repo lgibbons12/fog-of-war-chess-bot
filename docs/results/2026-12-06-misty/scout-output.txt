@@ -1,0 +1,53 @@
+89 training games, 24 held-out games, 0 skipped
+Pooled reply safety 0.9947 on 752 eligible replies
+Pooled capture take 0.3933 on 2060 eligible replies
+{
+  "reply_safety": {
+    "positions": 237,
+    "games_with_choices": 23,
+    "positions_with_version_support": 214,
+    "positions_with_distinct_version_rate": 214,
+    "scores": {
+      "uniform_moves": {
+        "log_loss": 0.4004199946120118,
+        "brier": 0.12044480713092758
+      },
+      "pooled": {
+        "log_loss": 0.005319161477599946,
+        "brier": 2.814344715012398e-05
+      },
+      "team_version": {
+        "log_loss": 0.0035632029556324774,
+        "brier": 1.4078670100852533e-05
+      }
+    },
+    "team_minus_pooled_brier_95_percent_game_bootstrap": [
+      -1.6703599398311485e-05,
+      -9.846884142636876e-06
+    ]
+  },
+  "capture_take": {
+    "positions": 475,
+    "games_with_choices": 23,
+    "positions_with_version_support": 428,
+    "positions_with_distinct_version_rate": 428,
+    "scores": {
+      "uniform_moves": {
+        "log_loss": 1.2817066729781263,
+        "brier": 0.36513595848472663
+      },
+      "pooled": {
+        "log_loss": 0.6804052180207292,
+        "brier": 0.2436386436715835
+      },
+      "team_version": {
+        "log_loss": 0.6826832196098674,
+        "brier": 0.24426417540918785
+      }
+    },
+    "team_minus_pooled_brier_95_percent_game_bootstrap": [
+      -0.0071779805539776845,
+      0.010357799255159077
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+misty_coverage vs hunter: 8 pairs per seed, seeds [2, 3]
+  seed 2: 0.625  [0.386, 0.815]  W/D/L 10/0/6
+  seed 3: 0.688  [0.444, 0.858]  W/D/L 11/0/5
+W/D/L (A): 21/0/11  (32 games)
+Pooled (A): 0.656  95% CI [0.483, 0.796]
+  A as white: 0.688  [0.444, 0.858]  n=16
+  A as black: 0.625  [0.386, 0.815]  n=16
+Reasons:
+     32  King capturable
+Mean plies: 48.6
+Think (A): mean 148.763 ms/move, max 203.380 ms
+Throughput: 1.02 games/s (31.4 s, 4 workers)

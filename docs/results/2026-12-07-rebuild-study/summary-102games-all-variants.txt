@@ -1,0 +1,52 @@
+102 games common to all runs
+
+variant        collapse stepbk ladder histRB unifRB | after-recovery moves  true%  best%  typ% | typ% +3 mv | all moves typ% | upd ms max s  >1s >1.5s
+base                278     85      0      0    191 |                  187   1.1%    55%   35% |        38% |          60.2% |     36  1.71    9     2
+    normal            2299 moves: true board held 29.4% | best board 78% | typical 62%
+    stepped_back        78 moves: true board held 23.1% | best board 73% | typical 64%
+    rebuilt            187 moves: true board held  1.1% | best board 55% | typical 35%
+history             235     96      0    139      0 |                  136   2.2%    70%   46% |        48% |          63.0% |     35  1.75   13     4
+    normal            2341 moves: true board held 29.1% | best board 80% | typical 64%
+    stepped_back        91 moves: true board held 20.9% | best board 76% | typical 68%
+    history_rebuilt    136 moves: true board held  2.2% | best board 70% | typical 46%
+forced_only         265     91      0    174      0 |                  172   0.6%    61%   36% |        39% |          60.1% |     37  1.71   15     3
+    normal            2312 moves: true board held 28.8% | best board 78% | typical 62%
+    stepped_back        84 moves: true board held 21.4% | best board 73% | typical 65%
+    history_rebuilt    172 moves: true board held  0.6% | best board 61% | typical 36%
+weights_only        248     94      0    131     21 |                  148   2.0%    65%   44% |        46% |          62.7% |     37  2.11   12     4
+    normal            2331 moves: true board held 29.3% | best board 80% | typical 64%
+    stepped_back        87 moves: true board held 21.8% | best board 76% | typical 67%
+    history_rebuilt    128 moves: true board held  2.3% | best board 67% | typical 46%
+    rebuilt             20 moves: true board held  0.0% | best board 53% | typical 31%
+history_p05         234     93      0    141      0 |                  137   7.3%    72%   51% |        52% |          64.5% |     39  2.28   16     3
+    normal            2345 moves: true board held 29.8% | best board 82% | typical 65%
+    stepped_back        86 moves: true board held 23.3% | best board 78% | typical 69%
+    history_rebuilt    137 moves: true board held  7.3% | best board 72% | typical 51%
+history_p30         267     94      0    170      3 |                  169   1.2%    60%   39% |        42% |          61.7% |     42  2.36   21     5
+    normal            2312 moves: true board held 29.2% | best board 79% | typical 63%
+    stepped_back        87 moves: true board held 21.8% | best board 76% | typical 67%
+    history_rebuilt    166 moves: true board held  1.2% | best board 60% | typical 39%
+    rebuilt              3 moves: true board held  0.0% | best board 54% | typical 25%
+history_back        255     96      0    119     39 |                  153   0.0%    64%   45% |        46% |          62.7% |     55  2.66   87    12
+    normal            2327 moves: true board held 28.8% | best board 80% | typical 64%
+    stepped_back        87 moves: true board held 20.7% | best board 74% | typical 65%
+    history_rebuilt    115 moves: true board held  0.0% | best board 66% | typical 48%
+    rebuilt             38 moves: true board held  0.0% | best board 59% | typical 38%
+ladder              275     84      5      0    184 |                  185   2.7%    56%   37% |        38% |          60.9% |     65  2.83  143    30
+    normal            2303 moves: true board held 29.7% | best board 79% | typical 63%
+    stepped_back        76 moves: true board held 22.4% | best board 74% | typical 65%
+    ladder               5 moves: true board held 80.0% | best board 98% | typical 92%
+    rebuilt            180 moves: true board held  0.6% | best board 55% | typical 35%
+    ladder depths used: 4: 1, 8: 2, 16: 2
+ladder_fill         256     88    103      0     63 |                  161   0.0%    61%   43% |        42% |          62.6% |     56  2.76  117    19
+    normal            2322 moves: true board held 28.8% | best board 80% | typical 64%
+    stepped_back        81 moves: true board held 22.2% | best board 79% | typical 70%
+    ladder              99 moves: true board held  0.0% | best board 62% | typical 46%
+    rebuilt             62 moves: true board held  0.0% | best board 59% | typical 39%
+    ladder depths used: 1: 76, 2: 23, 4: 4
+both                252     86     93      0     71 |                  157   0.0%    60%   43% |        40% |          62.3% |     62  2.96  130    18
+    normal            2328 moves: true board held 29.0% | best board 80% | typical 63%
+    stepped_back        80 moves: true board held 22.5% | best board 77% | typical 68%
+    ladder              89 moves: true board held  0.0% | best board 62% | typical 46%
+    rebuilt             68 moves: true board held  0.0% | best board 57% | typical 37%
+    ladder depths used: 1: 68, 2: 21, 4: 4

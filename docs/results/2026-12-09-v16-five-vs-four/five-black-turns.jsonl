@@ -1,0 +1,2 @@
+{"bot": "four", "ply": 16, "worlds": 6, "depth": 0, "deepening_seconds": 3.750319592654705e-07, "predictions": 0, "scores": {}, "baseline": "h2h3", "move": "h2h3", "replies": {}, "seconds": 0.05293350003194064, "timeout_depth": null}
+{"bot": "five", "ply": 17, "worlds": 6, "depth": 0, "deepening_seconds": 3.33995558321476e-07, "predictions": 5, "scores": {}, "baseline": "a5a4", "move": "a5a4", "replies": {}, "seconds": 0.3129394159768708, "timeout_depth": null}

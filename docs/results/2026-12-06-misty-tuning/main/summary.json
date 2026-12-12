@@ -1,0 +1,218 @@
+{
+  "fixed": {
+    "control": {
+      "illegal_selections": 0,
+      "max_seconds": 0.13117412495194003,
+      "median_seconds": 0.13078729150583968,
+      "median_when_searched": {
+        "search_depth": 3.5,
+        "search_expansions": 47.5,
+        "search_root_continuations": 2.0,
+        "search_root_counter_replies": 0.5,
+        "search_root_replies": 23.5
+      },
+      "positions": 12,
+      "searched": 12
+    },
+    "depth_priority": {
+      "illegal_selections": 0,
+      "max_seconds": 0.13839458400616422,
+      "median_seconds": 0.13123945900588296,
+      "median_when_searched": {
+        "search_depth": 5.0,
+        "search_expansions": 75.0,
+        "search_root_continuations": 10.5,
+        "search_root_counter_replies": 7.5,
+        "search_root_replies": 15.0
+      },
+      "positions": 12,
+      "searched": 12
+    }
+  },
+  "paired_replay": {
+    "misty_combined": {
+      "games": 12,
+      "metrics": {
+        "avoidable_king_exposure": {
+          "95_percent_game_bootstrap": [
+            0.0,
+            0.0
+          ],
+          "rate_change": 0.0
+        },
+        "belief_depleted": {
+          "95_percent_game_bootstrap": [
+            -0.08540925266903915,
+            -0.003472222222222222
+          ],
+          "rate_change": -0.03914590747330961
+        },
+        "truth_retained": {
+          "95_percent_game_bootstrap": [
+            0.06934306569343066,
+            0.24344569288389514
+          ],
+          "rate_change": 0.1494661921708185
+        },
+        "truth_sampled": {
+          "95_percent_game_bootstrap": [
+            0.0,
+            0.09722222222222222
+          ],
+          "rate_change": 0.0498220640569395
+        }
+      },
+      "positions": 281
+    },
+    "misty_coverage": {
+      "games": 12,
+      "metrics": {
+        "avoidable_king_exposure": {
+          "95_percent_game_bootstrap": [
+            0.0,
+            0.0
+          ],
+          "rate_change": 0.0
+        },
+        "belief_depleted": {
+          "95_percent_game_bootstrap": [
+            -0.09027777777777778,
+            -0.010948905109489052
+          ],
+          "rate_change": -0.046263345195729534
+        },
+        "truth_retained": {
+          "95_percent_game_bootstrap": [
+            0.06761565836298933,
+            0.2222222222222222
+          ],
+          "rate_change": 0.1387900355871886
+        },
+        "truth_sampled": {
+          "95_percent_game_bootstrap": [
+            -0.0035587188612099642,
+            0.12408759124087591
+          ],
+          "rate_change": 0.05338078291814947
+        }
+      },
+      "positions": 281
+    },
+    "misty_deep": {
+      "games": 12,
+      "metrics": {
+        "avoidable_king_exposure": {
+          "95_percent_game_bootstrap": [
+            0.0,
+            0.0
+          ],
+          "rate_change": 0.0
+        },
+        "belief_depleted": {
+          "95_percent_game_bootstrap": [
+            -0.02491103202846975,
+            0.0072992700729927005
+          ],
+          "rate_change": -0.0071174377224199285
+        },
+        "truth_retained": {
+          "95_percent_game_bootstrap": [
+            0.0,
+            0.010676156583629894
+          ],
+          "rate_change": 0.0035587188612099642
+        },
+        "truth_sampled": {
+          "95_percent_game_bootstrap": [
+            -0.0036496350364963502,
+            0.0599250936329588
+          ],
+          "rate_change": 0.02491103202846975
+        }
+      },
+      "positions": 281
+    }
+  },
+  "replay": {
+    "misty_combined": {
+      "avoidable_king_exposure": 0,
+      "belief_depleted": 8,
+      "belief_recovery_events": 0,
+      "illegal_selections": 0,
+      "legal_set_diff": 0,
+      "max_seconds": 0.2093988750129938,
+      "median_seconds": 0.20162379200337455,
+      "median_when_searched": {
+        "search_depth": 5,
+        "search_expansions": 101,
+        "search_root_continuations": 10,
+        "search_root_counter_replies": 8,
+        "search_root_replies": 12
+      },
+      "positions": 281,
+      "searched": 273,
+      "truth_retained": 220,
+      "truth_sampled": 103
+    },
+    "misty_coverage": {
+      "avoidable_king_exposure": 0,
+      "belief_depleted": 6,
+      "belief_recovery_events": 0,
+      "illegal_selections": 0,
+      "legal_set_diff": 0,
+      "max_seconds": 0.20533716696081683,
+      "median_seconds": 0.20118966704467312,
+      "median_when_searched": {
+        "search_depth": 4,
+        "search_expansions": 66,
+        "search_root_continuations": 2,
+        "search_root_counter_replies": 1,
+        "search_root_replies": 19
+      },
+      "positions": 281,
+      "searched": 275,
+      "truth_retained": 217,
+      "truth_sampled": 104
+    },
+    "misty_deep": {
+      "avoidable_king_exposure": 0,
+      "belief_depleted": 17,
+      "belief_recovery_events": 0,
+      "illegal_selections": 0,
+      "legal_set_diff": 0,
+      "max_seconds": 0.21654104202752933,
+      "median_seconds": 0.20183316699694842,
+      "median_when_searched": {
+        "search_depth": 5.0,
+        "search_expansions": 105.0,
+        "search_root_continuations": 10.0,
+        "search_root_counter_replies": 8.0,
+        "search_root_replies": 12.0
+      },
+      "positions": 281,
+      "searched": 264,
+      "truth_retained": 179,
+      "truth_sampled": 96
+    },
+    "misty_fixed": {
+      "avoidable_king_exposure": 0,
+      "belief_depleted": 19,
+      "belief_recovery_events": 0,
+      "illegal_selections": 0,
+      "legal_set_diff": 0,
+      "max_seconds": 0.2074192080181092,
+      "median_seconds": 0.20125766698038206,
+      "median_when_searched": {
+        "search_depth": 4.0,
+        "search_expansions": 68.0,
+        "search_root_continuations": 3.0,
+        "search_root_counter_replies": 1.0,
+        "search_root_replies": 22.0
+      },
+      "positions": 281,
+      "searched": 262,
+      "truth_retained": 178,
+      "truth_sampled": 89
+    }
+  }
+}

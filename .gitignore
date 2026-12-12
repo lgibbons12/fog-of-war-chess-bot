@@ -19,3 +19,14 @@ experiments/
 !verification/*.pt
 
 .env
+# Arena team token and downloaded private logs (never commit)
+.arena_token
+arena-logs/
+
+# Bot data files are submitted code, not downloaded datasets
+!bot/data/
+
+# Vendored Misty data ships with the bot
+!bot/vendor/fow_chess/data/
+# Bundled Stockfish binaries (~100 MB each; scripts/fetch_stockfish.sh)
+bot/engine_bin/

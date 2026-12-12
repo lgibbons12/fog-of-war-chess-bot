@@ -1,0 +1,12 @@
+hybrid_rerank_refill vs particle_ev100_prior10: 25 pairs per seed, seeds [0]
+  seed 0: 0.810  [0.681, 0.895]  W/D/L 40/1/9
+W/D/L (A): 40/1/9  (50 games)
+Score (A): 0.810  95% CI [0.681, 0.895]
+  A as white: 0.740  [0.545, 0.871]  n=25
+  A as black: 0.880  [0.700, 0.958]  n=25
+Reasons:
+     49  King capturable
+      1  Threefold repetition
+Mean plies: 70.4
+Think (A): mean 1868.575 ms/move, max 2527.588 ms
+Throughput: 0.05 games/s (1044.5 s, 4 workers)

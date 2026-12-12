@@ -1,0 +1,4 @@
+side=white worlds=1 depth=3 seconds=0.024 scores=[0.0, 0.0] timeout=False
+side=white worlds=1 depth=4 seconds=0.059 scores=[0.0, 0.0] timeout=False
+side=black worlds=6 depth=3 seconds=0.145 scores=[-0.03289588670415066, 0.0] timeout=False
+side=black worlds=6 depth=4 seconds=0.407 scores=[0.13019477913474267, 0.0] timeout=False

@@ -1,0 +1,7 @@
+variant opponent mean_difference ci_low ci_high pairs
+coverage particle_ev100 +0.2188 +0.0000 +0.4375 16
+deep particle_ev100 +0.1094 -0.0625 +0.2812 16
+combined particle_ev100 +0.3750 +0.1719 +0.5781 16
+coverage hunter +0.0469 -0.1875 +0.2812 16
+deep hunter -0.1719 -0.4062 +0.0625 16
+combined hunter +0.1406 -0.1094 +0.3906 16

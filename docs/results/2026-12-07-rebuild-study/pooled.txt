@@ -1,0 +1,1 @@
+games 50 score 0.500 95% CI [0.363, 0.637] stop=False

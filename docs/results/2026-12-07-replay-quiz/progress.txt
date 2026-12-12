@@ -1,0 +1,14 @@
+20:08 start hrr_cautious
+20:13 done hrr_cautious
+20:13 start hrr_extra_safe
+20:19 done hrr_extra_safe
+20:19 start hrr_rewind
+20:25 done hrr_rewind
+20:25 start fix_all_refill
+20:37 done fix_all_refill
+20:37 start hybrid_rerank_refill_rp
+20:37 done hybrid_rerank_refill_rp
+20:41 start hybrid_rerank_refill_rp
+20:47 done hybrid_rerank_refill_rp
+20:47 start hybrid_rerank_refill seed 1
+20:53 done hybrid_rerank_refill seed 1

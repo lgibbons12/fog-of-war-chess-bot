@@ -1,0 +1,1388 @@
+{
+  "all_replays": {
+    "avoidable_unrecognized_king_exposures": 75,
+    "capture_positions": 2535,
+    "choices_by_initial_king_threat": {
+      "none": {
+        "positions": 790,
+        "visibly_unsafe_replies": 0
+      },
+      "unrecognized": {
+        "positions": 18,
+        "visibly_unsafe_replies": 0
+      },
+      "visible": {
+        "positions": 181,
+        "visibly_unsafe_replies": 3
+      }
+    },
+    "free_capture_opportunities": 670,
+    "free_captures_passed": 160,
+    "games": 113,
+    "moves": 8862,
+    "positions": 989,
+    "unrecognized_king_exposures": 103,
+    "visible_capture_takes": 1008,
+    "visibly_unsafe_replies": 3
+  },
+  "by_team_version": [
+    {
+      "avoidable_unrecognized_king_exposures": 9,
+      "capture_positions": 298,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 94,
+          "visibly_unsafe_replies": 0
+        },
+        "unrecognized": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 26,
+          "visibly_unsafe_replies": 1
+        }
+      },
+      "free_capture_opportunities": 88,
+      "free_captures_passed": 21,
+      "games": 30,
+      "moves": 1195,
+      "name": "Troup",
+      "positions": 121,
+      "team_id": "a2efcbf39ccaa8c7edbe6afd5aac46fc",
+      "unrecognized_king_exposures": 11,
+      "version": 8,
+      "visible_capture_takes": 132,
+      "visibly_unsafe_replies": 1
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 2,
+      "capture_positions": 28,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 3,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 8,
+      "free_captures_passed": 2,
+      "games": 3,
+      "moves": 148,
+      "name": "Women in STEM",
+      "positions": 4,
+      "team_id": "27c10c7be3a55b95616f6d947829a720",
+      "unrecognized_king_exposures": 2,
+      "version": 14,
+      "visible_capture_takes": 15,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 1,
+      "capture_positions": 107,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 39,
+          "visibly_unsafe_replies": 0
+        },
+        "unrecognized": {
+          "positions": 4,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 11,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 27,
+      "free_captures_passed": 9,
+      "games": 8,
+      "moves": 364,
+      "name": "Farsight",
+      "positions": 54,
+      "team_id": "0729dbf4b76c841d7582c2dddea32faa",
+      "unrecognized_king_exposures": 3,
+      "version": 53,
+      "visible_capture_takes": 29,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 1,
+      "capture_positions": 134,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 37,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 6,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 30,
+      "free_captures_passed": 7,
+      "games": 11,
+      "moves": 401,
+      "name": "sillygeese",
+      "positions": 43,
+      "team_id": "a060b08a6bc04b158bf46f629e47ad88",
+      "unrecognized_king_exposures": 1,
+      "version": 32,
+      "visible_capture_takes": 47,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 1,
+      "capture_positions": 19,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 10,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 7,
+          "visibly_unsafe_replies": 1
+        }
+      },
+      "free_capture_opportunities": 4,
+      "free_captures_passed": 0,
+      "games": 2,
+      "moves": 45,
+      "name": "441A",
+      "positions": 17,
+      "team_id": "654526692f0574c29efd59bb00925c18",
+      "unrecognized_king_exposures": 1,
+      "version": 2,
+      "visible_capture_takes": 5,
+      "visibly_unsafe_replies": 1
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 1,
+      "capture_positions": 25,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 18,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 2,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 6,
+      "free_captures_passed": 1,
+      "games": 2,
+      "moves": 89,
+      "name": "Instructors",
+      "positions": 20,
+      "team_id": "instructors",
+      "unrecognized_king_exposures": 1,
+      "version": 4,
+      "visible_capture_takes": 12,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 3,
+      "capture_positions": 57,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 7,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 16,
+      "free_captures_passed": 2,
+      "games": 6,
+      "moves": 181,
+      "name": "TA Baseline P",
+      "positions": 8,
+      "team_id": "4380015e62e24736aab6607e59877d01",
+      "unrecognized_king_exposures": 3,
+      "version": 5,
+      "visible_capture_takes": 28,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 13,
+      "capture_positions": 301,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 112,
+          "visibly_unsafe_replies": 0
+        },
+        "unrecognized": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 23,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 86,
+      "free_captures_passed": 14,
+      "games": 30,
+      "moves": 1151,
+      "name": "smusebots",
+      "positions": 136,
+      "team_id": "c1cfe8e1ef186f35f02fcb2e3730f6b1",
+      "unrecognized_king_exposures": 17,
+      "version": 12,
+      "visible_capture_takes": 135,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 0,
+      "capture_positions": 2,
+      "choices_by_initial_king_threat": {},
+      "free_capture_opportunities": 0,
+      "free_captures_passed": 0,
+      "games": 2,
+      "moves": 7,
+      "name": "Ex Republics",
+      "positions": 0,
+      "team_id": "4c181de5ace742458d7a6f91d657e912",
+      "unrecognized_king_exposures": 0,
+      "version": 43,
+      "visible_capture_takes": 0,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 1,
+      "capture_positions": 15,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 13,
+          "visibly_unsafe_replies": 0
+        },
+        "unrecognized": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 3,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 6,
+      "free_captures_passed": 2,
+      "games": 2,
+      "moves": 62,
+      "name": "fog remover",
+      "positions": 17,
+      "team_id": "5e98df9f4a0d4fc6b85fbcd99a6c83a2",
+      "unrecognized_king_exposures": 1,
+      "version": 8,
+      "visible_capture_takes": 7,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 1,
+      "capture_positions": 47,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 4,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 3,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 18,
+      "free_captures_passed": 6,
+      "games": 4,
+      "moves": 157,
+      "name": "IAmAVirus",
+      "positions": 7,
+      "team_id": "a2c35173659545c99752376a70418438",
+      "unrecognized_king_exposures": 2,
+      "version": 41,
+      "visible_capture_takes": 21,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 3,
+      "capture_positions": 54,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 15,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 4,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 28,
+      "free_captures_passed": 10,
+      "games": 6,
+      "moves": 248,
+      "name": "Resting Bishop Faces",
+      "positions": 19,
+      "team_id": "89eb01bf83fa4a14b9c2a487a9aa1b10",
+      "unrecognized_king_exposures": 3,
+      "version": 19,
+      "visible_capture_takes": 36,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 2,
+      "capture_positions": 83,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 35,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 6,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 21,
+      "free_captures_passed": 5,
+      "games": 7,
+      "moves": 266,
+      "name": "TUM",
+      "positions": 41,
+      "team_id": "bcabd873eb2df93768a3e2afa44c0c05",
+      "unrecognized_king_exposures": 3,
+      "version": 13,
+      "visible_capture_takes": 31,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 0,
+      "capture_positions": 64,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 13,
+          "visibly_unsafe_replies": 0
+        },
+        "unrecognized": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 4,
+          "visibly_unsafe_replies": 1
+        }
+      },
+      "free_capture_opportunities": 18,
+      "free_captures_passed": 6,
+      "games": 4,
+      "moves": 191,
+      "name": "Trojan Horse",
+      "positions": 18,
+      "team_id": "6a94236ecb6a417e846ae6a977a668fe",
+      "unrecognized_king_exposures": 2,
+      "version": 21,
+      "visible_capture_takes": 22,
+      "visibly_unsafe_replies": 1
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 0,
+      "capture_positions": 34,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 6,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 5,
+      "free_captures_passed": 0,
+      "games": 2,
+      "moves": 73,
+      "name": "Tiger",
+      "positions": 7,
+      "team_id": "e0a90ba3dc6b981155187460ef43e4e3",
+      "unrecognized_king_exposures": 1,
+      "version": 12,
+      "visible_capture_takes": 9,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 0,
+      "capture_positions": 22,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 3,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 5,
+      "free_captures_passed": 0,
+      "games": 2,
+      "moves": 88,
+      "name": "duck",
+      "positions": 4,
+      "team_id": "8d775e234808489c815a4a9f6bbabfe4",
+      "unrecognized_king_exposures": 0,
+      "version": 26,
+      "visible_capture_takes": 14,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 3,
+      "capture_positions": 109,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 15,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 9,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 17,
+      "free_captures_passed": 1,
+      "games": 6,
+      "moves": 273,
+      "name": "Beyond Visibility",
+      "positions": 24,
+      "team_id": "afc51e1cc33bf20d08d8de3142fd653c",
+      "unrecognized_king_exposures": 5,
+      "version": 26,
+      "visible_capture_takes": 33,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 2,
+      "capture_positions": 8,
+      "choices_by_initial_king_threat": {
+        "visible": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 1,
+      "free_captures_passed": 0,
+      "games": 3,
+      "moves": 38,
+      "name": "bigbacknobigbrain",
+      "positions": 1,
+      "team_id": "ee71698b5a9d47d8d4215cc02646710f",
+      "unrecognized_king_exposures": 2,
+      "version": 7,
+      "visible_capture_takes": 5,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 0,
+      "capture_positions": 56,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 9,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 2,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 13,
+      "free_captures_passed": 2,
+      "games": 4,
+      "moves": 154,
+      "name": "baby there's no plane",
+      "positions": 11,
+      "team_id": "7dc3edba21131fbbf01ed960fc49e2aa",
+      "unrecognized_king_exposures": 1,
+      "version": 11,
+      "visible_capture_takes": 22,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 2,
+      "capture_positions": 12,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 4,
+          "visibly_unsafe_replies": 0
+        },
+        "unrecognized": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 1,
+      "free_captures_passed": 0,
+      "games": 3,
+      "moves": 65,
+      "name": "Odin",
+      "positions": 6,
+      "team_id": "222e01e78d543a40ce20e69ee9dfff42",
+      "unrecognized_king_exposures": 2,
+      "version": 6,
+      "visible_capture_takes": 5,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 2,
+      "capture_positions": 56,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 25,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 4,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 8,
+      "free_captures_passed": 0,
+      "games": 3,
+      "moves": 141,
+      "name": "Cranberry Lemon",
+      "positions": 29,
+      "team_id": "46fcfa5cd0604ff0a5e92b2bc238c45d",
+      "unrecognized_king_exposures": 2,
+      "version": 15,
+      "visible_capture_takes": 16,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 4,
+      "capture_positions": 43,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 9,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 2,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 6,
+      "free_captures_passed": 1,
+      "games": 4,
+      "moves": 140,
+      "name": "Apricot Squad",
+      "positions": 11,
+      "team_id": "88969c2256f1425bb1e4cc0758a4a223",
+      "unrecognized_king_exposures": 4,
+      "version": 14,
+      "visible_capture_takes": 15,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 0,
+      "capture_positions": 50,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 5,
+          "visibly_unsafe_replies": 0
+        },
+        "unrecognized": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 4,
+      "free_captures_passed": 0,
+      "games": 3,
+      "moves": 112,
+      "name": "Fogbreakers",
+      "positions": 7,
+      "team_id": "8b0249be172f48dfadbb0f7b697fc1b7",
+      "unrecognized_king_exposures": 1,
+      "version": 27,
+      "visible_capture_takes": 12,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 2,
+      "capture_positions": 13,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 5,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 2,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 5,
+      "free_captures_passed": 0,
+      "games": 2,
+      "moves": 71,
+      "name": "ADARSH",
+      "positions": 7,
+      "team_id": "75814f23d30709679a32eceed90af935",
+      "unrecognized_king_exposures": 2,
+      "version": 16,
+      "visible_capture_takes": 9,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 0,
+      "capture_positions": 7,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 2,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 4,
+      "free_captures_passed": 0,
+      "games": 1,
+      "moves": 24,
+      "name": "Crimson Fog",
+      "positions": 2,
+      "team_id": "31f523b6aaac47adbfb957d0b0123408",
+      "unrecognized_king_exposures": 0,
+      "version": 8,
+      "visible_capture_takes": 6,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 1,
+      "capture_positions": 144,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 55,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 6,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 36,
+      "free_captures_passed": 18,
+      "games": 6,
+      "moves": 403,
+      "name": "Fogitos",
+      "positions": 61,
+      "team_id": "be376c75a2334ec0b6e93a46d7e2a78a",
+      "unrecognized_king_exposures": 1,
+      "version": 12,
+      "visible_capture_takes": 37,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 2,
+      "capture_positions": 41,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 11,
+          "visibly_unsafe_replies": 0
+        },
+        "unrecognized": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 10,
+      "free_captures_passed": 1,
+      "games": 4,
+      "moves": 222,
+      "name": "Mist Opportunities",
+      "positions": 13,
+      "team_id": "d0335ee36a454199b847210e1e94d5ee",
+      "unrecognized_king_exposures": 3,
+      "version": 2,
+      "visible_capture_takes": 19,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 1,
+      "capture_positions": 21,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 6,
+          "visibly_unsafe_replies": 0
+        },
+        "unrecognized": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 8,
+      "free_captures_passed": 2,
+      "games": 3,
+      "moves": 91,
+      "name": "TA Baseline S",
+      "positions": 8,
+      "team_id": "ded6c6b3f1694f5f98451fbe47fe8bab",
+      "unrecognized_king_exposures": 2,
+      "version": 3,
+      "visible_capture_takes": 10,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 0,
+      "capture_positions": 25,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 14,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 3,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 15,
+      "free_captures_passed": 6,
+      "games": 2,
+      "moves": 81,
+      "name": "Lost Signal",
+      "positions": 17,
+      "team_id": "b995966bef144efba4e3fd956dc1b64b",
+      "unrecognized_king_exposures": 0,
+      "version": 67,
+      "visible_capture_takes": 14,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 1,
+      "capture_positions": 66,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 23,
+          "visibly_unsafe_replies": 0
+        },
+        "unrecognized": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 5,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 18,
+      "free_captures_passed": 5,
+      "games": 6,
+      "moves": 301,
+      "name": "HYPOTHERMIA",
+      "positions": 29,
+      "team_id": "e2f593ca1fea4710b07a8120dd6b3477",
+      "unrecognized_king_exposures": 2,
+      "version": 21,
+      "visible_capture_takes": 29,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 4,
+      "capture_positions": 165,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 55,
+          "visibly_unsafe_replies": 0
+        },
+        "unrecognized": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 10,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 32,
+      "free_captures_passed": 11,
+      "games": 10,
+      "moves": 532,
+      "name": "frog",
+      "positions": 66,
+      "team_id": "79502f6c89e5f89f6ef695a151cfa1fa",
+      "unrecognized_king_exposures": 6,
+      "version": 15,
+      "visible_capture_takes": 52,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 1,
+      "capture_positions": 31,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 6,
+          "visibly_unsafe_replies": 0
+        },
+        "unrecognized": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 2,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 4,
+      "free_captures_passed": 1,
+      "games": 2,
+      "moves": 82,
+      "name": "IGM",
+      "positions": 9,
+      "team_id": "89c1176fe658467aba8ea529f9a3adc0",
+      "unrecognized_king_exposures": 2,
+      "version": 3,
+      "visible_capture_takes": 11,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 0,
+      "capture_positions": 22,
+      "choices_by_initial_king_threat": {},
+      "free_capture_opportunities": 7,
+      "free_captures_passed": 2,
+      "games": 2,
+      "moves": 81,
+      "name": "Preface",
+      "positions": 0,
+      "team_id": "a005bf624e1d4c928751024f6be0f39d",
+      "unrecognized_king_exposures": 0,
+      "version": 13,
+      "visible_capture_takes": 10,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 0,
+      "capture_positions": 41,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 5,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 7,
+      "free_captures_passed": 0,
+      "games": 3,
+      "moves": 86,
+      "name": "Surprise!",
+      "positions": 5,
+      "team_id": "e327f0b7b0e84e809295723528250360",
+      "unrecognized_king_exposures": 0,
+      "version": 16,
+      "visible_capture_takes": 14,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 3,
+      "capture_positions": 56,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 20,
+          "visibly_unsafe_replies": 0
+        },
+        "unrecognized": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 5,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 25,
+      "free_captures_passed": 8,
+      "games": 6,
+      "moves": 195,
+      "name": "Team 319",
+      "positions": 26,
+      "team_id": "6570c870403e49508fbe4a45f9de2d31",
+      "unrecognized_king_exposures": 4,
+      "version": 7,
+      "visible_capture_takes": 24,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 0,
+      "capture_positions": 25,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 5,
+      "free_captures_passed": 0,
+      "games": 2,
+      "moves": 61,
+      "name": "Magnus RLsen",
+      "positions": 2,
+      "team_id": "0736099c585ec3d0a411dea86b2c0d6e",
+      "unrecognized_king_exposures": 0,
+      "version": 13,
+      "visible_capture_takes": 9,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 1,
+      "capture_positions": 40,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 13,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 5,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 9,
+      "free_captures_passed": 0,
+      "games": 4,
+      "moves": 140,
+      "name": "Decent Chess Bot",
+      "positions": 18,
+      "team_id": "db107815c3b14827a79ec9e3d12f4726",
+      "unrecognized_king_exposures": 3,
+      "version": 7,
+      "visible_capture_takes": 16,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 1,
+      "capture_positions": 23,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 8,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 4,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 6,
+      "free_captures_passed": 1,
+      "games": 2,
+      "moves": 85,
+      "name": "lastMinutefoggies",
+      "positions": 12,
+      "team_id": "532b36bf63033c2f1183c9cc99580783",
+      "unrecognized_king_exposures": 1,
+      "version": 5,
+      "visible_capture_takes": 13,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 1,
+      "capture_positions": 61,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 26,
+          "visibly_unsafe_replies": 0
+        },
+        "unrecognized": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 4,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 15,
+      "free_captures_passed": 3,
+      "games": 4,
+      "moves": 255,
+      "name": "Magnus Monte Carlsen",
+      "positions": 31,
+      "team_id": "e8915d7524054718ab675bc9ba14da0a",
+      "unrecognized_king_exposures": 1,
+      "version": 5,
+      "visible_capture_takes": 22,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 0,
+      "capture_positions": 29,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 19,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 10,
+      "free_captures_passed": 3,
+      "games": 2,
+      "moves": 139,
+      "name": "Strongly Invisible",
+      "positions": 20,
+      "team_id": "strongly-invisible",
+      "unrecognized_king_exposures": 0,
+      "version": 42,
+      "visible_capture_takes": 13,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 0,
+      "capture_positions": 52,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 27,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 5,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 17,
+      "free_captures_passed": 8,
+      "games": 4,
+      "moves": 151,
+      "name": "minseok and friends",
+      "positions": 32,
+      "team_id": "c6196c2d9d944a55a054c0217b230642",
+      "unrecognized_king_exposures": 1,
+      "version": 5,
+      "visible_capture_takes": 14,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 0,
+      "capture_positions": 16,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 7,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 2,
+      "free_captures_passed": 0,
+      "games": 2,
+      "moves": 55,
+      "name": "Next",
+      "positions": 8,
+      "team_id": "dc80b193f365cb27bb6aed2e74605669",
+      "unrecognized_king_exposures": 0,
+      "version": 20,
+      "visible_capture_takes": 7,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 1,
+      "capture_positions": 2,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 2,
+      "free_captures_passed": 0,
+      "games": 2,
+      "moves": 17,
+      "name": "Bit Gambit",
+      "positions": 1,
+      "team_id": "29f0dc0e577d0edd35d7ff69294cb3cf",
+      "unrecognized_king_exposures": 1,
+      "version": 10,
+      "visible_capture_takes": 2,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 5,
+      "capture_positions": 11,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 8,
+          "visibly_unsafe_replies": 0
+        },
+        "visible": {
+          "positions": 2,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 8,
+      "free_captures_passed": 1,
+      "games": 6,
+      "moves": 103,
+      "name": "baseline.py",
+      "positions": 10,
+      "team_id": "baseline",
+      "unrecognized_king_exposures": 5,
+      "version": 1,
+      "visible_capture_takes": 11,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 0,
+      "capture_positions": 7,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 3,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 2,
+      "free_captures_passed": 0,
+      "games": 1,
+      "moves": 36,
+      "name": "Prickly Bush",
+      "positions": 3,
+      "team_id": "182e74ea3b584ce4aa00f5e6bd00752f",
+      "unrecognized_king_exposures": 1,
+      "version": 12,
+      "visible_capture_takes": 6,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 0,
+      "capture_positions": 5,
+      "choices_by_initial_king_threat": {
+        "none": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        },
+        "unrecognized": {
+          "positions": 1,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 1,
+      "free_captures_passed": 1,
+      "games": 1,
+      "moves": 20,
+      "name": "Gravel Road",
+      "positions": 2,
+      "team_id": "8267630788344cce9804fe6c56133829",
+      "unrecognized_king_exposures": 0,
+      "version": 18,
+      "visible_capture_takes": 1,
+      "visibly_unsafe_replies": 0
+    },
+    {
+      "avoidable_unrecognized_king_exposures": 0,
+      "capture_positions": 8,
+      "choices_by_initial_king_threat": {
+        "visible": {
+          "positions": 2,
+          "visibly_unsafe_replies": 0
+        }
+      },
+      "free_capture_opportunities": 6,
+      "free_captures_passed": 0,
+      "games": 2,
+      "moves": 42,
+      "name": "NeuMan",
+      "positions": 2,
+      "team_id": "2495f56711c3fd61a6b981c4fea890b4",
+      "unrecognized_king_exposures": 0,
+      "version": 1,
+      "visible_capture_takes": 8,
+      "visibly_unsafe_replies": 0
+    }
+  ],
+  "held_out_game_ids": [
+    "41gvsugc",
+    "z13fwzrm",
+    "1dsqpqro",
+    "3s7svj1f",
+    "fp0lq7ya",
+    "8fpe20yw",
+    "4ezrar94",
+    "q26eqqjm",
+    "569r8ljz",
+    "rx02c2fd",
+    "ssu54clb",
+    "dbivkhzh",
+    "rdu8tp1e",
+    "3e8wt28k",
+    "f1kimjgx",
+    "eqp13lfd",
+    "vuc91zdf",
+    "3id3ssja",
+    "rhu2309d",
+    "6gssyt2a",
+    "j375g7da",
+    "0dyn2zpx",
+    "lqvglyxa",
+    "bz1o89wc"
+  ],
+  "holdout": {
+    "capture_take": {
+      "games_with_choices": 23,
+      "positions": 475,
+      "positions_with_distinct_version_rate": 428,
+      "positions_with_version_support": 428,
+      "scores": {
+        "pooled": {
+          "brier": 0.2436386436715835,
+          "log_loss": 0.6804052180207292
+        },
+        "team_version": {
+          "brier": 0.24426417540918785,
+          "log_loss": 0.6826832196098674
+        },
+        "uniform_moves": {
+          "brier": 0.36513595848472663,
+          "log_loss": 1.2817066729781263
+        }
+      },
+      "team_minus_pooled_brier_95_percent_game_bootstrap": [
+        -0.0071779805539776845,
+        0.010357799255159077
+      ]
+    },
+    "reply_safety": {
+      "games_with_choices": 23,
+      "positions": 237,
+      "positions_with_distinct_version_rate": 214,
+      "positions_with_version_support": 214,
+      "scores": {
+        "pooled": {
+          "brier": 2.814344715012398e-05,
+          "log_loss": 0.005319161477599946
+        },
+        "team_version": {
+          "brier": 1.4078670100852533e-05,
+          "log_loss": 0.0035632029556324774
+        },
+        "uniform_moves": {
+          "brier": 0.12044480713092758,
+          "log_loss": 0.4004199946120118
+        }
+      },
+      "team_minus_pooled_brier_95_percent_game_bootstrap": [
+        -1.6703599398311485e-05,
+        -9.846884142636876e-06
+      ]
+    }
+  },
+  "skipped": {},
+  "train_cutoff": "2026-12-07T02:57:17.347365729+00:00",
+  "train_game_ids": [
+    "46mebk6f",
+    "axgivla5",
+    "t2tjnov9",
+    "4tdxbxlr",
+    "d2s9duwv",
+    "rnve254j",
+    "vluhzy47",
+    "gakcsy9e",
+    "cdcqjcln",
+    "28jidaze",
+    "wrca6ef9",
+    "3e02l302",
+    "hnovpohq",
+    "l7xt0lp7",
+    "x2gr14sl",
+    "n3j85hru",
+    "wsi63rl6",
+    "4nwilqor",
+    "9r406qn0",
+    "y6ikyu43",
+    "lgwggtnb",
+    "5zlma00j",
+    "2cbt08jq",
+    "av0s10ta",
+    "1j99sjwj",
+    "c5xgbxey",
+    "m26gmsrx",
+    "etay776s",
+    "88k0czgm",
+    "etrqiche",
+    "bfrhjx0m",
+    "7aftgbky",
+    "4sldos1u",
+    "r5yyxutx",
+    "za874f6k",
+    "aqc7qlu5",
+    "9436lmjz",
+    "szgfrice",
+    "kr4hou35",
+    "0w14i9ql",
+    "c37wc61m",
+    "g0tdje5c",
+    "fq4p6cwo",
+    "h24xvmzi",
+    "bka3ltj5",
+    "rytuelgw",
+    "vljljmkc",
+    "ykopnq9m",
+    "4w26ffpn",
+    "vggbthuh",
+    "lmhujqdw",
+    "njmzfz3u",
+    "7astvqfg",
+    "ppcp8jrn",
+    "4oh2ylkq",
+    "eptz0alf",
+    "k0ulf8fn",
+    "v8gv2bn5",
+    "f57uu1az",
+    "s4hmk0x8",
+    "sp4k4wfg",
+    "onge8e7b",
+    "kz76p2b1",
+    "r5ql7fvn",
+    "oigr1y08",
+    "01j23mik",
+    "1h5z4tr9",
+    "siud6wsi",
+    "0co926bq",
+    "4ymlxmm9",
+    "6uriodky",
+    "a8ojqcgn",
+    "ehz5ixa9",
+    "0esvemok",
+    "5r8u60dv",
+    "atq3h9q8",
+    "iomsqmwu",
+    "3rrhgjhi",
+    "kvussceo",
+    "56oz8jzs",
+    "vhzqegak",
+    "ut1ell96",
+    "vxznqdi1",
+    "9e3kt8yn",
+    "necnu2ho",
+    "62tk48wb",
+    "uha7zcp2",
+    "eszkwej2",
+    "q4wx5kqa"
+  ]
+}

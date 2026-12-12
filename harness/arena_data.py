@@ -40,6 +40,8 @@ class Game:
     moves: tuple[str, ...]
     result: str
     reason: str
+    white_version: int | None = None
+    black_version: int | None = None
 
 
 def board_string(board: FowBoard) -> str:
@@ -70,7 +72,8 @@ def parse_replay(replay: dict) -> Game:
         moves.append(frame["move"])
     return Game(replay["id"], replay["createdAt"], replay["white"], replay["black"],
                 replay.get("whitePlayerId"), replay.get("blackPlayerId"), tuple(moves),
-                replay.get("result", ""), replay["reason"])
+                replay.get("result", ""), replay["reason"], replay.get("whiteVersion"),
+                replay.get("blackVersion"))
 
 
 def load_replays(directory: Path) -> tuple[list[Game], dict[str, str]]:

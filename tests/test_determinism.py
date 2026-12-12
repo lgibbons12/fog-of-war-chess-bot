@@ -32,6 +32,12 @@ class DeterminismTests(unittest.TestCase):
                 self.assertEqual(without_timing(serial), without_timing(parallel))
                 self.assertEqual(without_timing(serial), without_timing(again))
 
+    def test_prior_agent_is_deterministic(self):
+        """Spec 4b test 5: the prior agent's summaries don't depend on worker count."""
+        serial = run_match_pairs("particle_ev100_prior10", "hunter", 2, 11, workers=1)
+        parallel = run_match_pairs("particle_ev100_prior10", "hunter", 2, 11, workers=4)
+        self.assertEqual(without_timing(serial), without_timing(parallel))
+
     def test_particle_agent_is_deterministic_and_never_hits_the_time_guard(self):
         with tempfile.TemporaryDirectory() as replays:
             serial = run_match_pairs("particle_ev300", "safety_v2", 3, 11, workers=1)

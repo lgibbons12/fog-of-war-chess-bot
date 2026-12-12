@@ -1,0 +1,18 @@
+== kind T n=27
+bc               avoided_bad=  7 kingcap=  0 better_vs_bc=  0 worse_vs_bc=  0 true_in96= 10 mean_t=2.22
+bc_soft          avoided_bad= 14 kingcap=  0 better_vs_bc=  7 worse_vs_bc=  1 true_in96= 10 mean_t=2.08
+bc_soft_ok2000   avoided_bad= 13 kingcap=  0 better_vs_bc=  7 worse_vs_bc=  1 true_in96= 10 mean_t=2.19
+om1              avoided_bad= 10 kingcap=  0 better_vs_bc=  6 worse_vs_bc=  4 true_in96= 10 mean_t=1.92
+om1_soft_ok2000  avoided_bad= 16 kingcap=  0 better_vs_bc= 11 worse_vs_bc=  3 true_in96= 10 mean_t=2.14
+== kind K n=16
+bc               avoided_bad=  4 kingcap= 14 better_vs_bc=  0 worse_vs_bc=  0 true_in96=  5 mean_t=0.82
+bc_soft          avoided_bad=  8 kingcap= 13 better_vs_bc=  1 worse_vs_bc=  0 true_in96=  5 mean_t=0.69
+bc_soft_ok2000   avoided_bad=  9 kingcap= 14 better_vs_bc=  1 worse_vs_bc=  0 true_in96=  5 mean_t=0.85
+om1              avoided_bad=  3 kingcap= 15 better_vs_bc=  0 worse_vs_bc=  0 true_in96=  5 mean_t=0.76
+om1_soft_ok2000  avoided_bad=  4 kingcap= 14 better_vs_bc=  1 worse_vs_bc=  0 true_in96=  5 mean_t=0.83
+== kind H n=30
+bc               avoided_bad=  6 kingcap=  0 better_vs_bc=  0 worse_vs_bc=  0 true_in96= 11 mean_t=2.48
+bc_soft          avoided_bad=  8 kingcap=  0 better_vs_bc=  1 worse_vs_bc=  2 true_in96= 11 mean_t=2.27
+bc_soft_ok2000   avoided_bad=  6 kingcap=  0 better_vs_bc=  0 worse_vs_bc=  4 true_in96= 11 mean_t=2.50
+om1              avoided_bad=  4 kingcap=  0 better_vs_bc=  2 worse_vs_bc=  3 true_in96= 16 mean_t=2.26
+om1_soft_ok2000  avoided_bad=  8 kingcap=  0 better_vs_bc=  4 worse_vs_bc=  4 true_in96= 16 mean_t=2.47

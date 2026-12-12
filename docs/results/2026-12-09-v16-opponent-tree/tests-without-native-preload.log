@@ -1,0 +1,25 @@
+................F.............                                           [100%]
+=================================== FAILURES ===================================
+_________________________ OmBoardsTest.test_om_boards __________________________
+
+self = <test_opp_model.OmBoardsTest testMethod=test_om_boards>
+
+    def test_om_boards(self):
+        ag = self._agent_after(9, seed=3)
+        self.assertIsNotNone(ag._om_w, "bot/data/opp_model.json must load")
+        self.assertGreater(ag.enum.size, 96)
+        boards = ag._om_boards(96)
+        fens = [b.fen() for b in boards]
+        self.assertEqual(len(fens), 96)
+        self.assertEqual(len(set(fens)), 96)
+        self.assertTrue(all(b.turn == chess.BLACK for b in boards))
+>       top, _, scanned = ag.enum._pstate.score_top_k(
+            om.move_table(ag._om_w, ag.tracker.current, ag._om_mem, chess.BLACK, ag.ply), 64, 0.0)
+E       AttributeError: 'NoneType' object has no attribute 'score_top_k'
+
+tests/test_opp_model.py:136: AttributeError
+----------------------------- Captured stderr call -----------------------------
+misty_sf: opp model scan failed (AttributeError("'NoneType' object has no attribute 'score_top_k'")); uniform boards
+=========================== short test summary info ============================
+FAILED tests/test_opp_model.py::OmBoardsTest::test_om_boards - AttributeError...
+1 failed, 29 passed in 28.59s

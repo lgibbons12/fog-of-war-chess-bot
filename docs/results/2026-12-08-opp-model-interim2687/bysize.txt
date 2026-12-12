@@ -1,0 +1,19 @@
+﻿test positions with 4,000-board samples: 22352 game-sides 1063
+
+== 2026-12-08-opp-model-trial1182/opp_model.json
+       list size     n  top1000  random  top32  top64  random  top96  pctile
+     97-1000      5137     1.00   1.000   0.59   0.73  0.2582   0.81   0.163
+   1000-10000     4618     0.86   0.410   0.32   0.41  0.0263   0.47   0.133
+  10000-100000    3458     0.54   0.043   0.18   0.23  0.0027   0.27   0.118
+ 100000-400000    1308     0.36   0.006   0.10   0.13  0.0004   0.15   0.098
+ 400000-2000000   1715     0.23   0.001   0.12   0.12  0.0001   0.12   0.088
+diversity (|P|>4000, n=8136): top64 mean squares differing 7.1, distinct enemy king squares 7.3; random64 9.0, 15.3
+
+== linear-interim/opp_model_table.json
+       list size     n  top1000  random  top32  top64  random  top96  pctile
+     97-1000      5137     1.00   1.000   0.62   0.75  0.2582   0.82   0.154
+   1000-10000     4618     0.87   0.410   0.33   0.42  0.0263   0.48   0.127
+  10000-100000    3458     0.55   0.043   0.18   0.24  0.0027   0.27   0.112
+ 100000-400000    1308     0.37   0.006   0.10   0.14  0.0004   0.16   0.095
+ 400000-2000000   1715     0.24   0.001   0.12   0.12  0.0001   0.12   0.082
+diversity (|P|>4000, n=8136): top64 mean squares differing 7.1, distinct enemy king squares 6.9; random64 9.0, 15.3

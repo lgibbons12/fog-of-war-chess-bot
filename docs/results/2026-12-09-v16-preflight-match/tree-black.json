@@ -1,0 +1,3391 @@
+{
+  "id": "1ec635d5-b9cf-4f23-9e9f-48d8d08cbf6d",
+  "white": "White",
+  "black": "Black",
+  "result": "0-1",
+  "reason": "King capturable",
+  "timeControl": {
+    "baseSeconds": 180.0,
+    "incrementSeconds": 2.0
+  },
+  "frames": [
+    {
+      "ply": 0,
+      "board": "RNBQKBNRPPPPPPPP--------------------------------pppppppprnbqkbnr",
+      "white": "RNBQKBNRPPPPPPPP----------------????????????????????????????????",
+      "black": "????????????????????????????????----------------pppppppprnbqkbnr",
+      "move": null,
+      "clocks": [
+        180.0,
+        180.0
+      ]
+    },
+    {
+      "ply": 1,
+      "board": "RNBQKBNRPPP-PPPP-----------P--------------------pppppppprnbqkbnr",
+      "white": "RNBQKBNRPPP-PPPP-----------P----???-??-????????-????????????????",
+      "black": "????????????????????????????????----------------pppppppprnbqkbnr",
+      "move": "d2d4",
+      "clocks": [
+        181.740516,
+        180.0
+      ]
+    },
+    {
+      "ply": 2,
+      "board": "RNBQKBNRPPP-PPPP-----------P--------------p-----pp-ppppprnbqkbnr",
+      "white": "RNBQKBNRPPP-PPPP-----------P----???-??-????????-????????????????",
+      "black": "????????????????????????????????----------p-----pp-ppppprnbqkbnr",
+      "move": "c7c6",
+      "clocks": [
+        181.740516,
+        181.696964
+      ]
+    },
+    {
+      "ply": 3,
+      "board": "RN-QKBNRPPP-PPPP-----------P-B------------p-----pp-ppppprnbqkbnr",
+      "white": "RN-QKBNRPPP-PPPP-----------P-B--???--?-????-???-??-??????n??????",
+      "black": "????????????????????????????????----------p-----pp-ppppprnbqkbnr",
+      "move": "c1f4",
+      "clocks": [
+        183.739446,
+        181.696964
+      ]
+    },
+    {
+      "ply": 4,
+      "board": "RN-QKBNRPPP-PPPP-----------P-B-----p------p-----pp--pppprnbqkbnr",
+      "white": "RN-QKBNRPPP-PPPP-----------P-B--????-?-????-???-??-??????n??????",
+      "black": "???????????????????????-??????-?---p------p-----pp--pppprnbqkbnr",
+      "move": "d7d5",
+      "clocks": [
+        183.739446,
+        183.65475
+      ]
+    },
+    {
+      "ply": 5,
+      "board": "RN-QKBNRPPP--PPP----P------P-B-----p------p-----pp--pppprnbqkbnr",
+      "white": "RN-QKBNRPPP--PPP----P------P-B--?-??-?---??-???-??-??????n??????",
+      "black": "???????????????????????-??????-?---p------p-----pp--pppprnbqkbnr",
+      "move": "e2e3",
+      "clocks": [
+        185.739051,
+        183.65475
+      ]
+    },
+    {
+      "ply": 6,
+      "board": "RN-QKBNRPPP--PPP----P------P-B-----p------p---p-pp--pp-prnbqkbnr",
+      "white": "RN-QKBNRPPP--PPP----P------P-B--?-??-?---??-???-??-??????n??????",
+      "black": "???????????????????????-??????-?---p------p---p-pp--pp-prnbqkbnr",
+      "move": "g7g6",
+      "clocks": [
+        185.739051,
+        185.641032
+      ]
+    },
+    {
+      "ply": 7,
+      "board": "R--QKBNRPPPN-PPP----P------P-B-----p------p---p-pp--pp-prnbqkbnr",
+      "white": "R--QKBNRPPPN-PPP----P------P-B--?-??-?---??-???-??-??????n??????",
+      "black": "???????????????????????-??????-?---p------p---p-pp--pp-prnbqkbnr",
+      "move": "b1d2",
+      "clocks": [
+        187.737974,
+        185.641032
+      ]
+    },
+    {
+      "ply": 8,
+      "board": "R--QKBNRPPPN-PPP----P------P-B-----p------p--np-pp--pp-prnbqkb-r",
+      "white": "R--QKBNRPPPN-PPP----P------P-B--?-??-?---??-???-??-??????n??????",
+      "black": "???????????????????????-????-?-?---p------p--np-pp--pp-prnbqkb-r",
+      "move": "g8f6",
+      "clocks": [
+        187.737974,
+        187.497227
+      ]
+    },
+    {
+      "ply": 9,
+      "board": "R--QK-NRPPPN-PPP---BP------P-B-----p------p--np-pp--pp-prnbqkb-r",
+      "white": "R--QK-NRPPPN-PPP---BP------P-B--?-??-----??-??p-??-??????n??????",
+      "black": "???????????????????????-????-?-?---p------p--np-pp--pp-prnbqkb-r",
+      "move": "f1d3",
+      "clocks": [
+        189.732486,
+        187.497227
+      ]
+    },
+    {
+      "ply": 10,
+      "board": "R--QK-NRPPPN-PPP---BP------P-B-----p------p--np-pp--ppbprnbqk--r",
+      "white": "R--QK-NRPPPN-PPP---BP------P-B--?-??-----??-??p-??-??????n??????",
+      "black": "???????????????????????-????-?-?---p------p--np-pp--ppbprnbqk--r",
+      "move": "f8g7",
+      "clocks": [
+        189.732486,
+        189.282312
+      ]
+    },
+    {
+      "ply": 11,
+      "board": "R--QK-NRPP-N-PPP--PBP------P-B-----p------p--np-pp--ppbprnbqk--r",
+      "white": "R--QK-NRPP-N-PPP--PBP------P-B--?-??-----??-??p-??-??????n??????",
+      "black": "???????????????????????-????-?-?---p------p--np-pp--ppbprnbqk--r",
+      "move": "c2c3",
+      "clocks": [
+        191.726759,
+        189.282312
+      ]
+    },
+    {
+      "ply": 12,
+      "board": "R--QK-NRPP-N-PPP--PBP------P-B-----p------p--np-pp--ppbprnbq-rk-",
+      "white": "R--QK-NRPP-N-PPP--PBP------P-B--?-??-----??-??p-??-??????n??????",
+      "black": "???????????????????????-????-?-?---p------p--np-pp--ppbprnbq-rk-",
+      "move": "e8g8",
+      "clocks": [
+        191.726759,
+        191.019891
+      ]
+    },
+    {
+      "ply": 13,
+      "board": "R--QK--RPP-N-PPP--PBPN-----P-B-----p------p--np-pp--ppbprnbq-rk-",
+      "white": "R--QK--RPP-N-PPP--PBPN-----P-B--?-??---?-??-??p-??-??????n??????",
+      "black": "???????????????????????-????-?-?---p------p--np-pp--ppbprnbq-rk-",
+      "move": "g1f3",
+      "clocks": [
+        193.707218,
+        191.019891
+      ]
+    },
+    {
+      "ply": 14,
+      "board": "R--QK--RPP-N-PPP--PBPN-----P-B--p--p------p--np--p--ppbprnbq-rk-",
+      "white": "R--QK--RPP-N-PPP--PBPN-----P-B--?-??---?-??-??p-??-??????n??????",
+      "black": "???????????????????????--???-?-?p--p------p--np--p--ppbprnbq-rk-",
+      "move": "a7a5",
+      "clocks": [
+        193.707218,
+        192.38373
+      ]
+    },
+    {
+      "ply": 15,
+      "board": "R--Q-RK-PP-N-PPP--PBPN-----P-B--p--p------p--np--p--ppbprnbq-rk-",
+      "white": "R--Q-RK-PP-N-PPP--PBPN-----P-B--?-??---?-??-??p-??-??????n??????",
+      "black": "???????????????????????--???-?-?p--p------p--np--p--ppbprnbq-rk-",
+      "move": "e1g1",
+      "clocks": [
+        195.555607,
+        192.38373
+      ]
+    },
+    {
+      "ply": 16,
+      "board": "R--Q-RK-PP-N-PPP--PBPN-----P-B--p--p------p--np--p-nppbpr-bq-rk-",
+      "white": "R--Q-RK-PP-N-PPP--PBPN-----P-B--?-??---?-??-??p-??-??????-??????",
+      "black": "????????????????????????-???-?-?p--p-?----p?-np--p-nppbpr-bq-rk-",
+      "move": "b8d7",
+      "clocks": [
+        195.555607,
+        193.714776
+      ]
+    },
+    {
+      "ply": 17,
+      "board": "R--Q-RK-PP-N-PP---PBPN-P---P-B--p--p------p--np--p-nppbpr-bq-rk-",
+      "white": "R--Q-RK-PP-N-PP---PBPN-P---P-B--?-??---?-??-??p-??-??????-??????",
+      "black": "????????????????????????-???-?-?p--p-?----p?-np--p-nppbpr-bq-rk-",
+      "move": "h2h3",
+      "clocks": [
+        194.487083,
+        193.714776
+      ]
+    },
+    {
+      "ply": 18,
+      "board": "R--Q-RK-PP-N-PP---PBPN-Pp--P-B-----p------p--np--p-nppbpr-bq-rk-",
+      "white": "R--Q-RK-PP-N-PP---PBPN-Pp--P-B--?-??---?-??-??p-??-??????-??????",
+      "black": "????????????????-???????p???-?-?---p-?----p?-np--p-nppbpr-bq-rk-",
+      "move": "a5a4",
+      "clocks": [
+        194.487083,
+        191.171835
+      ]
+    },
+    {
+      "ply": 19,
+      "board": "R--QR-K-PP-N-PP---PBPN-Pp--P-B-----p------p--np--p-nppbpr-bq-rk-",
+      "white": "R--QR-K-PP-N-PP---PBPN-Pp--P-B--?-??---?-??-??p-??-??????-??????",
+      "black": "????????????????-???????p???-?-?---p-?----p?-np--p-nppbpr-bq-rk-",
+      "move": "f1e1",
+      "clocks": [
+        192.998489,
+        191.171835
+      ]
+    },
+    {
+      "ply": 20,
+      "board": "R--QR-K-PP-N-PP-p-PBPN-P---P-B-----p------p--np--p-nppbpr-bq-rk-",
+      "white": "R--QR-K-PP-N-PP-p-PBPN-P---P-B--?-??---?-??-??p-??-??????-??????",
+      "black": "?????????P??????p???????-???-?-?---p-?----p?-np--p-nppbpr-bq-rk-",
+      "move": "a4a3",
+      "clocks": [
+        192.998489,
+        190.261933
+      ]
+    },
+    {
+      "ply": 21,
+      "board": "R--QR-K-P--N-PP-p-PBPN-P-P-P-B-----p------p--np--p-nppbpr-bq-rk-",
+      "white": "R--QR-K-P?-N-PP-?-PBPN-P-P-P-B--?-??---?-??-??p-??-??????-??????",
+      "black": "????????????????p???????-???-?-?---p-?----p?-np--p-nppbpr-bq-rk-",
+      "move": "b2b4",
+      "clocks": [
+        191.960442,
+        190.261933
+      ]
+    },
+    {
+      "ply": 22,
+      "board": "R--QR-K-P--N-PP-p-PBPN-P-P-P-B-----p------p--np--p-nppbpr-bqr-k-",
+      "white": "R--QR-K-P?-N-PP-?-PBPN-P-P-P-B--?-??---?-??-??p-??-??????-??????",
+      "black": "????????????????p???????-???-?-?---p-?----p?-np--p-nppbpr-bqr-k-",
+      "move": "f8e8",
+      "clocks": [
+        191.960442,
+        189.399369
+      ]
+    },
+    {
+      "ply": 23,
+      "board": "--RQR-K-P--N-PP-p-PBPN-P-P-P-B-----p------p--np--p-nppbpr-bqr-k-",
+      "white": "--RQR-K-P?-N-PP-?-PBPN-P-P-P-B--?-??---?-??-??p-??-??????-??????",
+      "black": "????????????????p???????-???-?-?---p-?----p?-np--p-nppbpr-bqr-k-",
+      "move": "a1c1",
+      "clocks": [
+        190.51771,
+        189.399369
+      ]
+    },
+    {
+      "ply": 24,
+      "board": "--RQR-K-P--N-PP-p-PBPN-P-P-P-B---p-p------p--np----nppbpr-bqr-k-",
+      "white": "--RQR-K-P?-N-PP-?-PBPN-P-P-P-B--?p??---????-??p-??-??????-??????",
+      "black": "????????????????p???????-???-?-?-p-p-?----p?-np----nppbpr-bqr-k-",
+      "move": "b7b5",
+      "clocks": [
+        190.51771,
+        186.982069
+      ]
+    },
+    {
+      "ply": 25,
+      "board": "--R-R-K-P--NQPP-p-PBPN-P-P-P-B---p-p------p--np----nppbpr-bqr-k-",
+      "white": "--R-R-K-P?-NQPP-?-PBPN-P?P-P-B--?p??---????-??p-??-??????-??????",
+      "black": "????????????????p???????-???-?-?-p-p-?----p?-np----nppbpr-bqr-k-",
+      "move": "d1e2",
+      "clocks": [
+        189.108043,
+        186.982069
+      ]
+    },
+    {
+      "ply": 26,
+      "board": "--R-R-K-P--NQPP-p-PBPN-P-P-P-B---p-p------p--np-r--nppbp--bqr-k-",
+      "white": "--R-R-K-P?-NQPP-?-PBPN-P?P-P-B--?p??---????-??p-??-??????-??????",
+      "black": "????????????????p???????-???-?-?-p-p-?----p?-np-r--nppbp--bqr-k-",
+      "move": "a8a7",
+      "clocks": [
+        189.108043,
+        184.963288
+      ]
+    },
+    {
+      "ply": 27,
+      "board": "--R-R-K-P---QPP-pNPBPN-P-P-P-B---p-p------p--np-r--nppbp--bqr-k-",
+      "white": "--R-R-K-P---QPP-?NPBPN-P?P-P-B---p-?---????-??p-??-??????-??????",
+      "black": "????????????????p???????-???-?-?-p-p-?----p?-np-r--nppbp--bqr-k-",
+      "move": "d2b3",
+      "clocks": [
+        187.603502,
+        184.963288
+      ]
+    },
+    {
+      "ply": 28,
+      "board": "--R-R-K-P---QPP-pNPBPN-P-P-P-B---p-p----r-p--np----nppbp--bqr-k-",
+      "white": "--R-R-K-P---QPP-?NPBPN-P?P-P-B---p-?---????-??p-??-??????-??????",
+      "black": "????????????????p???????-???-?-?-p-p-?--r-p?-np----nppbp--bqr-k-",
+      "move": "a7a6",
+      "clocks": [
+        187.603502,
+        182.480818
+      ]
+    },
+    {
+      "ply": 29,
+      "board": "--R-R-K-P-Q--PP-pNPBPN-P-P-P-B---p-p----r-p--np----nppbp--bqr-k-",
+      "white": "--R-R-K-P-Q--PP-?NPBPN-P?P-P-B---p-?---????-??p-??-??????-??????",
+      "black": "????????????????p???????-???-?-?-p-p-?--r-p?-np----nppbp--bqr-k-",
+      "move": "e2c2",
+      "clocks": [
+        186.120248,
+        182.480818
+      ]
+    },
+    {
+      "ply": 30,
+      "board": "--R-R-K-P-Q--PP-pNPBPN-P-P-P-B---p-p----rnp--np-----ppbp--bqr-k-",
+      "white": "--R-R-K-P-Q--PP-?NPBPN-P?P-P-B---p-?---????-??p-??-??????-??????",
+      "black": "????????????????p??????P-?-?-?-?-p-p----rnp--np-----ppbp-?bqr-k-",
+      "move": "d7b6",
+      "clocks": [
+        186.120248,
+        180.321958
+      ]
+    },
+    {
+      "ply": 31,
+      "board": "--R-R-K-P-Q--PPBpNPBPN-P-P-P-----p-p----rnp--np-----ppbp--bqr-k-",
+      "white": "--R-R-K-P-Q--PPB?NPBPN-P?P-P-----p-?---????-??p???-??????-??????",
+      "black": "????????????????p??????P-?-?-?-?-p-p----rnp--np-----ppbp-?bqr-k-",
+      "move": "f4h2",
+      "clocks": [
+        184.936262,
+        180.321958
+      ]
+    },
+    {
+      "ply": 32,
+      "board": "--R-R-K-P-Q--PPBpNPBPN-P-PnP-----p-p----r-p--np-----ppbp--bqr-k-",
+      "white": "--R-R-K-P-Q--PPB?NPBPN-P?PnP-----?-?---????-??p???-??????-??????",
+      "black": "?????????-?-????p???P??P-?n?-?-?-p-p----r-p--np-----ppbp-?bqr-k-",
+      "move": "b6c4",
+      "clocks": [
+        184.936262,
+        178.831898
+      ]
+    },
+    {
+      "ply": 33,
+      "board": "--R-R-K-P-Q--PPBp-PBPN-P-PnP-----pNp----r-p--np-----ppbp--bqr-k-",
+      "white": "--R-R-K-P-Q--PPB?-PBPN-P-PnP----??N?---?r??--?p??---?????-??????",
+      "black": "?????????-?-????p???P??P-?n?-?-?-p?p----r-p--np-----ppbp-?bqr-k-",
+      "move": "b3c5",
+      "clocks": [
+        184.233869,
+        178.831898
+      ]
+    },
+    {
+      "ply": 34,
+      "board": "--R-R-K-P-Q--PPBp-PBPN-P-PnP-----pNp------p--np-r---ppbp--bqr-k-",
+      "white": "--R-R-K-P-Q--PPB?-PBPN-P-PnP----??N?---?-??--?p??---?????-??????",
+      "black": "?????????-?-????p???P??P-?n?-?-?-p?p------p--np-r---ppbp-?bqr-k-",
+      "move": "a6a7",
+      "clocks": [
+        184.233869,
+        177.701449
+      ]
+    },
+    {
+      "ply": 35,
+      "board": "--R-R-K-P-Q--PPBp-P-PN-P-PBP-----pNp------p--np-r---ppbp--bqr-k-",
+      "white": "--R-R-K-P-Q--PPB?-P-PN-P-PBP----?pNp---?-??--?p??---?????-??????",
+      "black": "????????????????p??????P-?B?-?-?-p?p------p--np-r---ppbp-?bqr-k-",
+      "move": "d3c4",
+      "clocks": [
+        183.460328,
+        177.701449
+      ]
+    },
+    {
+      "ply": 36,
+      "board": "--R-R-K-P-Q--PPBp-P-PN-P-PpP------Np------p--np-r---ppbp--bqr-k-",
+      "white": "--R-R-K-P-Q--PPB?-P-PN-P-P?P----?-N?---?-??--?p??---?????-??????",
+      "black": "????????????????p??????P-?p?-?-?-??p------p--np-r---ppbp-?bqr-k-",
+      "move": "b5c4",
+      "clocks": [
+        183.460328,
+        176.106889
+      ]
+    },
+    {
+      "ply": 37,
+      "board": "--R-R-K-P---QPPBp-P-PN-P-PpP------Np------p--np-r---ppbp--bqr-k-",
+      "white": "--R-R-K-P---QPPB?-P-PN-P-PpP----?-N?-?-?-??--????---?????-??????",
+      "black": "????????????????p??????P-?p?-?-?-??p------p--np-r---ppbp-?bqr-k-",
+      "move": "c2e2",
+      "clocks": [
+        182.547208,
+        176.106889
+      ]
+    },
+    {
+      "ply": 38,
+      "board": "--R-R-K-P---QPPBp-P-PN-P-PpP------Np-b----p--np-r---ppbp---qr-k-",
+      "white": "--R-R-K-P---QPPB?-P-PN-P-PpP----?-N?-?-?-??--????---?????-??????",
+      "black": "?-????????-?????p??-???P-?p?-?-?-??p-b----p--np-r---ppbp---qr-k-",
+      "move": "c8f5",
+      "clocks": [
+        182.547208,
+        174.617672
+      ]
+    },
+    {
+      "ply": 39,
+      "board": "--R-R-K-P--NQPPBp-P-P--P-PpP------Np-b----p--np-r---ppbp---qr-k-",
+      "white": "--R-R-K-P?-NQPPB?-P-P--P-PpP----?-N?-??--??--????---?????-??????",
+      "black": "?-????????-?????p??-???P-?p?-?-?-??p-b----p--np-r---ppbp---qr-k-",
+      "move": "f3d2",
+      "clocks": [
+        181.802578,
+        174.617672
+      ]
+    },
+    {
+      "ply": 40,
+      "board": "--R-R-K-P--NQPPBp-P-P--P-PpP------Np-b----p---p-r--nppbp---qr-k-",
+      "white": "--R-R-K-P?-NQPPB?-P-P--P-PpP----?-N?-??--??--????--n?????-??????",
+      "black": "?-????????-?????p??-???P-?pP-?-?-?Np-b----p?--p-r--nppbp---qr-k-",
+      "move": "f6d7",
+      "clocks": [
+        181.802578,
+        172.911514
+      ]
+    },
+    {
+      "ply": 41,
+      "board": "--R-R-K-P--NQPPBp-P----P-PpPP-----Np-b----p---p-r--nppbp---qr-k-",
+      "white": "--R-R-K-P?-NQPPB?-P----P-PpPP---?-Np-b?--??--????--n?????-??????",
+      "black": "????????????????p??????P-?pPP?-?-?Np-b----p?--p-r--nppbp---qr-k-",
+      "move": "e3e4",
+      "clocks": [
+        181.025639,
+        172.911514
+      ]
+    },
+    {
+      "ply": 42,
+      "board": "--R-R-K-P--NQPPBp-P----P-PpPP-----np-b----p---p-r---ppbp---qr-k-",
+      "white": "--R-R-K-P?-NQPPB?-P----P?PpPP---?-np-b?-???-??????-??????-??????",
+      "black": "????????????????p-?-???P-?pPP?-?-?np-b----p---p-r---ppbp---qr-k-",
+      "move": "d7c5",
+      "clocks": [
+        181.025639,
+        171.225535
+      ]
+    },
+    {
+      "ply": 43,
+      "board": "--R-R-K-P--NQPPBp-P----P--pPP-----Pp-b----p---p-r---ppbp---qr-k-",
+      "white": "--R-R-K-P?-NQPPB?-P----P??pPP---??Pp-b?-???-??????-??????-??????",
+      "black": "????????????????p??????P-?pPP?-?-??p-b----p---p-r---ppbp---qr-k-",
+      "move": "b4c5",
+      "clocks": [
+        180.698865,
+        171.225535
+      ]
+    },
+    {
+      "ply": 44,
+      "board": "--R-R-K-P--NQPPBp-P----P--pPb-----Pp------p---p-r---ppbp---qr-k-",
+      "white": "--R-R-K-P?-NQPPB?-P----P??pPb---??P?-??-???-??????-??????-??????",
+      "black": "?-????????-???P?p??-?-??-?pPb???-??p------p---p-r---ppbp---qr-k-",
+      "move": "f5e4",
+      "clocks": [
+        180.698865,
+        169.581171
+      ]
+    },
+    {
+      "ply": 45,
+      "board": "--R-R-K-P---QPPBp-P----P--pPN-----Pp------p---p-r---ppbp---qr-k-",
+      "white": "--R-R-K-P---QPPB??P----P??pPN---??P?-?--???-?-????-??????-??????",
+      "black": "????????????????p???????-?pPN???-??p------p---p-r---ppbp---qr-k-",
+      "move": "d2e4",
+      "clocks": [
+        181.020339,
+        169.581171
+      ]
+    },
+    {
+      "ply": 46,
+      "board": "--R-R-K-P---QPPBp-P----P--pPp-----P-------p---p-r---ppbp---qr-k-",
+      "white": "--R-R-K-P---QPPB??P----P??pPp---??P--??-???-??????-??????-??????",
+      "black": "????????????????p???-???-?pPp???-??-------p---p-r---ppbp---qr-k-",
+      "move": "d5e4",
+      "clocks": [
+        181.020339,
+        168.424845
+      ]
+    },
+    {
+      "ply": 47,
+      "board": "--R-R-K-P----PPBp-P----P--pPQ-----P-------p---p-r---ppbp---qr-k-",
+      "white": "--R-R-K-P?-?-PPB??P----P???PQ---??P---????p--?p???-?p????-??????",
+      "black": "????????????????p???????-?pP????-??-------p---p-r---ppbp---qr-k-",
+      "move": "e2e4",
+      "clocks": [
+        181.488479,
+        168.424845
+      ]
+    },
+    {
+      "ply": 48,
+      "board": "--R-R-K-P----PPBp-P----P--pPQ-----P-------p---p-r--qppbp----r-k-",
+      "white": "--R-R-K-P?-?-PPB??P----P???PQ---??P---????p--?p???-?p????-??????",
+      "black": "????????????????p??????P-?pP??-?-??------?p---p-r--qppbp----r-k-",
+      "move": "d8d7",
+      "clocks": [
+        181.488479,
+        167.410157
+      ]
+    },
+    {
+      "ply": 49,
+      "board": "-R--R-K-P----PPBp-P----P--pPQ-----P-------p---p-r--qppbp----r-k-",
+      "white": "-R--R-K-P--?-PPB?-P----P?-?PQ---?-P---???-p--?p??--?p????-??????",
+      "black": "????????????????p??????P-?pP??-?-??------?p---p-r--qppbp----r-k-",
+      "move": "c1b1",
+      "clocks": [
+        181.00418,
+        167.410157
+      ]
+    },
+    {
+      "ply": 50,
+      "board": "-R--R-K-P----PPBp-P----P--pPQ-----P-------p---p--r-qppbp----r-k-",
+      "white": "-R--R-K-P--?-PPB?-P----P?-?PQ---?-P---???-p--?p??r-?p????-??????",
+      "black": "?R???????-??????p-?????P?-pP??-??-?-----?-p---p--r-qppbp----r-k-",
+      "move": "a7b7",
+      "clocks": [
+        181.00418,
+        165.953541
+      ]
+    },
+    {
+      "ply": 51,
+      "board": "----R-K-P----PPBp-P----P--pPQ-----P-------p---p--R-qppbp----r-k-",
+      "white": "----R-K-P--?-PPB?-P----P?-?PQ---?-P---???-p--?p?-R-qp????-??????",
+      "black": "????????????????p??????P??pP??-????-----??p---p-?R-qppbp----r-k-",
+      "move": "b1b7",
+      "clocks": [
+        180.497302,
+        165.953541
+      ]
+    },
+    {
+      "ply": 52,
+      "board": "----R-K-P----PPBp-P----P--pPQ-----P-------p---p--q--ppbp----r-k-",
+      "white": "----R-K-P?-?-PPB??P----P???PQ---??P---????p--?p???-?p????-??????",
+      "black": "?-???????-??????p-???????-pP?????-??------p?--p--q--ppbp----r-k-",
+      "move": "d7b7",
+      "clocks": [
+        180.497302,
+        164.888505
+      ]
+    },
+    {
+      "ply": 53,
+      "board": "-R----K-P----PPBp-P----P--pPQ-----P-------p---p--q--ppbp----r-k-",
+      "white": "-R----K-P--?-PPB?-P----P?-?PQ---?-P---???-p--?p??q-?p????-??????",
+      "black": "?R???????-??????p-???????-pP?????-??------p?--p--q--ppbp----r-k-",
+      "move": "e1b1",
+      "clocks": [
+        181.844043,
+        164.888505
+      ]
+    },
+    {
+      "ply": 54,
+      "board": "-R----K-P----PPBp-P----P--pPQ-----P-------p---p----qppbp----r-k-",
+      "white": "-R----K-P--?-PPB?-P----P?-?PQ---?-P---???-p--?p??--?p????-??????",
+      "black": "????????????????p??????P??pP??-????-----??p---p----qppbp----r-k-",
+      "move": "b7d7",
+      "clocks": [
+        181.844043,
+        163.711301
+      ]
+    },
+    {
+      "ply": 55,
+      "board": "------K-P----PPBp-P----P--pPQ-----P------Rp---p----qppbp----r-k-",
+      "white": "?-??--K-P--?-PPB?-P----P?-?PQ---?-P---??-Rp--?p??--?p????-??????",
+      "black": "????????????????p??????P??pP??-????-----??p---p----qppbp----r-k-",
+      "move": "b1b6",
+      "clocks": [
+        181.316959,
+        163.711301
+      ]
+    },
+    {
+      "ply": 56,
+      "board": "------K-P----PPBp-P----P--pPQ-----P-p----Rp---p----q-pbp----r-k-",
+      "white": "?-??--K-P--?-PPB?-P----P?-?PQ---?-P-p-??-Rp???p??-???????-??????",
+      "black": "????????????????p??????P??pP??-????-p---??p---p----q-pbp----r-k-",
+      "move": "e7e5",
+      "clocks": [
+        181.316959,
+        162.73843
+      ]
+    },
+    {
+      "ply": 57,
+      "board": "------K-P----PP-p-P----P--pPQ-----P-B----Rp---p----q-pbp----r-k-",
+      "white": "?-??--K-P--?-PP-?-P----P?-?PQ---?-P-B-??-Rp-?-p??--???b??-??????",
+      "black": "????????????????p??????P??pP??-????-B---??p---p----q-pbp----r-k-",
+      "move": "h2e5",
+      "clocks": [
+        181.025379,
+        162.73843
+      ]
+    },
+    {
+      "ply": 58,
+      "board": "------K-P----PP-p-P----P--pPQ-----P-B----Rp--pp----q--bp----r-k-",
+      "white": "?-??--K-P--?-PP-?-P----P?-?PQ---?-P-B-??-Rp-?pp??--??????-??????",
+      "black": "????????????????p??????P??pP??-????-B---??p--pp----q--bp----r-k-",
+      "move": "f7f6",
+      "clocks": [
+        181.025379,
+        162.162361
+      ]
+    },
+    {
+      "ply": 59,
+      "board": "------K-P----PP-p-P----P--pPQ-----P-B-----R--pp----q--bp----r-k-",
+      "white": "?-??--K-P?-?-PP-??P----P???PQ---??P-B-??--R--pp???-??????--?????",
+      "black": "????????????????p??????P??pP??-????-B---??R--pp----q--bp----r-k-",
+      "move": "b6c6",
+      "clocks": [
+        181.714682,
+        162.162361
+      ]
+    },
+    {
+      "ply": 60,
+      "board": "------K-P----PP-p-P----P--pPQ-----P-p-----R---p----q--bp----r-k-",
+      "white": "?-??--K-P?-?-PP-??P----P???PQ---??P-p-??--R---p???-???????-?????",
+      "black": "????????????????p??????P??pP??-????-p---??R---p----q--bp----r-k-",
+      "move": "f6e5",
+      "clocks": [
+        181.714682,
+        162.811669
+      ]
+    },
+    {
+      "ply": 61,
+      "board": "------K-P----PP-p-P----P--p-Q-----PPp-----R---p----q--bp----r-k-",
+      "white": "?-??--K-P?-?-PP-??P----P??p-Q---??PPp-??--R---p???-???????-?????",
+      "black": "????????????????p??????P??p???-????Pp---??R---p----q--bp----r-k-",
+      "move": "d4d5",
+      "clocks": [
+        182.841138,
+        162.811669
+      ]
+    },
+    {
+      "ply": 62,
+      "board": "------K-P----PP-p-P----P--p-Q-----PPp-----R---p------qbp----r-k-",
+      "white": "?-??--K-P?-?-PP-??P----P??p-Q---??PPp-??--R---p???-???????-?????",
+      "black": "?????????????P??p????-????p??-?????Pp---????--p------qbp----r-k-",
+      "move": "d7f7",
+      "clocks": [
+        182.841138,
+        163.500422
+      ]
+    },
+    {
+      "ply": 63,
+      "board": "------K-P----PP-p-P----P--p-Q-----P-p-----RP--p------qbp----r-k-",
+      "white": "?-??--K-P?-?-PP-??P----P??p-Q---??P-p-??--RP??p???--??????-?????",
+      "black": "?????????????P??p????-????p??-?????-p---????--p------qbp----r-k-",
+      "move": "d5d6",
+      "clocks": [
+        183.042505,
+        163.500422
+      ]
+    },
+    {
+      "ply": 64,
+      "board": "------K-P----PP-p-P----P--p-Q-----P-p-----RP--p------qbp-----rk-",
+      "white": "?-??--K-P?-?-PP-??P----P??p-Q---??P-p-??--RP??p???--??????-?????",
+      "black": "?????????????P??p????-????p??-?????-p---????--p------qbp-----rk-",
+      "move": "e8f8",
+      "clocks": [
+        183.042505,
+        164.210644
+      ]
+    },
+    {
+      "ply": 65,
+      "board": "--------P----PPKp-P----P--p-Q-----P-p-----RP--p------qbp-----rk-",
+      "white": "?-??-?--P?-?-PPK??P----P??p-Q---??P-p-??--RP??p???--??????-?????",
+      "black": "?????????????P??p????-????p??-?????-p---????--p------qbp-----rk-",
+      "move": "g1h2",
+      "clocks": [
+        183.493606,
+        164.210644
+      ]
+    },
+    {
+      "ply": 66,
+      "board": "--------P----qPKp-P----P--p-Q-----P-p-----RP--p-------bp-----rk-",
+      "white": "?-??-?--P?-?-?PK??P----P??p-Q---??P-p-??--RP??p???--??????-?????",
+      "black": "????---?P----qP?p???---???p-?-?-??P?p---?????-p-?????-bp-----rk-",
+      "move": "f7f2",
+      "clocks": [
+        183.493606,
+        164.427471
+      ]
+    },
+    {
+      "ply": 67,
+      "board": "--------P----qPKp-P----P--p-Q-----P-p-----R---p----P--bp-----rk-",
+      "white": "?-??-?--P?-?-?PK??P----P??p-Q---??P-p-??--R---p???-P??????--????",
+      "black": "????---?P----qP?p???---???p-?-?-??P?p---?????-p-?????-bp-----rk-",
+      "move": "d6d7",
+      "clocks": [
+        184.227578,
+        164.427471
+      ]
+    },
+    {
+      "ply": 68,
+      "board": "--------P----qPKp-P----P--p-Q-----P-p-----R---pb---P---p-----rk-",
+      "white": "?-??-?--P?-?-?PK??P----P??p-Q---??P-p-??--R---p???-P??????--????",
+      "black": "??-?---?P----qP?p???---???p-?-?-??P?p--??????-pb?????--p-----rk-",
+      "move": "g7h6",
+      "clocks": [
+        184.227578,
+        164.280858
+      ]
+    },
+    {
+      "ply": 69,
+      "board": "--------P----qPKp-P----P--p-Q-----P-p---------pb---P---p--R--rk-",
+      "white": "?-??-?--P?-?-?PK??P----P??p-Q---??P-p-????-???p??--P????--R--r??",
+      "black": "??-?---?P----qP?p???---???p-?-?-??P?p--??????-pb?????--p??R--rk-",
+      "move": "c6c8",
+      "clocks": [
+        184.690875,
+        164.280858
+      ]
+    },
+    {
+      "ply": 70,
+      "board": "--------P--q--PKp-P----P--p-Q-----P-p---------pb---P---p--R--rk-",
+      "white": "?-??-?--P?-?-?PK??P----P??p-Q---??P-p-????-???p??--P????--R--r??",
+      "black": "??----??P--q--P?p?P---????p-?-?????-p--????-?-pb???P?--p??R--rk-",
+      "move": "f2d2",
+      "clocks": [
+        184.690875,
+        164.996792
+      ]
+    },
+    {
+      "ply": 71,
+      "board": "--------P--q--PKp-P----P--p-Q-----P-p---------pb---P---p-----Rk-",
+      "white": "?-??----P?-?--PK??P----P??p-Q---??P-p-????-??-p??-?P?-??-----Rk?",
+      "black": "??---???P--q--P?p?P--?????p-?-?????-p?-????-??pb???P?--p?????Rk-",
+      "move": "c8f8",
+      "clocks": [
+        185.140373,
+        164.996792
+      ]
+    },
+    {
+      "ply": 72,
+      "board": "--------P--q--PKp-P----P--p-Q-----P-p---------pb---P---p-----k--",
+      "white": "?-??-?--P?-?-?PK??P----P??p-Q---??P-p-????-???p??-?P????-??-????",
+      "black": "??---???P--q--P?p?P--?????p-?-?????-p?-????-??pb???P---p????-k-?",
+      "move": "g8f8",
+      "clocks": [
+        185.140373,
+        165.972128
+      ]
+    },
+    {
+      "ply": 73,
+      "board": "--------P--q--PKp-P----P--p-Q-------p-----P---pb---P---p-----k--",
+      "white": "?-??-?--P?-?-?PK??P----P??p-Q---???-p-????P???p???-P???????-????",
+      "black": "??---???P--q--P?p?P--?????p-?-?????-p?-????-??pb???P---p????-k-?",
+      "move": "c5c6",
+      "clocks": [
+        185.827088,
+        165.972128
+      ]
+    },
+    {
+      "ply": 74,
+      "board": "--------P--q--PKp-P----P--p-Qb------p-----P---p----P---p-----k--",
+      "white": "?-??-?--P?-?-?PK??P----P??p-Qb--???-p-????P???p???-P???????-????",
+      "black": "??---???P--q--PKp?P--?-???p-?b?????-p?--???-??p-???P---p????-k-?",
+      "move": "h6f4",
+      "clocks": [
+        185.827088,
+        166.735843
+      ]
+    },
+    {
+      "ply": 75,
+      "board": "--------P--q--PKp-P----P--p--Q------p-----P---p----P---p-----k--",
+      "white": "?????---P??q?-PK??P?---P??p--Q--????p--???P??-?-??-P?-?????-?k??",
+      "black": "??---???P--q--P?p?P--?????p--Q?????-p?--???-??p-???P---p????-k-?",
+      "move": "e4f4",
+      "clocks": [
+        187.784699,
+        166.735843
+      ]
+    },
+    {
+      "ply": 76,
+      "board": "--------P-----PKp-P----P--p--q------p-----P---p----P---p-----k--",
+      "white": "??????--P?????PK??P???-P??????--??????????P???????-P???????-????",
+      "black": "??-??-?????-?-?Kp???---???p--q--????p---?????-p-????---p????-k-?",
+      "move": "d2f4",
+      "clocks": [
+        187.784699,
+        167.688749
+      ]
+    },
+    {
+      "ply": 77,
+      "board": "------K-P-----P-p-P----P--p--q------p-----P---p----P---p-----k--",
+      "white": "?????-K-P????-P-??P???-P??????--??????????P???????-P???????-????",
+      "black": "??-??-?????-?-?-p???---???p--q--????p---?????-p-????---p????-k-?",
+      "move": "h2g1",
+      "clocks": [
+        189.742752,
+        167.688749
+      ]
+    },
+    {
+      "ply": 78,
+      "board": "------K-P-----P-p-P----P--p--q------p-----P---p----Pk--p--------",
+      "white": "?????-K-P????-P-??P???-P??????--??????????P???????-P???????-????",
+      "black": "??-??-?????-?-?-p???---???p--q--????p---???---p-???Pk-?p???---??",
+      "move": "f8e7",
+      "clocks": [
+        189.742752,
+        168.5014
+      ]
+    },
+    {
+      "ply": 79,
+      "board": "------K-P-----P-p-P----P--p--q------p-----P---p-----k--p---Q----",
+      "white": "???-?-K-P??-?-P-??P-??-P???-??---??-?????-P-??????--k???---Q----",
+      "black": "??-??-?????-?-?-p???---???p--q--????p---???---p-???-k-?p???Q--??",
+      "move": "d7d8q",
+      "clocks": [
+        191.476034,
+        168.5014
+      ]
+    },
+    {
+      "ply": 80,
+      "board": "------K-P-----P-p-P----P--p--q------p-----P---p--------p---k----",
+      "white": "?????-K-P????-P-??P???-P??????--??????????P???????-?????????????",
+      "black": "??-??-?????-?-?-p???---???p--q--????p---?????-p-??----?p??-k--??",
+      "move": "e7d8",
+      "clocks": [
+        191.476034,
+        169.478572
+      ]
+    },
+    {
+      "ply": 81,
+      "board": "------K-P-----P-p-P-------p--q-P----p-----P---p--------p---k----",
+      "white": "?????-K-P????-P-??P???-???????-P???????-??P???????-?????????????",
+      "black": "??-??-?????-?-?-p???---???p--q-P????p---?????-p-??----?p??-k--??",
+      "move": "h3h4",
+      "clocks": [
+        193.439107,
+        169.478572
+      ]
+    },
+    {
+      "ply": 82,
+      "board": "------K-P-----P-p-P-------p--q-P----p--p--P---p------------k----",
+      "white": "?????-K-P????-P-??P???-???????-P??????????P???????-?????????????",
+      "black": "??-??-?????-?-?-p???---???p--q-P????p--p?????-p-??----????-k--??",
+      "move": "h7h5",
+      "clocks": [
+        193.439107,
+        170.306296
+      ]
+    },
+    {
+      "ply": 83,
+      "board": "------K-P-------p-P---P---p--q-P----p--p--P---p------------k----",
+      "white": "?????-K-P????---??P???P??????q-P??????????P???????-?????????????",
+      "black": "??-??-?????-?-??p???--P???p--q-P????p--p?????-p-??----????-k--??",
+      "move": "g2g3",
+      "clocks": [
+        192.439456,
+        170.306296
+      ]
+    },
+    {
+      "ply": 84,
+      "board": "------K-P-------p-P--qP---p----P----p--p--P---p------------k----",
+      "white": "?????-K-P????---??P???P???????-P??????????P???????-?????????????",
+      "black": "???-?-?-????---?p?P--qP???p?---????-p--p??P??-p???----????-k--??",
+      "move": "f4f3",
+      "clocks": [
+        192.439456,
+        171.201309
+      ]
+    },
+    {
+      "ply": 85,
+      "board": "--------P-----K-p-P--qP---p----P----p--p--P---p------------k----",
+      "white": "?????---P????-K-??P??qP-??????-P??????????P???????-?????????????",
+      "black": "???-?-??????--K?p?P--qP???p?---????-p--p??P??-p???----????-k--??",
+      "move": "g1g2",
+      "clocks": [
+        194.417673,
+        171.201309
+      ]
+    }
+  ],
+  "protocol": {
+    "events": [
+      {
+        "atMs": 1,
+        "ply": 0,
+        "side": "white",
+        "direction": "input",
+        "text": "fow"
+      },
+      {
+        "atMs": 1,
+        "ply": 0,
+        "side": "white",
+        "direction": "input",
+        "text": "w 180 2"
+      },
+      {
+        "atMs": 165,
+        "ply": 0,
+        "side": "white",
+        "direction": "output",
+        "text": "ready"
+      },
+      {
+        "atMs": 172,
+        "ply": 0,
+        "side": "black",
+        "direction": "input",
+        "text": "fow"
+      },
+      {
+        "atMs": 173,
+        "ply": 0,
+        "side": "black",
+        "direction": "input",
+        "text": "b 180 2"
+      },
+      {
+        "atMs": 496,
+        "ply": 0,
+        "side": "black",
+        "direction": "output",
+        "text": "ready"
+      },
+      {
+        "atMs": 496,
+        "ply": 0,
+        "side": "white",
+        "direction": "input",
+        "text": "RNBQKBNRPPPPPPPP----------------????????????????????????????????"
+      },
+      {
+        "atMs": 496,
+        "ply": 0,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????????????????????----------------pppppppprnbqkbnr"
+      },
+      {
+        "atMs": 496,
+        "ply": 0,
+        "side": "white",
+        "direction": "input",
+        "text": "180.000000000"
+      },
+      {
+        "atMs": 756,
+        "ply": 0,
+        "side": "white",
+        "direction": "output",
+        "text": "move d2d4"
+      },
+      {
+        "atMs": 756,
+        "ply": 1,
+        "side": "white",
+        "direction": "input",
+        "text": "RNBQKBNRPPP-PPPP-----------P----???-??-????????-????????????????"
+      },
+      {
+        "atMs": 756,
+        "ply": 1,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????????????????????----------------pppppppprnbqkbnr"
+      },
+      {
+        "atMs": 756,
+        "ply": 1,
+        "side": "black",
+        "direction": "input",
+        "text": "180.000000000"
+      },
+      {
+        "atMs": 1059,
+        "ply": 1,
+        "side": "black",
+        "direction": "output",
+        "text": "move c7c6"
+      },
+      {
+        "atMs": 1060,
+        "ply": 2,
+        "side": "white",
+        "direction": "input",
+        "text": "RNBQKBNRPPP-PPPP-----------P----???-??-????????-????????????????"
+      },
+      {
+        "atMs": 1060,
+        "ply": 2,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????????????????????----------p-----pp-ppppprnbqkbnr"
+      },
+      {
+        "atMs": 1060,
+        "ply": 2,
+        "side": "white",
+        "direction": "input",
+        "text": "181.740516125"
+      },
+      {
+        "atMs": 1061,
+        "ply": 2,
+        "side": "white",
+        "direction": "output",
+        "text": "move c1f4"
+      },
+      {
+        "atMs": 1061,
+        "ply": 3,
+        "side": "white",
+        "direction": "input",
+        "text": "RN-QKBNRPPP-PPPP-----------P-B--???--?-????-???-??-??????n??????"
+      },
+      {
+        "atMs": 1061,
+        "ply": 3,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????????????????????----------p-----pp-ppppprnbqkbnr"
+      },
+      {
+        "atMs": 1061,
+        "ply": 3,
+        "side": "black",
+        "direction": "input",
+        "text": "181.696964125"
+      },
+      {
+        "atMs": 1103,
+        "ply": 3,
+        "side": "black",
+        "direction": "output",
+        "text": "move d7d5"
+      },
+      {
+        "atMs": 1104,
+        "ply": 4,
+        "side": "white",
+        "direction": "input",
+        "text": "RN-QKBNRPPP-PPPP-----------P-B--????-?-????-???-??-??????n??????"
+      },
+      {
+        "atMs": 1104,
+        "ply": 4,
+        "side": "black",
+        "direction": "input",
+        "text": "???????????????????????-??????-?---p------p-----pp--pppprnbqkbnr"
+      },
+      {
+        "atMs": 1104,
+        "ply": 4,
+        "side": "white",
+        "direction": "input",
+        "text": "183.739446125"
+      },
+      {
+        "atMs": 1104,
+        "ply": 4,
+        "side": "white",
+        "direction": "output",
+        "text": "move e2e3"
+      },
+      {
+        "atMs": 1104,
+        "ply": 5,
+        "side": "white",
+        "direction": "input",
+        "text": "RN-QKBNRPPP--PPP----P------P-B--?-??-?---??-???-??-??????n??????"
+      },
+      {
+        "atMs": 1105,
+        "ply": 5,
+        "side": "black",
+        "direction": "input",
+        "text": "???????????????????????-??????-?---p------p-----pp--pppprnbqkbnr"
+      },
+      {
+        "atMs": 1105,
+        "ply": 5,
+        "side": "black",
+        "direction": "input",
+        "text": "183.654749917"
+      },
+      {
+        "atMs": 1118,
+        "ply": 5,
+        "side": "black",
+        "direction": "output",
+        "text": "move g7g6"
+      },
+      {
+        "atMs": 1119,
+        "ply": 6,
+        "side": "white",
+        "direction": "input",
+        "text": "RN-QKBNRPPP--PPP----P------P-B--?-??-?---??-???-??-??????n??????"
+      },
+      {
+        "atMs": 1119,
+        "ply": 6,
+        "side": "black",
+        "direction": "input",
+        "text": "???????????????????????-??????-?---p------p---p-pp--pp-prnbqkbnr"
+      },
+      {
+        "atMs": 1119,
+        "ply": 6,
+        "side": "white",
+        "direction": "input",
+        "text": "185.739050708"
+      },
+      {
+        "atMs": 1120,
+        "ply": 6,
+        "side": "white",
+        "direction": "output",
+        "text": "move b1d2"
+      },
+      {
+        "atMs": 1120,
+        "ply": 7,
+        "side": "white",
+        "direction": "input",
+        "text": "R--QKBNRPPPN-PPP----P------P-B--?-??-?---??-???-??-??????n??????"
+      },
+      {
+        "atMs": 1120,
+        "ply": 7,
+        "side": "black",
+        "direction": "input",
+        "text": "???????????????????????-??????-?---p------p---p-pp--pp-prnbqkbnr"
+      },
+      {
+        "atMs": 1120,
+        "ply": 7,
+        "side": "black",
+        "direction": "input",
+        "text": "185.641032125"
+      },
+      {
+        "atMs": 1264,
+        "ply": 7,
+        "side": "black",
+        "direction": "output",
+        "text": "move g8f6"
+      },
+      {
+        "atMs": 1264,
+        "ply": 8,
+        "side": "white",
+        "direction": "input",
+        "text": "R--QKBNRPPPN-PPP----P------P-B--?-??-?---??-???-??-??????n??????"
+      },
+      {
+        "atMs": 1264,
+        "ply": 8,
+        "side": "black",
+        "direction": "input",
+        "text": "???????????????????????-????-?-?---p------p--np-pp--pp-prnbqkb-r"
+      },
+      {
+        "atMs": 1264,
+        "ply": 8,
+        "side": "white",
+        "direction": "input",
+        "text": "187.737973583"
+      },
+      {
+        "atMs": 1270,
+        "ply": 8,
+        "side": "white",
+        "direction": "output",
+        "text": "move f1d3"
+      },
+      {
+        "atMs": 1270,
+        "ply": 9,
+        "side": "white",
+        "direction": "input",
+        "text": "R--QK-NRPPPN-PPP---BP------P-B--?-??-----??-??p-??-??????n??????"
+      },
+      {
+        "atMs": 1270,
+        "ply": 9,
+        "side": "black",
+        "direction": "input",
+        "text": "???????????????????????-????-?-?---p------p--np-pp--pp-prnbqkb-r"
+      },
+      {
+        "atMs": 1270,
+        "ply": 9,
+        "side": "black",
+        "direction": "input",
+        "text": "187.497227375"
+      },
+      {
+        "atMs": 1485,
+        "ply": 9,
+        "side": "black",
+        "direction": "output",
+        "text": "move f8g7"
+      },
+      {
+        "atMs": 1485,
+        "ply": 10,
+        "side": "white",
+        "direction": "input",
+        "text": "R--QK-NRPPPN-PPP---BP------P-B--?-??-----??-??p-??-??????n??????"
+      },
+      {
+        "atMs": 1485,
+        "ply": 10,
+        "side": "black",
+        "direction": "input",
+        "text": "???????????????????????-????-?-?---p------p--np-pp--ppbprnbqk--r"
+      },
+      {
+        "atMs": 1485,
+        "ply": 10,
+        "side": "white",
+        "direction": "input",
+        "text": "189.732485999"
+      },
+      {
+        "atMs": 1491,
+        "ply": 10,
+        "side": "white",
+        "direction": "output",
+        "text": "move c2c3"
+      },
+      {
+        "atMs": 1491,
+        "ply": 11,
+        "side": "white",
+        "direction": "input",
+        "text": "R--QK-NRPP-N-PPP--PBP------P-B--?-??-----??-??p-??-??????n??????"
+      },
+      {
+        "atMs": 1491,
+        "ply": 11,
+        "side": "black",
+        "direction": "input",
+        "text": "???????????????????????-????-?-?---p------p--np-pp--ppbprnbqk--r"
+      },
+      {
+        "atMs": 1491,
+        "ply": 11,
+        "side": "black",
+        "direction": "input",
+        "text": "189.282312250"
+      },
+      {
+        "atMs": 1754,
+        "ply": 11,
+        "side": "black",
+        "direction": "output",
+        "text": "move e8g8"
+      },
+      {
+        "atMs": 1754,
+        "ply": 12,
+        "side": "white",
+        "direction": "input",
+        "text": "R--QK-NRPP-N-PPP--PBP------P-B--?-??-----??-??p-??-??????n??????"
+      },
+      {
+        "atMs": 1754,
+        "ply": 12,
+        "side": "black",
+        "direction": "input",
+        "text": "???????????????????????-????-?-?---p------p--np-pp--ppbprnbq-rk-"
+      },
+      {
+        "atMs": 1754,
+        "ply": 12,
+        "side": "white",
+        "direction": "input",
+        "text": "191.726759249"
+      },
+      {
+        "atMs": 1773,
+        "ply": 12,
+        "side": "white",
+        "direction": "output",
+        "text": "move g1f3"
+      },
+      {
+        "atMs": 1774,
+        "ply": 13,
+        "side": "white",
+        "direction": "input",
+        "text": "R--QK--RPP-N-PPP--PBPN-----P-B--?-??---?-??-??p-??-??????n??????"
+      },
+      {
+        "atMs": 1774,
+        "ply": 13,
+        "side": "black",
+        "direction": "input",
+        "text": "???????????????????????-????-?-?---p------p--np-pp--ppbprnbq-rk-"
+      },
+      {
+        "atMs": 1774,
+        "ply": 13,
+        "side": "black",
+        "direction": "input",
+        "text": "191.019890875"
+      },
+      {
+        "atMs": 2410,
+        "ply": 13,
+        "side": "black",
+        "direction": "output",
+        "text": "move a7a5"
+      },
+      {
+        "atMs": 2410,
+        "ply": 14,
+        "side": "white",
+        "direction": "input",
+        "text": "R--QK--RPP-N-PPP--PBPN-----P-B--?-??---?-??-??p-??-??????n??????"
+      },
+      {
+        "atMs": 2410,
+        "ply": 14,
+        "side": "black",
+        "direction": "input",
+        "text": "???????????????????????--???-?-?p--p------p--np--p--ppbprnbq-rk-"
+      },
+      {
+        "atMs": 2410,
+        "ply": 14,
+        "side": "white",
+        "direction": "input",
+        "text": "193.707217624"
+      },
+      {
+        "atMs": 2562,
+        "ply": 14,
+        "side": "white",
+        "direction": "output",
+        "text": "move e1g1"
+      },
+      {
+        "atMs": 2562,
+        "ply": 15,
+        "side": "white",
+        "direction": "input",
+        "text": "R--Q-RK-PP-N-PPP--PBPN-----P-B--?-??---?-??-??p-??-??????n??????"
+      },
+      {
+        "atMs": 2562,
+        "ply": 15,
+        "side": "black",
+        "direction": "input",
+        "text": "???????????????????????--???-?-?p--p------p--np--p--ppbprnbq-rk-"
+      },
+      {
+        "atMs": 2562,
+        "ply": 15,
+        "side": "black",
+        "direction": "input",
+        "text": "192.383730416"
+      },
+      {
+        "atMs": 3231,
+        "ply": 15,
+        "side": "black",
+        "direction": "output",
+        "text": "move b8d7"
+      },
+      {
+        "atMs": 3232,
+        "ply": 16,
+        "side": "white",
+        "direction": "input",
+        "text": "R--Q-RK-PP-N-PPP--PBPN-----P-B--?-??---?-??-??p-??-??????-??????"
+      },
+      {
+        "atMs": 3232,
+        "ply": 16,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????????????-???-?-?p--p-?----p?-np--p-nppbpr-bq-rk-"
+      },
+      {
+        "atMs": 3232,
+        "ply": 16,
+        "side": "white",
+        "direction": "input",
+        "text": "195.555606957"
+      },
+      {
+        "atMs": 6300,
+        "ply": 16,
+        "side": "white",
+        "direction": "output",
+        "text": "move h2h3"
+      },
+      {
+        "atMs": 6300,
+        "ply": 17,
+        "side": "white",
+        "direction": "input",
+        "text": "R--Q-RK-PP-N-PP---PBPN-P---P-B--?-??---?-??-??p-??-??????-??????"
+      },
+      {
+        "atMs": 6300,
+        "ply": 17,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????????????-???-?-?p--p-?----p?-np--p-nppbpr-bq-rk-"
+      },
+      {
+        "atMs": 6300,
+        "ply": 17,
+        "side": "black",
+        "direction": "input",
+        "text": "193.714775541"
+      },
+      {
+        "atMs": 10843,
+        "ply": 17,
+        "side": "black",
+        "direction": "output",
+        "text": "move a5a4"
+      },
+      {
+        "atMs": 10844,
+        "ply": 18,
+        "side": "white",
+        "direction": "input",
+        "text": "R--Q-RK-PP-N-PP---PBPN-Pp--P-B--?-??---?-??-??p-??-??????-??????"
+      },
+      {
+        "atMs": 10844,
+        "ply": 18,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????-???????p???-?-?---p-?----p?-np--p-nppbpr-bq-rk-"
+      },
+      {
+        "atMs": 10844,
+        "ply": 18,
+        "side": "white",
+        "direction": "input",
+        "text": "194.487082623"
+      },
+      {
+        "atMs": 14332,
+        "ply": 18,
+        "side": "white",
+        "direction": "output",
+        "text": "move f1e1"
+      },
+      {
+        "atMs": 14333,
+        "ply": 19,
+        "side": "white",
+        "direction": "input",
+        "text": "R--QR-K-PP-N-PP---PBPN-Pp--P-B--?-??---?-??-??p-??-??????-??????"
+      },
+      {
+        "atMs": 14333,
+        "ply": 19,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????-???????p???-?-?---p-?----p?-np--p-nppbpr-bq-rk-"
+      },
+      {
+        "atMs": 14333,
+        "ply": 19,
+        "side": "black",
+        "direction": "input",
+        "text": "191.171834750"
+      },
+      {
+        "atMs": 17243,
+        "ply": 19,
+        "side": "black",
+        "direction": "output",
+        "text": "move a4a3"
+      },
+      {
+        "atMs": 17243,
+        "ply": 20,
+        "side": "white",
+        "direction": "input",
+        "text": "R--QR-K-PP-N-PP-p-PBPN-P---P-B--?-??---?-??-??p-??-??????-??????"
+      },
+      {
+        "atMs": 17243,
+        "ply": 20,
+        "side": "black",
+        "direction": "input",
+        "text": "?????????P??????p???????-???-?-?---p-?----p?-np--p-nppbpr-bq-rk-"
+      },
+      {
+        "atMs": 17243,
+        "ply": 20,
+        "side": "white",
+        "direction": "input",
+        "text": "192.998488540"
+      },
+      {
+        "atMs": 20281,
+        "ply": 20,
+        "side": "white",
+        "direction": "output",
+        "text": "move b2b4"
+      },
+      {
+        "atMs": 20281,
+        "ply": 21,
+        "side": "white",
+        "direction": "input",
+        "text": "R--QR-K-P?-N-PP-?-PBPN-P-P-P-B--?-??---?-??-??p-??-??????-??????"
+      },
+      {
+        "atMs": 20281,
+        "ply": 21,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p???????-???-?-?---p-?----p?-np--p-nppbpr-bq-rk-"
+      },
+      {
+        "atMs": 20281,
+        "ply": 21,
+        "side": "black",
+        "direction": "input",
+        "text": "190.261933250"
+      },
+      {
+        "atMs": 23144,
+        "ply": 21,
+        "side": "black",
+        "direction": "output",
+        "text": "move f8e8"
+      },
+      {
+        "atMs": 23144,
+        "ply": 22,
+        "side": "white",
+        "direction": "input",
+        "text": "R--QR-K-P?-N-PP-?-PBPN-P-P-P-B--?-??---?-??-??p-??-??????-??????"
+      },
+      {
+        "atMs": 23144,
+        "ply": 22,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p???????-???-?-?---p-?----p?-np--p-nppbpr-bqr-k-"
+      },
+      {
+        "atMs": 23144,
+        "ply": 22,
+        "side": "white",
+        "direction": "input",
+        "text": "191.960442457"
+      },
+      {
+        "atMs": 26587,
+        "ply": 22,
+        "side": "white",
+        "direction": "output",
+        "text": "move a1c1"
+      },
+      {
+        "atMs": 26587,
+        "ply": 23,
+        "side": "white",
+        "direction": "input",
+        "text": "--RQR-K-P?-N-PP-?-PBPN-P-P-P-B--?-??---?-??-??p-??-??????-??????"
+      },
+      {
+        "atMs": 26587,
+        "ply": 23,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p???????-???-?-?---p-?----p?-np--p-nppbpr-bqr-k-"
+      },
+      {
+        "atMs": 26587,
+        "ply": 23,
+        "side": "black",
+        "direction": "input",
+        "text": "189.399368542"
+      },
+      {
+        "atMs": 31005,
+        "ply": 23,
+        "side": "black",
+        "direction": "output",
+        "text": "move b7b5"
+      },
+      {
+        "atMs": 31005,
+        "ply": 24,
+        "side": "white",
+        "direction": "input",
+        "text": "--RQR-K-P?-N-PP-?-PBPN-P-P-P-B--?p??---????-??p-??-??????-??????"
+      },
+      {
+        "atMs": 31005,
+        "ply": 24,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p???????-???-?-?-p-p-?----p?-np----nppbpr-bqr-k-"
+      },
+      {
+        "atMs": 31005,
+        "ply": 24,
+        "side": "white",
+        "direction": "input",
+        "text": "190.517710290"
+      },
+      {
+        "atMs": 34415,
+        "ply": 24,
+        "side": "white",
+        "direction": "output",
+        "text": "move d1e2"
+      },
+      {
+        "atMs": 34415,
+        "ply": 25,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P?-NQPP-?-PBPN-P?P-P-B--?p??---????-??p-??-??????-??????"
+      },
+      {
+        "atMs": 34415,
+        "ply": 25,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p???????-???-?-?-p-p-?----p?-np----nppbpr-bqr-k-"
+      },
+      {
+        "atMs": 34415,
+        "ply": 25,
+        "side": "black",
+        "direction": "input",
+        "text": "186.982068959"
+      },
+      {
+        "atMs": 38434,
+        "ply": 25,
+        "side": "black",
+        "direction": "output",
+        "text": "move a8a7"
+      },
+      {
+        "atMs": 38434,
+        "ply": 26,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P?-NQPP-?-PBPN-P?P-P-B--?p??---????-??p-??-??????-??????"
+      },
+      {
+        "atMs": 38434,
+        "ply": 26,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p???????-???-?-?-p-p-?----p?-np-r--nppbp--bqr-k-"
+      },
+      {
+        "atMs": 38434,
+        "ply": 26,
+        "side": "white",
+        "direction": "input",
+        "text": "189.108043331"
+      },
+      {
+        "atMs": 41939,
+        "ply": 26,
+        "side": "white",
+        "direction": "output",
+        "text": "move d2b3"
+      },
+      {
+        "atMs": 41939,
+        "ply": 27,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P---QPP-?NPBPN-P?P-P-B---p-?---????-??p-??-??????-??????"
+      },
+      {
+        "atMs": 41939,
+        "ply": 27,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p???????-???-?-?-p-p-?----p?-np-r--nppbp--bqr-k-"
+      },
+      {
+        "atMs": 41939,
+        "ply": 27,
+        "side": "black",
+        "direction": "input",
+        "text": "184.963288209"
+      },
+      {
+        "atMs": 46422,
+        "ply": 27,
+        "side": "black",
+        "direction": "output",
+        "text": "move a7a6"
+      },
+      {
+        "atMs": 46422,
+        "ply": 28,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P---QPP-?NPBPN-P?P-P-B---p-?---????-??p-??-??????-??????"
+      },
+      {
+        "atMs": 46422,
+        "ply": 28,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p???????-???-?-?-p-p-?--r-p?-np----nppbp--bqr-k-"
+      },
+      {
+        "atMs": 46422,
+        "ply": 28,
+        "side": "white",
+        "direction": "input",
+        "text": "187.603501581"
+      },
+      {
+        "atMs": 49905,
+        "ply": 28,
+        "side": "white",
+        "direction": "output",
+        "text": "move e2c2"
+      },
+      {
+        "atMs": 49906,
+        "ply": 29,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P-Q--PP-?NPBPN-P?P-P-B---p-?---????-??p-??-??????-??????"
+      },
+      {
+        "atMs": 49906,
+        "ply": 29,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p???????-???-?-?-p-p-?--r-p?-np----nppbp--bqr-k-"
+      },
+      {
+        "atMs": 49906,
+        "ply": 29,
+        "side": "black",
+        "direction": "input",
+        "text": "182.480818042"
+      },
+      {
+        "atMs": 54064,
+        "ply": 29,
+        "side": "black",
+        "direction": "output",
+        "text": "move d7b6"
+      },
+      {
+        "atMs": 54065,
+        "ply": 30,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P-Q--PP-?NPBPN-P?P-P-B---p-?---????-??p-??-??????-??????"
+      },
+      {
+        "atMs": 54065,
+        "ply": 30,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p??????P-?-?-?-?-p-p----rnp--np-----ppbp-?bqr-k-"
+      },
+      {
+        "atMs": 54065,
+        "ply": 30,
+        "side": "white",
+        "direction": "input",
+        "text": "186.120248165"
+      },
+      {
+        "atMs": 57249,
+        "ply": 30,
+        "side": "white",
+        "direction": "output",
+        "text": "move f4h2"
+      },
+      {
+        "atMs": 57249,
+        "ply": 31,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P-Q--PPB?NPBPN-P?P-P-----p-?---????-??p???-??????-??????"
+      },
+      {
+        "atMs": 57249,
+        "ply": 31,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p??????P-?-?-?-?-p-p----rnp--np-----ppbp-?bqr-k-"
+      },
+      {
+        "atMs": 57249,
+        "ply": 31,
+        "side": "black",
+        "direction": "input",
+        "text": "180.321958000"
+      },
+      {
+        "atMs": 60739,
+        "ply": 31,
+        "side": "black",
+        "direction": "output",
+        "text": "move b6c4"
+      },
+      {
+        "atMs": 60739,
+        "ply": 32,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P-Q--PPB?NPBPN-P?PnP-----?-?---????-??p???-??????-??????"
+      },
+      {
+        "atMs": 60739,
+        "ply": 32,
+        "side": "black",
+        "direction": "input",
+        "text": "?????????-?-????p???P??P-?n?-?-?-p-p----r-p--np-----ppbp-?bqr-k-"
+      },
+      {
+        "atMs": 60739,
+        "ply": 32,
+        "side": "white",
+        "direction": "input",
+        "text": "184.936262457"
+      },
+      {
+        "atMs": 63442,
+        "ply": 32,
+        "side": "white",
+        "direction": "output",
+        "text": "move b3c5"
+      },
+      {
+        "atMs": 63442,
+        "ply": 33,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P-Q--PPB?-PBPN-P-PnP----??N?---?r??--?p??---?????-??????"
+      },
+      {
+        "atMs": 63442,
+        "ply": 33,
+        "side": "black",
+        "direction": "input",
+        "text": "?????????-?-????p???P??P-?n?-?-?-p?p----r-p--np-----ppbp-?bqr-k-"
+      },
+      {
+        "atMs": 63442,
+        "ply": 33,
+        "side": "black",
+        "direction": "input",
+        "text": "178.831897750"
+      },
+      {
+        "atMs": 66573,
+        "ply": 33,
+        "side": "black",
+        "direction": "output",
+        "text": "move a6a7"
+      },
+      {
+        "atMs": 66573,
+        "ply": 34,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P-Q--PPB?-PBPN-P-PnP----??N?---?-??--?p??---?????-??????"
+      },
+      {
+        "atMs": 66573,
+        "ply": 34,
+        "side": "black",
+        "direction": "input",
+        "text": "?????????-?-????p???P??P-?n?-?-?-p?p------p--np-r---ppbp-?bqr-k-"
+      },
+      {
+        "atMs": 66573,
+        "ply": 34,
+        "side": "white",
+        "direction": "input",
+        "text": "184.233869249"
+      },
+      {
+        "atMs": 69347,
+        "ply": 34,
+        "side": "white",
+        "direction": "output",
+        "text": "move d3c4"
+      },
+      {
+        "atMs": 69347,
+        "ply": 35,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P-Q--PPB?-P-PN-P-PBP----?pNp---?-??--?p??---?????-??????"
+      },
+      {
+        "atMs": 69347,
+        "ply": 35,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p??????P-?B?-?-?-p?p------p--np-r---ppbp-?bqr-k-"
+      },
+      {
+        "atMs": 69347,
+        "ply": 35,
+        "side": "black",
+        "direction": "input",
+        "text": "177.701448917"
+      },
+      {
+        "atMs": 72941,
+        "ply": 35,
+        "side": "black",
+        "direction": "output",
+        "text": "move b5c4"
+      },
+      {
+        "atMs": 72942,
+        "ply": 36,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P-Q--PPB?-P-PN-P-P?P----?-N?---?-??--?p??---?????-??????"
+      },
+      {
+        "atMs": 72942,
+        "ply": 36,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p??????P-?p?-?-?-??p------p--np-r---ppbp-?bqr-k-"
+      },
+      {
+        "atMs": 72942,
+        "ply": 36,
+        "side": "white",
+        "direction": "input",
+        "text": "183.460327582"
+      },
+      {
+        "atMs": 75855,
+        "ply": 36,
+        "side": "white",
+        "direction": "output",
+        "text": "move c2e2"
+      },
+      {
+        "atMs": 75855,
+        "ply": 37,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P---QPPB?-P-PN-P-PpP----?-N?-?-?-??--????---?????-??????"
+      },
+      {
+        "atMs": 75855,
+        "ply": 37,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p??????P-?p?-?-?-??p------p--np-r---ppbp-?bqr-k-"
+      },
+      {
+        "atMs": 75855,
+        "ply": 37,
+        "side": "black",
+        "direction": "input",
+        "text": "176.106888625"
+      },
+      {
+        "atMs": 79344,
+        "ply": 37,
+        "side": "black",
+        "direction": "output",
+        "text": "move c8f5"
+      },
+      {
+        "atMs": 79345,
+        "ply": 38,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P---QPPB?-P-PN-P-PpP----?-N?-?-?-??--????---?????-??????"
+      },
+      {
+        "atMs": 79345,
+        "ply": 38,
+        "side": "black",
+        "direction": "input",
+        "text": "?-????????-?????p??-???P-?p?-?-?-??p-b----p--np-r---ppbp---qr-k-"
+      },
+      {
+        "atMs": 79345,
+        "ply": 38,
+        "side": "white",
+        "direction": "input",
+        "text": "182.547207582"
+      },
+      {
+        "atMs": 82089,
+        "ply": 38,
+        "side": "white",
+        "direction": "output",
+        "text": "move f3d2"
+      },
+      {
+        "atMs": 82090,
+        "ply": 39,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P?-NQPPB?-P-P--P-PpP----?-N?-??--??--????---?????-??????"
+      },
+      {
+        "atMs": 82090,
+        "ply": 39,
+        "side": "black",
+        "direction": "input",
+        "text": "?-????????-?????p??-???P-?p?-?-?-??p-b----p--np-r---ppbp---qr-k-"
+      },
+      {
+        "atMs": 82090,
+        "ply": 39,
+        "side": "black",
+        "direction": "input",
+        "text": "174.617672459"
+      },
+      {
+        "atMs": 85796,
+        "ply": 39,
+        "side": "black",
+        "direction": "output",
+        "text": "move f6d7"
+      },
+      {
+        "atMs": 85796,
+        "ply": 40,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P?-NQPPB?-P-P--P-PpP----?-N?-??--??--????--n?????-??????"
+      },
+      {
+        "atMs": 85796,
+        "ply": 40,
+        "side": "black",
+        "direction": "input",
+        "text": "?-????????-?????p??-???P-?pP-?-?-?Np-b----p?--p-r--nppbp---qr-k-"
+      },
+      {
+        "atMs": 85796,
+        "ply": 40,
+        "side": "white",
+        "direction": "input",
+        "text": "181.802578373"
+      },
+      {
+        "atMs": 88573,
+        "ply": 40,
+        "side": "white",
+        "direction": "output",
+        "text": "move e3e4"
+      },
+      {
+        "atMs": 88573,
+        "ply": 41,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P?-NQPPB?-P----P-PpPP---?-Np-b?--??--????--n?????-??????"
+      },
+      {
+        "atMs": 88573,
+        "ply": 41,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p??????P-?pPP?-?-?Np-b----p?--p-r--nppbp---qr-k-"
+      },
+      {
+        "atMs": 88573,
+        "ply": 41,
+        "side": "black",
+        "direction": "input",
+        "text": "172.911514084"
+      },
+      {
+        "atMs": 92259,
+        "ply": 41,
+        "side": "black",
+        "direction": "output",
+        "text": "move d7c5"
+      },
+      {
+        "atMs": 92260,
+        "ply": 42,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P?-NQPPB?-P----P?PpPP---?-np-b?-???-??????-??????-??????"
+      },
+      {
+        "atMs": 92260,
+        "ply": 42,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p-?-???P-?pPP?-?-?np-b----p---p-r---ppbp---qr-k-"
+      },
+      {
+        "atMs": 92260,
+        "ply": 42,
+        "side": "white",
+        "direction": "input",
+        "text": "181.025639414"
+      },
+      {
+        "atMs": 94587,
+        "ply": 42,
+        "side": "white",
+        "direction": "output",
+        "text": "move b4c5"
+      },
+      {
+        "atMs": 94587,
+        "ply": 43,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P?-NQPPB?-P----P??pPP---??Pp-b?-???-??????-??????-??????"
+      },
+      {
+        "atMs": 94587,
+        "ply": 43,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p??????P-?pPP?-?-??p-b----p---p-r---ppbp---qr-k-"
+      },
+      {
+        "atMs": 94587,
+        "ply": 43,
+        "side": "black",
+        "direction": "input",
+        "text": "171.225534584"
+      },
+      {
+        "atMs": 98231,
+        "ply": 43,
+        "side": "black",
+        "direction": "output",
+        "text": "move f5e4"
+      },
+      {
+        "atMs": 98231,
+        "ply": 44,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P?-NQPPB?-P----P??pPb---??P?-??-???-??????-??????-??????"
+      },
+      {
+        "atMs": 98232,
+        "ply": 44,
+        "side": "black",
+        "direction": "input",
+        "text": "?-????????-???P?p??-?-??-?pPb???-??p------p---p-r---ppbp---qr-k-"
+      },
+      {
+        "atMs": 98232,
+        "ply": 44,
+        "side": "white",
+        "direction": "input",
+        "text": "180.698865122"
+      },
+      {
+        "atMs": 99910,
+        "ply": 44,
+        "side": "white",
+        "direction": "output",
+        "text": "move d2e4"
+      },
+      {
+        "atMs": 99910,
+        "ply": 45,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P---QPPB??P----P??pPN---??P?-?--???-?-????-??????-??????"
+      },
+      {
+        "atMs": 99910,
+        "ply": 45,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p???????-?pPN???-??p------p---p-r---ppbp---qr-k-"
+      },
+      {
+        "atMs": 99910,
+        "ply": 45,
+        "side": "black",
+        "direction": "input",
+        "text": "169.581170751"
+      },
+      {
+        "atMs": 103067,
+        "ply": 45,
+        "side": "black",
+        "direction": "output",
+        "text": "move d5e4"
+      },
+      {
+        "atMs": 103067,
+        "ply": 46,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P---QPPB??P----P??pPp---??P--??-???-??????-??????-??????"
+      },
+      {
+        "atMs": 103067,
+        "ply": 46,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p???-???-?pPp???-??-------p---p-r---ppbp---qr-k-"
+      },
+      {
+        "atMs": 103067,
+        "ply": 46,
+        "side": "white",
+        "direction": "input",
+        "text": "181.020339456"
+      },
+      {
+        "atMs": 104599,
+        "ply": 46,
+        "side": "white",
+        "direction": "output",
+        "text": "move e2e4"
+      },
+      {
+        "atMs": 104599,
+        "ply": 47,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P?-?-PPB??P----P???PQ---??P---????p--?p???-?p????-??????"
+      },
+      {
+        "atMs": 104599,
+        "ply": 47,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p???????-?pP????-??-------p---p-r---ppbp---qr-k-"
+      },
+      {
+        "atMs": 104599,
+        "ply": 47,
+        "side": "black",
+        "direction": "input",
+        "text": "168.424845335"
+      },
+      {
+        "atMs": 107614,
+        "ply": 47,
+        "side": "black",
+        "direction": "output",
+        "text": "move d8d7"
+      },
+      {
+        "atMs": 107614,
+        "ply": 48,
+        "side": "white",
+        "direction": "input",
+        "text": "--R-R-K-P?-?-PPB??P----P???PQ---??P---????p--?p???-?p????-??????"
+      },
+      {
+        "atMs": 107614,
+        "ply": 48,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p??????P-?pP??-?-??------?p---p-r--qppbp----r-k-"
+      },
+      {
+        "atMs": 107614,
+        "ply": 48,
+        "side": "white",
+        "direction": "input",
+        "text": "181.488478747"
+      },
+      {
+        "atMs": 110098,
+        "ply": 48,
+        "side": "white",
+        "direction": "output",
+        "text": "move c1b1"
+      },
+      {
+        "atMs": 110099,
+        "ply": 49,
+        "side": "white",
+        "direction": "input",
+        "text": "-R--R-K-P--?-PPB?-P----P?-?PQ---?-P---???-p--?p??--?p????-??????"
+      },
+      {
+        "atMs": 110099,
+        "ply": 49,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p??????P-?pP??-?-??------?p---p-r--qppbp----r-k-"
+      },
+      {
+        "atMs": 110099,
+        "ply": 49,
+        "side": "black",
+        "direction": "input",
+        "text": "167.410157419"
+      },
+      {
+        "atMs": 113555,
+        "ply": 49,
+        "side": "black",
+        "direction": "output",
+        "text": "move a7b7"
+      },
+      {
+        "atMs": 113556,
+        "ply": 50,
+        "side": "white",
+        "direction": "input",
+        "text": "-R--R-K-P--?-PPB?-P----P?-?PQ---?-P---???-p--?p??r-?p????-??????"
+      },
+      {
+        "atMs": 113556,
+        "ply": 50,
+        "side": "black",
+        "direction": "input",
+        "text": "?R???????-??????p-?????P?-pP??-??-?-----?-p---p--r-qppbp----r-k-"
+      },
+      {
+        "atMs": 113556,
+        "ply": 50,
+        "side": "white",
+        "direction": "input",
+        "text": "181.004179664"
+      },
+      {
+        "atMs": 116063,
+        "ply": 50,
+        "side": "white",
+        "direction": "output",
+        "text": "move b1b7"
+      },
+      {
+        "atMs": 116063,
+        "ply": 51,
+        "side": "white",
+        "direction": "input",
+        "text": "----R-K-P--?-PPB?-P----P?-?PQ---?-P---???-p--?p?-R-qp????-??????"
+      },
+      {
+        "atMs": 116063,
+        "ply": 51,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p??????P??pP??-????-----??p---p-?R-qppbp----r-k-"
+      },
+      {
+        "atMs": 116063,
+        "ply": 51,
+        "side": "black",
+        "direction": "input",
+        "text": "165.953541002"
+      },
+      {
+        "atMs": 119128,
+        "ply": 51,
+        "side": "black",
+        "direction": "output",
+        "text": "move d7b7"
+      },
+      {
+        "atMs": 119128,
+        "ply": 52,
+        "side": "white",
+        "direction": "input",
+        "text": "----R-K-P?-?-PPB??P----P???PQ---??P---????p--?p???-?p????-??????"
+      },
+      {
+        "atMs": 119128,
+        "ply": 52,
+        "side": "black",
+        "direction": "input",
+        "text": "?-???????-??????p-???????-pP?????-??------p?--p--q--ppbp----r-k-"
+      },
+      {
+        "atMs": 119128,
+        "ply": 52,
+        "side": "white",
+        "direction": "input",
+        "text": "180.497302164"
+      },
+      {
+        "atMs": 119782,
+        "ply": 52,
+        "side": "white",
+        "direction": "output",
+        "text": "move e1b1"
+      },
+      {
+        "atMs": 119782,
+        "ply": 53,
+        "side": "white",
+        "direction": "input",
+        "text": "-R----K-P--?-PPB?-P----P?-?PQ---?-P---???-p--?p??q-?p????-??????"
+      },
+      {
+        "atMs": 119782,
+        "ply": 53,
+        "side": "black",
+        "direction": "input",
+        "text": "?R???????-??????p-???????-pP?????-??------p?--p--q--ppbp----r-k-"
+      },
+      {
+        "atMs": 119782,
+        "ply": 53,
+        "side": "black",
+        "direction": "input",
+        "text": "164.888504918"
+      },
+      {
+        "atMs": 122959,
+        "ply": 53,
+        "side": "black",
+        "direction": "output",
+        "text": "move b7d7"
+      },
+      {
+        "atMs": 122959,
+        "ply": 54,
+        "side": "white",
+        "direction": "input",
+        "text": "-R----K-P--?-PPB?-P----P?-?PQ---?-P---???-p--?p??--?p????-??????"
+      },
+      {
+        "atMs": 122959,
+        "ply": 54,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p??????P??pP??-????-----??p---p----qppbp----r-k-"
+      },
+      {
+        "atMs": 122959,
+        "ply": 54,
+        "side": "white",
+        "direction": "input",
+        "text": "181.844042623"
+      },
+      {
+        "atMs": 125486,
+        "ply": 54,
+        "side": "white",
+        "direction": "output",
+        "text": "move b1b6"
+      },
+      {
+        "atMs": 125487,
+        "ply": 55,
+        "side": "white",
+        "direction": "input",
+        "text": "?-??--K-P--?-PPB?-P----P?-?PQ---?-P---??-Rp--?p??--?p????-??????"
+      },
+      {
+        "atMs": 125487,
+        "ply": 55,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p??????P??pP??-????-----??p---p----qppbp----r-k-"
+      },
+      {
+        "atMs": 125487,
+        "ply": 55,
+        "side": "black",
+        "direction": "input",
+        "text": "163.711300751"
+      },
+      {
+        "atMs": 128460,
+        "ply": 55,
+        "side": "black",
+        "direction": "output",
+        "text": "move e7e5"
+      },
+      {
+        "atMs": 128460,
+        "ply": 56,
+        "side": "white",
+        "direction": "input",
+        "text": "?-??--K-P--?-PPB?-P----P?-?PQ---?-P-p-??-Rp???p??-???????-??????"
+      },
+      {
+        "atMs": 128460,
+        "ply": 56,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p??????P??pP??-????-p---??p---p----q-pbp----r-k-"
+      },
+      {
+        "atMs": 128460,
+        "ply": 56,
+        "side": "white",
+        "direction": "input",
+        "text": "181.316959165"
+      },
+      {
+        "atMs": 130751,
+        "ply": 56,
+        "side": "white",
+        "direction": "output",
+        "text": "move h2e5"
+      },
+      {
+        "atMs": 130752,
+        "ply": 57,
+        "side": "white",
+        "direction": "input",
+        "text": "?-??--K-P--?-PP-?-P----P?-?PQ---?-P-B-??-Rp-?-p??--???b??-??????"
+      },
+      {
+        "atMs": 130752,
+        "ply": 57,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p??????P??pP??-????-B---??p---p----q-pbp----r-k-"
+      },
+      {
+        "atMs": 130752,
+        "ply": 57,
+        "side": "black",
+        "direction": "input",
+        "text": "162.738430292"
+      },
+      {
+        "atMs": 133328,
+        "ply": 57,
+        "side": "black",
+        "direction": "output",
+        "text": "move f7f6"
+      },
+      {
+        "atMs": 133328,
+        "ply": 58,
+        "side": "white",
+        "direction": "input",
+        "text": "?-??--K-P--?-PP-?-P----P?-?PQ---?-P-B-??-Rp-?pp??--??????-??????"
+      },
+      {
+        "atMs": 133328,
+        "ply": 58,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p??????P??pP??-????-B---??p--pp----q--bp----r-k-"
+      },
+      {
+        "atMs": 133328,
+        "ply": 58,
+        "side": "white",
+        "direction": "input",
+        "text": "181.025378540"
+      },
+      {
+        "atMs": 134639,
+        "ply": 58,
+        "side": "white",
+        "direction": "output",
+        "text": "move b6c6"
+      },
+      {
+        "atMs": 134639,
+        "ply": 59,
+        "side": "white",
+        "direction": "input",
+        "text": "?-??--K-P?-?-PP-??P----P???PQ---??P-B-??--R--pp???-??????--?????"
+      },
+      {
+        "atMs": 134639,
+        "ply": 59,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p??????P??pP??-????-B---??R--pp----q--bp----r-k-"
+      },
+      {
+        "atMs": 134639,
+        "ply": 59,
+        "side": "black",
+        "direction": "input",
+        "text": "162.162360959"
+      },
+      {
+        "atMs": 135990,
+        "ply": 59,
+        "side": "black",
+        "direction": "output",
+        "text": "move f6e5"
+      },
+      {
+        "atMs": 135990,
+        "ply": 60,
+        "side": "white",
+        "direction": "input",
+        "text": "?-??--K-P?-?-PP-??P----P???PQ---??P-p-??--R---p???-???????-?????"
+      },
+      {
+        "atMs": 135990,
+        "ply": 60,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p??????P??pP??-????-p---??R---p----q--bp----r-k-"
+      },
+      {
+        "atMs": 135990,
+        "ply": 60,
+        "side": "white",
+        "direction": "input",
+        "text": "181.714682207"
+      },
+      {
+        "atMs": 136864,
+        "ply": 60,
+        "side": "white",
+        "direction": "output",
+        "text": "move d4d5"
+      },
+      {
+        "atMs": 136864,
+        "ply": 61,
+        "side": "white",
+        "direction": "input",
+        "text": "?-??--K-P?-?-PP-??P----P??p-Q---??PPp-??--R---p???-???????-?????"
+      },
+      {
+        "atMs": 136864,
+        "ply": 61,
+        "side": "black",
+        "direction": "input",
+        "text": "????????????????p??????P??p???-????Pp---??R---p----q--bp----r-k-"
+      },
+      {
+        "atMs": 136864,
+        "ply": 61,
+        "side": "black",
+        "direction": "input",
+        "text": "162.811668917"
+      },
+      {
+        "atMs": 138175,
+        "ply": 61,
+        "side": "black",
+        "direction": "output",
+        "text": "move d7f7"
+      },
+      {
+        "atMs": 138175,
+        "ply": 62,
+        "side": "white",
+        "direction": "input",
+        "text": "?-??--K-P?-?-PP-??P----P??p-Q---??PPp-??--R---p???-???????-?????"
+      },
+      {
+        "atMs": 138175,
+        "ply": 62,
+        "side": "black",
+        "direction": "input",
+        "text": "?????????????P??p????-????p??-?????Pp---????--p------qbp----r-k-"
+      },
+      {
+        "atMs": 138175,
+        "ply": 62,
+        "side": "white",
+        "direction": "input",
+        "text": "182.841138124"
+      },
+      {
+        "atMs": 139974,
+        "ply": 62,
+        "side": "white",
+        "direction": "output",
+        "text": "move d5d6"
+      },
+      {
+        "atMs": 139974,
+        "ply": 63,
+        "side": "white",
+        "direction": "input",
+        "text": "?-??--K-P?-?-PP-??P----P??p-Q---??P-p-??--RP??p???--??????-?????"
+      },
+      {
+        "atMs": 139974,
+        "ply": 63,
+        "side": "black",
+        "direction": "input",
+        "text": "?????????????P??p????-????p??-?????-p---????--p------qbp----r-k-"
+      },
+      {
+        "atMs": 139974,
+        "ply": 63,
+        "side": "black",
+        "direction": "input",
+        "text": "163.500421667"
+      },
+      {
+        "atMs": 141264,
+        "ply": 63,
+        "side": "black",
+        "direction": "output",
+        "text": "move e8f8"
+      },
+      {
+        "atMs": 141264,
+        "ply": 64,
+        "side": "white",
+        "direction": "input",
+        "text": "?-??--K-P?-?-PP-??P----P??p-Q---??P-p-??--RP??p???--??????-?????"
+      },
+      {
+        "atMs": 141264,
+        "ply": 64,
+        "side": "black",
+        "direction": "input",
+        "text": "?????????????P??p????-????p??-?????-p---????--p------qbp-----rk-"
+      },
+      {
+        "atMs": 141264,
+        "ply": 64,
+        "side": "white",
+        "direction": "input",
+        "text": "183.042505415"
+      },
+      {
+        "atMs": 142813,
+        "ply": 64,
+        "side": "white",
+        "direction": "output",
+        "text": "move g1h2"
+      },
+      {
+        "atMs": 142814,
+        "ply": 65,
+        "side": "white",
+        "direction": "input",
+        "text": "?-??-?--P?-?-PPK??P----P??p-Q---??P-p-??--RP??p???--??????-?????"
+      },
+      {
+        "atMs": 142814,
+        "ply": 65,
+        "side": "black",
+        "direction": "input",
+        "text": "?????????????P??p????-????p??-?????-p---????--p------qbp-----rk-"
+      },
+      {
+        "atMs": 142814,
+        "ply": 65,
+        "side": "black",
+        "direction": "input",
+        "text": "164.210644334"
+      },
+      {
+        "atMs": 144597,
+        "ply": 65,
+        "side": "black",
+        "direction": "output",
+        "text": "move f7f2"
+      },
+      {
+        "atMs": 144597,
+        "ply": 66,
+        "side": "white",
+        "direction": "input",
+        "text": "?-??-?--P?-?-?PK??P----P??p-Q---??P-p-??--RP??p???--??????-?????"
+      },
+      {
+        "atMs": 144597,
+        "ply": 66,
+        "side": "black",
+        "direction": "input",
+        "text": "????---?P----qP?p???---???p-?-?-??P?p---?????-p-?????-bp-----rk-"
+      },
+      {
+        "atMs": 144597,
+        "ply": 66,
+        "side": "white",
+        "direction": "input",
+        "text": "183.493605582"
+      },
+      {
+        "atMs": 145863,
+        "ply": 66,
+        "side": "white",
+        "direction": "output",
+        "text": "move d6d7"
+      },
+      {
+        "atMs": 145863,
+        "ply": 67,
+        "side": "white",
+        "direction": "input",
+        "text": "?-??-?--P?-?-?PK??P----P??p-Q---??P-p-??--R---p???-P??????--????"
+      },
+      {
+        "atMs": 145863,
+        "ply": 67,
+        "side": "black",
+        "direction": "input",
+        "text": "????---?P----qP?p???---???p-?-?-??P?p---?????-p-?????-bp-----rk-"
+      },
+      {
+        "atMs": 145863,
+        "ply": 67,
+        "side": "black",
+        "direction": "input",
+        "text": "164.427471001"
+      },
+      {
+        "atMs": 148010,
+        "ply": 67,
+        "side": "black",
+        "direction": "output",
+        "text": "move g7h6"
+      },
+      {
+        "atMs": 148010,
+        "ply": 68,
+        "side": "white",
+        "direction": "input",
+        "text": "?-??-?--P?-?-?PK??P----P??p-Q---??P-p-??--R---p???-P??????--????"
+      },
+      {
+        "atMs": 148010,
+        "ply": 68,
+        "side": "black",
+        "direction": "input",
+        "text": "??-?---?P----qP?p???---???p-?-?-??P?p--??????-pb?????--p-----rk-"
+      },
+      {
+        "atMs": 148010,
+        "ply": 68,
+        "side": "white",
+        "direction": "input",
+        "text": "184.227577874"
+      },
+      {
+        "atMs": 149547,
+        "ply": 68,
+        "side": "white",
+        "direction": "output",
+        "text": "move c6c8"
+      },
+      {
+        "atMs": 149547,
+        "ply": 69,
+        "side": "white",
+        "direction": "input",
+        "text": "?-??-?--P?-?-?PK??P----P??p-Q---??P-p-????-???p??--P????--R--r??"
+      },
+      {
+        "atMs": 149547,
+        "ply": 69,
+        "side": "black",
+        "direction": "input",
+        "text": "??-?---?P----qP?p???---???p-?-?-??P?p--??????-pb?????--p??R--rk-"
+      },
+      {
+        "atMs": 149547,
+        "ply": 69,
+        "side": "black",
+        "direction": "input",
+        "text": "164.280858084"
+      },
+      {
+        "atMs": 150831,
+        "ply": 69,
+        "side": "black",
+        "direction": "output",
+        "text": "move f2d2"
+      },
+      {
+        "atMs": 150832,
+        "ply": 70,
+        "side": "white",
+        "direction": "input",
+        "text": "?-??-?--P?-?-?PK??P----P??p-Q---??P-p-????-???p??--P????--R--r??"
+      },
+      {
+        "atMs": 150832,
+        "ply": 70,
+        "side": "black",
+        "direction": "input",
+        "text": "??----??P--q--P?p?P---????p-?-?????-p--????-?-pb???P?--p??R--rk-"
+      },
+      {
+        "atMs": 150832,
+        "ply": 70,
+        "side": "white",
+        "direction": "input",
+        "text": "184.690874874"
+      },
+      {
+        "atMs": 152382,
+        "ply": 70,
+        "side": "white",
+        "direction": "output",
+        "text": "move c8f8"
+      },
+      {
+        "atMs": 152382,
+        "ply": 71,
+        "side": "white",
+        "direction": "input",
+        "text": "?-??----P?-?--PK??P----P??p-Q---??P-p-????-??-p??-?P?-??-----Rk?"
+      },
+      {
+        "atMs": 152382,
+        "ply": 71,
+        "side": "black",
+        "direction": "input",
+        "text": "??---???P--q--P?p?P--?????p-?-?????-p?-????-??pb???P?--p?????Rk-"
+      },
+      {
+        "atMs": 152382,
+        "ply": 71,
+        "side": "black",
+        "direction": "input",
+        "text": "164.996791584"
+      },
+      {
+        "atMs": 153407,
+        "ply": 71,
+        "side": "black",
+        "direction": "output",
+        "text": "move g8f8"
+      },
+      {
+        "atMs": 153407,
+        "ply": 72,
+        "side": "white",
+        "direction": "input",
+        "text": "?-??-?--P?-?-?PK??P----P??p-Q---??P-p-????-???p??-?P????-??-????"
+      },
+      {
+        "atMs": 153407,
+        "ply": 72,
+        "side": "black",
+        "direction": "input",
+        "text": "??---???P--q--P?p?P--?????p-?-?????-p?-????-??pb???P---p????-k-?"
+      },
+      {
+        "atMs": 153407,
+        "ply": 72,
+        "side": "white",
+        "direction": "input",
+        "text": "185.140372915"
+      },
+      {
+        "atMs": 154721,
+        "ply": 72,
+        "side": "white",
+        "direction": "output",
+        "text": "move c5c6"
+      },
+      {
+        "atMs": 154721,
+        "ply": 73,
+        "side": "white",
+        "direction": "input",
+        "text": "?-??-?--P?-?-?PK??P----P??p-Q---???-p-????P???p???-P???????-????"
+      },
+      {
+        "atMs": 154721,
+        "ply": 73,
+        "side": "black",
+        "direction": "input",
+        "text": "??---???P--q--P?p?P--?????p-?-?????-p?-????-??pb???P---p????-k-?"
+      },
+      {
+        "atMs": 154721,
+        "ply": 73,
+        "side": "black",
+        "direction": "input",
+        "text": "165.972127959"
+      },
+      {
+        "atMs": 155957,
+        "ply": 73,
+        "side": "black",
+        "direction": "output",
+        "text": "move h6f4"
+      },
+      {
+        "atMs": 155957,
+        "ply": 74,
+        "side": "white",
+        "direction": "input",
+        "text": "?-??-?--P?-?-?PK??P----P??p-Qb--???-p-????P???p???-P???????-????"
+      },
+      {
+        "atMs": 155958,
+        "ply": 74,
+        "side": "black",
+        "direction": "input",
+        "text": "??---???P--q--PKp?P--?-???p-?b?????-p?--???-??p-???P---p????-k-?"
+      },
+      {
+        "atMs": 155958,
+        "ply": 74,
+        "side": "white",
+        "direction": "input",
+        "text": "185.827088498"
+      },
+      {
+        "atMs": 156000,
+        "ply": 74,
+        "side": "white",
+        "direction": "output",
+        "text": "move e4f4"
+      },
+      {
+        "atMs": 156000,
+        "ply": 75,
+        "side": "white",
+        "direction": "input",
+        "text": "?????---P??q?-PK??P?---P??p--Q--????p--???P??-?-??-P?-?????-?k??"
+      },
+      {
+        "atMs": 156000,
+        "ply": 75,
+        "side": "black",
+        "direction": "input",
+        "text": "??---???P--q--P?p?P--?????p--Q?????-p?--???-??p-???P---p????-k-?"
+      },
+      {
+        "atMs": 156000,
+        "ply": 75,
+        "side": "black",
+        "direction": "input",
+        "text": "166.735842626"
+      },
+      {
+        "atMs": 157047,
+        "ply": 75,
+        "side": "black",
+        "direction": "output",
+        "text": "move d2f4"
+      },
+      {
+        "atMs": 157047,
+        "ply": 76,
+        "side": "white",
+        "direction": "input",
+        "text": "??????--P?????PK??P???-P??????--??????????P???????-P???????-????"
+      },
+      {
+        "atMs": 157048,
+        "ply": 76,
+        "side": "black",
+        "direction": "input",
+        "text": "??-??-?????-?-?Kp???---???p--q--????p---?????-p-????---p????-k-?"
+      },
+      {
+        "atMs": 157048,
+        "ply": 76,
+        "side": "white",
+        "direction": "input",
+        "text": "187.784699373"
+      },
+      {
+        "atMs": 157089,
+        "ply": 76,
+        "side": "white",
+        "direction": "output",
+        "text": "move h2g1"
+      },
+      {
+        "atMs": 157090,
+        "ply": 77,
+        "side": "white",
+        "direction": "input",
+        "text": "?????-K-P????-P-??P???-P??????--??????????P???????-P???????-????"
+      },
+      {
+        "atMs": 157090,
+        "ply": 77,
+        "side": "black",
+        "direction": "input",
+        "text": "??-??-?????-?-?-p???---???p--q--????p---?????-p-????---p????-k-?"
+      },
+      {
+        "atMs": 157090,
+        "ply": 77,
+        "side": "black",
+        "direction": "input",
+        "text": "167.688748792"
+      },
+      {
+        "atMs": 158277,
+        "ply": 77,
+        "side": "black",
+        "direction": "output",
+        "text": "move f8e7"
+      },
+      {
+        "atMs": 158277,
+        "ply": 78,
+        "side": "white",
+        "direction": "input",
+        "text": "?????-K-P????-P-??P???-P??????--??????????P???????-P???????-????"
+      },
+      {
+        "atMs": 158277,
+        "ply": 78,
+        "side": "black",
+        "direction": "input",
+        "text": "??-??-?????-?-?-p???---???p--q--????p---???---p-???Pk-?p???---??"
+      },
+      {
+        "atMs": 158277,
+        "ply": 78,
+        "side": "white",
+        "direction": "input",
+        "text": "189.742752289"
+      },
+      {
+        "atMs": 158544,
+        "ply": 78,
+        "side": "white",
+        "direction": "output",
+        "text": "move d7d8q"
+      },
+      {
+        "atMs": 158544,
+        "ply": 79,
+        "side": "white",
+        "direction": "input",
+        "text": "???-?-K-P??-?-P-??P-??-P???-??---??-?????-P-??????--k???---Q----"
+      },
+      {
+        "atMs": 158544,
+        "ply": 79,
+        "side": "black",
+        "direction": "input",
+        "text": "??-??-?????-?-?-p???---???p--q--????p---???---p-???-k-?p???Q--??"
+      },
+      {
+        "atMs": 158544,
+        "ply": 79,
+        "side": "black",
+        "direction": "input",
+        "text": "168.501400167"
+      },
+      {
+        "atMs": 159567,
+        "ply": 79,
+        "side": "black",
+        "direction": "output",
+        "text": "move e7d8"
+      },
+      {
+        "atMs": 159567,
+        "ply": 80,
+        "side": "white",
+        "direction": "input",
+        "text": "?????-K-P????-P-??P???-P??????--??????????P???????-?????????????"
+      },
+      {
+        "atMs": 159567,
+        "ply": 80,
+        "side": "black",
+        "direction": "input",
+        "text": "??-??-?????-?-?-p???---???p--q--????p---?????-p-??----?p??-k--??"
+      },
+      {
+        "atMs": 159567,
+        "ply": 80,
+        "side": "white",
+        "direction": "input",
+        "text": "191.476033539"
+      },
+      {
+        "atMs": 159604,
+        "ply": 80,
+        "side": "white",
+        "direction": "output",
+        "text": "move h3h4"
+      },
+      {
+        "atMs": 159604,
+        "ply": 81,
+        "side": "white",
+        "direction": "input",
+        "text": "?????-K-P????-P-??P???-???????-P???????-??P???????-?????????????"
+      },
+      {
+        "atMs": 159604,
+        "ply": 81,
+        "side": "black",
+        "direction": "input",
+        "text": "??-??-?????-?-?-p???---???p--q-P????p---?????-p-??----?p??-k--??"
+      },
+      {
+        "atMs": 159605,
+        "ply": 81,
+        "side": "black",
+        "direction": "input",
+        "text": "169.478572375"
+      },
+      {
+        "atMs": 160777,
+        "ply": 81,
+        "side": "black",
+        "direction": "output",
+        "text": "move h7h5"
+      },
+      {
+        "atMs": 160777,
+        "ply": 82,
+        "side": "white",
+        "direction": "input",
+        "text": "?????-K-P????-P-??P???-???????-P??????????P???????-?????????????"
+      },
+      {
+        "atMs": 160777,
+        "ply": 82,
+        "side": "black",
+        "direction": "input",
+        "text": "??-??-?????-?-?-p???---???p--q-P????p--p?????-p-??----????-k--??"
+      },
+      {
+        "atMs": 160777,
+        "ply": 82,
+        "side": "white",
+        "direction": "input",
+        "text": "193.439107456"
+      },
+      {
+        "atMs": 163777,
+        "ply": 82,
+        "side": "white",
+        "direction": "output",
+        "text": "move g2g3"
+      },
+      {
+        "atMs": 163777,
+        "ply": 83,
+        "side": "white",
+        "direction": "input",
+        "text": "?????-K-P????---??P???P??????q-P??????????P???????-?????????????"
+      },
+      {
+        "atMs": 163777,
+        "ply": 83,
+        "side": "black",
+        "direction": "input",
+        "text": "??-??-?????-?-??p???--P???p--q-P????p--p?????-p-??----????-k--??"
+      },
+      {
+        "atMs": 163777,
+        "ply": 83,
+        "side": "black",
+        "direction": "input",
+        "text": "170.306295625"
+      },
+      {
+        "atMs": 164882,
+        "ply": 83,
+        "side": "black",
+        "direction": "output",
+        "text": "move f4f3"
+      },
+      {
+        "atMs": 164882,
+        "ply": 84,
+        "side": "white",
+        "direction": "input",
+        "text": "?????-K-P????---??P???P???????-P??????????P???????-?????????????"
+      },
+      {
+        "atMs": 164882,
+        "ply": 84,
+        "side": "black",
+        "direction": "input",
+        "text": "???-?-?-????---?p?P--qP???p?---????-p--p??P??-p???----????-k--??"
+      },
+      {
+        "atMs": 164882,
+        "ply": 84,
+        "side": "white",
+        "direction": "input",
+        "text": "192.439455998"
+      },
+      {
+        "atMs": 164904,
+        "ply": 84,
+        "side": "white",
+        "direction": "output",
+        "text": "move g1g2"
+      }
+    ],
+    "truncated": false
+  },
+  "warnings": [],
+  "privateDiagnostics": {
+    "white": "MSF ply=0 t=0.26 bud=5.00 rem=180.0 obs=0.00 P=1 how=book move=d2d4 {}\nMSF ply=2 t=0.00 bud=5.00 rem=181.7 obs=0.00 P=14 how=book move=c1f4 {}\nMSF ply=4 t=0.00 bud=5.00 rem=183.7 obs=0.00 P=1 how=book move=e2e3 {}\nMSF ply=6 t=0.00 bud=5.00 rem=185.7 obs=0.00 P=14 how=book move=b1d2 {}\nMSF ply=8 t=0.01 bud=5.00 rem=187.7 obs=0.00 P=147 how=book move=f1d3 {}\nMSF ply=10 t=0.01 bud=5.00 rem=189.7 obs=0.00 P=145 how=book move=c2c3 {}\nMSF ply=12 t=0.02 bud=5.00 rem=191.7 obs=0.00 P=557 how=book move=g1f3 {}\nMSF ply=14 t=0.13 bud=4.98 rem=193.7 obs=0.02 P=3431 how=book move=e1g1 {'om_king': (831, 0.057)}\nMSF ply=16 t=3.07 bud=5.00 rem=195.6 obs=0.00 P=1861 how=scored move=h2h3 {'om': (64, 1861, 0.0), 'om_king': (1349, 0.047), 'boards': 96, 'nodes': 500, 'evals': 4056, 'best': 0.65}\nMSF ply=18 t=3.49 bud=5.00 rem=194.5 obs=0.00 P=243 how=scored move=f1e1 {'om': (64, 243, 0.005), 'boards': 96, 'nodes': 500, 'evals': 4416, 'best': 0.678}\nMSF ply=20 t=3.04 bud=5.00 rem=193.0 obs=0.00 P=243 how=scored move=b2b4 {'om': (64, 243, 0.002), 'boards': 96, 'nodes': 500, 'evals': 4608, 'best': 0.727}\nMSF ply=22 t=3.44 bud=5.00 rem=192.0 obs=0.00 P=1737 how=scored move=a1c1 {'om': (64, 1737, 0.001), 'om_king': (1225, 0.043), 'boards': 96, 'nodes': 500, 'evals': 4346, 'best': 0.714, 'hidden_boards': 1737, 'hidden_threats': 0, 'hidden_baseline': 'a1c1', 'hidden_seconds': 0.05635629198513925}\nMSF ply=24 t=3.40 bud=4.98 rem=190.5 obs=0.02 P=843 how=scored move=d1e2 {'om': (64, 843, 0.004), 'om_king': (331, 0.016), 'boards': 96, 'nodes': 500, 'evals': 4128, 'best': 0.717}\nMSF ply=26 t=3.48 bud=4.97 rem=189.1 obs=0.03 P=7968 how=scored move=d2b3 {'om': (64, 7968, 0.001), 'om_king': (1864, 0.05), 'boards': 96, 'nodes': 500, 'evals': 3791, 'best': 0.703, 'hidden_boards': 7968, 'hidden_threats': 0, 'hidden_baseline': 'd2b3', 'hidden_seconds': 0.2005758750019595}\nMSF ply=28 t=3.45 bud=4.97 rem=187.6 obs=0.03 P=52120 how=scored move=e2c2 {'om': (64, 52120, 0.003), 'om_king': (1986, 0.053), 'boards': 96, 'nodes': 500, 'evals': 4023, 'best': 0.707, 'hidden_boards': 8192, 'hidden_threats': 0, 'hidden_baseline': 'e2c2', 'hidden_seconds': 0.20830704097170383}\nMSF ply=30 t=3.12 bud=4.93 rem=186.1 obs=0.07 P=265692 how=scored move=f4h2 {'om': (64, 265692, 0.012), 'om_king': (1994, 0.062), 'boards': 96, 'nodes': 500, 'evals': 3932, 'best': 0.743, 'hidden_boards': 8192, 'hidden_threats': 0, 'hidden_baseline': 'f4h2', 'hidden_seconds': 0.20976950001204386}\nMSF ply=32 t=2.65 bud=4.92 rem=184.9 obs=0.08 P=50915 how=scored move=b3c5 {'om': (64, 50915, 0.002), 'om_king': (1970, 0.057), 'boards': 96, 'nodes': 500, 'evals': 3414, 'best': 0.719}\nMSF ply=34 t=2.77 bud=4.98 rem=184.2 obs=0.02 P=1747 how=scored move=d3c4 {'om': (64, 1747, 0.0), 'om_king': (1235, 0.035), 'boards': 96, 'nodes': 500, 'evals': 3858, 'best': 0.732}\nMSF ply=36 t=2.91 bud=5.00 rem=183.5 obs=0.00 P=901 how=scored move=c2e2 {'om': (64, 901, 0.0), 'om_king': (389, 0.016), 'boards': 96, 'nodes': 500, 'evals': 4032, 'best': 0.647}\nMSF ply=38 t=2.74 bud=5.00 rem=182.5 obs=0.00 P=6080 how=scored move=f3d2 {'om': (64, 6080, 0.001), 'om_king': (1826, 0.046), 'boards': 96, 'nodes': 500, 'evals': 3636, 'best': 0.643, 'hidden_boards': 6080, 'hidden_threats': 0, 'hidden_baseline': 'f3d2', 'hidden_seconds': 0.14373708399944007}\nMSF ply=40 t=2.77 bud=4.99 rem=181.8 obs=0.01 P=618 how=scored move=e3e4 {'om': (64, 618, 0.001), 'om_king': (106, 0.01), 'boards': 96, 'nodes': 500, 'evals': 4032, 'best': 0.641}\nMSF ply=42 t=2.33 bud=5.00 rem=181.0 obs=0.00 P=117 how=scored move=b4c5 {'om': (64, 117, 0.003), 'boards': 96, 'nodes': 500, 'evals': 3648, 'best': 0.728}\nMSF ply=44 t=1.68 bud=5.00 rem=180.7 obs=0.00 P=77 how=scored move=d2e4 {'boards': 77, 'nodes': 500, 'evals': 2618, 'best': 0.812}\nMSF ply=46 t=1.53 bud=5.00 rem=181.0 obs=0.00 P=77 how=scored move=e2e4 {'boards': 77, 'nodes': 500, 'evals': 2464, 'best': 0.792}\nMSF ply=48 t=2.48 bud=5.00 rem=181.5 obs=0.00 P=918 how=scored move=c1b1 {'om': (64, 918, 0.0), 'om_king': (406, 0.014), 'boards': 96, 'nodes': 500, 'evals': 3648, 'best': 0.714, 'hidden_boards': 918, 'hidden_threats': 0, 'hidden_baseline': 'c1b1', 'hidden_seconds': 0.0185834169969894}\nMSF ply=50 t=2.51 bud=5.00 rem=181.0 obs=0.00 P=354 how=scored move=b1b7 {'om': (64, 354, 0.0), 'boards': 96, 'nodes': 500, 'evals': 4128, 'best': 0.864}\nMSF ply=52 t=0.65 bud=5.00 rem=180.5 obs=0.00 P=30 how=scored move=e1b1 {'boards': 30, 'nodes': 500, 'evals': 1110, 'best': 0.789}\nMSF ply=54 t=2.53 bud=5.00 rem=181.8 obs=0.00 P=150 how=scored move=b1b6 {'om': (64, 150, 0.0), 'boards': 96, 'nodes': 500, 'evals': 4032, 'best': 0.781}\nMSF ply=56 t=2.29 bud=5.00 rem=181.3 obs=0.00 P=120 how=scored move=h2e5 {'om': (64, 120, 0.0), 'boards': 96, 'nodes': 500, 'evals': 3456, 'best': 0.715}\nMSF ply=58 t=1.31 bud=5.00 rem=181.0 obs=0.00 P=56 how=scored move=b6c6 {'boards': 56, 'nodes': 500, 'evals': 2184, 'best': 0.659}\nMSF ply=60 t=0.87 bud=5.00 rem=181.7 obs=0.00 P=42 how=scored move=d4d5 {'boards': 42, 'nodes': 500, 'evals': 1344, 'best': 0.591}\nMSF ply=62 t=1.80 bud=5.00 rem=182.8 obs=0.00 P=397 how=scored move=d5d6 {'om': (64, 397, 0.0), 'boards': 96, 'nodes': 500, 'evals': 3072, 'best': 0.604, 'hidden_seconds': 1.3999990187585354e-05}\nMSF ply=64 t=1.55 bud=5.00 rem=183.0 obs=0.00 P=1989 how=scored move=g1h2 {'om': (64, 1989, 0.0), 'om_king': (1477, 0.029), 'boards': 96, 'nodes': 500, 'evals': 2631, 'best': 0.61, 'hidden_seconds': 1.3665994629263878e-05}\nMSF ply=66 t=1.27 bud=5.00 rem=183.5 obs=0.00 P=281 how=scored move=d6d7 {'om': (64, 281, 0.0), 'boards': 96, 'nodes': 500, 'evals': 2292, 'best': 0.439}\nMSF ply=68 t=1.54 bud=5.00 rem=184.2 obs=0.00 P=1374 how=scored move=c6c8 {'om': (64, 1374, 0.0), 'om_king': (862, 0.02), 'boards': 96, 'nodes': 500, 'evals': 2953, 'best': 0.592, 'hidden_seconds': 1.4958030078560114e-05}\nMSF ply=70 t=1.55 bud=5.00 rem=184.7 obs=0.00 P=640 how=scored move=c8f8 {'om': (64, 640, 0.0), 'om_king': (128, 0.008), 'boards': 96, 'nodes': 500, 'evals': 3170, 'best': 0.72, 'hidden_boards': 640, 'hidden_threats': 0, 'hidden_baseline': 'c8f8', 'hidden_seconds': 0.011201041983440518}\nMSF ply=72 t=1.31 bud=5.00 rem=185.1 obs=0.00 P=173 how=scored move=c5c6 {'om': (64, 173, 0.0), 'boards': 96, 'nodes': 500, 'evals': 2809, 'best': 0.61}\nMSF ply=74 t=0.04 bud=5.00 rem=185.8 obs=0.00 P=22 how=scored move=e4f4 {'boards': 22, 'nodes': 500, 'evals': 75, 'best': 0.435}\nMSF ply=76 t=0.04 bud=5.00 rem=187.8 obs=0.00 P=4 how=scored move=h2g1 {'boards': 4, 'nodes': 2000, 'evals': 22, 'best': 0.012}\nMSF ply=78 t=0.27 bud=5.00 rem=189.7 obs=0.00 P=64 how=scored move=d7d8q {'boards': 64, 'nodes': 500, 'evals': 572, 'best': 0.207, 'hidden_boards': 64, 'hidden_threats': 4, 'hidden_baseline': 'd7d8q', 'hidden_risk': (12, 12), 'hidden_witness_risk': (4, 4), 'hidden_seconds': 0.0011687080259434879}\nMSF ply=80 t=0.04 bud=5.00 rem=191.5 obs=0.00 P=2 how=scored move=h3h4 {'boards': 2, 'nodes': 4000, 'evals': 10, 'best': 0.002}\nMSF ply=82 t=3.00 bud=5.00 rem=193.4 obs=0.00 P=1 how=known move=g2g3 {}\nMSF ply=84 t=0.02 bud=5.00 rem=192.4 obs=0.00 P=10 how=scored move=g1g2 {'boards': 10, 'nodes': 800, 'evals': 46, 'best': 0.002}\n",
+    "black": "MSF ply=1 t=0.30 bud=5.00 rem=180.0 obs=0.00 P=20 how=book move=c7c6 {}\nMSF ply=3 t=0.01 bud=5.00 rem=181.7 obs=0.00 P=302 how=book move=d7d5 {}\nMSF ply=5 t=0.01 bud=5.00 rem=183.7 obs=0.00 P=346 how=book move=g7g6 {}\nMSF ply=7 t=0.11 bud=5.00 rem=185.6 obs=0.00 P=3267 how=book move=g8f6 {'om_king': (784, 0.056)}\nMSF ply=9 t=0.13 bud=4.99 rem=187.4 obs=0.01 P=30758 how=book move=f8g7 {'om_king': (1868, 0.074)}\nMSF ply=11 t=0.17 bud=4.98 rem=189.2 obs=0.02 P=219120 how=book move=e8g8 {'om_king': (1988, 0.094)}\nmisty_sf: model trim |P| 1259055 -> 1000000 (model 800000, scanned 1259055) in 0.25s\nMSF ply=13 t=0.16 bud=4.58 rem=191.0 obs=0.42 P=1000000 how=book move=a7a5 {'om_king': (1998, 0.096)}\nmisty_sf: model trim |P| 1086229 -> 1000000 (model 800000, scanned 1086229) in 0.35s\nMSF ply=15 t=0.16 bud=4.49 rem=192.4 obs=0.51 P=1000000 how=book move=b8d7 {'om_king': (1997, 0.096)}\nmisty_sf: model trim |P| 6837564 -> 1000000 (model 800000, scanned 6837564) in 0.40s\nMSF ply=17 t=2.95 bud=3.38 rem=193.7 obs=1.62 P=1000000 how=scored move=a5a4 {'om': (64, 1000000, 0.02), 'om_king': (2000, 0.074), 'boards': 96, 'nodes': 500, 'evals': 2520, 'best': 0.532, 'hidden_boards': 8192, 'hidden_threats': 0, 'hidden_baseline': 'a5a4', 'hidden_seconds': 0.2223308749962598, 'opponent_tree_ready': True, 'opponent_tree': {'worlds': 6, 'depth': 0, 'shallow_candidates': 27, 'shallow_scored': 0, 'shallow_plies': 877, 'plies': 877, 'opening_pass': False, 'deepening_seconds': 7.090275175869465e-07, 'predictions': 41, 'scores': {}, 'baseline': 'a5a4', 'move': 'a5a4', 'replies': {}, 'seconds': 0.6615346660255454}}\nmisty_sf: model trim |P| 2252832 -> 1000000 (model 800000, scanned 2252832) in 0.21s\nMSF ply=19 t=2.35 bud=4.56 rem=191.0 obs=0.44 P=1000000 how=scored move=a4a3 {'om': (64, 1000000, 0.018), 'om_king': (2000, 0.071), 'boards': 96, 'nodes': 500, 'evals': 2721, 'best': 0.549, 'hidden_boards': 8192, 'hidden_threats': 0, 'hidden_baseline': 'a4a3', 'hidden_seconds': 0.21119658299721777, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nmisty_sf: model trim |P| 1461895 -> 1000000 (model 800000, scanned 1461895) in 0.22s\nMSF ply=21 t=2.17 bud=4.56 rem=190.0 obs=0.44 P=1000000 how=scored move=f8e8 {'om': (64, 1000000, 0.019), 'om_king': (2000, 0.073), 'boards': 96, 'nodes': 500, 'evals': 2784, 'best': 0.524, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nmisty_sf: model trim |P| 8771104 -> 1000000 (model 800000, scanned 8771104) in 0.38s\nMSF ply=23 t=2.24 bud=3.35 rem=188.8 obs=1.65 P=1000000 how=scored move=b7b5 {'om': (64, 1000000, 0.02), 'om_king': (1999, 0.07), 'boards': 96, 'nodes': 500, 'evals': 2728, 'best': 0.5, 'hidden_boards': 8192, 'hidden_threats': 0, 'hidden_baseline': 'b7b5', 'hidden_seconds': 0.21685520804021508, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nmisty_sf: model trim |P| 4662400 -> 1000000 (model 800000, scanned 4662400) in 0.24s\nMSF ply=25 t=2.40 bud=4.35 rem=186.0 obs=0.65 P=1000000 how=scored move=a8a7 {'om': (64, 1000000, 0.021), 'om_king': (1998, 0.069), 'boards': 96, 'nodes': 500, 'evals': 2802, 'best': 0.466, 'hidden_boards': 8192, 'hidden_threats': 0, 'hidden_baseline': 'a8a7', 'hidden_seconds': 0.2074273339821957, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nmisty_sf: model trim |P| 9576723 -> 1000000 (model 800000, scanned 9576723) in 0.37s\nMSF ply=27 t=2.24 bud=3.68 rem=184.0 obs=1.32 P=1000000 how=scored move=a7a6 {'om': (64, 1000000, 0.018), 'om_king': (1997, 0.073), 'boards': 96, 'nodes': 500, 'evals': 2802, 'best': 0.444, 'hidden_boards': 8192, 'hidden_threats': 0, 'hidden_baseline': 'a7a6', 'hidden_seconds': 0.20707691699499264, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nmisty_sf: model trim |P| 10228582 -> 1000000 (model 800000, scanned 10228582) in 0.39s\nMSF ply=29 t=1.95 bud=3.71 rem=181.5 obs=1.29 P=1000000 how=scored move=d7b6 {'om': (64, 1000000, 0.017), 'om_king': (2000, 0.067), 'boards': 96, 'nodes': 500, 'evals': 2526, 'best': 0.423, 'hidden_boards': 8192, 'hidden_threats': 0, 'hidden_baseline': 'd7b6', 'hidden_seconds': 0.23245675000362098, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nmisty_sf: model trim |P| 2740749 -> 1000000 (model 800000, scanned 2740749) in 0.21s\nMSF ply=31 t=2.06 bud=4.52 rem=179.3 obs=0.48 P=1000000 how=scored move=b6c4 {'om': (64, 1000000, 0.019), 'om_king': (1998, 0.07), 'boards': 96, 'nodes': 500, 'evals': 2825, 'best': 0.447, 'hidden_boards': 8192, 'hidden_threats': 0, 'hidden_baseline': 'b6c4', 'hidden_seconds': 0.2030400829971768, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=33 t=2.07 bud=4.88 rem=177.8 obs=0.12 P=99618 how=scored move=a6a7 {'om': (64, 99618, 0.002), 'om_king': (1988, 0.058), 'boards': 96, 'nodes': 500, 'evals': 3305, 'best': 0.326, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=35 t=2.58 bud=4.98 rem=176.7 obs=0.02 P=21235 how=scored move=b5c4 {'om': (64, 21235, 0.001), 'om_king': (1956, 0.05), 'boards': 96, 'nodes': 500, 'evals': 3456, 'best': 0.291, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=37 t=2.48 bud=4.99 rem=175.1 obs=0.01 P=130252 how=scored move=c8f5 {'om': (64, 130252, 0.003), 'om_king': (1995, 0.051), 'boards': 96, 'nodes': 500, 'evals': 3264, 'best': 0.312, 'hidden_boards': 8192, 'hidden_threats': 0, 'hidden_baseline': 'c8f5', 'hidden_seconds': 0.1986019999603741, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=39 t=2.69 bud=4.98 rem=173.6 obs=0.02 P=170893 how=scored move=f6d7 {'om': (64, 170893, 0.004), 'om_king': (1999, 0.052), 'boards': 96, 'nodes': 500, 'evals': 3702, 'best': 0.491, 'hidden_boards': 8192, 'hidden_threats': 0, 'hidden_baseline': 'f6d7', 'hidden_seconds': 0.1936838339897804, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=41 t=2.66 bud=4.96 rem=171.9 obs=0.04 P=125284 how=scored move=d7c5 {'om': (64, 125284, 0.002), 'om_king': (1991, 0.052), 'boards': 96, 'nodes': 500, 'evals': 3648, 'best': 0.506, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=43 t=2.63 bud=4.97 rem=170.2 obs=0.03 P=125284 how=scored move=f5e4 {'om': (64, 125284, 0.002), 'om_king': (1991, 0.049), 'boards': 96, 'nodes': 500, 'evals': 3552, 'best': 0.618, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=45 t=2.15 bud=4.99 rem=168.6 obs=0.01 P=7721 how=scored move=d5e4 {'om': (64, 7721, 0.0), 'om_king': (1884, 0.042), 'boards': 96, 'nodes': 500, 'evals': 3072, 'best': 0.454, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=47 t=2.01 bud=5.00 rem=167.4 obs=0.00 P=3410 how=scored move=d8d7 {'om': (64, 3410, 0.0), 'om_king': (1690, 0.037), 'boards': 96, 'nodes': 500, 'evals': 3168, 'best': 0.403, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=49 t=2.45 bud=5.00 rem=166.4 obs=0.00 P=39316 how=scored move=a7b7 {'om': (64, 39316, 0.001), 'om_king': (1971, 0.044), 'boards': 96, 'nodes': 500, 'evals': 3552, 'best': 0.447, 'hidden_boards': 8192, 'hidden_threats': 0, 'hidden_baseline': 'a7b7', 'hidden_seconds': 0.17035745800239965, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=51 t=2.06 bud=5.00 rem=165.0 obs=0.00 P=1317 how=scored move=d7b7 {'om': (64, 1317, 0.0), 'om_king': (805, 0.024), 'boards': 96, 'nodes': 500, 'evals': 2976, 'best': 0.326, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=53 t=2.18 bud=5.00 rem=163.9 obs=0.00 P=105 how=scored move=b7d7 {'om': (64, 105, 0.0), 'boards': 96, 'nodes': 500, 'evals': 3168, 'best': 0.371, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=55 t=1.97 bud=5.00 rem=162.7 obs=0.00 P=1738 how=scored move=e7e5 {'om': (64, 1738, 0.001), 'om_king': (1226, 0.026), 'boards': 96, 'nodes': 500, 'evals': 3072, 'best': 0.431, 'hidden_boards': 1738, 'hidden_threats': 0, 'hidden_baseline': 'e7e5', 'hidden_seconds': 0.03494345798389986, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=57 t=1.57 bud=5.00 rem=161.7 obs=0.00 P=83 how=scored move=f7f6 {'boards': 83, 'nodes': 500, 'evals': 2739, 'best': 0.744, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=59 t=0.35 bud=5.00 rem=161.2 obs=0.00 P=8 how=scored move=f6e5 {'boards': 8, 'nodes': 1000, 'evals': 272, 'best': 0.552, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=61 t=0.31 bud=5.00 rem=161.8 obs=0.00 P=8 how=scored move=d7f7 {'boards': 8, 'nodes': 1000, 'evals': 248, 'best': 0.454, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=63 t=0.29 bud=5.00 rem=162.5 obs=0.00 P=8 how=scored move=e8f8 {'boards': 8, 'nodes': 1000, 'evals': 232, 'best': 0.389, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=65 t=0.78 bud=5.00 rem=163.2 obs=0.00 P=53 how=scored move=f7f2 {'boards': 53, 'nodes': 500, 'evals': 1325, 'best': 0.749, 'hidden_seconds': 1.3416050933301449e-05, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=67 t=1.15 bud=5.00 rem=163.4 obs=0.00 P=55 how=scored move=g7h6 {'boards': 55, 'nodes': 500, 'evals': 2024, 'best': 0.628, 'hidden_boards': 55, 'hidden_threats': 0, 'hidden_baseline': 'g7h6', 'hidden_seconds': 0.0010401249746792018, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=69 t=0.28 bud=5.00 rem=163.3 obs=0.00 P=9 how=scored move=f2d2 {'boards': 9, 'nodes': 888, 'evals': 288, 'best': 0.654, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=71 t=0.02 bud=5.00 rem=164.0 obs=0.00 P=3 how=scored move=g8f8 {'boards': 3, 'nodes': 2666, 'evals': 9, 'best': 0.711, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=73 t=0.24 bud=5.00 rem=165.0 obs=0.00 P=11 how=scored move=h6f4 {'boards': 11, 'nodes': 727, 'evals': 297, 'best': 0.79, 'hidden_seconds': 1.3541954103857279e-05, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=75 t=0.05 bud=5.00 rem=165.7 obs=0.00 P=3 how=scored move=d2f4 {'boards': 3, 'nodes': 2666, 'evals': 15, 'best': 0.986, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=77 t=0.19 bud=5.00 rem=166.7 obs=0.00 P=4 how=scored move=f8e7 {'boards': 4, 'nodes': 2000, 'evals': 100, 'best': 0.99, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=79 t=0.02 bud=5.00 rem=167.5 obs=0.00 P=4 how=scored move=e7d8 {'boards': 4, 'nodes': 2000, 'evals': 12, 'best': 0.995, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=81 t=0.17 bud=5.00 rem=168.5 obs=0.00 P=4 how=scored move=h7h5 {'boards': 4, 'nodes': 2000, 'evals': 106, 'best': 0.998, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\nMSF ply=83 t=0.10 bud=5.00 rem=169.3 obs=0.00 P=4 how=scored move=f4f3 {'boards': 4, 'nodes': 2000, 'evals': 94, 'best': 0.998, 'opponent_tree_skip': 'time_limit', 'opponent_tree_ready': False}\n"
+  }
+}

@@ -1,19 +1,30 @@
 #!/bin/bash
-# Pre-upload check: unzip dist/bot.zip into a temp directory and, from there,
+# Pre-upload check: unzip the supplied ZIP (default dist/bot.zip) and, from there,
 # play one local referee.py game in each color against baseline.py.
 # POSIX only (the referee is). PYTHON must have chess installed; its directory
 # is put first on PATH so the zip's run.sh finds that python3.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PYTHON="${PYTHON:-.venv/bin/python}"
-# Absolute path without resolving symlinks (resolving would escape the venv).
-PYTHON="$(cd "$(dirname "$PYTHON")" && pwd)/$(basename "$PYTHON")"
+# Accept either an executable path or a command name. Resolve symlinks only by
+# locating the executable's directory; resolving the interpreter itself can
+# escape a managed virtual environment.
+if [[ "$PYTHON" == */* ]]; then
+    PYTHON_PATH="$PYTHON"
+else
+    PYTHON_PATH="$(command -v "$PYTHON" || true)"
+fi
+if [ -z "$PYTHON_PATH" ] || [ ! -x "$PYTHON_PATH" ]; then
+    echo "Python interpreter not found: $PYTHON" >&2
+    exit 2
+fi
+PYTHON="$(cd "$(dirname "$PYTHON_PATH")" && pwd)/$(basename "$PYTHON_PATH")"
 export PATH="$(dirname "$PYTHON"):$PATH"
 REPO="$PWD"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-"$PYTHON" -m zipfile -e dist/bot.zip "$TMP/bot"
+"$PYTHON" -m zipfile -e "${1:-dist/bot.zip}" "$TMP/bot"
 cd "$TMP/bot"
 BOT="bash $TMP/bot/run.sh"
 BASELINE="$PYTHON $REPO/baseline.py --seed 1"

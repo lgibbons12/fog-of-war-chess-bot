@@ -1,0 +1,12 @@
+misty_clock vs misty_fixed: 6 pairs per seed, seeds [6]
+  seed 6: 0.292  [0.113, 0.572]  W/D/L 3/1/8
+W/D/L (A): 3/1/8  (12 games)
+Score (A): 0.292  95% CI [0.113, 0.572]
+  A as white: 0.333  [0.097, 0.700]  n=6
+  A as black: 0.250  [0.060, 0.635]  n=6
+Reasons:
+     11  King capturable
+      1  Threefold repetition
+Mean plies: 41.6
+Think (A): mean 133.046 ms/move, max 321.482 ms
+Throughput: 0.68 games/s (17.7 s, 4 workers)

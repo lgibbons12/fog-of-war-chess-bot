@@ -1,0 +1,66 @@
+[
+  {
+    "white": "misty_clock",
+    "black": "moe",
+    "result": "1/2-1/2",
+    "reason": "Threefold repetition",
+    "plies": 38,
+    "stderr": ""
+  },
+  {
+    "white": "moe",
+    "black": "misty_clock",
+    "result": "0-1",
+    "reason": "King capturable",
+    "plies": 17,
+    "stderr": ""
+  },
+  {
+    "white": "misty_clock",
+    "black": "moe",
+    "result": "1-0",
+    "reason": "King capturable",
+    "plies": 64,
+    "stderr": ""
+  },
+  {
+    "white": "moe",
+    "black": "misty_clock",
+    "result": "0-1",
+    "reason": "King capturable",
+    "plies": 51,
+    "stderr": ""
+  },
+  {
+    "white": "misty_clock",
+    "black": "moe",
+    "result": "1/2-1/2",
+    "reason": "Threefold repetition",
+    "plies": 46,
+    "stderr": ""
+  },
+  {
+    "white": "moe",
+    "black": "misty_clock",
+    "result": "0-1",
+    "reason": "King capturable",
+    "plies": 23,
+    "stderr": ""
+  },
+  {
+    "white": "misty_clock",
+    "black": "moe",
+    "result": "1-0",
+    "reason": "King capturable",
+    "plies": 10,
+    "stderr": ""
+  },
+  {
+    "white": "moe",
+    "black": "misty_clock",
+    "result": "0-1",
+    "reason": "King capturable",
+    "plies": 31,
+    "stderr": ""
+  }
+]

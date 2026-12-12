@@ -1,0 +1,1 @@
+positions=65 time=55.7s exp=15600 nodes=436242 ms/exp=3.57 us/node=127.7 meandepth=6.60

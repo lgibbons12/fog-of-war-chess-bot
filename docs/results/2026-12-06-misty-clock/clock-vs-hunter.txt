@@ -1,0 +1,11 @@
+misty_clock vs hunter: 8 pairs per seed, seeds [6]
+  seed 6: 0.875  [0.640, 0.965]  W/D/L 14/0/2
+W/D/L (A): 14/0/2  (16 games)
+Score (A): 0.875  95% CI [0.640, 0.965]
+  A as white: 0.750  [0.409, 0.929]  n=8
+  A as black: 1.000  [0.676, 1.000]  n=8
+Reasons:
+     16  King capturable
+Mean plies: 37.4
+Think (A): mean 194.546 ms/move, max 332.415 ms
+Throughput: 0.87 games/s (18.5 s, 4 workers)

@@ -1,0 +1,8 @@
+{"pair": 0, "a_color": "white", "result": "1-0", "reason": "King capturable", "plies": 102, "a_think_total": 128.48070752800095, "a_think_max": 5.319841512000039}
+{"pair": 0, "a_color": "black", "result": "0-1", "reason": "King capturable", "plies": 111, "a_think_total": 171.42617512899983, "a_think_max": 5.719633382999973}
+{"pair": 1, "a_color": "white", "result": "1-0", "reason": "King capturable", "plies": 80, "a_think_total": 110.25997902899917, "a_think_max": 5.481471435000003}
+{"pair": 1, "a_color": "black", "result": "0-1", "reason": "King capturable", "plies": 51, "a_think_total": 59.70728800500092, "a_think_max": 5.132682340999963}
+{"pair": 2, "a_color": "white", "result": "1-0", "reason": "King capturable", "plies": 62, "a_think_total": 61.22051538799974, "a_think_max": 5.344084543000008}
+{"pair": 2, "a_color": "black", "result": "0-1", "reason": "King capturable", "plies": 73, "a_think_total": 83.9207592609996, "a_think_max": 5.214414996999949}
+{"pair": 3, "a_color": "white", "result": "1-0", "reason": "King capturable", "plies": 68, "a_think_total": 57.649507268001116, "a_think_max": 3.342227804999993}
+{"pair": 3, "a_color": "black", "result": "0-1", "reason": "King capturable", "plies": 75, "a_think_total": 70.0337888489994, "a_think_max": 3.9619204900000113}

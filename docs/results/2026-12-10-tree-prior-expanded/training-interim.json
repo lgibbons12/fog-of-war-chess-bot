@@ -1,0 +1,1930 @@
+{
+  "training_ids": [
+    "197l5vtv",
+    "1dm0zy54",
+    "1gmlfood",
+    "2t8kahib",
+    "5g322enj",
+    "6u51bc4w",
+    "6wwo1hj7",
+    "8gt7unem",
+    "8pbk205l",
+    "982mxb97",
+    "bpj41kf9",
+    "bu9gvrlo",
+    "ct3szhm8",
+    "cymwkir0",
+    "iflpl9g8",
+    "l0jm0csv",
+    "lrnvnk31",
+    "oc98bh8k",
+    "q4gq23ym",
+    "sbiwimuv",
+    "sfggk0gp",
+    "t5k2scyf",
+    "u6c8mbm7",
+    "us8ydznr",
+    "v6csgc3v",
+    "z6nb8buo",
+    "4c6zmwyb",
+    "762wuuxi",
+    "b31hpfk4",
+    "cvg1eyuy",
+    "qkxgixbr",
+    "rdpemraa",
+    "rrlvm4xe",
+    "w1zt0ru8",
+    "01j23mik",
+    "0co926bq",
+    "0esvemok",
+    "1dsqpqro",
+    "1h5z4tr9",
+    "3e8wt28k",
+    "3id3ssja",
+    "3rrhgjhi",
+    "3s7svj1f",
+    "41gvsugc",
+    "4ezrar94",
+    "4oh2ylkq",
+    "4ymlxmm9",
+    "569r8ljz",
+    "56oz8jzs",
+    "5r8u60dv",
+    "62tk48wb",
+    "6gssyt2a",
+    "6uriodky",
+    "7astvqfg",
+    "8fpe20yw",
+    "9e3kt8yn",
+    "a8ojqcgn",
+    "atq3h9q8",
+    "bz1o89wc",
+    "dbivkhzh",
+    "ehz5ixa9",
+    "eptz0alf",
+    "eqp13lfd",
+    "eszkwej2",
+    "f1kimjgx",
+    "f57uu1az",
+    "fp0lq7ya",
+    "iomsqmwu",
+    "j375g7da",
+    "k0ulf8fn",
+    "kvussceo",
+    "kz76p2b1",
+    "lqvglyxa",
+    "necnu2ho",
+    "oigr1y08",
+    "onge8e7b",
+    "ppcp8jrn",
+    "q26eqqjm",
+    "q4wx5kqa",
+    "r5ql7fvn",
+    "rdu8tp1e",
+    "rhu2309d",
+    "rx02c2fd",
+    "s4hmk0x8",
+    "siud6wsi",
+    "sp4k4wfg",
+    "ssu54clb",
+    "uha7zcp2",
+    "ut1ell96",
+    "v8gv2bn5",
+    "vhzqegak",
+    "vuc91zdf",
+    "vxznqdi1",
+    "z13fwzrm",
+    "0w14i9ql",
+    "2cbt08jq",
+    "4sldos1u",
+    "5zlma00j",
+    "7aftgbky",
+    "88k0czgm",
+    "9436lmjz",
+    "9r406qn0",
+    "aqc7qlu5",
+    "av0s10ta",
+    "bfrhjx0m",
+    "bka3ltj5",
+    "c37wc61m",
+    "etay776s",
+    "etrqiche",
+    "fq4p6cwo",
+    "g0tdje5c",
+    "h24xvmzi",
+    "kr4hou35",
+    "lgwggtnb",
+    "lmhujqdw",
+    "m26gmsrx",
+    "n3j85hru",
+    "njmzfz3u",
+    "r5yyxutx",
+    "rytuelgw",
+    "szgfrice",
+    "x2gr14sl",
+    "y6ikyu43",
+    "za874f6k",
+    "0dyn2zpx",
+    "1j99sjwj",
+    "28jidaze",
+    "3e02l302",
+    "46mebk6f",
+    "4nwilqor",
+    "4tdxbxlr",
+    "4w26ffpn",
+    "axgivla5",
+    "c5xgbxey",
+    "cdcqjcln",
+    "d2s9duwv",
+    "gakcsy9e",
+    "hnovpohq",
+    "l7xt0lp7",
+    "rnve254j",
+    "t2tjnov9",
+    "vggbthuh",
+    "vljljmkc",
+    "vluhzy47",
+    "wrca6ef9",
+    "wsi63rl6",
+    "ykopnq9m",
+    "07k5itbn",
+    "0n7m6hk3",
+    "14o68367",
+    "1atsimjp",
+    "23km76ax",
+    "26dmcpgn",
+    "337r13t5",
+    "400zy8i3",
+    "55up7ztk",
+    "5isnzaxu",
+    "6j21kvms",
+    "6mr5p0jf",
+    "b12wcx0i",
+    "b3noryk1",
+    "d30j93ju",
+    "e525zxas",
+    "en61rfmv",
+    "flahw63w",
+    "fm9b4pkb",
+    "fsk4gyyp",
+    "hx3z43nh",
+    "i4z3tl2j",
+    "lav8l4c5",
+    "lvwj75vx",
+    "m8o4b579",
+    "mldx4zrk",
+    "n2p7smxv",
+    "p3l3ss2e",
+    "peq856bl",
+    "pv4hte4u",
+    "tertrxfm",
+    "udps07hw",
+    "v9ccntao",
+    "vazxcfg4",
+    "vvdbh1r2",
+    "w457ni1e",
+    "wnfvqv66",
+    "wumj9jlo",
+    "y4xsn11s",
+    "yyi64u13",
+    "zeqrz7dj",
+    "zkbdl61c",
+    "1z7bley4",
+    "2nr57fh8",
+    "343kw7tx",
+    "cnbwa9qa",
+    "i2js9wg0",
+    "o6cwcju5",
+    "s1m3z3j5",
+    "uvmz4qmi",
+    "0p3xt51x",
+    "170qwc4f",
+    "4ebcr1e5",
+    "5mz2px5c",
+    "6y2arcpo",
+    "7sak9a8y",
+    "8kxi46d7",
+    "a8aerg6s",
+    "ash941tc",
+    "bdvab8eg",
+    "dbxc9sss",
+    "dita3qsw",
+    "e074a45p",
+    "fbxynffx",
+    "g7qx5akq",
+    "i6kvb2ul",
+    "is6mhnxf",
+    "j3pmhyri",
+    "jz16a152",
+    "m5hiq31v",
+    "mzdshkgv",
+    "n9h7i2ky",
+    "ooobkjjr",
+    "pf669qkl",
+    "rtvm7k8x",
+    "v1hws9qh",
+    "wkk3u6j1",
+    "wprldqfp",
+    "y7zzp2fe",
+    "yihrl7ri",
+    "yz7c99jz",
+    "zhm5ncno",
+    "0c4dwlou",
+    "0tvslyt4",
+    "0udtcqqj",
+    "128bgbu1",
+    "1aimynbr",
+    "1h0v3vzf",
+    "1hw5pmn9",
+    "1jelb0tq",
+    "1lut4n22",
+    "1t8uf0xd",
+    "1w337tuf",
+    "25b47ybn",
+    "2je7hvuz",
+    "2pc1wn25",
+    "2uvezihk",
+    "30svkpu6",
+    "32gi0awl",
+    "36ac4761",
+    "39q8hcgb",
+    "3s64x1ps",
+    "3u7guxm0",
+    "405hkide",
+    "45c6hpim",
+    "47ts3j2j",
+    "4gd4lcns",
+    "4ltfejzg",
+    "4szq2ttq",
+    "53443bnz",
+    "58799zq4",
+    "5u61afrs",
+    "64eocraa",
+    "6cpa9vq8",
+    "6o1g9bp5",
+    "6oqvyipw",
+    "71sekr9x",
+    "7334oust",
+    "761f6k8q",
+    "7aqdux9d",
+    "7aqlbhjh",
+    "7csl1fz2",
+    "7jwn9bao",
+    "7ky577uw",
+    "7mzj3tjn",
+    "7o730cij",
+    "7r0bp39m",
+    "86dvhb60",
+    "8d9ca6jy",
+    "8t5h7jpr",
+    "8vo0paao",
+    "8xdosovj",
+    "940cqqfv",
+    "951du23i",
+    "99tmzbhl",
+    "9hmrxemg",
+    "9kxuxdgr",
+    "9vq67sc0",
+    "a790e1t8",
+    "a9t8wfk0",
+    "afwbxyq2",
+    "ajlwpiyx",
+    "b2ira5po",
+    "b30bvy5j",
+    "b7ig5lx6",
+    "bnix50cv",
+    "buy6ku5w",
+    "c7zi0z9k",
+    "cbgz3yod",
+    "ccmrt06d",
+    "cfgioyfl",
+    "ci40qmu3",
+    "cja2hf0k",
+    "cz6ye4g9",
+    "d133djy1",
+    "d7zztr8v",
+    "dyznox9x",
+    "e3byei8g",
+    "e4zy513b",
+    "e5uu8vdf",
+    "e86j5st2",
+    "egr85vte",
+    "er2bfzqw",
+    "erpv7j3p",
+    "euxfhv85",
+    "fhomlf2r",
+    "fpi8l02g",
+    "frkwkury",
+    "fxhfibrg",
+    "fzwzpood",
+    "g6scz9fs",
+    "gke0tqmm",
+    "gquj47za",
+    "gu3gq6ki",
+    "gw5bz126",
+    "h3c7as6h",
+    "h7hc4vvd",
+    "hf13verr",
+    "hg2nz1pr",
+    "hijqhhok",
+    "hj274stp",
+    "hjzq14wf",
+    "hkihtr2c",
+    "i3wz2r3g",
+    "ifjhutt2",
+    "ifmojoy3",
+    "ij5045ae",
+    "izi3vc6l",
+    "j4nsi9sq",
+    "j5ud4pvl",
+    "j7o59ts2",
+    "jk0xerpz",
+    "jmfizbjy",
+    "js06pl3v",
+    "jt4kc9c1",
+    "jyccio94",
+    "k4tyeiqh",
+    "k8lvjaia",
+    "k9wyd18t",
+    "kfffdrrf",
+    "kgkyzvvu",
+    "kyof76sy",
+    "l1x1r7eu",
+    "la2p8y4y",
+    "ljrqlojb",
+    "lovz8h06",
+    "lrkrlps0",
+    "lszryrcs",
+    "lv61m2zr",
+    "lvuxn9zd",
+    "m53taybi",
+    "md9t16m7",
+    "mfnssg13",
+    "mihvvu47",
+    "mj6eod9d",
+    "mlke85zr",
+    "mxgonysh",
+    "my50vswp",
+    "n0dcibr9",
+    "n7y8a11i",
+    "ngofijo4",
+    "nhdfeppq",
+    "nl6g5i3o",
+    "nsl9fwl5",
+    "nv3bvu2q",
+    "ou0g03r2",
+    "ow0za31b",
+    "p0nonfcq",
+    "pddh1k7g",
+    "pyo39r70",
+    "q4232vpm",
+    "q7fdx9ah",
+    "q9ko1a3q",
+    "qdzsx3sw",
+    "r2ci1r7t",
+    "r4iacxrk",
+    "r82xgqxy",
+    "rc94dzq5",
+    "rdqv5dl8",
+    "rfmtfge8",
+    "rj3de77x",
+    "rlw5n2h1",
+    "rupg8f4s",
+    "s1qotonk",
+    "s1y2fuo9",
+    "si1mhjfw",
+    "sl6qccql",
+    "slgmnl23",
+    "sm8crkad",
+    "t8rq7fjr",
+    "tjon02ml",
+    "to8nxkqq",
+    "tsi53afy",
+    "tsv2ocmw",
+    "u0sktwvt",
+    "u2oics8i",
+    "uttb5faw",
+    "uupfcoqq",
+    "v05adr5e",
+    "vk95f795",
+    "vlpqu2pv",
+    "vn849gvz",
+    "vsxks3b9",
+    "w33jg39c",
+    "w5ngohea",
+    "w9idivdw",
+    "w9nlhdo7",
+    "we0au2to",
+    "wihqvgfr",
+    "wzooux35",
+    "xlac5b0h",
+    "xmifg9d3",
+    "xn062goj",
+    "y3eijc5q",
+    "y3jv74wa",
+    "y71t1jps",
+    "yb0b9gzz",
+    "yd04wm15",
+    "ym6slkhw",
+    "youg6hpi",
+    "z6ry2wly",
+    "zwd8sddc"
+  ],
+  "holdout_ids": [
+    "0husveff",
+    "2bwgo2p8",
+    "3i7qhnfe",
+    "4ehmrxx0",
+    "5ez8csux",
+    "5i5t5uc1",
+    "5p7zv3qv",
+    "5ubl1ivg",
+    "675urxu6",
+    "6kzhfqm8",
+    "6oacdlvw",
+    "72mmqq0b",
+    "77ict9v5",
+    "7qbrbwbd",
+    "7ttfbxob",
+    "9jjs1kbz",
+    "9qxokh0a",
+    "a9g9nrbr",
+    "bry8mer2",
+    "bu1r7916",
+    "c1bs2zz2",
+    "c22rfv30",
+    "cqpqimvy",
+    "ej6bjggw",
+    "exr0oo6s",
+    "fayzhtdb",
+    "fbchgbmm",
+    "fk4l4bkj",
+    "h23biffs",
+    "hvfbd3jk",
+    "ibxomxyh",
+    "idk60xch",
+    "l6081lkb",
+    "ltihgjqe",
+    "lwjuy991",
+    "mavmy92d",
+    "o3weak2z",
+    "ofw0nrr8",
+    "opbcp93f",
+    "q2hl1i2w",
+    "q3oj3a0h",
+    "qd148tpg",
+    "qgbca3ya",
+    "qktpum8i",
+    "qup4xxog",
+    "reza4egz",
+    "rm7cw54c",
+    "rr1bi6rj",
+    "sq0nspfb",
+    "t7nellqt",
+    "t8zheve3",
+    "tk1hzjek",
+    "v0ge79fw",
+    "wszns0s3",
+    "wx6h3mic",
+    "x5kbs0mr",
+    "x5tnc2pm",
+    "xuhpnu4p",
+    "y4vm6mvm",
+    "yan0l51z",
+    "z41y0vzn",
+    "zvtgtrqa"
+  ],
+  "training": {
+    "examples": 34338,
+    "features": 21248,
+    "iterations": 175,
+    "converged": true,
+    "optimizer_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+    "objective": 87381.24462516408
+  },
+  "holdout": {
+    "examples": 2643,
+    "models": {
+      "capture": {
+        "nll": 3.155396702927875,
+        "top1": 0.14793794930003784
+      },
+      "features": {
+        "nll": 2.8116121899124247,
+        "top1": 0.2175558077941733
+      },
+      "observation": {
+        "nll": 2.5873493749772045,
+        "top1": 0.29284903518728717
+      },
+      "reference": {
+        "nll": 2.655422318008738,
+        "top1": 0.28074158153613316
+      }
+    },
+    "paired_nll_delta_vs_reference": {
+      "mean": -0.06807294303153337,
+      "ci95": [
+        -0.08893271167852858,
+        -0.05049745991314506
+      ],
+      "replicates": 5000,
+      "seed": 21
+    },
+    "per_game": [
+      {
+        "id": "0husveff",
+        "moves": 61,
+        "scores": {
+          "capture": {
+            "loss": 199.55292206366784,
+            "correct": 13
+          },
+          "features": {
+            "loss": 173.07708938023237,
+            "correct": 17
+          },
+          "observation": {
+            "loss": 157.8550458525819,
+            "correct": 17
+          },
+          "reference": {
+            "loss": 160.514909250198,
+            "correct": 18
+          }
+        }
+      },
+      {
+        "id": "2bwgo2p8",
+        "moves": 35,
+        "scores": {
+          "capture": {
+            "loss": 115.97106620237203,
+            "correct": 6
+          },
+          "features": {
+            "loss": 104.34577442207414,
+            "correct": 8
+          },
+          "observation": {
+            "loss": 92.02391785312754,
+            "correct": 8
+          },
+          "reference": {
+            "loss": 91.72155455358526,
+            "correct": 7
+          }
+        }
+      },
+      {
+        "id": "3i7qhnfe",
+        "moves": 51,
+        "scores": {
+          "capture": {
+            "loss": 172.49120732773443,
+            "correct": 8
+          },
+          "features": {
+            "loss": 149.38095118063484,
+            "correct": 14
+          },
+          "observation": {
+            "loss": 141.40773289005193,
+            "correct": 17
+          },
+          "reference": {
+            "loss": 143.79644070786958,
+            "correct": 17
+          }
+        }
+      },
+      {
+        "id": "4ehmrxx0",
+        "moves": 53,
+        "scores": {
+          "capture": {
+            "loss": 164.85225542308433,
+            "correct": 7
+          },
+          "features": {
+            "loss": 154.83958343349843,
+            "correct": 8
+          },
+          "observation": {
+            "loss": 145.360774674501,
+            "correct": 11
+          },
+          "reference": {
+            "loss": 150.8729014525071,
+            "correct": 10
+          }
+        }
+      },
+      {
+        "id": "5ez8csux",
+        "moves": 73,
+        "scores": {
+          "capture": {
+            "loss": 237.72450577587935,
+            "correct": 6
+          },
+          "features": {
+            "loss": 220.29268983728798,
+            "correct": 7
+          },
+          "observation": {
+            "loss": 210.33620046949588,
+            "correct": 14
+          },
+          "reference": {
+            "loss": 214.94776776985466,
+            "correct": 15
+          }
+        }
+      },
+      {
+        "id": "5i5t5uc1",
+        "moves": 42,
+        "scores": {
+          "capture": {
+            "loss": 137.76673878794543,
+            "correct": 5
+          },
+          "features": {
+            "loss": 129.48379177528815,
+            "correct": 8
+          },
+          "observation": {
+            "loss": 128.80755397835497,
+            "correct": 7
+          },
+          "reference": {
+            "loss": 124.9181047995932,
+            "correct": 6
+          }
+        }
+      },
+      {
+        "id": "5p7zv3qv",
+        "moves": 51,
+        "scores": {
+          "capture": {
+            "loss": 167.11701644655187,
+            "correct": 5
+          },
+          "features": {
+            "loss": 142.51683518141536,
+            "correct": 8
+          },
+          "observation": {
+            "loss": 130.56606804321999,
+            "correct": 14
+          },
+          "reference": {
+            "loss": 132.08676755925094,
+            "correct": 13
+          }
+        }
+      },
+      {
+        "id": "5ubl1ivg",
+        "moves": 62,
+        "scores": {
+          "capture": {
+            "loss": 193.84105062852612,
+            "correct": 9
+          },
+          "features": {
+            "loss": 166.85904025193958,
+            "correct": 15
+          },
+          "observation": {
+            "loss": 146.65877621877317,
+            "correct": 22
+          },
+          "reference": {
+            "loss": 149.2412260034753,
+            "correct": 22
+          }
+        }
+      },
+      {
+        "id": "675urxu6",
+        "moves": 35,
+        "scores": {
+          "capture": {
+            "loss": 114.07912808130335,
+            "correct": 5
+          },
+          "features": {
+            "loss": 99.89731104217753,
+            "correct": 7
+          },
+          "observation": {
+            "loss": 93.6448261631511,
+            "correct": 7
+          },
+          "reference": {
+            "loss": 97.71137034132565,
+            "correct": 6
+          }
+        }
+      },
+      {
+        "id": "6kzhfqm8",
+        "moves": 72,
+        "scores": {
+          "capture": {
+            "loss": 218.07465214801044,
+            "correct": 8
+          },
+          "features": {
+            "loss": 196.49666261135906,
+            "correct": 14
+          },
+          "observation": {
+            "loss": 193.27662491239985,
+            "correct": 14
+          },
+          "reference": {
+            "loss": 200.2666518833291,
+            "correct": 14
+          }
+        }
+      },
+      {
+        "id": "6oacdlvw",
+        "moves": 31,
+        "scores": {
+          "capture": {
+            "loss": 103.12807327600662,
+            "correct": 4
+          },
+          "features": {
+            "loss": 89.50694518505969,
+            "correct": 10
+          },
+          "observation": {
+            "loss": 87.04507028745667,
+            "correct": 7
+          },
+          "reference": {
+            "loss": 88.56143921035007,
+            "correct": 5
+          }
+        }
+      },
+      {
+        "id": "72mmqq0b",
+        "moves": 65,
+        "scores": {
+          "capture": {
+            "loss": 169.0882170724459,
+            "correct": 13
+          },
+          "features": {
+            "loss": 155.57530696320777,
+            "correct": 11
+          },
+          "observation": {
+            "loss": 147.28431838264623,
+            "correct": 20
+          },
+          "reference": {
+            "loss": 152.68054071057674,
+            "correct": 18
+          }
+        }
+      },
+      {
+        "id": "77ict9v5",
+        "moves": 30,
+        "scores": {
+          "capture": {
+            "loss": 97.56230479040693,
+            "correct": 2
+          },
+          "features": {
+            "loss": 84.22633297657485,
+            "correct": 6
+          },
+          "observation": {
+            "loss": 76.01209319031521,
+            "correct": 10
+          },
+          "reference": {
+            "loss": 76.85252706291416,
+            "correct": 11
+          }
+        }
+      },
+      {
+        "id": "7qbrbwbd",
+        "moves": 41,
+        "scores": {
+          "capture": {
+            "loss": 133.84709186258917,
+            "correct": 8
+          },
+          "features": {
+            "loss": 105.92198816190562,
+            "correct": 14
+          },
+          "observation": {
+            "loss": 102.06798760988441,
+            "correct": 16
+          },
+          "reference": {
+            "loss": 103.31005351925482,
+            "correct": 13
+          }
+        }
+      },
+      {
+        "id": "7ttfbxob",
+        "moves": 89,
+        "scores": {
+          "capture": {
+            "loss": 256.1928719973064,
+            "correct": 8
+          },
+          "features": {
+            "loss": 236.3597799331513,
+            "correct": 14
+          },
+          "observation": {
+            "loss": 231.6361219554693,
+            "correct": 17
+          },
+          "reference": {
+            "loss": 259.41214376466513,
+            "correct": 15
+          }
+        }
+      },
+      {
+        "id": "9jjs1kbz",
+        "moves": 40,
+        "scores": {
+          "capture": {
+            "loss": 133.01072909582777,
+            "correct": 5
+          },
+          "features": {
+            "loss": 120.6143717080015,
+            "correct": 10
+          },
+          "observation": {
+            "loss": 117.9594256840287,
+            "correct": 9
+          },
+          "reference": {
+            "loss": 121.29728157056697,
+            "correct": 8
+          }
+        }
+      },
+      {
+        "id": "9qxokh0a",
+        "moves": 18,
+        "scores": {
+          "capture": {
+            "loss": 56.919694942886224,
+            "correct": 2
+          },
+          "features": {
+            "loss": 50.81083222756683,
+            "correct": 5
+          },
+          "observation": {
+            "loss": 43.277587468219465,
+            "correct": 6
+          },
+          "reference": {
+            "loss": 42.767096310763385,
+            "correct": 7
+          }
+        }
+      },
+      {
+        "id": "a9g9nrbr",
+        "moves": 40,
+        "scores": {
+          "capture": {
+            "loss": 128.5002259126004,
+            "correct": 8
+          },
+          "features": {
+            "loss": 119.13779540082773,
+            "correct": 8
+          },
+          "observation": {
+            "loss": 108.36235402955516,
+            "correct": 12
+          },
+          "reference": {
+            "loss": 110.84299337663111,
+            "correct": 10
+          }
+        }
+      },
+      {
+        "id": "bry8mer2",
+        "moves": 45,
+        "scores": {
+          "capture": {
+            "loss": 140.72893454169002,
+            "correct": 11
+          },
+          "features": {
+            "loss": 114.1059061566763,
+            "correct": 17
+          },
+          "observation": {
+            "loss": 110.45420107417893,
+            "correct": 15
+          },
+          "reference": {
+            "loss": 113.46012549451005,
+            "correct": 15
+          }
+        }
+      },
+      {
+        "id": "bu1r7916",
+        "moves": 15,
+        "scores": {
+          "capture": {
+            "loss": 48.880386048738735,
+            "correct": 3
+          },
+          "features": {
+            "loss": 42.53891721726222,
+            "correct": 4
+          },
+          "observation": {
+            "loss": 41.36803166652192,
+            "correct": 2
+          },
+          "reference": {
+            "loss": 42.2780914531053,
+            "correct": 3
+          }
+        }
+      },
+      {
+        "id": "c1bs2zz2",
+        "moves": 35,
+        "scores": {
+          "capture": {
+            "loss": 119.21575240270819,
+            "correct": 8
+          },
+          "features": {
+            "loss": 101.39181876419906,
+            "correct": 10
+          },
+          "observation": {
+            "loss": 85.82959688719023,
+            "correct": 14
+          },
+          "reference": {
+            "loss": 85.96862664353613,
+            "correct": 13
+          }
+        }
+      },
+      {
+        "id": "c22rfv30",
+        "moves": 34,
+        "scores": {
+          "capture": {
+            "loss": 107.49412502518997,
+            "correct": 6
+          },
+          "features": {
+            "loss": 96.57080661617634,
+            "correct": 7
+          },
+          "observation": {
+            "loss": 81.03334693247794,
+            "correct": 13
+          },
+          "reference": {
+            "loss": 81.4220327246729,
+            "correct": 11
+          }
+        }
+      },
+      {
+        "id": "cqpqimvy",
+        "moves": 31,
+        "scores": {
+          "capture": {
+            "loss": 102.67205283113519,
+            "correct": 4
+          },
+          "features": {
+            "loss": 89.64105772881184,
+            "correct": 6
+          },
+          "observation": {
+            "loss": 86.42137867939266,
+            "correct": 11
+          },
+          "reference": {
+            "loss": 88.09267483479047,
+            "correct": 9
+          }
+        }
+      },
+      {
+        "id": "ej6bjggw",
+        "moves": 38,
+        "scores": {
+          "capture": {
+            "loss": 119.35888827092299,
+            "correct": 8
+          },
+          "features": {
+            "loss": 90.65110261031948,
+            "correct": 15
+          },
+          "observation": {
+            "loss": 92.65664259399287,
+            "correct": 13
+          },
+          "reference": {
+            "loss": 93.31382640105552,
+            "correct": 15
+          }
+        }
+      },
+      {
+        "id": "exr0oo6s",
+        "moves": 31,
+        "scores": {
+          "capture": {
+            "loss": 101.54669536222411,
+            "correct": 6
+          },
+          "features": {
+            "loss": 89.65083768750313,
+            "correct": 7
+          },
+          "observation": {
+            "loss": 77.64016289653775,
+            "correct": 10
+          },
+          "reference": {
+            "loss": 80.11401711344793,
+            "correct": 10
+          }
+        }
+      },
+      {
+        "id": "fayzhtdb",
+        "moves": 43,
+        "scores": {
+          "capture": {
+            "loss": 129.72322722336312,
+            "correct": 6
+          },
+          "features": {
+            "loss": 119.45537506402668,
+            "correct": 11
+          },
+          "observation": {
+            "loss": 97.03100108967021,
+            "correct": 14
+          },
+          "reference": {
+            "loss": 102.68884627916468,
+            "correct": 16
+          }
+        }
+      },
+      {
+        "id": "fbchgbmm",
+        "moves": 22,
+        "scores": {
+          "capture": {
+            "loss": 71.47463078904786,
+            "correct": 2
+          },
+          "features": {
+            "loss": 57.53329025620218,
+            "correct": 5
+          },
+          "observation": {
+            "loss": 57.234380129405494,
+            "correct": 5
+          },
+          "reference": {
+            "loss": 58.942873465208535,
+            "correct": 4
+          }
+        }
+      },
+      {
+        "id": "fk4l4bkj",
+        "moves": 11,
+        "scores": {
+          "capture": {
+            "loss": 39.600073171509685,
+            "correct": 1
+          },
+          "features": {
+            "loss": 38.776835443353576,
+            "correct": 1
+          },
+          "observation": {
+            "loss": 30.786383621388822,
+            "correct": 3
+          },
+          "reference": {
+            "loss": 30.136447941497174,
+            "correct": 3
+          }
+        }
+      },
+      {
+        "id": "h23biffs",
+        "moves": 41,
+        "scores": {
+          "capture": {
+            "loss": 125.20914249577453,
+            "correct": 10
+          },
+          "features": {
+            "loss": 105.9071937762343,
+            "correct": 14
+          },
+          "observation": {
+            "loss": 107.05970084771836,
+            "correct": 16
+          },
+          "reference": {
+            "loss": 107.69345104914315,
+            "correct": 16
+          }
+        }
+      },
+      {
+        "id": "hvfbd3jk",
+        "moves": 51,
+        "scores": {
+          "capture": {
+            "loss": 168.09739860472268,
+            "correct": 5
+          },
+          "features": {
+            "loss": 150.41100280890132,
+            "correct": 7
+          },
+          "observation": {
+            "loss": 133.48535855713826,
+            "correct": 11
+          },
+          "reference": {
+            "loss": 134.59336955154532,
+            "correct": 12
+          }
+        }
+      },
+      {
+        "id": "ibxomxyh",
+        "moves": 58,
+        "scores": {
+          "capture": {
+            "loss": 177.10627443082865,
+            "correct": 7
+          },
+          "features": {
+            "loss": 160.41412213675932,
+            "correct": 9
+          },
+          "observation": {
+            "loss": 166.9362925780755,
+            "correct": 12
+          },
+          "reference": {
+            "loss": 176.4890999097243,
+            "correct": 8
+          }
+        }
+      },
+      {
+        "id": "idk60xch",
+        "moves": 46,
+        "scores": {
+          "capture": {
+            "loss": 148.49195572867018,
+            "correct": 8
+          },
+          "features": {
+            "loss": 130.8335612944617,
+            "correct": 5
+          },
+          "observation": {
+            "loss": 122.3630495947422,
+            "correct": 14
+          },
+          "reference": {
+            "loss": 125.81985100578753,
+            "correct": 12
+          }
+        }
+      },
+      {
+        "id": "l6081lkb",
+        "moves": 18,
+        "scores": {
+          "capture": {
+            "loss": 60.86053361184932,
+            "correct": 4
+          },
+          "features": {
+            "loss": 55.27153264155906,
+            "correct": 1
+          },
+          "observation": {
+            "loss": 41.2497474502336,
+            "correct": 8
+          },
+          "reference": {
+            "loss": 41.427212733327245,
+            "correct": 8
+          }
+        }
+      },
+      {
+        "id": "ltihgjqe",
+        "moves": 51,
+        "scores": {
+          "capture": {
+            "loss": 147.5334905297535,
+            "correct": 4
+          },
+          "features": {
+            "loss": 146.4822095118978,
+            "correct": 9
+          },
+          "observation": {
+            "loss": 130.4080518409207,
+            "correct": 13
+          },
+          "reference": {
+            "loss": 131.11887790402244,
+            "correct": 13
+          }
+        }
+      },
+      {
+        "id": "lwjuy991",
+        "moves": 18,
+        "scores": {
+          "capture": {
+            "loss": 56.7928283448454,
+            "correct": 1
+          },
+          "features": {
+            "loss": 48.802110997250395,
+            "correct": 3
+          },
+          "observation": {
+            "loss": 52.4251272470584,
+            "correct": 3
+          },
+          "reference": {
+            "loss": 52.58427471366944,
+            "correct": 1
+          }
+        }
+      },
+      {
+        "id": "mavmy92d",
+        "moves": 44,
+        "scores": {
+          "capture": {
+            "loss": 140.9296927828336,
+            "correct": 8
+          },
+          "features": {
+            "loss": 123.05810989052836,
+            "correct": 9
+          },
+          "observation": {
+            "loss": 116.94264634856427,
+            "correct": 13
+          },
+          "reference": {
+            "loss": 119.59487841822545,
+            "correct": 14
+          }
+        }
+      },
+      {
+        "id": "o3weak2z",
+        "moves": 47,
+        "scores": {
+          "capture": {
+            "loss": 145.6949880718806,
+            "correct": 12
+          },
+          "features": {
+            "loss": 135.26428068693076,
+            "correct": 14
+          },
+          "observation": {
+            "loss": 119.65401817672243,
+            "correct": 18
+          },
+          "reference": {
+            "loss": 123.89250238078577,
+            "correct": 17
+          }
+        }
+      },
+      {
+        "id": "ofw0nrr8",
+        "moves": 47,
+        "scores": {
+          "capture": {
+            "loss": 147.2788827988509,
+            "correct": 5
+          },
+          "features": {
+            "loss": 130.16064244574855,
+            "correct": 11
+          },
+          "observation": {
+            "loss": 113.34122073473527,
+            "correct": 17
+          },
+          "reference": {
+            "loss": 114.14964388757353,
+            "correct": 17
+          }
+        }
+      },
+      {
+        "id": "opbcp93f",
+        "moves": 29,
+        "scores": {
+          "capture": {
+            "loss": 87.2690463674818,
+            "correct": 7
+          },
+          "features": {
+            "loss": 76.16562219465133,
+            "correct": 9
+          },
+          "observation": {
+            "loss": 73.82545262827986,
+            "correct": 8
+          },
+          "reference": {
+            "loss": 75.70992031780656,
+            "correct": 7
+          }
+        }
+      },
+      {
+        "id": "q2hl1i2w",
+        "moves": 43,
+        "scores": {
+          "capture": {
+            "loss": 141.16680326036376,
+            "correct": 5
+          },
+          "features": {
+            "loss": 126.12822392112345,
+            "correct": 8
+          },
+          "observation": {
+            "loss": 115.30058958305628,
+            "correct": 13
+          },
+          "reference": {
+            "loss": 118.88746693448701,
+            "correct": 12
+          }
+        }
+      },
+      {
+        "id": "q3oj3a0h",
+        "moves": 49,
+        "scores": {
+          "capture": {
+            "loss": 160.14845225673005,
+            "correct": 6
+          },
+          "features": {
+            "loss": 138.3503379604392,
+            "correct": 13
+          },
+          "observation": {
+            "loss": 126.23890947363205,
+            "correct": 18
+          },
+          "reference": {
+            "loss": 125.72781556515045,
+            "correct": 18
+          }
+        }
+      },
+      {
+        "id": "qd148tpg",
+        "moves": 53,
+        "scores": {
+          "capture": {
+            "loss": 155.87076178942053,
+            "correct": 10
+          },
+          "features": {
+            "loss": 143.51698179738597,
+            "correct": 6
+          },
+          "observation": {
+            "loss": 119.17657987430775,
+            "correct": 16
+          },
+          "reference": {
+            "loss": 126.74813861138652,
+            "correct": 16
+          }
+        }
+      },
+      {
+        "id": "qgbca3ya",
+        "moves": 57,
+        "scores": {
+          "capture": {
+            "loss": 156.70150822138928,
+            "correct": 13
+          },
+          "features": {
+            "loss": 136.59489658309673,
+            "correct": 19
+          },
+          "observation": {
+            "loss": 124.00253675940068,
+            "correct": 22
+          },
+          "reference": {
+            "loss": 127.50302601418505,
+            "correct": 22
+          }
+        }
+      },
+      {
+        "id": "qktpum8i",
+        "moves": 17,
+        "scores": {
+          "capture": {
+            "loss": 54.442970333516456,
+            "correct": 4
+          },
+          "features": {
+            "loss": 43.506054827816506,
+            "correct": 7
+          },
+          "observation": {
+            "loss": 37.39457632021056,
+            "correct": 8
+          },
+          "reference": {
+            "loss": 39.305320299306295,
+            "correct": 8
+          }
+        }
+      },
+      {
+        "id": "qup4xxog",
+        "moves": 32,
+        "scores": {
+          "capture": {
+            "loss": 100.17946291743512,
+            "correct": 5
+          },
+          "features": {
+            "loss": 93.36733701838018,
+            "correct": 6
+          },
+          "observation": {
+            "loss": 81.25703913814746,
+            "correct": 6
+          },
+          "reference": {
+            "loss": 83.19481081897456,
+            "correct": 7
+          }
+        }
+      },
+      {
+        "id": "reza4egz",
+        "moves": 70,
+        "scores": {
+          "capture": {
+            "loss": 217.65814569140034,
+            "correct": 8
+          },
+          "features": {
+            "loss": 206.0010068779678,
+            "correct": 11
+          },
+          "observation": {
+            "loss": 211.65061380788552,
+            "correct": 12
+          },
+          "reference": {
+            "loss": 217.98648744230024,
+            "correct": 12
+          }
+        }
+      },
+      {
+        "id": "rm7cw54c",
+        "moves": 57,
+        "scores": {
+          "capture": {
+            "loss": 176.84092225484684,
+            "correct": 7
+          },
+          "features": {
+            "loss": 158.19023784115265,
+            "correct": 13
+          },
+          "observation": {
+            "loss": 145.03505562140288,
+            "correct": 17
+          },
+          "reference": {
+            "loss": 149.78873752470327,
+            "correct": 15
+          }
+        }
+      },
+      {
+        "id": "rr1bi6rj",
+        "moves": 46,
+        "scores": {
+          "capture": {
+            "loss": 150.1267924879386,
+            "correct": 6
+          },
+          "features": {
+            "loss": 141.27928932867962,
+            "correct": 7
+          },
+          "observation": {
+            "loss": 126.72581589972337,
+            "correct": 11
+          },
+          "reference": {
+            "loss": 131.5846242577829,
+            "correct": 12
+          }
+        }
+      },
+      {
+        "id": "sq0nspfb",
+        "moves": 47,
+        "scores": {
+          "capture": {
+            "loss": 158.5858378975752,
+            "correct": 7
+          },
+          "features": {
+            "loss": 142.64727725207334,
+            "correct": 9
+          },
+          "observation": {
+            "loss": 139.0328852363046,
+            "correct": 13
+          },
+          "reference": {
+            "loss": 141.16746761859557,
+            "correct": 13
+          }
+        }
+      },
+      {
+        "id": "t7nellqt",
+        "moves": 30,
+        "scores": {
+          "capture": {
+            "loss": 102.50263380386673,
+            "correct": 5
+          },
+          "features": {
+            "loss": 84.4151060171968,
+            "correct": 8
+          },
+          "observation": {
+            "loss": 80.18750784438318,
+            "correct": 9
+          },
+          "reference": {
+            "loss": 82.04183675799526,
+            "correct": 8
+          }
+        }
+      },
+      {
+        "id": "t8zheve3",
+        "moves": 21,
+        "scores": {
+          "capture": {
+            "loss": 65.36635316838878,
+            "correct": 4
+          },
+          "features": {
+            "loss": 52.1241540754789,
+            "correct": 8
+          },
+          "observation": {
+            "loss": 44.65646823713179,
+            "correct": 10
+          },
+          "reference": {
+            "loss": 45.72359038742397,
+            "correct": 10
+          }
+        }
+      },
+      {
+        "id": "tk1hzjek",
+        "moves": 46,
+        "scores": {
+          "capture": {
+            "loss": 165.4366439840117,
+            "correct": 4
+          },
+          "features": {
+            "loss": 156.68663419084814,
+            "correct": 6
+          },
+          "observation": {
+            "loss": 129.98394476915033,
+            "correct": 13
+          },
+          "reference": {
+            "loss": 134.42470876682995,
+            "correct": 12
+          }
+        }
+      },
+      {
+        "id": "v0ge79fw",
+        "moves": 34,
+        "scores": {
+          "capture": {
+            "loss": 112.07549502157276,
+            "correct": 7
+          },
+          "features": {
+            "loss": 104.83524802969423,
+            "correct": 5
+          },
+          "observation": {
+            "loss": 88.56953526205402,
+            "correct": 11
+          },
+          "reference": {
+            "loss": 92.36282881051851,
+            "correct": 9
+          }
+        }
+      },
+      {
+        "id": "wszns0s3",
+        "moves": 37,
+        "scores": {
+          "capture": {
+            "loss": 125.89027322128774,
+            "correct": 2
+          },
+          "features": {
+            "loss": 126.25884254829506,
+            "correct": 5
+          },
+          "observation": {
+            "loss": 112.1798686846303,
+            "correct": 6
+          },
+          "reference": {
+            "loss": 114.5650262839844,
+            "correct": 7
+          }
+        }
+      },
+      {
+        "id": "wx6h3mic",
+        "moves": 34,
+        "scores": {
+          "capture": {
+            "loss": 115.39896019979028,
+            "correct": 8
+          },
+          "features": {
+            "loss": 100.55330774287488,
+            "correct": 9
+          },
+          "observation": {
+            "loss": 96.85982451098646,
+            "correct": 10
+          },
+          "reference": {
+            "loss": 98.03647004587022,
+            "correct": 10
+          }
+        }
+      },
+      {
+        "id": "x5kbs0mr",
+        "moves": 64,
+        "scores": {
+          "capture": {
+            "loss": 181.62236049403035,
+            "correct": 10
+          },
+          "features": {
+            "loss": 164.90804259562358,
+            "correct": 16
+          },
+          "observation": {
+            "loss": 146.93738687978185,
+            "correct": 26
+          },
+          "reference": {
+            "loss": 152.6389756482523,
+            "correct": 26
+          }
+        }
+      },
+      {
+        "id": "x5tnc2pm",
+        "moves": 50,
+        "scores": {
+          "capture": {
+            "loss": 163.8038048731702,
+            "correct": 6
+          },
+          "features": {
+            "loss": 145.93365007296748,
+            "correct": 10
+          },
+          "observation": {
+            "loss": 136.34897152652596,
+            "correct": 15
+          },
+          "reference": {
+            "loss": 137.1087466296151,
+            "correct": 14
+          }
+        }
+      },
+      {
+        "id": "xuhpnu4p",
+        "moves": 41,
+        "scores": {
+          "capture": {
+            "loss": 129.28727477701457,
+            "correct": 6
+          },
+          "features": {
+            "loss": 113.10759607938375,
+            "correct": 13
+          },
+          "observation": {
+            "loss": 90.07934760085489,
+            "correct": 17
+          },
+          "reference": {
+            "loss": 91.07375564062028,
+            "correct": 15
+          }
+        }
+      },
+      {
+        "id": "y4vm6mvm",
+        "moves": 40,
+        "scores": {
+          "capture": {
+            "loss": 131.58013770284853,
+            "correct": 4
+          },
+          "features": {
+            "loss": 112.86547408526503,
+            "correct": 8
+          },
+          "observation": {
+            "loss": 114.87381023856389,
+            "correct": 9
+          },
+          "reference": {
+            "loss": 116.18900545409653,
+            "correct": 8
+          }
+        }
+      },
+      {
+        "id": "yan0l51z",
+        "moves": 50,
+        "scores": {
+          "capture": {
+            "loss": 135.4484633898736,
+            "correct": 7
+          },
+          "features": {
+            "loss": 121.79114957417956,
+            "correct": 12
+          },
+          "observation": {
+            "loss": 105.83043419366886,
+            "correct": 17
+          },
+          "reference": {
+            "loss": 106.78747238852468,
+            "correct": 17
+          }
+        }
+      },
+      {
+        "id": "z41y0vzn",
+        "moves": 30,
+        "scores": {
+          "capture": {
+            "loss": 101.18387546713089,
+            "correct": 7
+          },
+          "features": {
+            "loss": 79.16336825773978,
+            "correct": 10
+          },
+          "observation": {
+            "loss": 73.62465689912007,
+            "correct": 12
+          },
+          "reference": {
+            "loss": 77.57661122142991,
+            "correct": 10
+          }
+        }
+      },
+      {
+        "id": "zvtgtrqa",
+        "moves": 51,
+        "scores": {
+          "capture": {
+            "loss": 152.7168013556055,
+            "correct": 2
+          },
+          "features": {
+            "loss": 136.43738365921965,
+            "correct": 8
+          },
+          "observation": {
+            "loss": 100.68976846565164,
+            "correct": 22
+          },
+          "reference": {
+            "loss": 106.56584930575161,
+            "correct": 22
+          }
+        }
+      }
+    ],
+    "by_phase": {
+      "opening": {
+        "moves": 620,
+        "nll": {
+          "capture": 3.329834641406093,
+          "features": 2.8062111566400665,
+          "observation": 2.026242506413491,
+          "reference": 2.1322056976507677
+        }
+      },
+      "middle": {
+        "moves": 1139,
+        "nll": {
+          "capture": 3.287091694303012,
+          "features": 2.9150139109826507,
+          "observation": 2.8695361402374524,
+          "reference": 2.9097269009924998
+        }
+      },
+      "late": {
+        "moves": 884,
+        "nll": {
+          "capture": 2.8633694212165826,
+          "features": 2.6821711043127383,
+          "observation": 2.6172990728030943,
+          "reference": 2.69472252683616
+        }
+      }
+    }
+  }
+}
